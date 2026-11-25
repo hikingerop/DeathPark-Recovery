@@ -16,6 +16,7 @@ import UnityPy
 from ar_yaml import split_docs, load_docs, f32
 
 work, ar_assets, map_path, mb_path, census_path, proj = sys.argv[1:7]
+ONLY = set(sys.argv[7][5:].split(",")) if len(sys.argv) > 7 and sys.argv[7].startswith("only=") else None   # rewrite just these assets
 OUT = "Assets/ParkProject/Recovery372"
 amap = json.load(open(map_path)); census = json.load(open(census_path))
 shared = json.load(open(mb_path))
@@ -54,6 +55,16 @@ for o in UnityPy.load(f"{work}/globalgamemanagers.assets").objects:
     if o.type.name == "MonoScript":
         m = o.read(); scripts[f"globalgamemanagers.assets:{o.path_id}"] = f"{m.m_Namespace}.{m.m_ClassName}".strip(".") + f" ({m.m_AssemblyName})"
 
+# package MonoScripts (exact package versions per library report): class full name -> (guid, file)
+package_scripts = {}
+import glob
+for cs in glob.glob(P("Library/PackageCache/com.unity.ugui@*/Runtime/**/*.cs"), recursive=True) + glob.glob(P("Library/PackageCache/com.unity.timeline@*/Runtime/**/*.cs"), recursive=True):
+    src = open(cs, encoding="utf-8", errors="replace").read()
+    ns = re.search(r"^\s*namespace\s+([\w.]+)", src, re.M)
+    cls = os.path.splitext(os.path.basename(cs))[0]
+    if re.search(r"\bclass\s+" + re.escape(cls) + r"\b", src) and os.path.exists(cs + ".meta"):
+        package_scripts[(ns.group(1) + "." if ns else "") + cls] = (meta_guid(cs), os.path.relpath(cs, proj))
+
 # ---- 1. AssetRipper-derived YAML assets
 FOLDER = {"AnimationClip": "Animation/Clips", "AnimatorController": "Animation/Controllers", "Avatar": "Animation/Avatars",
           "AudioMixerController": "Audio", "NavMeshData": "SceneData/NavMesh", "LightProbes": "SceneData/LightProbes", "Mesh": "SceneData/Meshes"}
@@ -85,6 +96,10 @@ def remap(text, owner):
             pg, pf, pp, pt = project[pkey(apk)]
             return f"{{fileID: {pf}, guid: {pg}, type: {2 if pt in ('Material', 'Mesh') else 3}}}"
         if apk and apk in scripts:
+            cls = scripts[apk].split(" ")[0]
+            if cls in package_scripts:
+                notes["scriptReferencesToPackage"].append({"asset": owner, "script": scripts[apk], "file": package_scripts[cls][1]})
+                return f"{{fileID: 11500000, guid: {package_scripts[cls][0]}, type: 3}}"
             notes["scriptReferencesCleared"].append({"asset": owner, "script": scripts[apk], "apkKey": apk})
             return "{fileID: 0}"
         unresolved_refs[(owner, apk or g)] += 1
@@ -205,6 +220,7 @@ def dense_names_for(key, ar_path):
     return res
 
 for key, r, path, g in plan:
+    if ONLY is not None and key not in ONLY: continue
     src = os.path.join(ar_assets, r["file"]); dst = P(path)
     os.makedirs(os.path.dirname(dst), exist_ok=True)
     text = open(src, encoding="utf-8").read()
@@ -236,6 +252,9 @@ for key, r, path, g in plan:
     open(dst + ".meta", "w").write(meta)
     index[key] = {"type": r["type"], "name": r["name"], "path": path, "guid": g, "fileID": r["fileID"], "source": "AssetRipper 2.0.0 (verified)"}
     report[r["type"]]["files"] += 1
+
+if ONLY is not None:
+    print("rewrote", sorted(ONLY), "unresolved now:", notes.get("unresolvedReferences")); sys.exit(0)
 
 # mixer sub-objects (groups, snapshots): same file, fileID from the AssetRipper document
 mixer_key = next(k for k, r in amap["objects"].items() if r["type"] == "AudioMixerController")
@@ -425,6 +444,32 @@ for r in census["refs"]:
         index[k] = {"type": "Shader", "name": census["targets"][k].get("name"), "source": "shader (handled by the shader stage)"}
     else:
         index[k] = {"type": t, "name": census["targets"][k].get("name"), "source": "not imported in Stage37.2", "pending": True}
+
+# ---- 6b. Project assets referenced by the Timeline / PostProcessing data (audio clips, textures, ...)
+def walk_pptr(v, exts, f, out):
+    if isinstance(v, dict):
+        if set(v) == {"m_FileID", "m_PathID"}:
+            if v["m_PathID"]:
+                fid = v["m_FileID"]
+                if fid == 0: out.add(f"{f}:{v['m_PathID']}")
+                elif fid <= len(exts):
+                    e = exts[fid - 1]; e = "unity default resources" if "unity default resources" in e else "unity_builtin_extra" if "unity_builtin_extra" in e else os.path.basename(e)
+                    out.add(f"{e}:{v['m_PathID']}")
+            return
+        for x in v.values(): walk_pptr(x, exts, f, out)
+    elif isinstance(v, list):
+        for x in v: walk_pptr(x, exts, f, out)
+refd = set()
+for t in tl["timelines"]:
+    for x in t["objects"]: walk_pptr(x["data"], t["externals"], t["file"], refd)
+for x in pp["objects"]: walk_pptr(x["data"], x["externals"], x["key"].rsplit(":", 1)[0], refd)
+for k in sorted(refd):
+    if k in index: continue
+    pk = pkey(k)
+    if pk in project:
+        g, fid, p_, pt = project[pk]
+        index[k] = {"type": pt, "path": p_, "guid": g, "fileID": fid, "source": "existing project asset (Recovery351/356/360)", "exists": g is not None}
+    else: notes["timelinePpRefsNotInProject"].append(k)
 
 # ---- 7. Occlusion culling data (index only)
 for i, s in census["levelSettings"].items():
