@@ -49,6 +49,9 @@ namespace ParkProject.EditorTools {
         static Quaternion Q(float[] a)=>a!=null&&a.Length==4?new Quaternion(a[0],a[1],a[2],a[3]):Quaternion.identity;
         static Color C(float[] a)=>a!=null&&a.Length==4?new Color(a[0],a[1],a[2],a[3]):Color.white;
         static T Read<T>(string p)=>JsonUtility.FromJson<T>(File.ReadAllText(p));
+        // Stage37.1: entry points for other tools (same creation logic as the scene build, unchanged).
+        public static Mesh EnsureMeshForTools(string key){if(meshRows==null)Prepare();return GetMesh(key);}
+        public static Material EnsureMaterialForTools(string key){if(matRows==null)Prepare();if(string.IsNullOrEmpty(key)||!matRows.ContainsKey(key))return null;return GetMaterial(key,new BuildResult());}
         static void Prepare() {
             foreach(var p in new[]{O,O+"/Meshes",O+"/Materials",O+"/Scenes",O+"/Reports",O+"/NormalMaps",O+"/Lightmaps"})Directory.CreateDirectory(p);
             AssetDatabase.Refresh();

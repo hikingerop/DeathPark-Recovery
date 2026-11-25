@@ -45,6 +45,7 @@ namespace ParkProject.EditorTools
                             .GroupBy(c => c.GetType().Name).Select(g => S(g.Key) + ":" + g.Count()))).Append('}');
                     int missingScripts = GameObjectUtility.GetMonoBehavioursWithMissingScriptCount(go);
                     if (missingScripts > 0) sb.Append(",\"missingScripts\":").Append(missingScripts);
+                    if (t is RectTransform rt) sb.Append($",\"rect\":{{\"anchorMin\":[{F(rt.anchorMin.x)},{F(rt.anchorMin.y)}],\"anchorMax\":[{F(rt.anchorMax.x)},{F(rt.anchorMax.y)}],\"anchoredPosition\":[{F(rt.anchoredPosition.x)},{F(rt.anchoredPosition.y)}],\"sizeDelta\":[{F(rt.sizeDelta.x)},{F(rt.sizeDelta.y)}],\"pivot\":[{F(rt.pivot.x)},{F(rt.pivot.y)}]}}");
                     var mf = go.GetComponent<MeshFilter>();
                     if (mf) sb.Append(",\"mesh\":{\"name\":").Append(S(mf.sharedMesh ? mf.sharedMesh.name : null)).Append(",\"vertices\":").Append(mf.sharedMesh ? mf.sharedMesh.vertexCount : -1).Append('}');
                     var mr = go.GetComponent<MeshRenderer>();

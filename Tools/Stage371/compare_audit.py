@@ -28,9 +28,20 @@ for idx in range(12):
         a, b = g[pid], u[pid]; total["objects"] += 1
         for k in ("name", "active", "layer", "tag", "parent"):
             if a[k] != b[k]: flag(k, pid, {"apk": a[k], "unity": b[k]})
-        if not close(a["pos"], b["pos"], 2e-3): flag("position", pid, {"apk": a["pos"], "unity": b["pos"]})
-        if not qclose(a["rot"], b["rot"]): flag("rotation", pid, {"apk": a["rot"], "unity": b["rot"]})
-        if not close(a["scale"], b["scale"], 2e-3): flag("scale", pid, {"apk": a["scale"], "unity": b["scale"]})
+        # A root Canvas in Screen Space (renderMode 0/1) drives its own RectTransform; Unity recomputes it at load.
+        driven = a.get("canvasRenderMode") in (0, 1) and (a["parent"] == "0" or "Canvas" not in g.get(a["parent"], {}).get("components", {}))
+        if driven: total["drivenCanvasRoots"] += 1
+        elif "rect" in a:
+            # UI: compare the serialized layout source (anchors, anchored position, size, pivot) instead of derived localPosition.
+            ra, rb = a["rect"], b.get("rect", {})
+            for k in ra:
+                if k not in rb or not close(ra[k], rb[k], 2e-3): flag("rect." + k, pid, {"apk": ra[k], "unity": rb.get(k)})
+            if not qclose(a["rot"], b["rot"]): flag("rotation", pid, {"apk": a["rot"], "unity": b["rot"]})
+            if not close(a["scale"], b["scale"], 2e-3): flag("scale", pid, {"apk": a["scale"], "unity": b["scale"]})
+        else:
+            if not close(a["pos"], b["pos"], 2e-3): flag("position", pid, {"apk": a["pos"], "unity": b["pos"]})
+            if not qclose(a["rot"], b["rot"]): flag("rotation", pid, {"apk": a["rot"], "unity": b["rot"]})
+            if not close(a["scale"], b["scale"], 2e-3): flag("scale", pid, {"apk": a["scale"], "unity": b["scale"]})
         ac, uc = a["components"], b["components"]
         for t, n in ac.items():
             if t == "MonoBehaviour":
@@ -72,7 +83,13 @@ for idx in range(12):
             li = x["lightmapIndex"]
             if li is not None and li < 65534 and y["lightmapIndex"] != li: flag("renderer.lightmapIndex", pid, {"apk": li, "unity": y["lightmapIndex"]})
             for s in y["shaders"]: shaders[s] += 1
-            if "null" in y["shaders"] or any("UNRESOLVED" in m for m in y["materialNames"]): flag("renderer.unresolvedMaterial", pid, {})
+            refs = x.get("materialRefs") or [[0, 1]] * len(y["shaders"])
+            for slot, (sh, mn) in enumerate(zip(y["shaders"], y["materialNames"])):
+                apk_null = slot < len(refs) and refs[slot][1] == 0
+                unity_null = sh == "null"
+                if apk_null and unity_null: continue                      # empty in the APK too: exact
+                if unity_null or "UNRESOLVED" in mn: flag("renderer.unresolvedMaterial", pid, {"slot": slot})
+                elif apk_null: flag("renderer.materialNotNullInApk", pid, {"slot": slot})
         if "mr" in a and "mr" not in b: pass  # counted in component check
     per_scene[idx] = dict(sc)
     for k, v in sc.items(): total[k] += v

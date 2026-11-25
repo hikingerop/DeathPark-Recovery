@@ -47,12 +47,16 @@ for idx in range(12):
             comps[t] += 1
             if t in ("Transform", "RectTransform"):
                 tr = tt(cp)
+                if t == "RectTransform":
+                    info["rect"] = {k: [r(tr[f][a]) for a in "xy"] for k, f in (("anchorMin", "m_AnchorMin"), ("anchorMax", "m_AnchorMax"), ("anchoredPosition", "m_AnchoredPosition"), ("sizeDelta", "m_SizeDelta"), ("pivot", "m_Pivot"))}
+            elif t == "Canvas":
+                info["canvasRenderMode"] = tt(cp)["m_RenderMode"]
             elif t == "MeshFilter":
                 m = tt(cp)["m_Mesh"]
                 info["meshPathId"] = m["m_PathID"]; info["meshFile"] = m["m_FileID"]
             elif t == "MeshRenderer":
                 d = tt(cp)
-                info["mr"] = {"enabled": bool(d["m_Enabled"]), "materials": len(d["m_Materials"]), "lightmapIndex": d.get("m_LightmapIndex"),
+                info["mr"] = {"enabled": bool(d["m_Enabled"]), "materials": len(d["m_Materials"]), "materialRefs": [[m["m_FileID"], m["m_PathID"]] for m in d["m_Materials"]], "lightmapIndex": d.get("m_LightmapIndex"),
                               "staticBatch": d.get("m_StaticBatchInfo", {}).get("subMeshCount", 0), "castShadows": d.get("m_CastShadows"), "receiveShadows": d.get("m_ReceiveShadows")}
             elif t == "BoxCollider":
                 d = tt(cp); info.setdefault("box", []).append({"trigger": bool(d["m_IsTrigger"]), "enabled": bool(d["m_Enabled"]),

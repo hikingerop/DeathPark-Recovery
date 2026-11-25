@@ -1,0 +1,30 @@
+# Точка продолжения (если работа прервалась из-за лимитов)
+
+Следующий сброс лимитов пользователя: **8:10 по Москве**. После него — продолжить с этого места.
+
+## Где что
+- Проект (master, git): `/home/user/park/project`. Unity 6000.0.66f2: `/opt/unity/6000.0.66f2/Editor/Unity`, лицензия Unity Personal активна (аккаунт пользователя).
+- APK разобран: `/home/user/park/apk` (level0..11, sharedassets0..11.assets, globalgamemanagers*). Скрипты Python: `/home/user/park/apktools` (копии в `project/Tools/Stage371`).
+- Проверка сцен (обязательна после каждого изменения): `bash Tools/Stage371/verify_scenes.sh /opt/unity/6000.0.66f2/Editor/Unity [--render]` — 12 сцен против эталона APK, падает при регрессии.
+- Правило пользователя: только из APK; стороннее — только при доказанном точном совпадении. Не из APK → `_Quarantine_NotFromAPK`.
+
+## Сделано
+- Освещение (lightmaps dLDR, Gamma, bakingOutput ламп), ProjectSettings из APK (теги/слои/физика/время/качество/звук/ввод/navmesh/тиры), теги и тени объектов.
+- Поля всех 5 547 MonoBehaviour прочитаны (`Recovery371/Scripts`).
+- Импорт движковых компонентов из APK (Camera, Rigidbody, Particles, Canvas, Animator и др. — 100 % покрытие типов), `Recovery371/Components`.
+- Сверка расширена: UI сравнивается по якорям/размерам, корневые Canvas экранного режима — управляемые, пустые слоты материалов из APK — точное совпадение.
+
+## В работе в момент записи
+- Пересвязка освещения после импорта компонентов + проверка сцен с новым baseline.
+- Агенты (каждый в своей ветке):
+  - шейдеры из GLSL APK → `/home/user/park/wt/shaders`, ветка `stage371-shaders`;
+  - код дверей/ключей/триггеров (Cpp2IL/дизассемблер) → `/home/user/park/wt/gamecode`, ветка `stage371-gamecode`, дамп в `/home/user/park/il2cpp_dump` (`DONE` по завершении);
+  - точная проверка библиотек → `/home/user/park/reports/libraries/REPORT.md`.
+  Если агенты прервались — посмотреть их коммиты в ветках и отчёты, перезапустить с места остановки.
+
+## Дальше
+1. Слить результаты агентов (после verify PASS).
+2. Пакеты, совпадающие точь-в-точь (по отчёту библиотек): UI/TMP, Timeline, AI Navigation, PostProcessing, UIEffect → затем MonoBehaviour UI с точными данными.
+3. Аватары/AnimatorController/AnimationClip/Timeline-ассеты/спрайты/шрифты из APK (ссылки сейчас пустые: 120 Avatar, 9 Controller, 43 PlayableAsset, 13 Mesh, 3 Cubemap).
+4. Точки появления (Bedroom s1, Labirinth s0, Main Tent s1), проверка ходьбы.
+5. Отдать пользователю ZIP-delta в чат.
