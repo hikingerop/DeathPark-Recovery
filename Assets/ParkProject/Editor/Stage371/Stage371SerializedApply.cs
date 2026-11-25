@@ -45,7 +45,7 @@ namespace ParkProject.EditorTools
                     if (resolve != null) { var expected = resolve(f, id); if (expected != null && expected != u) diffs.Add($"{path}: APK {f}:{id} -> {expected.name}, Unity {u.name}"); }
                     return;
                 }
-                if (p.propertyType == SerializedPropertyType.LayerMask && (d.TryGetValue("m_Bits", out var bits) || d.TryGetValue("m_Mask", out bits))) { if ((uint)p.intValue != Convert.ToUInt32(bits)) diffs.Add($"{path}: APK {bits}, Unity {(uint)p.intValue}"); return; }
+                if (p.propertyType == SerializedPropertyType.LayerMask && (d.TryGetValue("m_Bits", out var bits) || d.TryGetValue("m_Mask", out bits))) { if (unchecked((uint)p.intValue) != unchecked((uint)Convert.ToInt64(bits))) diffs.Add($"{path}: APK {bits}, Unity {(uint)p.intValue}"); return; }
                 foreach (var kv in d) Diff(p.FindPropertyRelative(kv.Key), kv.Value, path + "." + kv.Key, diffs, resolve);
                 return;
             }
@@ -91,7 +91,7 @@ namespace ParkProject.EditorTools
                     p.objectReferenceValue = o; Applied++; return;
                 }
                 // LayerMask: Unity serializes m_Bits; IL2CPP-generated type trees name the same 32-bit field m_Mask.
-                if (p.propertyType == SerializedPropertyType.LayerMask && (d.TryGetValue("m_Bits", out var bits) || d.TryGetValue("m_Mask", out bits))) { p.intValue = unchecked((int)Convert.ToUInt32(bits)); Applied++; return; }
+                if (p.propertyType == SerializedPropertyType.LayerMask && (d.TryGetValue("m_Bits", out var bits) || d.TryGetValue("m_Mask", out bits))) { p.intValue = unchecked((int)Convert.ToInt64(bits)); Applied++; return; }
                 foreach (var kv in d)
                 {
                     var c = p.FindPropertyRelative(kv.Key);
@@ -115,7 +115,7 @@ namespace ParkProject.EditorTools
                     case SerializedPropertyType.Integer:
                     case SerializedPropertyType.LayerMask:
                     case SerializedPropertyType.ArraySize:
-                        if (p.type == "uint" || p.type == "UInt32") p.uintValue = Convert.ToUInt32(v is bool bu ? (bu ? 1 : 0) : v);
+                        if (p.type == "uint" || p.type == "UInt32") p.uintValue = unchecked((uint)Convert.ToInt64(v is bool bu ? (bu ? 1 : 0) : v));
                         else if (p.type == "ulong" || p.type == "UInt64") p.ulongValue = Convert.ToUInt64(v);
                         else p.longValue = v is bool bi ? (bi ? 1 : 0) : Convert.ToInt64(v);
                         break;

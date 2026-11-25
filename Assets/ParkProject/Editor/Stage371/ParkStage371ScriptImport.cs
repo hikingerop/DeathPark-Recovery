@@ -93,6 +93,8 @@ namespace ParkProject.EditorTools
                     var unmatched = new Dictionary<string, int>(); var unresolved = new Dictionary<string, int>(); var diffs = new Dictionary<string, int>();
                     var diffSamples = new List<string>(); var autoAdded = new Dictionary<string, int>();
                     var work = new List<(Component comp, Dictionary<string, object> row, string cls)>();
+                    // UI graphics first: effect components (UIEffect) look up their Graphic when added.
+                    rows = rows.OrderBy(r => (r["assembly"] as string) == "UnityEngine.UI" ? 0 : 1).ToList();
                     foreach (var r in rows)
                     {
                         string asm = r["assembly"] as string, ns = r["namespace"] as string, cls = r["class"] as string;
@@ -125,9 +127,14 @@ namespace ParkProject.EditorTools
                         so.Update();
                         foreach (var u in ap.Unmatched) Inc(unmatched, cls + "." + Regex.Replace(u, @"\[\d+\]", "[]"));
                         foreach (var u in ap.UnresolvedRefs) Inc(unresolved, cls + "." + Regex.Replace(u.Split(new[] { " -> " }, StringSplitOptions.None)[0], @"\[\d+\]", "[]"));
+                    }
+                    // Compare only after everything is applied, so changes one component makes to another are caught.
+                    foreach (var (comp, row, cls) in work)
+                    {
+                        var so2 = new SerializedObject(comp);
+                        var data2 = (Dictionary<string, object>)row["data"];
                         var dl = new List<string>();
-                        foreach (var kv in data) Stage371SerializedApply.Diff(so.FindProperty(kv.Key), kv.Value, kv.Key, dl, Resolve);
-                        // Unresolved references are reported separately; count only real value differences here.
+                        foreach (var kv in data2) Stage371SerializedApply.Diff(so2.FindProperty(kv.Key), kv.Value, kv.Key, dl, Resolve);
                         var real = dl.Where(x => !x.Contains(", Unity null")).ToList();
                         if (real.Count > 0) { Inc(diffs, cls, real.Count); if (diffSamples.Count < 20) diffSamples.Add(cls + ": " + real[0]); }
                     }

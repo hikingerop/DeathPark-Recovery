@@ -52,6 +52,10 @@ namespace ParkProject.EditorTools {
         // Stage37.1: entry points for other tools (same creation logic as the scene build, unchanged).
         public static Mesh EnsureMeshForTools(string key){if(meshRows==null)Prepare();return GetMesh(key);}
         public static Material EnsureMaterialForTools(string key){if(matRows==null)Prepare();if(string.IsNullOrEmpty(key)||!matRows.ContainsKey(key))return null;return GetMaterial(key,new BuildResult());}
+        // Stage37.1: materials that must carry their original APK asset name (looked up by name at edit time, e.g. by UIEffect).
+        public static readonly Dictionary<string,string> MaterialAliases=new Dictionary<string,string>{
+            {"sharedassets0.assets:406","Assets/ParkProject/Stage356_Generated/Materials/UI-Effect-HSV.mat"},
+            {"sharedassets0.assets:407","Assets/ParkProject/Stage356_Generated/Materials/UI-Effect-Shiny.mat"}};
         static void Prepare() {
             foreach(var p in new[]{O,O+"/Meshes",O+"/Materials",O+"/Scenes",O+"/Reports",O+"/NormalMaps",O+"/Lightmaps"})Directory.CreateDirectory(p);
             AssetDatabase.Refresh();
@@ -115,7 +119,7 @@ namespace ParkProject.EditorTools {
         static Material GetMaterial(string key,BuildResult report){
             if(string.IsNullOrEmpty(key)||!matRows.TryGetValue(key,out var row)){report.missingMaterialSlots++;return missing;}
             if(matCache.TryGetValue(key,out var hit))return hit;
-            string p=O+"/Materials/"+Safe(key)+".mat";var material=AssetDatabase.LoadAssetAtPath<Material>(p);if(material){matCache[key]=material;return material;}
+            string p=O+"/Materials/"+Safe(key)+".mat";if(MaterialAliases.TryGetValue(key,out var alias))p=alias;var material=AssetDatabase.LoadAssetAtPath<Material>(p);if(material){matCache[key]=material;return material;}
             string original=row.shaderName??"";string candidate=ParkStage370MaterialPolicy.Candidate(original);
             Shader shader=Shader.Find(candidate);if(!shader){report.warnings.Add("Unavailable shader: "+row.key+" "+candidate);shader=Shader.Find("Standard");}
             if(!shader)throw new InvalidDataException("No fallback Standard shader");
@@ -131,7 +135,7 @@ namespace ParkProject.EditorTools {
             }
             foreach(var kw in row.validKeywords??Array.Empty<string>())material.EnableKeyword(kw);
             if(row.renderQueue>=0&&row.renderQueue<=5000)material.renderQueue=row.renderQueue;material.doubleSidedGI=row.doubleSidedGI;material.enableInstancing=row.instancing;
-            AssetDatabase.CreateAsset(material,p);matCache[key]=material;return material;
+            if(MaterialAliases.ContainsKey(key))material.name=row.name;AssetDatabase.CreateAsset(material,p);matCache[key]=material;return material;
         }
         static Material[] Materials(Comp c,BuildResult report){return (c.materials??Array.Empty<string>()).Select(x=>GetMaterial(x,report)).ToArray();}
         static string TailId(string r){if(string.IsNullOrEmpty(r))return "";return r.Substring(r.LastIndexOf(':')+1);}
