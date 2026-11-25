@@ -18,7 +18,8 @@
 - ⏳ Данные сцен, которые лежат отдельными ассетами: NavMesh (запечённая навигация клоуна), Occlusion Culling, Light Probes, кубмапы ReflectionProbe (3).
 
 ## 2. Ассеты, которых ещё нет в проекте
-- ⏳ Анимация:
+- ✅ Анимация клоуна, проверено точно по APK (пакет Stage38.5, `Imports/Stage385_Verified/VERIFIED_RU.md`): 13 клипов и Avatar SClown/PennyClown. Повторно не извлекать, только перевести в Unity AnimationClip.
+- ⏳ Анимация (остальное):
   - 18 Avatar;
   - AnimatorController (state machine, переходы, параметры);
   - 187 AnimationClip (кривые костей и свойств, события);

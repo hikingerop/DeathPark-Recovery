@@ -31,3 +31,6 @@
 
 ## Важно про копии проекта (worktree)
 Если `Library` скопирована из основного проекта, Unity не сопоставляет MonoScript с классами (`GetClass()=null`): метки `Stage35SourceReference` пропадают, сверка даёт 0 сцен. Лечение: закрыть Unity, `rm -rf Library/ScriptAssemblies Library/Bee`, запустить Unity снова.
+
+## Проверено и не восстанавливать заново
+- Stage38.5 (Drive пользователя): 13 клипов клоуна + Avatar SClown/PennyClown — EXACT по APK → `project/Imports/Stage385_Verified/VERIFIED_RU.md`. Код ClownMechanics из того пакета — придуман, не использовать.
