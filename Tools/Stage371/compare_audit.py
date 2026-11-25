@@ -8,7 +8,11 @@ SCRIPTLESS = {"Transform","RectTransform","MeshFilter","MeshRenderer","BoxCollid
               "FixedJoint","SpringJoint","ConfigurableJoint","WindZone","Terrain","TerrainCollider","SpriteRenderer","Cloth","AudioLowPassFilter",
               "AudioHighPassFilter","AudioEchoFilter","AudioDistortionFilter","AudioChorusFilter","AudioReverbFilter","GUILayer","Halo","LensFlare","VideoPlayer","SortingGroup","SpriteMask","OffMeshLink"}
 def close(a, b, tol): return all(abs(x - y) <= tol for x, y in zip(a, b))
-def qclose(a, b, tol=2e-3): return close(a, b, tol) or close(a, [-x for x in b], tol)
+def qnorm(q):
+    n = math.sqrt(sum(x * x for x in q)) or 1.0
+    return [x / n for x in q]
+# Unity normalizes stored quaternions on load (the original game does the same), so compare normalized rotations.
+def qclose(a, b, tol=2e-3): a, b = qnorm(a), qnorm(b); return close(a, b, tol) or close(a, [-x for x in b], tol)
 total = collections.Counter(); bad = collections.defaultdict(list); comp = collections.defaultdict(lambda: [0, 0])
 shaders = collections.Counter(); per_scene = {}
 for idx in range(12):
