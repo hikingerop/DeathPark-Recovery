@@ -31,11 +31,12 @@
   - материалы и шейдеры UI, включая UIEffect `UI/Hidden/*`.
 - ⏳ AudioMixer: группы, снапшоты, 143 маршрута AudioSource.
 - ⏳ PostProcessing-профили (PostProcessVolume.sharedProfile, PostProcessLayer.m_Resources).
-- 🔄 Шейдеры: оригинальный GLSL из APK вместо двух заменителей (1 807 слотов) и `EG/Specular` (агент «шейдеры»).
+- ✅ Шейдеры: 6 оригинальных шейдеров игры из GLSL APK (байт-в-байт), 119 материалов переключены, lightmaps dLDR из ASTC APK; заменители удалены (слито 25.11, verify PASS).
+- ⏳ Открытый вопрос: в спальне справа от точки появления 0 белый «рваный» объект после перехода на оригинальные шейдеры — определить объект и проверить.
 
 ## 3. Пакеты и сторонний код (только при точном совпадении)
-- 🔄 Проверка (агент «библиотеки»): UnityEngine.UI + TextMeshPro, Timeline, AI Navigation, PostProcessing, UIEffect (v3.1.0 или v3.2.0).
-- ⏳ Подключение того, что признано EXACT.
+- ✅ Проверено (агент «библиотеки»): ugui 2.0.0, PostProcessing 3.5.4, Timeline 1.8.12, AI Navigation 2.0.13, UIEffect v3.2.0 — EXACT; TMP вырезан.
+- ✅ Подключено; 2 712 компонентов UI/PP/UIEffect/NavMeshSurface с данными APK (0 отличий полей).
 - ⏳ Затем компоненты-скрипты этих библиотек на объектах с точными данными из APK:
   - UI: Image, Text, Button, ScrollRect, EventSystem и др. (2 440 шт.);
   - PostProcessing (150);
