@@ -128,6 +128,8 @@ namespace ParkProject.EditorTools {
             }
             foreach(var kw in row.validKeywords??Array.Empty<string>())material.EnableKeyword(kw);
             if(row.renderQueue>=0&&row.renderQueue<=5000)material.renderQueue=row.renderQueue;material.doubleSidedGI=row.doubleSidedGI;material.enableInstancing=row.instancing;
+            // Stage37.1: shaders restored from the APK get exactly the APK values (original XYZ _BumpMap texels, no extra keywords).
+            if(ParkStage371OriginalShaders.IsRestored(original)&&shader.name==original)ParkStage371OriginalShaders.ApplyApkValues(material,shader,Safe(row.key));
             AssetDatabase.CreateAsset(material,p);matCache[key]=material;return material;
         }
         static Material[] Materials(Comp c,BuildResult report){return (c.materials??Array.Empty<string>()).Select(x=>GetMaterial(x,report)).ToArray();}

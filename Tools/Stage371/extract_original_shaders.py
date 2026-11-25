@@ -16,6 +16,8 @@ Usage:
   python3 -I Tools/Stage371/extract_original_shaders.py <apkDir> <outShaderDir> <manifestJson>
   python3 -I Tools/Stage371/extract_original_shaders.py --check <apkDir> <outShaderDir> <manifestJson>
      (--check regenerates in memory and fails if any committed file differs)
+  python3 -I Tools/Stage371/extract_original_shaders.py --reference <apkDir> <editorProbeDir>
+     (verification only: the APK's GLES3 Mobile/Diffuse, renamed, to compare with the editor's built-in compile)
 """
 import hashlib
 import itertools
@@ -37,6 +39,12 @@ PROGRAM_BLOB_VERSION = 202012090
 # variant to the top of its stage section, once. This is the only change made to the original program text.
 INSTANCING_SIZE = "UNITY_RUNTIME_INSTANCING_ARRAY_SIZE"
 INSTANCING_GUARD = "#ifndef UNITY_RUNTIME_INSTANCING_ARRAY_SIZE\n\t#define UNITY_RUNTIME_INSTANCING_ARRAY_SIZE 2\n#endif\n"
+
+# Verification only: a Unity built-in shader whose GLES3 code from the APK can be rendered next to the editor's own
+# compile of the same built-in source (same Unity version). Written by --reference into an Editor folder, renamed.
+REFERENCE_TARGETS = [
+    ("sharedassets2.assets", 123, "Mobile/Diffuse", "APK_Mobile_Diffuse.shader", "Hidden/Stage371/APK Mobile Diffuse"),
+]
 
 # The scene materials reference these Shader objects (resolved from every APK Material's m_Shader PPtr).
 TARGETS = [
@@ -286,7 +294,7 @@ def variant_condition(kws, declared):
     return " && ".join(("defined(" if k in on else "!defined(") + k + ")" for k in declared)
 
 
-def build(apk, file, path_id, expect_name):
+def build(apk, file, path_id, expect_name, shader_name=None):
     t, file_sha, unity_version = load_shader(apk, file, path_id)
     pf = t["m_ParsedForm"]
     assert pf["m_Name"] == expect_name, (pf["m_Name"], expect_name)
@@ -313,7 +321,9 @@ def build(apk, file, path_id, expect_name):
     lines.append("// One change to program text: in INSTANCING_ON variants the 3-line UNITY_RUNTIME_INSTANCING_ARRAY_SIZE guard")
     lines.append("// (identical in all of them) is moved to the top of its stage section, because the editor GL runtime rewrites")
     lines.append("// every use of that name after the first #ifndef/#define pair in a source. The manifest records each move.")
-    lines.append(f"Shader {q(expect_name)} {{")
+    if shader_name:
+        lines.append(f"// VERIFICATION REFERENCE ONLY: renamed to {q(shader_name)} so it can be compared with the editor's built-in {q(expect_name)}.")
+    lines.append(f"Shader {q(shader_name or expect_name)} {{")
     lines += emit_properties(pf["m_PropInfo"]["m_Props"])
     for si, ss in enumerate(pf["m_SubShaders"]):
         lines.append("SubShader {")
@@ -425,6 +435,14 @@ def extract_variant_texts(shader_text):
 
 
 def main(argv):
+    if argv[:1] == ["--reference"]:
+        apk, outdir = argv[1:]
+        for file, pid, name, fname, rename in REFERENCE_TARGETS:
+            text, man = build(apk, file, pid, name, rename)
+            with open(os.path.join(outdir, fname), "w", encoding="ascii", newline="\n") as f:
+                f.write(text)
+            print(f"reference {name} -> {fname} as {rename}")
+        return 0
     check = argv[:1] == ["--check"]
     if check:
         argv = argv[1:]

@@ -93,7 +93,7 @@ namespace ParkProject.EditorTools
                 ti.SaveAndReimport();
                 n++;
             }
-            report.Append("\"lightmapTextures\":").Append(n).Append(",\"lightmapSource\":\"decoded dLDR PNG x2 written as Radiance HDR; Unity re-encodes per platform\",\n");
+            report.Append("\"lightmapTextures\":").Append(n).Append(",\"lightmapSource\":\"APK ASTC DoubleLDR bytes (Stage371_Generated/LightmapsDLDR) where present; else decoded dLDR PNG x2 as Radiance HDR (Unity re-encodes per platform)\",\n");
         }
 
         static string RestoreScene(string scenePath, LightingRoot lighting)
@@ -171,6 +171,8 @@ namespace ParkProject.EditorTools
             return row;
         }
 
-        static Texture2D Load(string file) => string.IsNullOrEmpty(file) ? null : AssetDatabase.LoadAssetAtPath<Texture2D>($"{LM}/{Path.GetFileNameWithoutExtension(file)}.hdr");
+        // Stage37.1: prefer the APK lightmap bytes (ASTC, DoubleLDR, ParkStage371DldrLightmaps) - the restored APK shaders
+        // decode lightmaps as double-LDR; the .hdr copies become RGBM on Standalone. Falls back to the .hdr copy.
+        static Texture2D Load(string file) => string.IsNullOrEmpty(file) ? null : ParkStage371DldrLightmaps.Load(file) ?? AssetDatabase.LoadAssetAtPath<Texture2D>($"{LM}/{Path.GetFileNameWithoutExtension(file)}.hdr");
     }
 }
