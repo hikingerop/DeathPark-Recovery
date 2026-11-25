@@ -50,6 +50,11 @@ for idx in range(12):
                 have = uc.get(t, 0)
             comp[t][0] += n; comp[t][1] += min(n, have)
             if have < n and t not in ("MonoBehaviour",): flag("component:" + t, pid, {"apk": n, "unity": have})
+        # Components that the APK object does not have (for example auto-added by RequireComponent) are errors too.
+        for t, n in uc.items():
+            if t in SCRIPTLESS and n > ac.get(t, 0): flag("extraComponent:" + t, pid, {"apk": ac.get(t, 0), "unity": n})
+        unity_mb = sum(v for k, v in uc.items() if k not in SCRIPTLESS) + b.get("missingScripts", 0)
+        if unity_mb > ac.get("MonoBehaviour", 0): flag("extraComponent:MonoBehaviour", pid, {"apk": ac.get("MonoBehaviour", 0), "unity": unity_mb})
         for t in ("box", "sphere", "capsule", "meshCollider"):
             for i, x in enumerate(a.get(t, [])):
                 ys = b.get(t, [])

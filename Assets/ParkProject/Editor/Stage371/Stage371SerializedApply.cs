@@ -29,6 +29,54 @@ namespace ParkProject.EditorTools
 
         static bool IsPPtr(Dictionary<string, object> d) => d.Count == 2 && d.ContainsKey("m_FileID") && d.ContainsKey("m_PathID");
 
+        // Field-by-field comparison of a SerializedProperty with APK data. PPtrs: compares null-ness, and identity when a resolver is given.
+        public static void Diff(SerializedProperty p, object v, string path, List<string> diffs, Func<long, long, UnityEngine.Object> resolve = null)
+        {
+            if (p == null) { diffs.Add(path + ": missing in Unity"); return; }
+            if (v is Dictionary<string, object> d)
+            {
+                if (IsPPtr(d))
+                {
+                    if (p.propertyType != SerializedPropertyType.ObjectReference) { diffs.Add(path + ": not a reference in Unity"); return; }
+                    long f = Convert.ToInt64(d["m_FileID"]), id = Convert.ToInt64(d["m_PathID"]);
+                    var u = p.objectReferenceValue;
+                    if (id == 0) { if (u != null) diffs.Add(path + ": APK null, Unity " + u.name); return; }
+                    if (u == null) { diffs.Add($"{path}: APK {f}:{id}, Unity null"); return; }
+                    if (resolve != null) { var expected = resolve(f, id); if (expected != null && expected != u) diffs.Add($"{path}: APK {f}:{id} -> {expected.name}, Unity {u.name}"); }
+                    return;
+                }
+                if (p.propertyType == SerializedPropertyType.LayerMask && d.TryGetValue("m_Bits", out var bits)) { if ((uint)p.intValue != Convert.ToUInt32(bits)) diffs.Add($"{path}: APK {bits}, Unity {(uint)p.intValue}"); return; }
+                foreach (var kv in d) Diff(p.FindPropertyRelative(kv.Key), kv.Value, path + "." + kv.Key, diffs, resolve);
+                return;
+            }
+            if (v is List<object> l)
+            {
+                if (!p.isArray || p.propertyType == SerializedPropertyType.String) { diffs.Add(path + ": not an array in Unity"); return; }
+                if (p.arraySize != l.Count) { diffs.Add($"{path}: size APK {l.Count}, Unity {p.arraySize}"); return; }
+                for (int i = 0; i < l.Count; i++) Diff(p.GetArrayElementAtIndex(i), l[i], path + "[" + i + "]", diffs, resolve);
+                return;
+            }
+            switch (p.propertyType)
+            {
+                case SerializedPropertyType.String:
+                    if ((v as string ?? "") != p.stringValue) diffs.Add($"{path}: APK '{v}', Unity '{p.stringValue}'");
+                    return;
+                case SerializedPropertyType.Boolean:
+                case SerializedPropertyType.Float:
+                case SerializedPropertyType.Integer:
+                case SerializedPropertyType.Enum:
+                case SerializedPropertyType.Character:
+                    double a = v is bool bb ? (bb ? 1 : 0) : Convert.ToDouble(v, CultureInfo.InvariantCulture);
+                    double b = p.propertyType == SerializedPropertyType.Boolean ? (p.boolValue ? 1 : 0)
+                             : p.propertyType == SerializedPropertyType.Float ? p.doubleValue
+                             : p.propertyType == SerializedPropertyType.Enum ? p.intValue
+                             : (p.type == "uint" || p.type == "UInt32") ? p.uintValue : p.longValue;
+                    if (double.IsNaN(a) && double.IsNaN(b)) return;
+                    if (Math.Abs(a - b) > 1e-5 * Math.Max(1, Math.Abs(a))) diffs.Add($"{path}: APK {a.ToString(CultureInfo.InvariantCulture)}, Unity {b.ToString(CultureInfo.InvariantCulture)}");
+                    return;
+            }
+        }
+
         public void Set(SerializedProperty p, object v, string path)
         {
             if (v is Dictionary<string, object> d)

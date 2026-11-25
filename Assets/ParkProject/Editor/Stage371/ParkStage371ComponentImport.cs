@@ -32,7 +32,7 @@ namespace ParkProject.EditorTools
             try { Run(); } catch (Exception e) { Debug.LogException(e); EditorApplication.Exit(1); }
         }
 
-        static Type EngineType(string name)
+        internal static Type EngineType(string name)
         {
             if (typeCache.TryGetValue(name, out var t)) return t;
             t = AppDomain.CurrentDomain.GetAssemblies().Where(a => a.GetName().Name.StartsWith("UnityEngine"))
@@ -41,7 +41,7 @@ namespace ParkProject.EditorTools
             return typeCache[name] = t;
         }
 
-        static Type ScriptType(string fullName)
+        internal static Type ScriptType(string fullName)
         {
             if (string.IsNullOrEmpty(fullName)) return null;
             if (typeCache.TryGetValue("MB:" + fullName, out var t)) return t;
@@ -49,7 +49,7 @@ namespace ParkProject.EditorTools
             return typeCache["MB:" + fullName] = t;
         }
 
-        static void LoadAssetIndex()
+        internal static void LoadAssetIndex()
         {
             texturePaths = new Dictionary<string, string>();
             var tex = (Dictionary<string, object>)Stage371Json.Parse(File.ReadAllText("Assets/ParkProject/Recovery351/TextureManifest.json"));
@@ -59,9 +59,9 @@ namespace ParkProject.EditorTools
             foreach (Dictionary<string, object> r in (List<object>)au["clips"]) audioPaths[(string)r["key"]] = (string)r["file"];
         }
 
-        static string NormalizeExternal(string p) => p.Contains("unity default resources") ? "Resources/unity default resources" : p.Contains("unity_builtin_extra") ? "Resources/unity_builtin_extra" : Path.GetFileName(p);
+        internal static string NormalizeExternal(string p) => p.Contains("unity default resources") ? "Resources/unity default resources" : p.Contains("unity_builtin_extra") ? "Resources/unity_builtin_extra" : Path.GetFileName(p);
 
-        static UnityEngine.Object ResolveAsset(string key)
+        internal static UnityEngine.Object ResolveAsset(string key)
         {
             var mat = ParkStage356SceneImporter.EnsureMaterialForTools(key); if (mat) return mat;
             var mesh = ParkStage356SceneImporter.EnsureMeshForTools(key); if (mesh) return mesh;
