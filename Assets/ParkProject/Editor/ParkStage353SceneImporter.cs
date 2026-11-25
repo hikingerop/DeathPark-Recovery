@@ -103,8 +103,8 @@ namespace ParkProject.EditorTools {
             if(matCache.TryGetValue(key,out var hit))return hit;
             string p=O+"/Materials/"+Safe(key)+".mat";var material=AssetDatabase.LoadAssetAtPath<Material>(p);if(material){matCache[key]=material;return material;}
             string original=row.shaderName??"";string candidate="Standard";
-            if(original=="EG/Normal Specular")candidate="ParkProject/Stage34/EGNormalSpecularApprox";
-            else if(original=="EG/Diffuse"||original=="EG/Diffuse Color"||original=="EG/Cutout"||original=="Mobile/DiffuseX"||original=="Mobile/Diffuse")candidate="ParkProject/Stage307/SourceInformedDiffuse";
+            // Stage37.1: the game's own shaders are restored from the APK (Shaders/Original); the approximations are gone.
+            if(ParkStage371OriginalShaders.IsRestored(original)||original=="Mobile/Diffuse")candidate=original;
             else if(original.StartsWith("Unlit/")||original=="Skybox/6 Sided")candidate=original;
             Shader shader=Shader.Find(candidate);if(!shader)shader=Shader.Find("Standard");material=new Material(shader){name=row.name+" [source properties; shader approximation]"};
             foreach(var x in row.floats??Array.Empty<FloatRow>())if(material.HasProperty(x.key))material.SetFloat(x.key,x.value);
