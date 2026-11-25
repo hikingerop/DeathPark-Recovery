@@ -20,6 +20,8 @@ namespace ParkProject.Recovery371
         // must not also render in realtime (without a LightingDataAsset Unity would treat them as realtime).
         public Light[] lights;
         public LightBakingOutput[] lightBaking;
+        // Original RenderSettings.m_AmbientProbe (27 SH coefficients, serialized order sh[channel * 9 + coefficient]).
+        public float[] ambientProbe;
 
         void Awake() => Apply();
         void OnEnable() => Apply();
@@ -45,6 +47,12 @@ namespace ParkProject.Recovery371
                 if (r == null) continue;
                 r.lightmapIndex = lightmapIndex[i];
                 r.lightmapScaleOffset = lightmapScaleOffset[i];
+            }
+            if (ambientProbe != null && ambientProbe.Length == 27)
+            {
+                var sh = new UnityEngine.Rendering.SphericalHarmonicsL2();
+                for (int c = 0; c < 3; c++) for (int k = 0; k < 9; k++) sh[c, k] = ambientProbe[c * 9 + k];
+                RenderSettings.ambientProbe = sh;
             }
             if (lights != null && lightBaking != null)
                 for (int i = 0; i < lights.Length && i < lightBaking.Length; i++)

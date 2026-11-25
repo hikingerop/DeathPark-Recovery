@@ -161,6 +161,13 @@ namespace ParkProject.EditorTools
                     l.bakingOutput = bo; ls.Add(l); lb.Add(bo); if (lr.isBaked) lightBaked++;
                 }
             restore.lights = ls.ToArray(); restore.lightBaking = lb.ToArray();
+            // RenderSettings.m_AmbientProbe from the APK (in the editor it lives in lighting data, not in the scene).
+            string rsFile = $"Assets/ParkProject/Recovery371/RenderSettings/RenderSettings_{index:00}.json";
+            if (File.Exists(rsFile))
+            {
+                var rsd = (Dictionary<string, object>)((Dictionary<string, object>)((Dictionary<string, object>)Stage371Json.Parse(File.ReadAllText(rsFile)))["renderSettings"])["m_AmbientProbe"];
+                restore.ambientProbe = Enumerable.Range(0, 27).Select(i => Convert.ToSingle(rsd[$"sh[{i,2}]"], CultureInfo.InvariantCulture)).ToArray();
+            }
             restore.Apply();
             EditorSceneManager.MarkSceneDirty(scene);
             EditorSceneManager.SaveScene(scene);

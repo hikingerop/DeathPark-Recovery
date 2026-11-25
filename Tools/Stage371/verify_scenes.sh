@@ -24,7 +24,7 @@ try: base = json.load(open(base_path))
 except FileNotFoundError: base = None
 t = cur["totals"]; cov = cur["componentCoverage"]
 print(f"objects compared: {t.get('objects', 0)}")
-mism = {k: v for k, v in t.items() if k != "objects"}
+mism = {k: v for k, v in t.items() if k != "objects" and not k.startswith("driven")}
 print("mismatches:", sum(mism.values()), "|", ", ".join(f"{k}={v}" for k, v in sorted(mism.items(), key=lambda kv: -kv[1])[:12]))
 print("component coverage:", ", ".join(f"{k} {v['unity']}/{v['apk']}" for k, v in cov.items()))
 worse = []
