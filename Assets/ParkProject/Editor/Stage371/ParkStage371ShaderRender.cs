@@ -114,6 +114,7 @@ namespace ParkProject.EditorTools
                 string name = items[i][0], src = items[i][1];
                 Material mat = MakeMaterial(src, tex);
                 if (!mat) { Debug.LogError("[Stage371Render] cannot make material for " + src); continue; }
+                if (Flag("-renderNoInstancing") && mat.enableInstancing) { mat = new Material(mat) { enableInstancing = false }; }
                 var go = new GameObject(name);
                 go.transform.position = new Vector3(i * spacing, 0.55f, 0);
                 go.AddComponent<MeshFilter>().sharedMesh = sphereMesh;
