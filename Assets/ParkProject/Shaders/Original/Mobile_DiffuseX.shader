@@ -8,6 +8,9 @@
 // '#ifdef FRAGMENT' section and, inside each, one '#if' branch per variant holding that variant's stage text.
 // Not from the APK: these comments, the '#pragma multi_compile' lines (they declare the keywords seen in
 // the variants), and the '#ifdef/#if/#elif/#else/#error/#endif' lines that select the stage and variant.
+// One change to program text: in INSTANCING_ON variants the 3-line UNITY_RUNTIME_INSTANCING_ARRAY_SIZE guard
+// (identical in all of them) is moved to the top of its stage section, because the editor GL runtime rewrites
+// every use of that name after the first #ifndef/#define pair in a source. The manifest records each move.
 Shader "Mobile/DiffuseX" {
 Properties {
  _Color ("Color", Color) = (0.5,0.5,0.5,1)
@@ -37,6 +40,10 @@ GLSLPROGRAM
 #pragma multi_compile __ SHADOWS_SCREEN
 #pragma multi_compile __ VERTEXLIGHT_ON
 #ifdef VERTEX
+// Instancing array-size guard, identical in every INSTANCING_ON variant, moved here once (see header).
+#ifndef UNITY_RUNTIME_INSTANCING_ARRAY_SIZE
+	#define UNITY_RUNTIME_INSTANCING_ARRAY_SIZE 2
+#endif
 #if defined(DIRECTIONAL) && !defined(FOG_LINEAR) && !defined(INSTANCING_ON) && !defined(LIGHTMAP_ON) && !defined(LIGHTPROBE_SH) && !defined(SHADOWS_SCREEN) && !defined(VERTEXLIGHT_ON)
 // variant 0 vertex: GLES3 blob entry 40, keywords: DIRECTIONAL
 #version 300 es
@@ -1774,9 +1781,6 @@ void main()
 #elif defined(DIRECTIONAL) && !defined(FOG_LINEAR) && defined(INSTANCING_ON) && !defined(LIGHTMAP_ON) && !defined(LIGHTPROBE_SH) && !defined(SHADOWS_SCREEN) && !defined(VERTEXLIGHT_ON)
 // variant 24 vertex: GLES3 blob entry 64, keywords: DIRECTIONAL INSTANCING_ON
 #version 300 es
-#ifndef UNITY_RUNTIME_INSTANCING_ARRAY_SIZE
-	#define UNITY_RUNTIME_INSTANCING_ARRAY_SIZE 2
-#endif
 
 #define HLSLCC_ENABLE_UNIFORM_BUFFERS 1
 #if HLSLCC_ENABLE_UNIFORM_BUFFERS
@@ -1848,9 +1852,6 @@ void main()
 #elif defined(DIRECTIONAL) && !defined(FOG_LINEAR) && defined(INSTANCING_ON) && !defined(LIGHTMAP_ON) && defined(LIGHTPROBE_SH) && !defined(SHADOWS_SCREEN) && !defined(VERTEXLIGHT_ON)
 // variant 25 vertex: GLES3 blob entry 65, keywords: DIRECTIONAL INSTANCING_ON LIGHTPROBE_SH
 #version 300 es
-#ifndef UNITY_RUNTIME_INSTANCING_ARRAY_SIZE
-	#define UNITY_RUNTIME_INSTANCING_ARRAY_SIZE 2
-#endif
 
 #define HLSLCC_ENABLE_UNIFORM_BUFFERS 1
 #if HLSLCC_ENABLE_UNIFORM_BUFFERS
@@ -1952,9 +1953,6 @@ void main()
 #elif defined(DIRECTIONAL) && !defined(FOG_LINEAR) && defined(INSTANCING_ON) && defined(LIGHTMAP_ON) && !defined(LIGHTPROBE_SH) && !defined(SHADOWS_SCREEN) && !defined(VERTEXLIGHT_ON)
 // variant 26 vertex: GLES3 blob entry 66, keywords: DIRECTIONAL INSTANCING_ON LIGHTMAP_ON
 #version 300 es
-#ifndef UNITY_RUNTIME_INSTANCING_ARRAY_SIZE
-	#define UNITY_RUNTIME_INSTANCING_ARRAY_SIZE 2
-#endif
 
 #define HLSLCC_ENABLE_UNIFORM_BUFFERS 1
 #if HLSLCC_ENABLE_UNIFORM_BUFFERS
@@ -2039,9 +2037,6 @@ void main()
 #elif defined(DIRECTIONAL) && !defined(FOG_LINEAR) && defined(INSTANCING_ON) && defined(LIGHTMAP_ON) && defined(LIGHTPROBE_SH) && !defined(SHADOWS_SCREEN) && !defined(VERTEXLIGHT_ON)
 // variant 27 vertex: GLES3 blob entry 67, keywords: DIRECTIONAL INSTANCING_ON LIGHTMAP_ON LIGHTPROBE_SH
 #version 300 es
-#ifndef UNITY_RUNTIME_INSTANCING_ARRAY_SIZE
-	#define UNITY_RUNTIME_INSTANCING_ARRAY_SIZE 2
-#endif
 
 #define HLSLCC_ENABLE_UNIFORM_BUFFERS 1
 #if HLSLCC_ENABLE_UNIFORM_BUFFERS
@@ -2126,9 +2121,6 @@ void main()
 #elif defined(DIRECTIONAL) && !defined(FOG_LINEAR) && defined(INSTANCING_ON) && !defined(LIGHTMAP_ON) && !defined(LIGHTPROBE_SH) && defined(SHADOWS_SCREEN) && !defined(VERTEXLIGHT_ON)
 // variant 28 vertex: GLES3 blob entry 68, keywords: DIRECTIONAL INSTANCING_ON SHADOWS_SCREEN
 #version 300 es
-#ifndef UNITY_RUNTIME_INSTANCING_ARRAY_SIZE
-	#define UNITY_RUNTIME_INSTANCING_ARRAY_SIZE 2
-#endif
 
 #define HLSLCC_ENABLE_UNIFORM_BUFFERS 1
 #if HLSLCC_ENABLE_UNIFORM_BUFFERS
@@ -2200,9 +2192,6 @@ void main()
 #elif defined(DIRECTIONAL) && !defined(FOG_LINEAR) && defined(INSTANCING_ON) && !defined(LIGHTMAP_ON) && defined(LIGHTPROBE_SH) && defined(SHADOWS_SCREEN) && !defined(VERTEXLIGHT_ON)
 // variant 29 vertex: GLES3 blob entry 69, keywords: DIRECTIONAL INSTANCING_ON LIGHTPROBE_SH SHADOWS_SCREEN
 #version 300 es
-#ifndef UNITY_RUNTIME_INSTANCING_ARRAY_SIZE
-	#define UNITY_RUNTIME_INSTANCING_ARRAY_SIZE 2
-#endif
 
 #define HLSLCC_ENABLE_UNIFORM_BUFFERS 1
 #if HLSLCC_ENABLE_UNIFORM_BUFFERS
@@ -2304,9 +2293,6 @@ void main()
 #elif defined(DIRECTIONAL) && !defined(FOG_LINEAR) && defined(INSTANCING_ON) && defined(LIGHTMAP_ON) && !defined(LIGHTPROBE_SH) && defined(SHADOWS_SCREEN) && !defined(VERTEXLIGHT_ON)
 // variant 30 vertex: GLES3 blob entry 70, keywords: DIRECTIONAL INSTANCING_ON LIGHTMAP_ON SHADOWS_SCREEN
 #version 300 es
-#ifndef UNITY_RUNTIME_INSTANCING_ARRAY_SIZE
-	#define UNITY_RUNTIME_INSTANCING_ARRAY_SIZE 2
-#endif
 
 #define HLSLCC_ENABLE_UNIFORM_BUFFERS 1
 #if HLSLCC_ENABLE_UNIFORM_BUFFERS
@@ -2397,9 +2383,6 @@ void main()
 #elif defined(DIRECTIONAL) && !defined(FOG_LINEAR) && defined(INSTANCING_ON) && defined(LIGHTMAP_ON) && defined(LIGHTPROBE_SH) && defined(SHADOWS_SCREEN) && !defined(VERTEXLIGHT_ON)
 // variant 31 vertex: GLES3 blob entry 71, keywords: DIRECTIONAL INSTANCING_ON LIGHTMAP_ON LIGHTPROBE_SH SHADOWS_SCREEN
 #version 300 es
-#ifndef UNITY_RUNTIME_INSTANCING_ARRAY_SIZE
-	#define UNITY_RUNTIME_INSTANCING_ARRAY_SIZE 2
-#endif
 
 #define HLSLCC_ENABLE_UNIFORM_BUFFERS 1
 #if HLSLCC_ENABLE_UNIFORM_BUFFERS
@@ -2490,9 +2473,6 @@ void main()
 #elif defined(DIRECTIONAL) && !defined(FOG_LINEAR) && defined(INSTANCING_ON) && !defined(LIGHTMAP_ON) && !defined(LIGHTPROBE_SH) && !defined(SHADOWS_SCREEN) && defined(VERTEXLIGHT_ON)
 // variant 32 vertex: GLES3 blob entry 72, keywords: DIRECTIONAL INSTANCING_ON VERTEXLIGHT_ON
 #version 300 es
-#ifndef UNITY_RUNTIME_INSTANCING_ARRAY_SIZE
-	#define UNITY_RUNTIME_INSTANCING_ARRAY_SIZE 2
-#endif
 
 #define HLSLCC_ENABLE_UNIFORM_BUFFERS 1
 #if HLSLCC_ENABLE_UNIFORM_BUFFERS
@@ -2564,9 +2544,6 @@ void main()
 #elif defined(DIRECTIONAL) && !defined(FOG_LINEAR) && defined(INSTANCING_ON) && !defined(LIGHTMAP_ON) && defined(LIGHTPROBE_SH) && !defined(SHADOWS_SCREEN) && defined(VERTEXLIGHT_ON)
 // variant 33 vertex: GLES3 blob entry 73, keywords: DIRECTIONAL INSTANCING_ON LIGHTPROBE_SH VERTEXLIGHT_ON
 #version 300 es
-#ifndef UNITY_RUNTIME_INSTANCING_ARRAY_SIZE
-	#define UNITY_RUNTIME_INSTANCING_ARRAY_SIZE 2
-#endif
 
 #define HLSLCC_ENABLE_UNIFORM_BUFFERS 1
 #if HLSLCC_ENABLE_UNIFORM_BUFFERS
@@ -2700,9 +2677,6 @@ void main()
 #elif defined(DIRECTIONAL) && !defined(FOG_LINEAR) && defined(INSTANCING_ON) && !defined(LIGHTMAP_ON) && !defined(LIGHTPROBE_SH) && defined(SHADOWS_SCREEN) && defined(VERTEXLIGHT_ON)
 // variant 34 vertex: GLES3 blob entry 74, keywords: DIRECTIONAL INSTANCING_ON SHADOWS_SCREEN VERTEXLIGHT_ON
 #version 300 es
-#ifndef UNITY_RUNTIME_INSTANCING_ARRAY_SIZE
-	#define UNITY_RUNTIME_INSTANCING_ARRAY_SIZE 2
-#endif
 
 #define HLSLCC_ENABLE_UNIFORM_BUFFERS 1
 #if HLSLCC_ENABLE_UNIFORM_BUFFERS
@@ -2774,9 +2748,6 @@ void main()
 #elif defined(DIRECTIONAL) && !defined(FOG_LINEAR) && defined(INSTANCING_ON) && !defined(LIGHTMAP_ON) && defined(LIGHTPROBE_SH) && defined(SHADOWS_SCREEN) && defined(VERTEXLIGHT_ON)
 // variant 35 vertex: GLES3 blob entry 75, keywords: DIRECTIONAL INSTANCING_ON LIGHTPROBE_SH SHADOWS_SCREEN VERTEXLIGHT_ON
 #version 300 es
-#ifndef UNITY_RUNTIME_INSTANCING_ARRAY_SIZE
-	#define UNITY_RUNTIME_INSTANCING_ARRAY_SIZE 2
-#endif
 
 #define HLSLCC_ENABLE_UNIFORM_BUFFERS 1
 #if HLSLCC_ENABLE_UNIFORM_BUFFERS
@@ -2910,9 +2881,6 @@ void main()
 #elif defined(DIRECTIONAL) && defined(FOG_LINEAR) && defined(INSTANCING_ON) && !defined(LIGHTMAP_ON) && !defined(LIGHTPROBE_SH) && !defined(SHADOWS_SCREEN) && !defined(VERTEXLIGHT_ON)
 // variant 36 vertex: GLES3 blob entry 76, keywords: DIRECTIONAL FOG_LINEAR INSTANCING_ON
 #version 300 es
-#ifndef UNITY_RUNTIME_INSTANCING_ARRAY_SIZE
-	#define UNITY_RUNTIME_INSTANCING_ARRAY_SIZE 2
-#endif
 
 #define HLSLCC_ENABLE_UNIFORM_BUFFERS 1
 #if HLSLCC_ENABLE_UNIFORM_BUFFERS
@@ -2988,9 +2956,6 @@ void main()
 #elif defined(DIRECTIONAL) && defined(FOG_LINEAR) && defined(INSTANCING_ON) && !defined(LIGHTMAP_ON) && defined(LIGHTPROBE_SH) && !defined(SHADOWS_SCREEN) && !defined(VERTEXLIGHT_ON)
 // variant 37 vertex: GLES3 blob entry 77, keywords: DIRECTIONAL FOG_LINEAR INSTANCING_ON LIGHTPROBE_SH
 #version 300 es
-#ifndef UNITY_RUNTIME_INSTANCING_ARRAY_SIZE
-	#define UNITY_RUNTIME_INSTANCING_ARRAY_SIZE 2
-#endif
 
 #define HLSLCC_ENABLE_UNIFORM_BUFFERS 1
 #if HLSLCC_ENABLE_UNIFORM_BUFFERS
@@ -3096,9 +3061,6 @@ void main()
 #elif defined(DIRECTIONAL) && defined(FOG_LINEAR) && defined(INSTANCING_ON) && defined(LIGHTMAP_ON) && !defined(LIGHTPROBE_SH) && !defined(SHADOWS_SCREEN) && !defined(VERTEXLIGHT_ON)
 // variant 38 vertex: GLES3 blob entry 78, keywords: DIRECTIONAL FOG_LINEAR INSTANCING_ON LIGHTMAP_ON
 #version 300 es
-#ifndef UNITY_RUNTIME_INSTANCING_ARRAY_SIZE
-	#define UNITY_RUNTIME_INSTANCING_ARRAY_SIZE 2
-#endif
 
 #define HLSLCC_ENABLE_UNIFORM_BUFFERS 1
 #if HLSLCC_ENABLE_UNIFORM_BUFFERS
@@ -3187,9 +3149,6 @@ void main()
 #elif defined(DIRECTIONAL) && defined(FOG_LINEAR) && defined(INSTANCING_ON) && defined(LIGHTMAP_ON) && defined(LIGHTPROBE_SH) && !defined(SHADOWS_SCREEN) && !defined(VERTEXLIGHT_ON)
 // variant 39 vertex: GLES3 blob entry 79, keywords: DIRECTIONAL FOG_LINEAR INSTANCING_ON LIGHTMAP_ON LIGHTPROBE_SH
 #version 300 es
-#ifndef UNITY_RUNTIME_INSTANCING_ARRAY_SIZE
-	#define UNITY_RUNTIME_INSTANCING_ARRAY_SIZE 2
-#endif
 
 #define HLSLCC_ENABLE_UNIFORM_BUFFERS 1
 #if HLSLCC_ENABLE_UNIFORM_BUFFERS
@@ -3278,9 +3237,6 @@ void main()
 #elif defined(DIRECTIONAL) && defined(FOG_LINEAR) && defined(INSTANCING_ON) && !defined(LIGHTMAP_ON) && !defined(LIGHTPROBE_SH) && defined(SHADOWS_SCREEN) && !defined(VERTEXLIGHT_ON)
 // variant 40 vertex: GLES3 blob entry 80, keywords: DIRECTIONAL FOG_LINEAR INSTANCING_ON SHADOWS_SCREEN
 #version 300 es
-#ifndef UNITY_RUNTIME_INSTANCING_ARRAY_SIZE
-	#define UNITY_RUNTIME_INSTANCING_ARRAY_SIZE 2
-#endif
 
 #define HLSLCC_ENABLE_UNIFORM_BUFFERS 1
 #if HLSLCC_ENABLE_UNIFORM_BUFFERS
@@ -3356,9 +3312,6 @@ void main()
 #elif defined(DIRECTIONAL) && defined(FOG_LINEAR) && defined(INSTANCING_ON) && !defined(LIGHTMAP_ON) && defined(LIGHTPROBE_SH) && defined(SHADOWS_SCREEN) && !defined(VERTEXLIGHT_ON)
 // variant 41 vertex: GLES3 blob entry 81, keywords: DIRECTIONAL FOG_LINEAR INSTANCING_ON LIGHTPROBE_SH SHADOWS_SCREEN
 #version 300 es
-#ifndef UNITY_RUNTIME_INSTANCING_ARRAY_SIZE
-	#define UNITY_RUNTIME_INSTANCING_ARRAY_SIZE 2
-#endif
 
 #define HLSLCC_ENABLE_UNIFORM_BUFFERS 1
 #if HLSLCC_ENABLE_UNIFORM_BUFFERS
@@ -3464,9 +3417,6 @@ void main()
 #elif defined(DIRECTIONAL) && defined(FOG_LINEAR) && defined(INSTANCING_ON) && defined(LIGHTMAP_ON) && !defined(LIGHTPROBE_SH) && defined(SHADOWS_SCREEN) && !defined(VERTEXLIGHT_ON)
 // variant 42 vertex: GLES3 blob entry 82, keywords: DIRECTIONAL FOG_LINEAR INSTANCING_ON LIGHTMAP_ON SHADOWS_SCREEN
 #version 300 es
-#ifndef UNITY_RUNTIME_INSTANCING_ARRAY_SIZE
-	#define UNITY_RUNTIME_INSTANCING_ARRAY_SIZE 2
-#endif
 
 #define HLSLCC_ENABLE_UNIFORM_BUFFERS 1
 #if HLSLCC_ENABLE_UNIFORM_BUFFERS
@@ -3561,9 +3511,6 @@ void main()
 #elif defined(DIRECTIONAL) && defined(FOG_LINEAR) && defined(INSTANCING_ON) && defined(LIGHTMAP_ON) && defined(LIGHTPROBE_SH) && defined(SHADOWS_SCREEN) && !defined(VERTEXLIGHT_ON)
 // variant 43 vertex: GLES3 blob entry 83, keywords: DIRECTIONAL FOG_LINEAR INSTANCING_ON LIGHTMAP_ON LIGHTPROBE_SH SHADOWS_SCREEN
 #version 300 es
-#ifndef UNITY_RUNTIME_INSTANCING_ARRAY_SIZE
-	#define UNITY_RUNTIME_INSTANCING_ARRAY_SIZE 2
-#endif
 
 #define HLSLCC_ENABLE_UNIFORM_BUFFERS 1
 #if HLSLCC_ENABLE_UNIFORM_BUFFERS
@@ -3658,9 +3605,6 @@ void main()
 #elif defined(DIRECTIONAL) && defined(FOG_LINEAR) && defined(INSTANCING_ON) && !defined(LIGHTMAP_ON) && !defined(LIGHTPROBE_SH) && !defined(SHADOWS_SCREEN) && defined(VERTEXLIGHT_ON)
 // variant 44 vertex: GLES3 blob entry 84, keywords: DIRECTIONAL FOG_LINEAR INSTANCING_ON VERTEXLIGHT_ON
 #version 300 es
-#ifndef UNITY_RUNTIME_INSTANCING_ARRAY_SIZE
-	#define UNITY_RUNTIME_INSTANCING_ARRAY_SIZE 2
-#endif
 
 #define HLSLCC_ENABLE_UNIFORM_BUFFERS 1
 #if HLSLCC_ENABLE_UNIFORM_BUFFERS
@@ -3736,9 +3680,6 @@ void main()
 #elif defined(DIRECTIONAL) && defined(FOG_LINEAR) && defined(INSTANCING_ON) && !defined(LIGHTMAP_ON) && defined(LIGHTPROBE_SH) && !defined(SHADOWS_SCREEN) && defined(VERTEXLIGHT_ON)
 // variant 45 vertex: GLES3 blob entry 85, keywords: DIRECTIONAL FOG_LINEAR INSTANCING_ON LIGHTPROBE_SH VERTEXLIGHT_ON
 #version 300 es
-#ifndef UNITY_RUNTIME_INSTANCING_ARRAY_SIZE
-	#define UNITY_RUNTIME_INSTANCING_ARRAY_SIZE 2
-#endif
 
 #define HLSLCC_ENABLE_UNIFORM_BUFFERS 1
 #if HLSLCC_ENABLE_UNIFORM_BUFFERS
@@ -3876,9 +3817,6 @@ void main()
 #elif defined(DIRECTIONAL) && defined(FOG_LINEAR) && defined(INSTANCING_ON) && !defined(LIGHTMAP_ON) && !defined(LIGHTPROBE_SH) && defined(SHADOWS_SCREEN) && defined(VERTEXLIGHT_ON)
 // variant 46 vertex: GLES3 blob entry 86, keywords: DIRECTIONAL FOG_LINEAR INSTANCING_ON SHADOWS_SCREEN VERTEXLIGHT_ON
 #version 300 es
-#ifndef UNITY_RUNTIME_INSTANCING_ARRAY_SIZE
-	#define UNITY_RUNTIME_INSTANCING_ARRAY_SIZE 2
-#endif
 
 #define HLSLCC_ENABLE_UNIFORM_BUFFERS 1
 #if HLSLCC_ENABLE_UNIFORM_BUFFERS
@@ -3954,9 +3892,6 @@ void main()
 #elif defined(DIRECTIONAL) && defined(FOG_LINEAR) && defined(INSTANCING_ON) && !defined(LIGHTMAP_ON) && defined(LIGHTPROBE_SH) && defined(SHADOWS_SCREEN) && defined(VERTEXLIGHT_ON)
 // variant 47 vertex: GLES3 blob entry 87, keywords: DIRECTIONAL FOG_LINEAR INSTANCING_ON LIGHTPROBE_SH SHADOWS_SCREEN VERTEXLIGHT_ON
 #version 300 es
-#ifndef UNITY_RUNTIME_INSTANCING_ARRAY_SIZE
-	#define UNITY_RUNTIME_INSTANCING_ARRAY_SIZE 2
-#endif
 
 #define HLSLCC_ENABLE_UNIFORM_BUFFERS 1
 #if HLSLCC_ENABLE_UNIFORM_BUFFERS
@@ -4096,6 +4031,10 @@ void main()
 #endif
 #endif
 #ifdef FRAGMENT
+// Instancing array-size guard, identical in every INSTANCING_ON variant, moved here once (see header).
+#ifndef UNITY_RUNTIME_INSTANCING_ARRAY_SIZE
+	#define UNITY_RUNTIME_INSTANCING_ARRAY_SIZE 2
+#endif
 #if defined(DIRECTIONAL) && !defined(FOG_LINEAR) && !defined(INSTANCING_ON) && !defined(LIGHTMAP_ON) && !defined(LIGHTPROBE_SH) && !defined(SHADOWS_SCREEN) && !defined(VERTEXLIGHT_ON)
 // variant 0 fragment: GLES3 blob entry 40, keywords: DIRECTIONAL
 #version 300 es
@@ -5947,9 +5886,6 @@ void main()
 #elif defined(DIRECTIONAL) && !defined(FOG_LINEAR) && defined(INSTANCING_ON) && !defined(LIGHTMAP_ON) && defined(LIGHTPROBE_SH) && !defined(SHADOWS_SCREEN) && !defined(VERTEXLIGHT_ON)
 // variant 25 fragment: GLES3 blob entry 65, keywords: DIRECTIONAL INSTANCING_ON LIGHTPROBE_SH
 #version 300 es
-#ifndef UNITY_RUNTIME_INSTANCING_ARRAY_SIZE
-	#define UNITY_RUNTIME_INSTANCING_ARRAY_SIZE 2
-#endif
 
 precision highp float;
 precision highp int;
@@ -6241,9 +6177,6 @@ void main()
 #version 300 es
 #ifdef GL_EXT_shader_texture_lod
 #extension GL_EXT_shader_texture_lod : enable
-#endif
-#ifndef UNITY_RUNTIME_INSTANCING_ARRAY_SIZE
-	#define UNITY_RUNTIME_INSTANCING_ARRAY_SIZE 2
 #endif
 
 precision highp float;
@@ -6598,9 +6531,6 @@ void main()
 #elif defined(DIRECTIONAL) && !defined(FOG_LINEAR) && defined(INSTANCING_ON) && !defined(LIGHTMAP_ON) && defined(LIGHTPROBE_SH) && !defined(SHADOWS_SCREEN) && defined(VERTEXLIGHT_ON)
 // variant 33 fragment: GLES3 blob entry 73, keywords: DIRECTIONAL INSTANCING_ON LIGHTPROBE_SH VERTEXLIGHT_ON
 #version 300 es
-#ifndef UNITY_RUNTIME_INSTANCING_ARRAY_SIZE
-	#define UNITY_RUNTIME_INSTANCING_ARRAY_SIZE 2
-#endif
 
 precision highp float;
 precision highp int;
@@ -6764,9 +6694,6 @@ void main()
 #version 300 es
 #ifdef GL_EXT_shader_texture_lod
 #extension GL_EXT_shader_texture_lod : enable
-#endif
-#ifndef UNITY_RUNTIME_INSTANCING_ARRAY_SIZE
-	#define UNITY_RUNTIME_INSTANCING_ARRAY_SIZE 2
 #endif
 
 precision highp float;
@@ -6933,9 +6860,6 @@ void main()
 #elif defined(DIRECTIONAL) && defined(FOG_LINEAR) && defined(INSTANCING_ON) && !defined(LIGHTMAP_ON) && defined(LIGHTPROBE_SH) && !defined(SHADOWS_SCREEN) && !defined(VERTEXLIGHT_ON)
 // variant 37 fragment: GLES3 blob entry 77, keywords: DIRECTIONAL FOG_LINEAR INSTANCING_ON LIGHTPROBE_SH
 #version 300 es
-#ifndef UNITY_RUNTIME_INSTANCING_ARRAY_SIZE
-	#define UNITY_RUNTIME_INSTANCING_ARRAY_SIZE 2
-#endif
 
 precision highp float;
 precision highp int;
@@ -7258,9 +7182,6 @@ void main()
 #version 300 es
 #ifdef GL_EXT_shader_texture_lod
 #extension GL_EXT_shader_texture_lod : enable
-#endif
-#ifndef UNITY_RUNTIME_INSTANCING_ARRAY_SIZE
-	#define UNITY_RUNTIME_INSTANCING_ARRAY_SIZE 2
 #endif
 
 precision highp float;
@@ -7645,9 +7566,6 @@ void main()
 #elif defined(DIRECTIONAL) && defined(FOG_LINEAR) && defined(INSTANCING_ON) && !defined(LIGHTMAP_ON) && defined(LIGHTPROBE_SH) && !defined(SHADOWS_SCREEN) && defined(VERTEXLIGHT_ON)
 // variant 45 fragment: GLES3 blob entry 85, keywords: DIRECTIONAL FOG_LINEAR INSTANCING_ON LIGHTPROBE_SH VERTEXLIGHT_ON
 #version 300 es
-#ifndef UNITY_RUNTIME_INSTANCING_ARRAY_SIZE
-	#define UNITY_RUNTIME_INSTANCING_ARRAY_SIZE 2
-#endif
 
 precision highp float;
 precision highp int;
@@ -7827,9 +7745,6 @@ void main()
 #ifdef GL_EXT_shader_texture_lod
 #extension GL_EXT_shader_texture_lod : enable
 #endif
-#ifndef UNITY_RUNTIME_INSTANCING_ARRAY_SIZE
-	#define UNITY_RUNTIME_INSTANCING_ARRAY_SIZE 2
-#endif
 
 precision highp float;
 precision highp int;
@@ -7974,6 +7889,10 @@ GLSLPROGRAM
 #pragma multi_compile __ LIGHTPROBE_SH
 #pragma multi_compile __ UNITY_HDR_ON
 #ifdef VERTEX
+// Instancing array-size guard, identical in every INSTANCING_ON variant, moved here once (see header).
+#ifndef UNITY_RUNTIME_INSTANCING_ARRAY_SIZE
+	#define UNITY_RUNTIME_INSTANCING_ARRAY_SIZE 2
+#endif
 #if !defined(INSTANCING_ON) && !defined(LIGHTMAP_ON) && !defined(LIGHTPROBE_SH) && !defined(UNITY_HDR_ON)
 // variant 0 vertex: GLES3 blob entry 96, keywords: (none)
 #version 300 es
@@ -8539,9 +8458,6 @@ void main()
 #elif defined(INSTANCING_ON) && !defined(LIGHTMAP_ON) && !defined(LIGHTPROBE_SH) && !defined(UNITY_HDR_ON)
 // variant 8 vertex: GLES3 blob entry 104, keywords: INSTANCING_ON
 #version 300 es
-#ifndef UNITY_RUNTIME_INSTANCING_ARRAY_SIZE
-	#define UNITY_RUNTIME_INSTANCING_ARRAY_SIZE 2
-#endif
 
 #define HLSLCC_ENABLE_UNIFORM_BUFFERS 1
 #if HLSLCC_ENABLE_UNIFORM_BUFFERS
@@ -8611,9 +8527,6 @@ void main()
 #elif defined(INSTANCING_ON) && !defined(LIGHTMAP_ON) && defined(LIGHTPROBE_SH) && !defined(UNITY_HDR_ON)
 // variant 9 vertex: GLES3 blob entry 105, keywords: INSTANCING_ON LIGHTPROBE_SH
 #version 300 es
-#ifndef UNITY_RUNTIME_INSTANCING_ARRAY_SIZE
-	#define UNITY_RUNTIME_INSTANCING_ARRAY_SIZE 2
-#endif
 
 #define HLSLCC_ENABLE_UNIFORM_BUFFERS 1
 #if HLSLCC_ENABLE_UNIFORM_BUFFERS
@@ -8713,9 +8626,6 @@ void main()
 #elif defined(INSTANCING_ON) && defined(LIGHTMAP_ON) && !defined(LIGHTPROBE_SH) && !defined(UNITY_HDR_ON)
 // variant 10 vertex: GLES3 blob entry 106, keywords: INSTANCING_ON LIGHTMAP_ON
 #version 300 es
-#ifndef UNITY_RUNTIME_INSTANCING_ARRAY_SIZE
-	#define UNITY_RUNTIME_INSTANCING_ARRAY_SIZE 2
-#endif
 
 #define HLSLCC_ENABLE_UNIFORM_BUFFERS 1
 #if HLSLCC_ENABLE_UNIFORM_BUFFERS
@@ -8811,9 +8721,6 @@ void main()
 #elif defined(INSTANCING_ON) && defined(LIGHTMAP_ON) && defined(LIGHTPROBE_SH) && !defined(UNITY_HDR_ON)
 // variant 11 vertex: GLES3 blob entry 107, keywords: INSTANCING_ON LIGHTMAP_ON LIGHTPROBE_SH
 #version 300 es
-#ifndef UNITY_RUNTIME_INSTANCING_ARRAY_SIZE
-	#define UNITY_RUNTIME_INSTANCING_ARRAY_SIZE 2
-#endif
 
 #define HLSLCC_ENABLE_UNIFORM_BUFFERS 1
 #if HLSLCC_ENABLE_UNIFORM_BUFFERS
@@ -8909,9 +8816,6 @@ void main()
 #elif defined(INSTANCING_ON) && !defined(LIGHTMAP_ON) && !defined(LIGHTPROBE_SH) && defined(UNITY_HDR_ON)
 // variant 12 vertex: GLES3 blob entry 108, keywords: INSTANCING_ON UNITY_HDR_ON
 #version 300 es
-#ifndef UNITY_RUNTIME_INSTANCING_ARRAY_SIZE
-	#define UNITY_RUNTIME_INSTANCING_ARRAY_SIZE 2
-#endif
 
 #define HLSLCC_ENABLE_UNIFORM_BUFFERS 1
 #if HLSLCC_ENABLE_UNIFORM_BUFFERS
@@ -8981,9 +8885,6 @@ void main()
 #elif defined(INSTANCING_ON) && !defined(LIGHTMAP_ON) && defined(LIGHTPROBE_SH) && defined(UNITY_HDR_ON)
 // variant 13 vertex: GLES3 blob entry 109, keywords: INSTANCING_ON LIGHTPROBE_SH UNITY_HDR_ON
 #version 300 es
-#ifndef UNITY_RUNTIME_INSTANCING_ARRAY_SIZE
-	#define UNITY_RUNTIME_INSTANCING_ARRAY_SIZE 2
-#endif
 
 #define HLSLCC_ENABLE_UNIFORM_BUFFERS 1
 #if HLSLCC_ENABLE_UNIFORM_BUFFERS
@@ -9083,9 +8984,6 @@ void main()
 #elif defined(INSTANCING_ON) && defined(LIGHTMAP_ON) && !defined(LIGHTPROBE_SH) && defined(UNITY_HDR_ON)
 // variant 14 vertex: GLES3 blob entry 110, keywords: INSTANCING_ON LIGHTMAP_ON UNITY_HDR_ON
 #version 300 es
-#ifndef UNITY_RUNTIME_INSTANCING_ARRAY_SIZE
-	#define UNITY_RUNTIME_INSTANCING_ARRAY_SIZE 2
-#endif
 
 #define HLSLCC_ENABLE_UNIFORM_BUFFERS 1
 #if HLSLCC_ENABLE_UNIFORM_BUFFERS
@@ -9181,9 +9079,6 @@ void main()
 #elif defined(INSTANCING_ON) && defined(LIGHTMAP_ON) && defined(LIGHTPROBE_SH) && defined(UNITY_HDR_ON)
 // variant 15 vertex: GLES3 blob entry 111, keywords: INSTANCING_ON LIGHTMAP_ON LIGHTPROBE_SH UNITY_HDR_ON
 #version 300 es
-#ifndef UNITY_RUNTIME_INSTANCING_ARRAY_SIZE
-	#define UNITY_RUNTIME_INSTANCING_ARRAY_SIZE 2
-#endif
 
 #define HLSLCC_ENABLE_UNIFORM_BUFFERS 1
 #if HLSLCC_ENABLE_UNIFORM_BUFFERS
@@ -9281,6 +9176,10 @@ void main()
 #endif
 #endif
 #ifdef FRAGMENT
+// Instancing array-size guard, identical in every INSTANCING_ON variant, moved here once (see header).
+#ifndef UNITY_RUNTIME_INSTANCING_ARRAY_SIZE
+	#define UNITY_RUNTIME_INSTANCING_ARRAY_SIZE 2
+#endif
 #if !defined(INSTANCING_ON) && !defined(LIGHTMAP_ON) && !defined(LIGHTPROBE_SH) && !defined(UNITY_HDR_ON)
 // variant 0 fragment: GLES3 blob entry 96, keywords: (none)
 #version 300 es
@@ -9778,9 +9677,6 @@ void main()
 #elif defined(INSTANCING_ON) && !defined(LIGHTMAP_ON) && defined(LIGHTPROBE_SH) && !defined(UNITY_HDR_ON)
 // variant 9 fragment: GLES3 blob entry 105, keywords: INSTANCING_ON LIGHTPROBE_SH
 #version 300 es
-#ifndef UNITY_RUNTIME_INSTANCING_ARRAY_SIZE
-	#define UNITY_RUNTIME_INSTANCING_ARRAY_SIZE 2
-#endif
 
 precision highp float;
 precision highp int;
@@ -10042,9 +9938,6 @@ void main()
 #elif defined(INSTANCING_ON) && !defined(LIGHTMAP_ON) && defined(LIGHTPROBE_SH) && defined(UNITY_HDR_ON)
 // variant 13 fragment: GLES3 blob entry 109, keywords: INSTANCING_ON LIGHTPROBE_SH UNITY_HDR_ON
 #version 300 es
-#ifndef UNITY_RUNTIME_INSTANCING_ARRAY_SIZE
-	#define UNITY_RUNTIME_INSTANCING_ARRAY_SIZE 2
-#endif
 
 precision highp float;
 precision highp int;

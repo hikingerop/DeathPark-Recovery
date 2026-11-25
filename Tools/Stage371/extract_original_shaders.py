@@ -31,6 +31,12 @@ TOOL_VERSION = 1
 GLES3X_PLATFORM = 9            # ShaderCompilerPlatform.GLES3Plus
 GPU_PROGRAM_GLES3 = 4          # ShaderGpuProgramType.GLES3
 PROGRAM_BLOB_VERSION = 202012090
+# Every INSTANCING_ON stage text starts with this guard. The editor's GL runtime rewrites each occurrence of the
+# name after the first #ifndef/#define pair of a source with the instance array size, so a source that holds more
+# than one copy of the guard breaks (#ifndef 2). The generator therefore moves the (identical) guard out of every
+# variant to the top of its stage section, once. This is the only change made to the original program text.
+INSTANCING_SIZE = "UNITY_RUNTIME_INSTANCING_ARRAY_SIZE"
+INSTANCING_GUARD = "#ifndef UNITY_RUNTIME_INSTANCING_ARRAY_SIZE\n\t#define UNITY_RUNTIME_INSTANCING_ARRAY_SIZE 2\n#endif\n"
 
 # The scene materials reference these Shader objects (resolved from every APK Material's m_Shader PPtr).
 TARGETS = [
@@ -304,6 +310,9 @@ def build(apk, file, path_id, expect_name):
     lines.append("// '#ifdef FRAGMENT' section and, inside each, one '#if' branch per variant holding that variant's stage text.")
     lines.append("// Not from the APK: these comments, the '#pragma multi_compile' lines (they declare the keywords seen in")
     lines.append("// the variants), and the '#ifdef/#if/#elif/#else/#error/#endif' lines that select the stage and variant.")
+    lines.append("// One change to program text: in INSTANCING_ON variants the 3-line UNITY_RUNTIME_INSTANCING_ARRAY_SIZE guard")
+    lines.append("// (identical in all of them) is moved to the top of its stage section, because the editor GL runtime rewrites")
+    lines.append("// every use of that name after the first #ifndef/#define pair in a source. The manifest records each move.")
     lines.append(f"Shader {q(expect_name)} {{")
     lines += emit_properties(pf["m_PropInfo"]["m_Props"])
     for si, ss in enumerate(pf["m_SubShaders"]):
@@ -342,9 +351,28 @@ def build(apk, file, path_id, expect_name):
             lines.append("GLSLPROGRAM")
             lines += pragmas
             pinfo = {"pass": pi, "name": st["m_Name"], "tags": st["m_Tags"]["tags"], "pragmas": pragmas, "variants": []}
-            split = [split_stages(text) for _, text, _ in variants]
+            split = [list(split_stages(text)) for _, text, _ in variants]
+            hoisted = [False, False]
+            edits = [[] for _ in variants]
+            for vi in range(len(variants)):
+                for si in range(2):
+                    body = split[vi][si]
+                    if INSTANCING_SIZE not in body:
+                        continue
+                    assert body.count(INSTANCING_GUARD) == 1, "instancing guard not in the expected form"
+                    off = body.index(INSTANCING_GUARD)
+                    body = body[:off] + body[off + len(INSTANCING_GUARD):]
+                    # what is left uses the name only as the array size of instancing uniform blocks
+                    assert body.count(INSTANCING_SIZE) == body.count("[" + INSTANCING_SIZE + "];"), "unexpected use of " + INSTANCING_SIZE
+                    split[vi][si] = body
+                    hoisted[si] = True
+                    edits[vi].append({"stage": ("vertex", "fragment")[si], "offset": off,
+                                      "edit": "3-line UNITY_RUNTIME_INSTANCING_ARRAY_SIZE guard moved to the top of the stage section"})
             for stage_index, stage in enumerate(("VERTEX", "FRAGMENT")):
                 lines.append(f"#ifdef {stage}")
+                if hoisted[stage_index]:
+                    lines.append("// Instancing array-size guard, identical in every INSTANCING_ON variant, moved here once (see header).")
+                    lines.append(INSTANCING_GUARD.rstrip("\n"))
                 for vi, (kws, text, blob_index) in enumerate(variants):
                     lines.append(("#if " if vi == 0 else "#elif ") + variant_condition(kws, declared))
                     lines.append(f"// variant {vi} {stage.lower()}: GLES3 blob entry {blob_index}, keywords: {' '.join(kws) or '(none)'}")
@@ -355,7 +383,7 @@ def build(apk, file, path_id, expect_name):
                 lines.append("#endif")
             for vi, (kws, text, blob_index) in enumerate(variants):
                 pinfo["variants"].append({"keywords": kws, "blobIndex": blob_index, "bytes": len(text.encode("ascii")),
-                                          "sha256": sha256(text.encode("ascii"))})
+                                          "sha256": sha256(text.encode("ascii")), "edits": edits[vi]})
             lines.append("ENDGLSL")
             lines.append(" }")
             manifest["passes"].append(pinfo)
@@ -391,7 +419,7 @@ def extract_variant_texts(shader_text):
         cur.append(line)
     out, i = [], 0
     while (i, "vertex") in bodies:
-        out.append(join_stages("\n".join(bodies[(i, "vertex")]), "\n".join(bodies[(i, "fragment")])))
+        out.append(["\n".join(bodies[(i, "vertex")]), "\n".join(bodies[(i, "fragment")])])
         i += 1
     return out
 
@@ -407,9 +435,13 @@ def main(argv):
         man["file"] = fname
         # self-check: every variant body in the file is byte-identical to the APK program text
         bodies = extract_variant_texts(text)
-        hashes = [v["sha256"] for p in man["passes"] for v in p["variants"]]
-        assert len(bodies) == len(hashes), (name, len(bodies), len(hashes))
-        assert all(sha256(b.encode("ascii")) == h for b, h in zip(bodies, hashes)), name + ": variant text not verbatim"
+        flat = [v for p in man["passes"] for v in p["variants"]]
+        assert len(bodies) == len(flat), (name, len(bodies), len(flat))
+        for stages, v in zip(bodies, flat):
+            for e in v["edits"]:  # undo the recorded moves, then the text must be the APK program byte-for-byte
+                si = ("vertex", "fragment").index(e["stage"])
+                stages[si] = stages[si][:e["offset"]] + INSTANCING_GUARD + stages[si][e["offset"]:]
+            assert sha256(join_stages(*stages).encode("ascii")) == v["sha256"], name + ": variant text not verbatim"
         man["fileSha256"] = sha256(text.encode("ascii"))
         manifests.append(man)
         path = os.path.join(outdir, fname)

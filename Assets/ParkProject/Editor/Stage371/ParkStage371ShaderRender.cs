@@ -59,6 +59,7 @@ namespace ParkProject.EditorTools
             cam.clearFlags = CameraClearFlags.SolidColor;
             cam.backgroundColor = new Color(0.2f, 0.25f, 0.3f, 1);
             cam.fieldOfView = 30;
+            cam.aspect = (float)W / H; // the render target's aspect, also for WorldToViewportPoint in Stats
             float spacing = 1.4f;
             float width = (items.Count - 1) * spacing;
             camGo.transform.position = new Vector3(width / 2, 2.2f, -4.6f - items.Count * 0.55f);

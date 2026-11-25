@@ -39,7 +39,9 @@ namespace ParkProject.EditorTools
             var glsl = new Material(Shader.Find("Hidden/Stage371/UniformProbeGLSL"));
             var hlsl = new Material(Shader.Find("Hidden/Stage371/UniformProbeHLSL"));
             var tex = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/ParkProject/Recovery351/Textures/texture_sharedassets3_assets_217.png");
-            var lightmap = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/ParkProject/Stage371_Generated/Lightmaps/texture_sharedassets2_assets_47.hdr");
+            string lightmapPath = "Assets/ParkProject/Stage371_Generated/Lightmaps/texture_sharedassets2_assets_47.hdr";
+            { var a = Environment.GetCommandLineArgs(); int k = Array.IndexOf(a, "-probeLightmap"); if (k >= 0 && k + 1 < a.Length) lightmapPath = a[k + 1]; }
+            var lightmap = AssetDatabase.LoadAssetAtPath<Texture2D>(lightmapPath);
             foreach (var m in new[] { glsl, hlsl })
             {
                 m.SetTexture("_MainTex", tex);

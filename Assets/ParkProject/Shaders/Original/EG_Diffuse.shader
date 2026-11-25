@@ -8,6 +8,9 @@
 // '#ifdef FRAGMENT' section and, inside each, one '#if' branch per variant holding that variant's stage text.
 // Not from the APK: these comments, the '#pragma multi_compile' lines (they declare the keywords seen in
 // the variants), and the '#ifdef/#if/#elif/#else/#error/#endif' lines that select the stage and variant.
+// One change to program text: in INSTANCING_ON variants the 3-line UNITY_RUNTIME_INSTANCING_ARRAY_SIZE guard
+// (identical in all of them) is moved to the top of its stage section, because the editor GL runtime rewrites
+// every use of that name after the first #ifndef/#define pair in a source. The manifest records each move.
 Shader "EG/Diffuse" {
 Properties {
  _MainTex ("Base (RGB)", 2D) = "white" {}
