@@ -28,3 +28,6 @@
 3. Аватары/AnimatorController/AnimationClip/Timeline-ассеты/спрайты/шрифты из APK (ссылки сейчас пустые: 120 Avatar, 9 Controller, 43 PlayableAsset, 13 Mesh, 3 Cubemap).
 4. Точки появления (Bedroom s1, Labirinth s0, Main Tent s1), проверка ходьбы.
 5. Отдать пользователю ZIP-delta в чат.
+
+## Важно про копии проекта (worktree)
+Если `Library` скопирована из основного проекта, Unity не сопоставляет MonoScript с классами (`GetClass()=null`): метки `Stage35SourceReference` пропадают, сверка даёт 0 сцен. Лечение: закрыть Unity, `rm -rf Library/ScriptAssemblies Library/Bee`, запустить Unity снова.
