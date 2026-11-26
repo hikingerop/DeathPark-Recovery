@@ -1,0 +1,61 @@
+Stage37.1 game code recovery - toolchain and method notes
+==========================================================
+
+Input (read-only): apk/apkdata/lib/arm64-v8a/libil2cpp.so (36 MB, links libpairipcore.so),
+                   apk/apkdata/assets/bin/Data/Managed/Metadata/global-metadata.dat (metadata v31.1).
+
+Tools (all under /home/user/park/tools, scripts also copied to Tools/Stage371/il2cpp/ in this repository)
+  Il2CppDumper 6.7.46 (net6 build, run with Unity's bundled .NET 6 runtime Editor/Data/NetCoreRuntime/dotnet)
+      -> dump.cs, script.json (method VAs, signatures, metadata-usage slots, string literals), il2cpp.h, DummyDll
+  Cpp2IL 2022.1.0-pre-release.21 (self-contained linux build)
+      -> "diffable C#" with decoded custom attributes (SerializeField, Header, Range, ...).
+         Cpp2IL prints the FILE OFFSET as "RVA" for this binary (VA = offset + 0x4000 for code); its ISIL dump
+         disassembles from wrong addresses and is not used.
+  Ghidra 11.4.2 headless (JDK 21), no auto-analysis:
+      ParseIl2CppHeader.java      parses il2cpp_ghidra.h (Il2CppDumper header; explicit-layout value types such
+                                  as UnityEngine.Color32 fixed by fix_header_explicit_layout.py - Il2CppDumper emits
+                                  Color32 as 8 bytes, which shifts every later field of e.g. InventoryItem)
+      ApplyIl2CppNames.java       creates the 71,782 functions and the metadata/string slot labels from script.json
+      MarkIl2CppRuntime.java      names the IL2CPP codegen helper thunks and marks the raise helpers non-returning
+      DecompileIl2CppClasses.java disassembles each method of a class (and nested compiler-generated types), marks
+                                  tail calls (B to another function) as CALL_RETURN, applies the Il2CppDumper
+                                  C signatures to the method and its callees, decompiles
+  Python: capstone 5 (disassembly), unicorn 2 (emulation), pyelftools, dnfile (DummyDll metadata tables).
+
+IL2CPP runtime helpers identified in this binary (by the exception class names they construct / their use)
+  0xD215B4 il2cpp_codegen_initialize_runtime_metadata   0xD216E8 il2cpp_codegen_runtime_class_init
+  0xD21804 il2cpp_codegen_object_new                    0xD21578 il2cpp_codegen_resolve_icall
+  0xD21814 raise NullReferenceException (noreturn)      0xD2181C raise IndexOutOfRangeException (noreturn)
+  0xD21B94 raise InvalidCastException (noreturn)        0xD216D8 il2cpp_codegen_raise_exception (noreturn)
+  0xD216EC IsInst                                       0xD587CC Interlocked.CompareExchange (event add/remove)
+  0xD58F0C interface invoke-data lookup                 0xD21658 SZArrayNew
+  0xE6D65C / 0xE6D6AC / 0xE52D2C  out-of-line copies of MessageManager/ProgressManager/EventManager.get_Instance
+  0xE3C5B0 out-of-line copy of Color32.op_Implicit(Color);  0xE271F8 out-of-line copy of List<T>.Add
+
+Scrambled TypeInfo slots
+  6,390 metadata-usage slots (VA 0x1ED4038..0x1EE07E0, the first part of the TypeInfo table, which is sorted by
+  type index) hold scrambled 64-bit values in the APK file, so Il2CppDumper cannot label them. They were NOT
+  decoded. Their types were inferred from the code that uses them (tools/il2cpp_scripts/infer_scrambled_typeinfo.py):
+    C  object_new(slot) followed by a call to "<Type>$$.ctor" on the new object (strong)
+    A  static-field stores in "<Type>$$.cctor"; G accessor of the same type reading its static block
+    D  class-init check followed by a static call of "<Type>" (vote; used only when C/A/G are absent)
+  The 7 slots used by the door/key/trigger code that none of the rules covers were identified by hand
+  (manual_typeinfo_slots.json, with the evidence): DoorBase, IDoorActions, System.Boolean[],
+  IEnumerable<GameObject>, IEnumerator, IEnumerator<GameObject>, IDisposable.
+  In the pseudo-code these appear as "TypeInfo~Name" (the "~" marks an inferred name).
+
+Inlining
+  clang inlined several trivial C# members into callers. Where the inlined body was checked against the
+  stand-alone method, the C# uses the member (e.g. PlayerManager.GetPlayer() = "return _player",
+  EnemyManager.GetEnemy() = "return _enemy", MessageManager.ShowMessageWithDuration(string) =
+  "(phraseName, _defaultDuration)", RoomTrigger.IsGeneral/HasPlayer/GetObjects, ProgressInfo/PlayerProgress
+  auto-properties); private fields of another class cannot be accessed by the original source anyway.
+
+Quaternion products
+  The inlined Quaternion operator* is vectorised; the operand order was checked by emulating the exact
+  instructions with unicorn (emu_quatmul.py) for Lever.Awake, ArenaLeverArm.Awake, DoorBase.Rotate and
+  RotateBox.Rotate: all are "transform.rotation * Quaternion.Euler(...)".
+
+Files in this directory
+  <Class>.txt                 decompiled pseudo-code of every method with VA and file offset
+  FieldLayoutCheck.json       output of Tools/Stage371/check_gamecode_fields.py
