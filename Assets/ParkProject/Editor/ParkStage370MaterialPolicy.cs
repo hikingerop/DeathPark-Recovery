@@ -2,14 +2,12 @@
 using System;
 using UnityEngine;
 namespace ParkProject.EditorTools {
-    // Preserve original built-in shader identity where Unity offers the same name.
-    // EG variants remain source-informed approximations, not recovered ShaderLab.
+    // Preserve original shader identity: Unity built-ins by name, and the game's own shaders (Mobile/DiffuseX,
+    // EG/Diffuse, EG/Diffuse Color, EG/Cutout, EG/Normal Specular, EG/Specular) by the shaders restored from the
+    // APK in Assets/ParkProject/Shaders/Original (Stage37.1; the Stage30.7/Stage34 approximations are no longer used).
     public static class ParkStage370MaterialPolicy {
         public static string Candidate(string original) {
             switch(original) {
-                case "EG/Normal Specular": return "ParkProject/Stage34/EGNormalSpecularApprox";
-                case "EG/Diffuse": case "EG/Diffuse Color": case "EG/Cutout": case "Mobile/DiffuseX":
-                    return "ParkProject/Stage307/SourceInformedDiffuse";
                 case "": case null: return "Standard";
                 default: return original;
             }

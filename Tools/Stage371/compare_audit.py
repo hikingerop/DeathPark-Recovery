@@ -13,6 +13,19 @@ def qnorm(q):
     return [x / n for x in q]
 # Unity normalizes stored quaternions on load (the original game does the same), so compare normalized rotations.
 def qclose(a, b, tol=2e-3): a, b = qnorm(a), qnorm(b); return close(a, b, tol) or close(a, [-x for x in b], tol)
+# AspectRatioFitter (Unity UI, ExecuteAlways) drives RectTransform values from the parent/screen size; Unity recomputes them
+# at every layout pass (in the game too). Which values it drives depends on its m_AspectMode (data from the APK).
+import os
+MBDIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'Assets', 'ParkProject', 'Recovery371', 'Scripts')
+driven_rect = {}
+for _i in range(12):
+    _f = os.path.join(MBDIR, f'MonoBehaviours_{_i:02d}.json')
+    if not os.path.exists(_f): continue
+    for _m in json.load(open(_f))['monoBehaviours']:
+        if _m.get('class') == 'AspectRatioFitter' and _m.get('enabled', True):
+            mode = _m['data'].get('m_AspectMode', 0)
+            fields = {1: {('sizeDelta', 1)}, 2: {('sizeDelta', 0)}, 3: {'anchorMin', 'anchorMax', 'anchoredPosition', 'sizeDelta'}, 4: {'anchorMin', 'anchorMax', 'anchoredPosition', 'sizeDelta'}}.get(mode, set())
+            driven_rect.setdefault((_i, _m['gameObject']), set()).update(fields)
 total = collections.Counter(); bad = collections.defaultdict(list); comp = collections.defaultdict(lambda: [0, 0])
 shaders = collections.Counter(); per_scene = {}
 for idx in range(12):
@@ -34,8 +47,12 @@ for idx in range(12):
         elif "rect" in a:
             # UI: compare the serialized layout source (anchors, anchored position, size, pivot) instead of derived localPosition.
             ra, rb = a["rect"], b.get("rect", {})
+            dr = driven_rect.get((idx, pid), set())
             for k in ra:
-                if k not in rb or not close(ra[k], rb[k], 2e-3): flag("rect." + k, pid, {"apk": ra[k], "unity": rb.get(k)})
+                if k in dr: total["drivenByAspectRatioFitter"] += 1; continue
+                comps = [n for n in range(len(ra[k])) if (k, n) not in dr]
+                if len(comps) < len(ra[k]): total["drivenByAspectRatioFitter"] += 1
+                if k not in rb or not close([ra[k][n] for n in comps], [rb[k][n] for n in comps], 2e-3): flag("rect." + k, pid, {"apk": ra[k], "unity": rb.get(k)})
             if not qclose(a["rot"], b["rot"]): flag("rotation", pid, {"apk": a["rot"], "unity": b["rot"]})
             if not close(a["scale"], b["scale"], 2e-3): flag("scale", pid, {"apk": a["scale"], "unity": b["scale"]})
         else:
