@@ -7,7 +7,7 @@ against an independent UnityPy reading of the APK. MonoBehaviour-based assets (T
 converted by AssetRipper. Their fields were read from the APK with IL2CPP-generated type trees and applied field by field in Unity.
 
 Index: `Assets/ParkProject/Recovery372/AssetIndex.json`. It maps each APK key `"<file>:<pathId>"` to an object with `path`, `guid`,
-`fileID`, `type`, `source`, and `verified` or `pending`. It holds 1,527 entries.
+`fileID`, `type`, `source`, and `verified` or `pending`. It holds 1,562 entries.
 Pipeline: `Tools/Stage372/run_stage372.sh`. Unity tools: `ParkStage372Build` (build, fixes, wiring, dump), `ParkStage372Wiring`, `ParkStage372Dump`.
 
 ## Summary
