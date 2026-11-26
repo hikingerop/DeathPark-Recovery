@@ -28,12 +28,29 @@ namespace ParkProject.EditorTools
             try { Run(); ParkStage372Dump.Run(); } catch (Exception e) { Debug.LogException(e); EditorApplication.Exit(1); }
         }
 
+        // Full Stage37.2 pass: build MonoBehaviour assets and fixes, wire the scenes, dump for verification.
+        public static void RunAllBatch()
+        {
+            try { Run(); ParkStage372Wiring.Run(); ParkStage372Dump.Run(); } catch (Exception e) { Debug.LogException(e); EditorApplication.Exit(1); }
+        }
+
         static string Norm(string p) => p.Contains("unity default resources") ? "unity default resources" : p.Contains("unity_builtin_extra") ? "unity_builtin_extra" : Path.GetFileName(p);
 
         // APK key -> project object, through AssetIndex.json
         public static UnityEngine.Object ResolveKey(string key, Type want = null)
         {
-            if (index == null) index = (Dictionary<string, object>)((Dictionary<string, object>)Stage371Json.Parse(File.ReadAllText(Root + "/AssetIndex.json")))["assets"];
+            if (index == null)
+            {
+                index = (Dictionary<string, object>)((Dictionary<string, object>)Stage371Json.Parse(File.ReadAllText(Root + "/AssetIndex.json")))["assets"];
+                // sub-assets created by this builder: current path/fileID from the object maps it writes
+                foreach (var mapPath in new[] { Root + "/Timeline/TimelineObjects.json", Root + "/PostProcessing/PostProcessObjects.json" })
+                    if (File.Exists(mapPath))
+                        foreach (var kv in (Dictionary<string, object>)Stage371Json.Parse(File.ReadAllText(mapPath)))
+                        {
+                            var m = (Dictionary<string, object>)kv.Value;
+                            if (index.TryGetValue(kv.Key, out var eo2)) { var e2 = (Dictionary<string, object>)eo2; e2["path"] = m["path"]; e2["fileID"] = m["fileID"]; }
+                        }
+            }
             if (!index.TryGetValue(key, out var eo)) return null;
             var e = (Dictionary<string, object>)eo;
             if (e.TryGetValue("type", out var t) && (string)t == "Material" && e.TryGetValue("path", out var mp) && !File.Exists((string)mp))
@@ -61,6 +78,7 @@ namespace ParkProject.EditorTools
             BuildTimelines();
             FixMixer();
             AssetDatabase.SaveAssets();
+            index = null;   // reload with the new sub-asset identities
             File.WriteAllText("Logs/Stage372_Build_Unity.json", "{\n" + log.ToString().TrimEnd(',', '\n') + "\n}\n");
             Debug.Log("[Stage372Build] done");
         }

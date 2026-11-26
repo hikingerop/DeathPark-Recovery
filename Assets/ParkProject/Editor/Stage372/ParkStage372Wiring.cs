@@ -49,7 +49,7 @@ namespace ParkProject.EditorTools
         static void Inc(Dictionary<string, int> d, string k) { d.TryGetValue(k, out int v); d[k] = v + 1; }
         static string J(Dictionary<string, int> d) => "{" + string.Join(",", d.OrderBy(kv => kv.Key).Select(kv => $"\"{kv.Key}\":{kv.Value}")) + "}";
 
-        static void Run()
+        public static void Run()
         {
             var sb = new StringBuilder("{\n"); bool firstScene = true;
             foreach (string dir in SceneDirs)
@@ -57,6 +57,10 @@ namespace ParkProject.EditorTools
                 {
                     string scenePath = AssetDatabase.GUIDToAssetPath(guid);
                     var scene = EditorSceneManager.OpenScene(scenePath, OpenSceneMode.Single);
+                    // UI layout components (ugui, ExecuteAlways) re-drive RectTransforms after load; this tool only assigns
+                    // references, so every RectTransform is restored to its serialized (APK) layout before saving.
+                    var rts = UnityEngine.Object.FindObjectsByType<RectTransform>(FindObjectsInactive.Include, FindObjectsSortMode.None)
+                        .Select(rt => (rt, rt.anchorMin, rt.anchorMax, rt.anchoredPosition, rt.sizeDelta, rt.pivot, rt.localPosition)).ToList();
                     var refs = UnityEngine.Object.FindObjectsByType<Stage35SourceReference>(FindObjectsInactive.Include, FindObjectsSortMode.None);
                     if (refs.Length == 0) continue;
                     int index = refs[0].sceneIndex;
@@ -146,6 +150,11 @@ namespace ParkProject.EditorTools
                             for (int i = 0; i < probes.Count; i++) Inc(r.reflectionProbes[i] && r.reflectionProbeTextures[i] ? ok : fail, "ReflectionProbe.m_BakedTexture");
                             EditorUtility.SetDirty(r);
                         }
+                    }
+                    foreach (var (rt, amin, amax, apos, size, piv, lpos) in rts)
+                    {
+                        if (!rt) continue;
+                        rt.anchorMin = amin; rt.anchorMax = amax; rt.pivot = piv; rt.sizeDelta = size; rt.anchoredPosition = apos; rt.localPosition = lpos;
                     }
                     EditorSceneManager.MarkSceneDirty(scene);
                     EditorSceneManager.SaveScene(scene);

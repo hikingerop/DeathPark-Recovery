@@ -12,6 +12,8 @@ import UnityPy
 from ar_yaml import main_doc, f32, same32
 
 work, ar_assets, map_path, muscles_path, out = sys.argv[1:6]
+# optional 6th argument: project root -> verify the imported project files (Recovery372) instead of the AssetRipper export
+proj = sys.argv[6] if len(sys.argv) > 6 else None
 amap = json.load(open(map_path))
 muscle_names = json.load(open(muscles_path)) if os.path.exists(muscles_path) else None
 crc = lambda s: zlib.crc32((s or "").encode("utf-8")) & 0xFFFFFFFF
@@ -47,7 +49,9 @@ def ar_curves(clip):
         res[("pptr", c["path"] or "", c["attribute"] or "", int(c["classID"]))] = [[(k["time"], k["value"]) for k in c["curve"]]]
     return res
 
-report = {"clips": {}, "totals": collections.Counter()}
+report = {"clips": {}, "totals": collections.Counter(), "mode": "project" if proj else "assetripper"}
+pidx = json.load(open(os.path.join(proj, "Assets/ParkProject/Recovery372/AssetIndex.json")))["assets"] if proj else {}
+guid_key = {e["guid"] + ":" + str(e.get("fileID")): k for k, e in pidx.items() if e.get("guid")}
 objs_by_file = collections.defaultdict(list)
 for key, row in amap["objects"].items():
     if row["type"] == "AnimationClip": objs_by_file[key.rsplit(":", 1)[0]].append((int(key.rsplit(":", 1)[1]), row))
@@ -60,7 +64,10 @@ for fname, rows in sorted(objs_by_file.items()):
     for pid, row in sorted(rows):
         key = f"{fname}:{pid}"; problems = []; T = collections.Counter()
         d = objs[pid].read_typetree(check_read=True)
-        ar = main_doc(os.path.join(ar_assets, row["file"]), row["fileID"])
+        if proj:
+            ie = pidx[key]; ar = main_doc(os.path.join(proj, ie["path"]), ie["fileID"])
+        else:
+            ar = main_doc(os.path.join(ar_assets, row["file"]), row["fileID"])
         def chk(ok, what):
             T["checks"] += 1
             if not ok: problems.append(what)
@@ -144,7 +151,7 @@ for fname, rows in sorted(objs_by_file.items()):
                         tgt = pptr_map[int(co[3])]
                         ext = "self" if tgt["m_FileID"] == 0 else os.path.basename(exts[tgt["m_FileID"] - 1])
                         want = f"{fname if ext == 'self' else ext}:{tgt['m_PathID']}"
-                        got = amap["refs"].get(f"{ak[1].get('guid')}:{ak[1].get('fileID')}")
+                        got = (guid_key if proj else amap["refs"]).get(f"{ak[1].get('guid')}:{ak[1].get('fileID')}")
                         ok &= same32(ak[0], t) and got == want
                     chk(ok, f"pptr curve {ci}"); T["pptrKeys"] += len(keys); continue
                 ok = len(keys) == len(arc)

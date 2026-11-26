@@ -94,6 +94,7 @@ def remap(text, owner):
         apk = amap["refs"].get(f"{g}:{fid}")
         if apk and pkey(apk) in project and project[pkey(apk)][0]:
             pg, pf, pp, pt = project[pkey(apk)]
+            index.setdefault(apk, {"type": pt, "path": pp, "guid": pg, "fileID": pf, "source": "existing project asset (Recovery351/356/360)", "exists": True})
             return f"{{fileID: {pf}, guid: {pg}, type: {2 if pt in ('Material', 'Mesh') else 3}}}"
         if apk and apk in scripts:
             cls = scripts[apk].split(" ")[0]
@@ -225,6 +226,10 @@ for key, r, path, g in plan:
     os.makedirs(os.path.dirname(dst), exist_ok=True)
     text = open(src, encoding="utf-8").read()
     if r["type"] == "AnimationClip":
+        # AssetRipper always writes m_Mirror: 0; the APK muscle clip stores the flag
+        mirror = int(apk_obj(key).read_typetree()["m_MuscleClip"]["m_Mirror"])
+        if f"    m_Mirror: {mirror}" not in text:
+            text = text.replace("    m_Mirror: 0\n", f"    m_Mirror: {mirror}\n", 1); notes["clipMirrorFromApk"].append(key)
         dn = dense_names_for(key, src)
         if dn:
             text, n = patch_dense(text, key, dn); report["AnimationClip"]["denseCurvesLinearised"] += n
