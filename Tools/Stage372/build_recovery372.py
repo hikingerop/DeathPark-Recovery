@@ -252,6 +252,22 @@ for key, r, path, g in plan:
             if len(hits) == 1:
                 text = text.replace(m.group(0), f"    name: {hits[0]}"); notes["mixerExposedNames"].append({"placeholder": m.group(1), "name": hits[0], "crc32": want})
             else: notes["mixerExposedNamesUnresolved"].append({"placeholder": m.group(1), "candidates": hits})
+    if r["type"] == "AnimationClip" and "path: path_0x" in text:
+        # AssetRipper could not name a binding path; search every relative path of the APK scene hierarchies (ground truth)
+        for m_ in set(re.findall(r"path: (path_0x([0-9A-F]+)_\w*)", text)):
+            want = int(m_[1], 16); found = set()
+            for gt in sorted(glob.glob(P("Reports/Stage371_GroundTruth/GroundTruth_*.json"))):
+                g_ = json.load(open(gt))["gameObjects"]
+                for pid_ in g_:
+                    chain = []; cur = pid_
+                    while cur != "0" and cur in g_: chain.insert(0, g_[cur]["name"]); cur = g_[cur]["parent"]
+                    for a_ in range(len(chain)):
+                        sub = "/".join(chain[a_ + 1:])
+                        if sub and zlib.crc32(sub.encode()) == want: found.add(sub)
+            if len(found) == 1:
+                name_ = found.pop(); text = text.replace("path: " + m_[0], "path: " + name_)
+                notes["clipPathsResolvedFromScenes"].append({"clip": key, "hash": m_[1], "path": name_})
+            else: notes["clipPathsUnresolved"].append({"clip": key, "hash": m_[1], "candidates": sorted(found)})
     text = remap(text, path)
     open(dst, "w", encoding="utf-8").write(text)
     meta = open(src + ".meta").read()
