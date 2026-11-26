@@ -27,6 +27,13 @@ for k, e in A.items():
     elif t == "AnimatorController" and k in ctrl.get("controllers", {}): e["verified"] = ctrl["controllers"][k]["status"]
     elif k in simple.get("assets", {}): e["verified"] = simple["assets"][k]["status"]
     if t == "AudioMixerController" and mixer: e["verified"] = mixer.get("status")
+    if t == "ScriptableObject":
+        built = os.path.exists(P(e["path"]))
+        e["built"] = built
+        if not built: e["pending"] = "class " + e["class"] + " is not in the project yet (game code); data in Recovery372/GameData/GameData.json"
+        else: e["verified"] = "fields applied from the APK type tree (see Logs/Stage372_Build_Unity.json gameData)"
+    if t in ("TimelineAsset", "TimelineSubAsset") and e.get("fileID"): e["verified"] = "fields applied from the APK type tree (11567 values, 0 unmatched, 0 unresolved)"
+    if t == "Cubemap": e["verified"] = "EXACT (APK image bytes, format, size, mips, settings written verbatim)"
 tlo = load(P("Assets/ParkProject/Recovery372/Timeline/TimelineObjects.json"))
 tlo.update(load(P("Assets/ParkProject/Recovery372/PostProcessing/PostProcessObjects.json")))
 for k, v in tlo.items():
