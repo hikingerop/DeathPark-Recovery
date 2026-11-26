@@ -58,7 +58,7 @@ for o in UnityPy.load(f"{work}/globalgamemanagers.assets").objects:
 # package MonoScripts (exact package versions per library report): class full name -> (guid, file)
 package_scripts = {}
 import glob
-for cs in glob.glob(P("Library/PackageCache/com.unity.ugui@*/Runtime/**/*.cs"), recursive=True) + glob.glob(P("Library/PackageCache/com.unity.timeline@*/Runtime/**/*.cs"), recursive=True):
+for cs in glob.glob(P("Library/PackageCache/com.unity.ugui@*/Runtime/**/*.cs"), recursive=True) + glob.glob(P("Library/PackageCache/com.unity.timeline@*/Runtime/**/*.cs"), recursive=True) + glob.glob(P("Assets/ParkProject/GameCode/**/*.cs"), recursive=True):
     src = open(cs, encoding="utf-8", errors="replace").read()
     ns = re.search(r"^\s*namespace\s+([\w.]+)", src, re.M)
     cls = os.path.splitext(os.path.basename(cs))[0]
@@ -94,6 +94,7 @@ def remap(text, owner):
         apk = amap["refs"].get(f"{g}:{fid}")
         if apk and pkey(apk) in project and project[pkey(apk)][0]:
             pg, pf, pp, pt = project[pkey(apk)]
+            index.setdefault(apk, {"type": pt, "path": pp, "guid": pg, "fileID": pf, "source": "existing project asset (Recovery351/356/360)", "exists": True})
             return f"{{fileID: {pf}, guid: {pg}, type: {2 if pt in ('Material', 'Mesh') else 3}}}"
         if apk and apk in scripts:
             cls = scripts[apk].split(" ")[0]
@@ -107,10 +108,13 @@ def remap(text, owner):
         return "{fileID: 0}"
     return PPTR.sub(rep, text)
 
+_objs = {}
 def apk_obj(key):
     f, pid = key.rsplit(":", 1)
-    env = UnityPy.load(f"{work}/{f}" if os.path.exists(f"{work}/{f}") else f"{work}/apkdata/assets/bin/Data/{f}")
-    return next(o for o in env.objects if o.path_id == int(pid))
+    if f not in _objs:
+        env = UnityPy.load(f"{work}/{f}" if os.path.exists(f"{work}/{f}") else f"{work}/apkdata/assets/bin/Data/{f}")
+        _objs[f] = {o.path_id: o for o in env.objects}
+    return _objs[f][int(pid)]
 
 def dense_curve_ids(key):
     """AR float-curve identities (attribute, path, classID) that hold dense-clip data in the APK clip."""
@@ -225,6 +229,10 @@ for key, r, path, g in plan:
     os.makedirs(os.path.dirname(dst), exist_ok=True)
     text = open(src, encoding="utf-8").read()
     if r["type"] == "AnimationClip":
+        # AssetRipper always writes m_Mirror: 0; the APK muscle clip stores the flag
+        mirror = int(apk_obj(key).read_typetree()["m_MuscleClip"]["m_Mirror"])
+        if f"    m_Mirror: {mirror}" not in text:
+            text = text.replace("    m_Mirror: 0\n", f"    m_Mirror: {mirror}\n", 1); notes["clipMirrorFromApk"].append(key)
         dn = dense_names_for(key, src)
         if dn:
             text, n = patch_dense(text, key, dn); report["AnimationClip"]["denseCurvesLinearised"] += n
@@ -244,6 +252,22 @@ for key, r, path, g in plan:
             if len(hits) == 1:
                 text = text.replace(m.group(0), f"    name: {hits[0]}"); notes["mixerExposedNames"].append({"placeholder": m.group(1), "name": hits[0], "crc32": want})
             else: notes["mixerExposedNamesUnresolved"].append({"placeholder": m.group(1), "candidates": hits})
+    if r["type"] == "AnimationClip" and "path: path_0x" in text:
+        # AssetRipper could not name a binding path; search every relative path of the APK scene hierarchies (ground truth)
+        for m_ in set(re.findall(r"path: (path_0x([0-9A-F]+)_\w*)", text)):
+            want = int(m_[1], 16); found = set()
+            for gt in sorted(glob.glob(P("Reports/Stage371_GroundTruth/GroundTruth_*.json"))):
+                g_ = json.load(open(gt))["gameObjects"]
+                for pid_ in g_:
+                    chain = []; cur = pid_
+                    while cur != "0" and cur in g_: chain.insert(0, g_[cur]["name"]); cur = g_[cur]["parent"]
+                    for a_ in range(len(chain)):
+                        sub = "/".join(chain[a_ + 1:])
+                        if sub and zlib.crc32(sub.encode()) == want: found.add(sub)
+            if len(found) == 1:
+                name_ = found.pop(); text = text.replace("path: " + m_[0], "path: " + name_)
+                notes["clipPathsResolvedFromScenes"].append({"clip": key, "hash": m_[1], "path": name_})
+            else: notes["clipPathsUnresolved"].append({"clip": key, "hash": m_[1], "candidates": sorted(found)})
     text = remap(text, path)
     open(dst, "w", encoding="utf-8").write(text)
     meta = open(src + ".meta").read()
@@ -340,6 +364,35 @@ def jsonable(v):
     if isinstance(v, float) and v != v: return "NaN"
     return v
 sprite_keys = {f"{r[6]}:{r[7]}" for r in census["refs"] if census["targets"].get(f"{r[6]}:{r[7]}", {}).get("type") == "Sprite"}
+# game ScriptableObject assets (ItemData, HintInfo, Sound, PerkInfo, ...): MonoBehaviours without a GameObject in sharedassets
+gamedata = []
+def _walk_refs(v, exts, f, out):
+    if isinstance(v, dict):
+        if set(v) == {"m_FileID", "m_PathID"}:
+            if v["m_PathID"]:
+                fid = v["m_FileID"]
+                if fid == 0: out.add(f"{f}:{v['m_PathID']}")
+                elif fid <= len(exts):
+                    e = exts[fid - 1]; e = "unity default resources" if "unity default resources" in e else "unity_builtin_extra" if "unity_builtin_extra" in e else os.path.basename(e)
+                    out.add(f"{e}:{v['m_PathID']}")
+            return
+        for x in v.values(): _walk_refs(x, exts, f, out)
+    elif isinstance(v, list):
+        for x in v: _walk_refs(x, exts, f, out)
+for f, v in shared["files"].items():
+    for m in v["monoBehaviours"]:
+        if m.get("gameObject") != "0" or m.get("assembly") != "Assembly-CSharp" or "data" not in m: continue
+        key = f"{f}:{m['pathId']}"
+        gamedata.append({"key": key, "class": f"{m['namespace']}.{m['class']}".strip("."), "name": m["name"], "hideFlags": m.get("hideFlags", 0),
+                         "externals": v["externals"], "data": m["data"],
+                         "path": f"{OUT}/GameData/{safe(m['class'])}/{fname(m['name'], key)}.asset"})
+        refs = set(); _walk_refs(m["data"], v["externals"], f, refs)
+        for rk in refs:
+            o = None
+            try:
+                o = apk_obj(rk) if rk.split(":")[0].endswith(".assets") else None
+            except (StopIteration, KeyError): o = None
+            if o is not None and o.type.name == "Sprite": sprite_keys.add(rk)
 atlases = {}
 sprites = []
 for key in sorted(sprite_keys):
@@ -445,6 +498,14 @@ for r in census["refs"]:
     else:
         index[k] = {"type": t, "name": census["targets"][k].get("name"), "source": "not imported in Stage37.2", "pending": True}
 
+# ---- 5b. Game ScriptableObject data (built by ParkStage372Build when the class exists in the project)
+os.makedirs(P(f"{OUT}/GameData"), exist_ok=True)
+json.dump({"objects": gamedata}, open(P(f"{OUT}/GameData/GameData.json"), "w"), ensure_ascii=False)
+for g_ in gamedata:
+    index[g_["key"]] = {"type": "ScriptableObject", "class": g_["class"], "name": g_["name"], "path": g_["path"], "fileID": 11400000,
+                        "source": "APK MonoBehaviour asset (IL2CPP type tree), built by ParkStage372Build when the class exists"}
+    report["GameData"][g_["class"]] += 1
+
 # ---- 6b. Project assets referenced by the Timeline / PostProcessing data (audio clips, textures, ...)
 def walk_pptr(v, exts, f, out):
     if isinstance(v, dict):
@@ -463,6 +524,7 @@ refd = set()
 for t in tl["timelines"]:
     for x in t["objects"]: walk_pptr(x["data"], t["externals"], t["file"], refd)
 for x in pp["objects"]: walk_pptr(x["data"], x["externals"], x["key"].rsplit(":", 1)[0], refd)
+for x in gamedata: walk_pptr(x["data"], x["externals"], x["key"].rsplit(":", 1)[0], refd)
 for k in sorted(refd):
     if k in index: continue
     pk = pkey(k)

@@ -24,7 +24,11 @@ groups = {v["m_GroupID"]: (fid, v) for fid, (cid, v) in docs.items() if cid == 2
 effects = {v["m_EffectID"]: (fid, v) for fid, (cid, v) in docs.items() if cid == 244}
 snaps = {v["m_SnapshotID"]: (fid, v) for fid, (cid, v) in docs.items() if cid == 245}
 gguids = [guid(g) for g in mc["groupGUIDs"]]; eguids = [guid(g) for g in mc["effectGUIDs"]]; sguids = [guid(g) for g in mc["snapshotGUIDs"]]
-chk(sorted(gguids) == sorted(groups), "group GUID set"); chk(sorted(eguids) == sorted(effects), "effect GUID set"); chk(sorted(sguids) == sorted(snaps), "snapshot GUID set")
+chk(sorted(gguids) == sorted(groups), "group GUID set"); extra = sorted(set(effects) - set(eguids))
+chk(set(eguids) <= set(effects), "effect GUID set (APK effects missing in export)")
+# the editor requires an Attenuation effect in every group; the runtime constant has none for groups whose fader is the
+# group volume only. Extra effects are accepted only if they are such Attenuation effects (no runtime data, no parameters).
+chk(all(effects[g][1]["m_EffectName"] == "Attenuation" and not (effects[g][1]["m_Parameters"] or []) for g in extra), "extra effects other than Attenuation"); chk(sorted(sguids) == sorted(snaps), "snapshot GUID set")
 param_at = {}   # value index -> AR parameter GUID
 for gi, (g, gc) in enumerate(zip(gguids, mc["groups"])):
     fid, gv = groups[g]
@@ -35,6 +39,7 @@ for gi, (g, gc) in enumerate(zip(gguids, mc["groups"])):
     # effect order within the group
     order = [eguids[i] for i, e in enumerate(mc["effects"]) if e["groupConstantIndex"] == gi]
     got = [docs[int(e["fileID"])][1]["m_EffectID"] for e in (gv["m_Effects"] or [])]
+    got = [x for x in got if x in set(eguids)]
     chk(order == got, f"group {gv['m_Name']} effect order")
 TYPES = {-1: "?", -2: "Attenuation", -3: "Send", -4: "Receive", -5: "Duck Volume"}
 for ei, (e, ec) in enumerate(zip(eguids, mc["effects"])):
@@ -61,7 +66,7 @@ chk(sorted(zlib.crc32(x["name"].encode()) for x in exp) == sorted(mc["exposedPar
 for x, h, idx in zip(exp, mc["exposedParameterNames"], mc["exposedParameterIndices"]):
     chk(param_at.get(idx) == x["guid"], f"exposed {x['name']} -> parameter")
 unmapped = [i for i in range(len(mc["snapshots"][0]["values"])) if i not in param_at]
-r = {"key": key, "checks": n, "problems": P, "snapshotValuesCompared": values, "valueIndicesWithoutParameter": unmapped,
+r = {"key": key, "checks": n, "editorOnlyAttenuationEffectsAdded": len(extra), "problems": P, "snapshotValuesCompared": values, "valueIndicesWithoutParameter": unmapped,
      "groups": len(gguids), "effects": len(eguids), "snapshots": len(sguids), "status": "EXACT" if not P else "MISMATCH",
      "effectParameterNames": sorted({p["m_ParameterName"] for _, (c, v) in docs.items() if c == 244 for p in (v["m_Parameters"] or [])}),
      "exposedNamesInExport": [x["name"] for x in exp]}

@@ -28,12 +28,29 @@ namespace ParkProject.EditorTools
             try { Run(); ParkStage372Dump.Run(); } catch (Exception e) { Debug.LogException(e); EditorApplication.Exit(1); }
         }
 
+        // Full Stage37.2 pass: build MonoBehaviour assets and fixes, wire the scenes, dump for verification.
+        public static void RunAllBatch()
+        {
+            try { Run(); ParkStage372Wiring.Run(); ParkStage372Dump.Run(); } catch (Exception e) { Debug.LogException(e); EditorApplication.Exit(1); }
+        }
+
         static string Norm(string p) => p.Contains("unity default resources") ? "unity default resources" : p.Contains("unity_builtin_extra") ? "unity_builtin_extra" : Path.GetFileName(p);
 
         // APK key -> project object, through AssetIndex.json
         public static UnityEngine.Object ResolveKey(string key, Type want = null)
         {
-            if (index == null) index = (Dictionary<string, object>)((Dictionary<string, object>)Stage371Json.Parse(File.ReadAllText(Root + "/AssetIndex.json")))["assets"];
+            if (index == null)
+            {
+                index = (Dictionary<string, object>)((Dictionary<string, object>)Stage371Json.Parse(File.ReadAllText(Root + "/AssetIndex.json")))["assets"];
+                // sub-assets created by this builder: current path/fileID from the object maps it writes
+                foreach (var mapPath in new[] { Root + "/Timeline/TimelineObjects.json", Root + "/PostProcessing/PostProcessObjects.json" })
+                    if (File.Exists(mapPath))
+                        foreach (var kv in (Dictionary<string, object>)Stage371Json.Parse(File.ReadAllText(mapPath)))
+                        {
+                            var m = (Dictionary<string, object>)kv.Value;
+                            if (index.TryGetValue(kv.Key, out var eo2)) { var e2 = (Dictionary<string, object>)eo2; e2["path"] = m["path"]; e2["fileID"] = m["fileID"]; }
+                        }
+            }
             if (!index.TryGetValue(key, out var eo)) return null;
             var e = (Dictionary<string, object>)eo;
             if (e.TryGetValue("type", out var t) && (string)t == "Material" && e.TryGetValue("path", out var mp) && !File.Exists((string)mp))
@@ -59,8 +76,10 @@ namespace ParkProject.EditorTools
             EnsureMaterials();
             BuildPostProcessing();
             BuildTimelines();
+            BuildGameData();
             FixMixer();
             AssetDatabase.SaveAssets();
+            index = null;   // reload with the new sub-asset identities
             File.WriteAllText("Logs/Stage372_Build_Unity.json", "{\n" + log.ToString().TrimEnd(',', '\n') + "\n}\n");
             Debug.Log("[Stage372Build] done");
         }
@@ -186,6 +205,34 @@ namespace ParkProject.EditorTools
             map.Append("\n}\n");
             File.WriteAllText(Root + "/Timeline/TimelineObjects.json", map.ToString());
             log.Append($"\"timeline\":{{\"objects\":{total},\"applied\":{applied},\"unmatched\":{J(um.Distinct())},\"unmatchedCount\":{um.Count},\"unresolved\":{J(ur.Take(200))},\"unresolvedCount\":{ur.Count}}},\n");
+        }
+
+        // ---------------- game ScriptableObject assets (ItemData, HintInfo, Sound, ...) for classes present in the project
+        static void BuildGameData()
+        {
+            string jp = Root + "/GameData/GameData.json"; if (!File.Exists(jp)) return;
+            var objs = ((List<object>)((Dictionary<string, object>)Stage371Json.Parse(File.ReadAllText(jp)))["objects"]).Cast<Dictionary<string, object>>().ToList();
+            var types = TypeCache.GetTypesDerivedFrom<ScriptableObject>().Where(t => t.Assembly.GetName().Name == "Assembly-CSharp").GroupBy(t => t.FullName).ToDictionary(g => g.Key, g => g.First());
+            int made = 0, applied = 0; var missingTypes = new Dictionary<string, int>(); var um = new List<string>(); var ur = new List<string>();
+            var work = new List<(ScriptableObject, Dictionary<string, object>, string, List<string>)>();
+            foreach (var o in objs)
+            {
+                if (!types.TryGetValue((string)o["class"], out var t)) { missingTypes.TryGetValue((string)o["class"], out int n); missingTypes[(string)o["class"]] = n + 1; continue; }
+                string path = (string)o["path"]; Directory.CreateDirectory(Path.GetDirectoryName(path));
+                var so = GetOrCreateMain(path, t, (string)o["name"]); so.hideFlags = (HideFlags)Convert.ToInt32(o["hideFlags"]);
+                work.Add((so, (Dictionary<string, object>)o["data"], ((string)o["key"]).Split(':')[0], ((List<object>)o["externals"]).Select(x => Norm((string)x)).ToList()));
+                made++;
+            }
+            AssetDatabase.SaveAssets(); index = null;   // created assets must be resolvable among themselves
+            foreach (var (so, data, file, exts) in work)
+            {
+                var ser = new SerializedObject(so);
+                var ap = new Stage371SerializedApply { ResolvePPtr = (f, id) => ResolveKey((f == 0 ? file : (f >= 1 && f <= exts.Count ? exts[(int)f - 1] : "?")) + ":" + id) };
+                ap.Apply(ser, data); ser.ApplyModifiedPropertiesWithoutUndo(); EditorUtility.SetDirty(so);
+                applied += ap.Applied; um.AddRange(ap.Unmatched.Select(x => so.GetType().Name + "." + x)); ur.AddRange(ap.UnresolvedRefs.Select(x => so.GetType().Name + "." + x));
+            }
+            AssetDatabase.SaveAssets();
+            log.Append($"\"gameData\":{{\"created\":{made},\"applied\":{applied},\"classesNotInProject\":{{{string.Join(",", missingTypes.Select(kv => $"\"{kv.Key}\":{kv.Value}"))}}},\"unmatched\":{J(um.Distinct())},\"unresolved\":{J(ur.Take(100))},\"unresolvedCount\":{ur.Count}}},\n");
         }
 
         // ---------------- AudioMixer: built-in effect parameter names

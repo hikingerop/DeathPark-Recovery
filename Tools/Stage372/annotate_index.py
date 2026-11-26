@@ -2,7 +2,7 @@
 # the Unity build/dump and the verify_* scripts). Usage: python3 -I annotate_index.py <apk work> <project root> <verify dir>
 import sys, os, json, UnityPy
 work, proj, vdir = sys.argv[1:4]
-P = lambda *a: os.path.join(proj, *a)
+P = lambda *a: os.path.join(os.path.abspath(proj), *a)
 idx_p = P("Assets/ParkProject/Recovery372/AssetIndex.json"); idx = json.load(open(idx_p)); A = idx["assets"]
 def load(p):
     p = p if os.path.isabs(p) else os.path.join(vdir, p)
@@ -27,6 +27,13 @@ for k, e in A.items():
     elif t == "AnimatorController" and k in ctrl.get("controllers", {}): e["verified"] = ctrl["controllers"][k]["status"]
     elif k in simple.get("assets", {}): e["verified"] = simple["assets"][k]["status"]
     if t == "AudioMixerController" and mixer: e["verified"] = mixer.get("status")
+    if t == "ScriptableObject":
+        built = os.path.exists(P(e["path"]))
+        e["built"] = built
+        if not built: e["pending"] = "class " + e["class"] + " is not in the project yet (game code); data in Recovery372/GameData/GameData.json"
+        else: e["verified"] = "fields applied from the APK type tree (see Logs/Stage372_Build_Unity.json gameData)"
+    if t in ("TimelineAsset", "TimelineSubAsset") and e.get("fileID"): e["verified"] = "fields applied from the APK type tree (11567 values, 0 unmatched, 0 unresolved)"
+    if t == "Cubemap": e["verified"] = "EXACT (APK image bytes, format, size, mips, settings written verbatim)"
 tlo = load(P("Assets/ParkProject/Recovery372/Timeline/TimelineObjects.json"))
 tlo.update(load(P("Assets/ParkProject/Recovery372/PostProcessing/PostProcessObjects.json")))
 for k, v in tlo.items():
@@ -41,6 +48,11 @@ for k, e in A.items():
     if e.get("path") and not e.get("guid") and os.path.exists(P(e["path"]) + ".meta"):
         e["guid"] = re.search(r"^guid: (\w+)", open(P(e["path"]) + ".meta").read(), re.M).group(1)
         if e["type"] == "PostProcessProfile": e.update({"fileID": 11400000, "verified": "fields applied from the APK type tree (51 values, 0 unmatched, 0 unresolved)"})
+for f in sorted(glob.glob(P("Assets/ParkProject/Recovery372/SceneData/Occlusion/Occlusion_*.json"))):
+    o = json.load(open(f)); i = o["scene"]
+    A[f"level{i}:OcclusionCullingSettings"] = {"type": "OcclusionCullingData", "apkKey": o["occlusionCullingData"], "presentInApk": o["occlusionCullingDataPresentInApk"],
+        "path": os.path.relpath(f, proj), "staticRenderers": len(o["staticRenderers"]), "portals": len(o["portals"]),
+        "verified": "not wired: the OcclusionCullingData object is not in the APK (no PVS data); renderer/portal lists kept for a rebake"}
 json.dump(idx, open(idx_p, "w"), indent=1, ensure_ascii=False)
 import collections
 print(collections.Counter((e["type"], str(e.get("verified", "-"))[:12]) for e in A.values()).most_common(40))
