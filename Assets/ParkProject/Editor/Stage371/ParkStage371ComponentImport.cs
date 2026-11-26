@@ -49,8 +49,36 @@ namespace ParkProject.EditorTools
             return typeCache["MB:" + fullName] = t;
         }
 
+        // Stage37.2 asset index (APK key -> asset path + local file id), produced by the assets stage; only verified files are used.
+        static Dictionary<string, (string path, long fileId)> assetIndex;
+        static Dictionary<string, (string type, string name)> builtinIndex;
+        static readonly Dictionary<string, UnityEngine.Object[]> loadedCache = new Dictionary<string, UnityEngine.Object[]>();
+        static UnityEngine.Object FromAssetIndex(string key)
+        {
+            // Built-in Unity resources referenced by the build (same objects the build copied), e.g. LegacyRuntime.ttf.
+            if (builtinIndex != null && builtinIndex.TryGetValue(key.Replace("Resources/", ""), out var bi))
+                return bi.type == "Font" ? Resources.GetBuiltinResource<Font>(bi.name) : null;
+            if (assetIndex == null || !assetIndex.TryGetValue(key, out var e)) return null;
+            if (!loadedCache.TryGetValue(e.path, out var objs)) loadedCache[e.path] = objs = AssetDatabase.LoadAllAssetsAtPath(e.path);
+            foreach (var o in objs)
+                if (o != null && AssetDatabase.TryGetGUIDAndLocalFileIdentifier(o, out string _, out long local) && local == e.fileId) return o;
+            return null;
+        }
+
         internal static void LoadAssetIndex()
         {
+            assetIndex = new Dictionary<string, (string, long)>(); builtinIndex = new Dictionary<string, (string, string)>(); loadedCache.Clear();
+            const string idx = "Assets/ParkProject/Recovery372/AssetIndex.json";
+            if (File.Exists(idx))
+                foreach (var kv in (Dictionary<string, object>)((Dictionary<string, object>)Stage371Json.Parse(File.ReadAllText(idx)))["assets"])
+                {
+                    var e = (Dictionary<string, object>)kv.Value;
+                    if (e.TryGetValue("builtin", out var bn) && bn is string bns) { builtinIndex[kv.Key] = ((string)e["type"], bns); continue; }
+                    if (e.TryGetValue("pending", out var pend) && pend is bool pb && pb) continue;
+                    if (e.TryGetValue("exists", out var ex) && ex is bool eb && !eb) continue;
+                    if (!e.TryGetValue("path", out var path) || path == null || !e.TryGetValue("fileID", out var fid) || fid == null) continue;
+                    assetIndex[kv.Key] = ((string)path, Convert.ToInt64(fid));
+                }
             texturePaths = new Dictionary<string, string>();
             var tex = (Dictionary<string, object>)Stage371Json.Parse(File.ReadAllText("Assets/ParkProject/Recovery351/TextureManifest.json"));
             foreach (Dictionary<string, object> r in (List<object>)tex["textures"]) texturePaths[(string)r["key"]] = "Assets/ParkProject/Recovery351/Textures/" + (string)r["file"];
@@ -67,7 +95,7 @@ namespace ParkProject.EditorTools
             var mesh = ParkStage356SceneImporter.EnsureMeshForTools(key); if (mesh) return mesh;
             if (texturePaths.TryGetValue(key, out var tp)) { var t = AssetDatabase.LoadAssetAtPath<Texture2D>(tp); if (t) return t; }
             if (audioPaths.TryGetValue(key, out var ap)) { var a = AssetDatabase.LoadAssetAtPath<AudioClip>(ap); if (a) return a; }
-            return null;
+            return FromAssetIndex(key);
         }
 
         static void Run()
