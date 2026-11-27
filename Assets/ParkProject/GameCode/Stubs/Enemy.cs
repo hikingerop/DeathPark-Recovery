@@ -9,6 +9,14 @@ public class Enemy : MonoBehaviour
 
     public bool canDead; // 0x78
 
+    public Shelter ShelterWithPlayer { get; set; }
+
+    public bool LookingAtPlayer()
+    {
+        // STUB (not recovered yet)
+        return false;
+    }
+
     public Vector3 Position
     {
         // VA 0xE1EA3C (recovered: transform.position)

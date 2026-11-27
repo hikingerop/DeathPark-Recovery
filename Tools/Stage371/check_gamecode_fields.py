@@ -46,6 +46,17 @@ def parse_cs(path):
         stmts = []
         while k < len(body):
             ch = body[k]
+            if ch == '{' and depth == 0 and re.search(r'=\s*new\b[^;]*$', buf):
+                # collection/object initialiser of a field ("= new List<T> { ... };"): part of the statement
+                d2 = 0; m2 = k
+                while m2 < len(body):
+                    if body[m2] == '{': d2 += 1
+                    elif body[m2] == '}':
+                        d2 -= 1
+                        if d2 == 0: break
+                    m2 += 1
+                buf += body[k:m2 + 1]; k = m2 + 1
+                continue
             if ch == '{':
                 if depth == 0:
                     stmts.append(('block', buf.strip())); buf = ''
@@ -71,7 +82,7 @@ def parse_cs(path):
             if kind == 'stmt':
                 if '(' in decl.split('=')[0]:
                     continue  # method declaration without body (abstract) or call
-                mm = re.match(r'((?:(?:public|private|protected|internal|static|readonly|new|event)\s+)*)([\w.<>,\[\] ]+?)\s+(\w+)\s*(=.*)?;$', decl)
+                mm = re.match(r'((?:(?:public|private|protected|internal|static|readonly|new|event)\s+)*)([\w.<>,\[\]? ]+?)\s+(\w+)\s*(=.*)?;$', decl, re.S)
                 if not mm:
                     continue
                 mods = mm.group(1).split()
@@ -84,7 +95,7 @@ def parse_cs(path):
                                'serializeField': 'SerializeField' in attrs, 'nonSerialized': 'NonSerialized' in attrs})
             else:
                 # property: auto-property if its block (next statement) contains only get;/set;
-                mm = re.match(r'((?:(?:public|private|protected|internal|static|override|virtual|abstract|new)\s+)*)([\w.<>,\[\] ]+?)\s+(\w+)$', decl)
+                mm = re.match(r'((?:(?:public|private|protected|internal|static|override|virtual|abstract|new)\s+)*)([\w.<>,\[\]? ]+?)\s+(\w+)$', decl)
                 if not mm or 'abstract' in mm.group(1).split():
                     continue
                 fields.append({'property': True, 'name': mm.group(3), 'type': mm.group(2).replace(' ', ''),
@@ -156,6 +167,7 @@ TYPE_ALIASES = {'Boolean': 'bool', 'Int32': 'int', 'Single': 'float', 'String': 
 
 def norm(t):
     t = t.replace('System.', '').replace('UnityEngine.', '')
+    t = re.sub(r'^([\w.]+)\?$', r'Nullable<\1>', t)  # C# "T?" = Nullable<T>
     for a, b in TYPE_ALIASES.items():
         t = re.sub(r'\b' + a + r'\b', b, t)
     return t
