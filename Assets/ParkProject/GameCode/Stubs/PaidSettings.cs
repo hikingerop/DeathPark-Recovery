@@ -3,4 +3,6 @@
 public class PaidSettings
 {
     public bool NoAds { get; set; }
+
+    public bool ClownControl { get; set; }
 }

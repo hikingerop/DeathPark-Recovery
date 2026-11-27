@@ -24,4 +24,6 @@ public class SettingsManager
     public float TimeShowLoading { get; set; }
 
     public PaidSettings PaidSettings { get; set; }
+
+    public bool ClownActive { get; set; }
 }
