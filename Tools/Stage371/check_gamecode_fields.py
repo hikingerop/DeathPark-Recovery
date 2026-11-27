@@ -210,6 +210,8 @@ def serialized(fields, known_enums, known_serializable_classes, unity_objects):
             continue
         if f['access'] != 'public' and not f.get('serializeField'):
             continue
+        if re.match(r'^(System\.)?(Action|Func|EventHandler|Delegate)(<.*>)?$', f['type']):
+            continue  # delegate fields are never serialized by Unity
         out.append(f)
     return out
 
