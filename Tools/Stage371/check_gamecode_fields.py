@@ -139,10 +139,11 @@ while i < len(lines):
             s = lines[j].strip()
             if s.startswith('// Properties') or s.startswith('// Methods'):
                 break
-            fm = re.match(r'^((?:public|private|internal|protected)[\w ]*?) (\S+) (\S+); // 0x([0-9A-F]+)$', s)
+            # generic types may contain spaces ("Dictionary<string, Action>")
+            fm = re.match(r'^((?:(?:public|private|internal|protected|static|readonly|const|volatile)\s+)+)(.+?) (\S+); // 0x([0-9A-F]+)$', s)
             if fm:
                 mods = fm.group(1).split()
-                fl.append({'name': fm.group(3), 'type': fm.group(2), 'access': mods[0], 'static': 'static' in mods,
+                fl.append({'name': fm.group(3), 'type': fm.group(2).replace(' ', ''), 'access': mods[0], 'static': 'static' in mods,
                            'readonly': 'readonly' in mods, 'offset': fm.group(4)})
             j += 1
         if '.' not in name:  # skip nested compiler-generated types

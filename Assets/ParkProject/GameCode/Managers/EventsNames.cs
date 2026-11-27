@@ -1,5 +1,4 @@
-// STUB (not recovered yet). Minimal declaration with the exact metadata names/signatures of the members
-// used by the recovered door/key/trigger code; other members and method bodies are NOT recovered.
+// Stage37.2 game code recovery (RECOVERED from libil2cpp.so arm64 + global-metadata.dat v31, Assembly-CSharp).
 // Static field initialisers recovered from EventsNames..cctor (VA 0xE15C68).
 public static class EventsNames
 {

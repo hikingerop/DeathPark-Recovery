@@ -59,7 +59,7 @@ namespace ParkProject.EditorTools
 
         static void ConfigureProject(StringBuilder report)
         {
-            PlayerSettings.colorSpace = ColorSpace.Gamma;
+            UnityEditor.PlayerSettings.colorSpace = ColorSpace.Gamma;
             // Same internal call the Player Settings window uses (no public API in 6000.0). 0 = Low (dLDR), as in the original build.
             var flags = System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Public;
             var set = typeof(PlayerSettings).GetMethods(flags).First(m => m.Name == "SetLightmapEncodingQualityForPlatform" && m.GetParameters().Length == 2);
@@ -73,8 +73,8 @@ namespace ParkProject.EditorTools
                 results.Add(target + "=" + get.Invoke(null, new[] { t }));
             }
             AssetDatabase.SaveAssets();
-            report.Append("\"colorSpace\":\"").Append(PlayerSettings.colorSpace).Append("\",\"lightmapEncoding\":\"").Append(string.Join(", ", results)).Append("\",\n");
-            Debug.Log("[Stage371] colorSpace=" + PlayerSettings.colorSpace + " lightmapEncoding: " + string.Join(", ", results) + " (signature " + targetType.Name + ")");
+            report.Append("\"colorSpace\":\"").Append(UnityEditor.PlayerSettings.colorSpace).Append("\",\"lightmapEncoding\":\"").Append(string.Join(", ", results)).Append("\",\n");
+            Debug.Log("[Stage371] colorSpace=" + UnityEditor.PlayerSettings.colorSpace + " lightmapEncoding: " + string.Join(", ", results) + " (signature " + targetType.Name + ")");
         }
 
         static void ConfigureLightmapTextures(StringBuilder report)
