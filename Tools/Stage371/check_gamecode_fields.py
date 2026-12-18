@@ -46,6 +46,17 @@ def parse_cs(path):
         stmts = []
         while k < len(body):
             ch = body[k]
+            if ch == '{' and depth == 0 and re.search(r'=\s*new\b[^;]*$', buf):
+                # collection/object initialiser of a field ("= new List<T> { ... };"): part of the statement
+                d2 = 0; m2 = k
+                while m2 < len(body):
+                    if body[m2] == '{': d2 += 1
+                    elif body[m2] == '}':
+                        d2 -= 1
+                        if d2 == 0: break
+                    m2 += 1
+                buf += body[k:m2 + 1]; k = m2 + 1
+                continue
             if ch == '{':
                 if depth == 0:
                     stmts.append(('block', buf.strip())); buf = ''
@@ -71,7 +82,7 @@ def parse_cs(path):
             if kind == 'stmt':
                 if '(' in decl.split('=')[0]:
                     continue  # method declaration without body (abstract) or call
-                mm = re.match(r'((?:(?:public|private|protected|internal|static|readonly|new|event)\s+)*)([\w.<>,\[\] ]+?)\s+(\w+)\s*(=.*)?;$', decl)
+                mm = re.match(r'((?:(?:public|private|protected|internal|static|readonly|new|event)\s+)*)([\w.<>,\[\]? ]+?)\s+(\w+)\s*(=.*)?;$', decl, re.S)
                 if not mm:
                     continue
                 mods = mm.group(1).split()
@@ -84,7 +95,7 @@ def parse_cs(path):
                                'serializeField': 'SerializeField' in attrs, 'nonSerialized': 'NonSerialized' in attrs})
             else:
                 # property: auto-property if its block (next statement) contains only get;/set;
-                mm = re.match(r'((?:(?:public|private|protected|internal|static|override|virtual|abstract|new)\s+)*)([\w.<>,\[\] ]+?)\s+(\w+)$', decl)
+                mm = re.match(r'((?:(?:public|private|protected|internal|static|override|virtual|abstract|new)\s+)*)([\w.<>,\[\]? ]+?)\s+(\w+)$', decl)
                 if not mm or 'abstract' in mm.group(1).split():
                     continue
                 fields.append({'property': True, 'name': mm.group(3), 'type': mm.group(2).replace(' ', ''),
@@ -139,10 +150,11 @@ while i < len(lines):
             s = lines[j].strip()
             if s.startswith('// Properties') or s.startswith('// Methods'):
                 break
-            fm = re.match(r'^((?:public|private|internal|protected)[\w ]*?) (\S+) (\S+); // 0x([0-9A-F]+)$', s)
+            # generic types may contain spaces ("Dictionary<string, Action>")
+            fm = re.match(r'^((?:(?:public|private|internal|protected|static|readonly|const|volatile)\s+)+)(.+?) (\S+); // 0x([0-9A-F]+)$', s)
             if fm:
                 mods = fm.group(1).split()
-                fl.append({'name': fm.group(3), 'type': fm.group(2), 'access': mods[0], 'static': 'static' in mods,
+                fl.append({'name': fm.group(3), 'type': fm.group(2).replace(' ', ''), 'access': mods[0], 'static': 'static' in mods,
                            'readonly': 'readonly' in mods, 'offset': fm.group(4)})
             j += 1
         if '.' not in name:  # skip nested compiler-generated types
@@ -155,6 +167,7 @@ TYPE_ALIASES = {'Boolean': 'bool', 'Int32': 'int', 'Single': 'float', 'String': 
 
 def norm(t):
     t = t.replace('System.', '').replace('UnityEngine.', '')
+    t = re.sub(r'^([\w.]+)\?$', r'Nullable<\1>', t)  # C# "T?" = Nullable<T>
     for a, b in TYPE_ALIASES.items():
         t = re.sub(r'\b' + a + r'\b', b, t)
     return t
@@ -197,6 +210,8 @@ def serialized(fields, known_enums, known_serializable_classes, unity_objects):
             continue
         if f['access'] != 'public' and not f.get('serializeField'):
             continue
+        if re.match(r'^(System\.)?(Action|Func|EventHandler|Delegate)(<.*>)?$', f['type']):
+            continue  # delegate fields are never serialized by Unity
         out.append(f)
     return out
 

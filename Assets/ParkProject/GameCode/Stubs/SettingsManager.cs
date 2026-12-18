@@ -20,4 +20,10 @@ public class SettingsManager
         get { return SkinType.Default; }
         set { }
     }
+
+    public float TimeShowLoading { get; set; }
+
+    public PaidSettings PaidSettings { get; set; }
+
+    public bool ClownActive { get; set; }
 }
