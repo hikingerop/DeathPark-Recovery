@@ -14291,6 +14291,7 @@ GameObject:
   m_Component:
   - component: {fileID: 835812173}
   - component: {fileID: 835812174}
+  - component: {fileID: 835812175}
   m_Layer: 2
   m_Name: spine_004
   m_TagString: Untagged
@@ -14334,6 +14335,22 @@ MonoBehaviour:
   originalComponentReferences: 0:482;0:785
   originalActiveSelf: 1
   originalRectTransform: 0
+--- !u!114 &835812175
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 835812172}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21f2540e313e57b2e94bcdaebf5253c4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  deltaRayH: 12
+  deltaRayV: 0.55
+  deltaRayY: -0.5
+  offsetLook: {x: 0, y: 0, z: 0}
 --- !u!1 &838419522
 GameObject:
   m_ObjectHideFlags: 0
@@ -16534,6 +16551,7 @@ GameObject:
   - component: {fileID: 1013530774}
   - component: {fileID: 1013530776}
   - component: {fileID: 1013530775}
+  - component: {fileID: 1013530777}
   m_Layer: 2
   m_Name: Ears
   m_TagString: Untagged
@@ -16597,6 +16615,22 @@ MonoBehaviour:
   originalComponentReferences: 0:350;0:739;0:798
   originalActiveSelf: 1
   originalRectTransform: 0
+--- !u!114 &1013530777
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1013530773}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21f2540e313e57b2e94bcdaebf5253c4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  deltaRayH: 12
+  deltaRayV: 0.55
+  deltaRayY: -0.5
+  offsetLook: {x: 0, y: 0, z: 0}
 --- !u!1 &1023263536
 GameObject:
   m_ObjectHideFlags: 0
@@ -25199,6 +25233,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1634631103}
   - component: {fileID: 1634631104}
+  - component: {fileID: 1634631105}
   m_Layer: 0
   m_Name: Perks
   m_TagString: Untagged
@@ -25241,6 +25276,21 @@ MonoBehaviour:
   originalComponentReferences: 0:525;0:797
   originalActiveSelf: 1
   originalRectTransform: 0
+--- !u!114 &1634631105
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1634631102}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0dea1c58008a8210fb09b5e02b674abe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  perks:
+  - {fileID: 0}
+  - {fileID: 0}
 --- !u!1 &1641131147
 GameObject:
   m_ObjectHideFlags: 0
@@ -25805,6 +25855,9 @@ GameObject:
   - component: {fileID: 1661880694}
   - component: {fileID: 1661880696}
   - component: {fileID: 1661880695}
+  - component: {fileID: 1661880699}
+  - component: {fileID: 1661880698}
+  - component: {fileID: 1661880697}
   m_Layer: 11
   m_Name: PennyClown Variant
   m_TagString: Enemy
@@ -26047,6 +26100,56 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &1661880697
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1661880689}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c2d23bc2aad10a400b3878ac5ae54efd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  horizontalSpeed: 0
+  animatorSpeed: 0
+  deltaAnimatorMax: 0.7
+  deltaSpeedMax: 1.7
+  animatorSpeedMin: 0.3
+--- !u!114 &1661880698
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1661880689}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed32849461fd570209bfc78995ef6da8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  clownIced: {fileID: 2100000, guid: a1cf853b377409178a08366a427b1af3, type: 2}
+  meshRenderer: {fileID: 1619428936}
+  enemyLook: {fileID: 1013530777}
+  animator: {fileID: 0}
+  horizontalSpeed: 0
+  speedSearch: 3
+  searchTime: 3
+  lookAroundPointTime: 5
+  canDead: 0
+--- !u!114 &1661880699
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1661880689}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f3a47edd22b322ad992faf61d7b24170, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1667650066
 GameObject:
   m_ObjectHideFlags: 0
