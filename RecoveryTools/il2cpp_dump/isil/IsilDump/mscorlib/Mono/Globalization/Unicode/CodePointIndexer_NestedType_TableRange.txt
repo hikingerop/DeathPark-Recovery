@@ -1,0 +1,22 @@
+Type: Mono.Globalization.Unicode.CodePointIndexer+TableRange
+
+Method: System.Void .ctor(System.Int32 start, System.Int32 end, System.Int32 indexStart)
+
+Disassembly:
+	0x0112E7F4 STP X22, X21, [X31 + 0x40]
+	0x0112E7F8 STP X20, X19, [X31 + 0x50]
+	0x0112E7FC ADRP X23, 0xF29000
+	0x0112E800 MOV W20, W4
+	0x0112E804 MOV X19, X3
+	0x0112E808 LDRB W8, [X23 + 0x3FF]
+
+ISIL:
+	001 Subtract W8, W2, W1
+	002 Move [X0], W1
+	003 Move [X0+4], W2
+	004 Move [X0+8], W8
+	005 Move [X0+12], W3
+	006 Add W8, W8, W3
+	007 Move [X0+16], W8
+	008 Return 
+

@@ -1,0 +1,17 @@
+Type: Unity.Collections.UnsafeQueueDisposeJob
+
+Method: System.Void Execute()
+
+Disassembly:
+	0x017ADF98 FCMP S0, S1
+	0x017ADF9C FCSEL S1, S1, S0, GT
+	0x017ADFA0 FCMP S0, S2
+	0x017ADFA4 LDR S0, [X10 + 0x88]
+
+ISIL:
+	001 Move X8, [X0]
+	002 Move W1, [X0+8]
+	003 Move X0, X8
+	004 Call UnsafeQueueData.DeallocateQueue, X0, X1
+	005 Return 
+

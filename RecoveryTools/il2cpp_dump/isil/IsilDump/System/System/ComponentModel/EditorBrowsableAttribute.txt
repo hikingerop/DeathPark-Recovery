@@ -1,0 +1,112 @@
+Type: System.ComponentModel.EditorBrowsableAttribute
+
+Method: System.Void .ctor(System.ComponentModel.EditorBrowsableState state)
+
+Disassembly:
+	0x01716130 LDP X24, X23, [X31 + 0x70]
+	0x01716134 LDP X26, X25, [X31 + 0x60]
+	0x01716138 LDP X28, X27, [X31 + 0x50]
+	0x0171613C LDP X29, X30, [X31 + 0x40]
+	0x01716140 ADD X31, X31, 0xA0
+	0x01716144 B 0x1735BA0
+	0x01716148 ADRP X26, 0x70A000
+	0x0171614C LDR X26, [X26 + 0xE80]
+	0x01716150 LDR X0, [X26]
+	0x01716154 LDR W8, [X0 + 0xE4]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W19, W1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Attribute..ctor, X0
+	008 Move [X20+16], W19
+	009 Move X20, [X31+16]
+	010 Move X19, [X31+24]
+	011 Move X30, [X31+32]
+	012 Return 
+
+Method: System.Boolean Equals(System.Object obj)
+
+Disassembly:
+	0x01716158 CBNZ W8, 0x1716160
+	0x0171615C BL 0xD1D6E8
+	0x01716160 MOV X0, X31
+	0x01716164 BL 0x123B8A0
+	0x01716168 LDR X8, [X20]
+	0x0171616C MOV X1, X0
+	0x01716170 MOV X0, X20
+	0x01716174 LDR X9, [X8 + 0x238]
+	0x01716178 LDR X2, [X8 + 0x240]
+	0x0171617C BLR X9
+	0x01716180 CBZ X0, 0x1716748
+	0x01716184 ADRP X8, 0x709000
+	0x01716188 MOV X2, X31
+	0x0171618C LDR X8, [X8 + 0x6E8]
+	0x01716190 LDR X1, [X8]
+	0x01716194 BL 0x11428C8
+	0x01716198 MOV X21, X19
+	0x0171619C TBZ X0, 0x0, 0x17161D4
+	0x017161A0 ADRP X8, 0x735000
+	0x017161A4 LDR X8, [X8 + 0xC18]
+	0x017161A8 LDR X0, [X8]
+	0x017161AC LDR W8, [X0 + 0xE4]
+	0x017161B0 CBNZ W8, 0x17161B8
+	0x017161B4 BL 0xD1D6E8
+	0x017161B8 LDR X1, [X25 + 0x90]
+	0x017161BC LDR X8, [X19]
+	0x017161C0 CMP X8, X1
+	0x017161C4 B.NE 0x1716768
+	0x017161C8 MOV X0, X19
+	0x017161CC BL 0x1716924
+	0x017161D0 MOV X21, X0
+	0x017161D4 ADRP X24, 0x944000
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X19, X1
+	006 Move X20, X0
+	007 Move W8, [0x9485C7]
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x739AF8]
+	013 Call 0xD215B4
+	014 Move W8, 1
+	015 Move [X21+1479], W8
+	016 NotImplemented "Instruction CMP not yet implemented."
+	017 Compare X19, 0
+	018 JumpIfEqual {23}
+	019 Move X8, [0x739AF8]
+	020 Move X9, [X19]
+	021 Move X8, [X8]
+	022 NotImplemented "Instruction CMP not yet implemented."
+	023 Move W0, W31
+	024 Move W0, 1
+	025 Move W8, [X19+16]
+	026 Move W9, [X20+16]
+	027 NotImplemented "Instruction CMP not yet implemented."
+	028 NotImplemented "Instruction CSET not yet implemented."
+	029 Move X20, [X31+16]
+	030 Move X19, [X31+24]
+	031 Move X30, [X31+32]
+	032 Move X21, [X31+40]
+	033 Return X0
+
+Method: System.Int32 GetHashCode()
+
+Disassembly:
+	0x017161D8 LDRB W8, [X24 + 0x5EC]
+	0x017161DC TBNZ X8, 0x0, 0x17161F4
+
+ISIL:
+	001 Move X1, X31
+	002 Call Attribute.GetHashCode, X0
+	003 Return X0
+

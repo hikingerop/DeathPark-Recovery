@@ -1,0 +1,261 @@
+Type: System.Xml.Serialization.XmlRootAttribute
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x01676194 STP X20, X19, [X31 + 0x30]
+	0x01676198 ADRP X23, 0x9E4000
+	0x0167619C MOV X22, X3
+	0x016761A0 MOV X20, X2
+
+ISIL:
+	001 Move W8, 1
+	002 Move X1, X31
+	003 Move [X0+32], W8
+	004 Call Attribute..ctor, X0
+	005 Return 
+
+Method: System.Void .ctor(System.String elementName)
+
+Disassembly:
+	0x016761A4 LDRB W8, [X23 + 0x96]
+	0x016761A8 MOV X21, X1
+	0x016761AC MOV X19, X0
+	0x016761B0 TBNZ X8, 0x0, 0x16761EC
+	0x016761B4 ADRP X0, 0x7C4000
+	0x016761B8 LDR X0, [X0 + 0x308]
+	0x016761BC BL 0xD1D5B4
+	0x016761C0 ADRP X0, 0x7C4000
+	0x016761C4 LDR X0, [X0 + 0x340]
+	0x016761C8 BL 0xD1D5B4
+	0x016761CC ADRP X0, 0x7D1000
+	0x016761D0 LDR X0, [X0 + 0xC88]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X1
+	005 Move W8, 1
+	006 Move X1, X31
+	007 Move X20, X0
+	008 Move [X0+32], W8
+	009 Call Attribute..ctor, X0
+	010 Move [X20+24], X19
+	011 Move X20, [X31+16]
+	012 Move X19, [X31+24]
+	013 Move X30, [X31+32]
+	014 Return 
+
+Method: System.String get_DataType()
+
+Disassembly:
+	0x016761D4 BL 0xD1D5B4
+	0x016761D8 ADRP X0, 0x7C8000
+	0x016761DC LDR X0, [X0 + 0xED0]
+	0x016761E0 BL 0xD1D5B4
+	0x016761E4 MOVZ W8, 0x1
+	0x016761E8 STRB W8, [X23 + 0x96]
+	0x016761EC LDR X0, [X19 + 0x18]
+	0x016761F0 CBZ X0, 0x1676228
+	0x016761F4 ADRP X24, 0x7C8000
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 Invalid "Jump target not found in method."
+	004 Return X0
+	005 Move X8, [0x7AC370]
+	006 Move X8, [X8+144]
+	007 Move X8, [X8+184]
+	008 Move X0, [X8]
+	009 Return X0
+
+Method: System.Void set_DataType(System.String value)
+
+Disassembly:
+	0x016761F8 LDR X24, [X24 + 0xED0]
+	0x016761FC LDR X9, [X0]
+
+ISIL:
+	001 Move [X0+16], X1
+	002 Return 
+
+Method: System.String get_ElementName()
+
+Disassembly:
+	0x0167284C LDP X2, X1, [X8 + 0x188]
+	0x01672850 LDP X22, X21, [X31 + 0x10]
+	0x01672854 LDP X30, X23, [X31], #0x30
+	0x01672858 BR X2
+	0x0167285C BL 0xD1D814
+	0x01672860 STR X30, [X31 - 0x20]!
+	0x01672864 STP X20, X19, [X31 + 0x10]
+	0x01672868 ADRP X20, 0x9E8000
+	0x0167286C MOV X19, X1
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Compare X0, 0
+	003 Invalid "Jump target not found in method."
+	004 Return X0
+	005 Move X8, [0x7B0370]
+	006 Move X8, [X8+144]
+	007 Move X8, [X8+184]
+	008 Move X0, [X8]
+	009 Return X0
+
+Method: System.Void set_ElementName(System.String value)
+
+Disassembly:
+	0x01676200 LDR X8, [X24]
+	0x01676204 LDRB W11, [X9 + 0x130]
+
+ISIL:
+	001 Move [X0+24], X1
+	002 Return 
+
+Method: System.Boolean get_IsNullable()
+
+Disassembly:
+	0x01676208 LDRB W10, [X8 + 0x130]
+	0x0167620C CMP W11, W10
+
+ISIL:
+	001 Move W0, [X0+32]
+	002 Return X0
+
+Method: System.Void set_IsNullable(System.Boolean value)
+
+Disassembly:
+	0x01676210 B.CC 0x1676228
+	0x01676214 LDR X9, [X9 + 0xC8]
+
+ISIL:
+	001 Move [X0+32], W1
+	002 Return 
+
+Method: System.String get_Namespace()
+
+Disassembly:
+	0x01676218 ADD X9, X9, X10, 0x3, LSL
+	0x0167621C LDUR X9, [X9 - 0x8]
+
+ISIL:
+	001 Move X0, [X0+40]
+	002 Return X0
+
+Method: System.Void set_Namespace(System.String value)
+
+Disassembly:
+	0x01676220 CMP X9, X8
+	0x01676224 B.EQ 0x16762B8
+
+ISIL:
+	001 Move [X0+40], X1
+	002 Return 
+
+Method: System.Void AddKeyHash(System.Text.StringBuilder sb)
+
+Disassembly:
+	0x0166D9C4 BL 0x12977C8
+	0x0166D9C8 ADRP X0, 0x7DA000
+	0x0166D9CC LDR X0, [X0 + 0xA10]
+	0x0166D9D0 BL 0xD1D5C8
+	0x0166D9D4 MOV X1, X0
+	0x0166D9D8 MOV X0, X21
+	0x0166D9DC BL 0xD1D6D8
+	0x0166D9E0 BL 0xD1D814
+	0x0166D9E4 BL 0xD1D814
+	0x0166D9E8 BL 0xD1D81C
+	0x0166D9EC BL 0xD1D814
+	0x0166D9F0 BL 0xD1D814
+	0x0166D9F4 BL 0xD1D814
+	0x0166D9F8 MOV X0, X21
+	0x0166D9FC BL 0xD1D80C
+	0x0166DA00 BL 0xD1DB94
+	0x0166DA04 B 0x166DA70
+	0x0166DA08 B 0x166DA70
+	0x0166DA0C B 0x166DA70
+	0x0166DA10 B 0x166DA70
+	0x0166DA14 B 0x166DA70
+	0x0166DA18 B 0x166DA70
+	0x0166DA1C B 0x166DA70
+	0x0166DA20 B 0x166DA70
+	0x0166DA24 B 0x166DA70
+	0x0166DA28 B 0x166DA70
+	0x0166DA2C B 0x166DA70
+	0x0166DA30 B 0x166DA70
+	0x0166DA34 B 0x166DA70
+	0x0166DA38 B 0x166DA70
+	0x0166DA3C B 0x166DA70
+	0x0166DA40 B 0x166DA70
+	0x0166DA44 B 0x166DA70
+	0x0166DA48 B 0x166DA70
+	0x0166DA4C B 0x166DA70
+	0x0166DA50 B 0x166DA70
+	0x0166DA54 B 0x166DA70
+	0x0166DA58 B 0x166DA70
+	0x0166DA5C B 0x166DA70
+	0x0166DA60 B 0x166DA70
+	0x0166DA64 LDR X26, [X31 + 0x18]
+	0x0166DA68 MOV X21, X0
+	0x0166DA6C B 0x166DA7C
+	0x0166DA70 LDR X26, [X31 + 0x18]
+	0x0166DA74 MOV X21, X0
+	0x0166DA78 MOV X29, X24
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X19, X1
+	006 Move X20, X0
+	007 Move W8, [0x9F107C]
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x7DE840]
+	013 Call 0xD215B4
+	014 Move W8, 1
+	015 Move [X21+124], W8
+	016 Compare X19, 0
+	017 JumpIfEqual {52}
+	018 Move X0, X19
+	019 Move X2, X31
+	020 Move X8, [0x7DE840]
+	021 Move X1, [X8]
+	022 Call StringBuilder.Append, X0, X1
+	023 Move X2, [X20+40]
+	024 Move X0, X19
+	025 Move W1, 1
+	026 Move X3, X31
+	027 Call KeyHelper.AddField, X0, X1, X2
+	028 Move X2, [X20+24]
+	029 Move X0, X19
+	030 Move W1, 2
+	031 Move X3, X31
+	032 Call KeyHelper.AddField, X0, X1, X2
+	033 Move X2, [X20+16]
+	034 Move X0, X19
+	035 Move W1, 3
+	036 Move X3, X31
+	037 Call KeyHelper.AddField, X0, X1, X2
+	038 Move W2, [X20+32]
+	039 Move X0, X19
+	040 Move W1, 4
+	041 Move X3, X31
+	042 Call KeyHelper.AddField, X0, X1, X2
+	043 Move X0, X19
+	044 Move X20, [X31+16]
+	045 Move X19, [X31+24]
+	046 Move W1, 124
+	047 Move X2, X31
+	048 Move X30, [X31+32]
+	049 Move X21, [X31+40]
+	050 Call StringBuilder.Append, X0, X1
+	051 Return 
+	052 Call 0xD21814
+

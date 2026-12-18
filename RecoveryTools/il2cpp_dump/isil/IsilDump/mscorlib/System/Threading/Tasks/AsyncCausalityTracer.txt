@@ -1,0 +1,44 @@
+Type: System.Threading.Tasks.AsyncCausalityTracer
+
+Method: System.Boolean get_LoggingOn()
+
+Disassembly:
+	0x01314E7C ADRP X9, 0xB17000
+	0x01314E80 CMP X24, 0x0
+
+ISIL:
+	001 Move W0, W31
+	002 Return X0
+
+Method: System.Void TraceOperationCreation(System.Threading.Tasks.CausalityTraceLevel traceLevel, System.Int32 taskId, System.String operationName, System.UInt64 relatedContext)
+
+Disassembly:
+	0x0131869C LDR X9, [X9 + 0x3D0]
+
+ISIL:
+	001 Return 
+
+Method: System.Void TraceOperationCompletion(System.Threading.Tasks.CausalityTraceLevel traceLevel, System.Int32 taskId, System.Threading.Tasks.AsyncCausalityStatus status)
+
+Disassembly:
+	0x013186A0 CSEL X0, X9, X8, GE
+
+ISIL:
+	001 Return 
+
+Method: System.Void TraceSynchronousWorkStart(System.Threading.Tasks.CausalityTraceLevel traceLevel, System.Int32 taskId, System.Threading.Tasks.CausalitySynchronousWork work)
+
+Disassembly:
+	0x013186A4 BL 0xD1D5C8
+
+ISIL:
+	001 Return 
+
+Method: System.Void TraceSynchronousWorkCompletion(System.Threading.Tasks.CausalityTraceLevel traceLevel, System.Threading.Tasks.CausalitySynchronousWork work)
+
+Disassembly:
+	0x01314E84 LDR X8, [X8 + 0x3C0]
+
+ISIL:
+	001 Return 
+

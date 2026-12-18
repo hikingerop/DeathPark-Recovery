@@ -1,0 +1,252 @@
+Type: System.Xml.Schema.UnionFacetsChecker
+
+Method: System.Exception CheckValueFacets(System.Object value, System.Xml.Schema.XmlSchemaDatatype datatype)
+
+Disassembly:
+	0x01562D8C ADRP X0, 0x8C2000
+	0x01562D90 LDR X0, [X0 + 0x750]
+	0x01562D94 BL 0xD1D5C8
+	0x01562D98 LDR X8, [X21]
+	0x01562D9C LDR X1, [X8]
+	0x01562DA0 BL 0xD1DC1C
+	0x01562DA4 TBZ X0, 0x0, 0x1562E1C
+	0x01562DA8 LDRSW X22, [X31 + 0x20]
+	0x01562DAC LDR X8, [X21]
+	0x01562DB0 ADD X9, X31, 0x10
+	0x01562DB4 STR X8, [X9, X22, LSL #3]
+	0x01562DB8 ADD W8, W22, 0x1
+	0x01562DBC STR W8, [X31 + 0x20]
+	0x01562DC0 BL 0x1D18620
+	0x01562DC4 LDR W8, [X19]
+	0x01562DC8 STR W22, [X31 + 0x20]
+	0x01562DCC AND W8, W8, 0xFFFFFFDF
+	0x01562DD0 STR W8, [X19]
+	0x01562DD4 TBZ X8, 0x6, 0x15623E0
+	0x01562DD8 ADRP X8, 0x8D8000
+	0x01562DDC LDR X8, [X8 + 0x4B0]
+	0x01562DE0 LDR X0, [X8]
+	0x01562DE4 LDR W8, [X0 + 0xE4]
+	0x01562DE8 CBNZ W8, 0x1562DF0
+	0x01562DEC BL 0xD1D6E8
+	0x01562DF0 MOV X0, X20
+	0x01562DF4 MOV X1, X31
+	0x01562DF8 BL 0x1654354
+	0x01562DFC LDR X0, [X23]
+	0x01562E00 LDR W8, [X0 + 0xE4]
+	0x01562E04 CBNZ W8, 0x1562E10
+	0x01562E08 BL 0xD1D6E8
+	0x01562E0C LDR X0, [X23]
+	0x01562E10 LDR X8, [X0 + 0xB8]
+	0x01562E14 ADD X8, X8, 0x30
+	0x01562E18 B 0x15623A8
+	0x01562E1C MOVZ W0, 0x8
+	0x01562E20 BL 0x1D18640
+	0x01562E24 LDR X8, [X21]
+	0x01562E28 STR X8, [X0]
+	0x01562E2C ADRP X1, 0x7BC000
+	0x01562E30 ADD X1, X1, 0xA48
+	0x01562E34 MOV X2, X31
+	0x01562E38 BL 0x1D18650
+	0x01562E3C B 0x1563478
+	0x01562E40 MOV X21, X0
+	0x01562E44 BL 0x1D18620
+	0x01562E48 B 0x1563480
+	0x01562E4C B 0x1562E50
+	0x01562E50 MOV X21, X0
+	0x01562E54 CMP W1, 0x1
+	0x01562E58 B.NE 0x1563480
+	0x01562E5C MOV X0, X21
+	0x01562E60 BL 0x1D18610
+	0x01562E64 MOV X21, X0
+	0x01562E68 ADRP X0, 0x8C2000
+	0x01562E6C LDR X0, [X0 + 0xB48]
+	0x01562E70 BL 0xD1D5C8
+	0x01562E74 LDR X8, [X21]
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move X19, X2
+	007 Move X20, X1
+	008 Move W8, [0xAFB951]
+	009 Move X21, X0
+	010 Move TEMP, X8
+	011 And TEMP, TEMP, 1
+	012 Compare TEMP, 1
+	013 JumpIfEqual {20}
+	014 Move X0, [0x8E5928]
+	015 Call 0xD215B4
+	016 Move X0, [0x8E5B40]
+	017 Call 0xD215B4
+	018 Move W8, 1
+	019 Move [X22+2385], W8
+	020 Compare X19, 0
+	021 JumpIfEqual {67}
+	022 Move X8, [X19]
+	023 Move X0, X19
+	024 Move X9, [X8+520]
+	025 Move X1, [X8+528]
+	026 NotImplemented "Instruction BLR not yet implemented."
+	027 Compare X0, 0
+	028 JumpIfEqual {46}
+	029 Move W8, [X0+96]
+	030 Move TEMP, X8
+	031 And TEMP, TEMP, 16
+	032 Compare TEMP, 16
+	033 JumpIfNotEqual {46}
+	034 Move X8, [X21]
+	035 Move X2, [X0+40]
+	036 Move X0, X21
+	037 Move X1, X20
+	038 Move X3, X19
+	039 Move X9, [X8+584]
+	040 Move X4, [X8+592]
+	041 NotImplemented "Instruction BLR not yet implemented."
+	042 Move TEMP, X0
+	043 And TEMP, TEMP, 1
+	044 Compare TEMP, 1
+	045 Invalid "Jump target not found in method."
+	046 Move X19, X31
+	047 Move X0, X19
+	048 Move X20, [X31+32]
+	049 Move X19, [X31+40]
+	050 Move X22, [X31+16]
+	051 Move X21, [X31+24]
+	052 Move X30, [X31+48]
+	053 Return X0
+	054 Move X8, [0x8C0370]
+	055 Move X8, [X8+144]
+	056 Move X8, [X8+184]
+	057 Move X9, [0x8E5928]
+	058 Move X0, [X9]
+	059 Move X20, [X8]
+	060 Call 0xD21804
+	061 Move X2, X20
+	062 Move X3, X31
+	063 Move X8, [0x8E5B40]
+	064 Move X19, X0
+	065 Move X1, [X8]
+	066 Call XmlSchemaException..ctor, X0, X1, X2
+	067 Call 0xD21814
+
+Method: System.Boolean MatchEnumeration(System.Object value, System.Collections.ArrayList enumeration, System.Xml.Schema.XmlSchemaDatatype datatype)
+
+Disassembly:
+	0x01562E78 LDR X1, [X8]
+	0x01562E7C BL 0xD1DC1C
+	0x01562E80 TBNZ X0, 0x0, 0x1562EA0
+	0x01562E84 ADRP X0, 0x8C2000
+	0x01562E88 LDR X0, [X0 + 0x750]
+	0x01562E8C BL 0xD1D5C8
+	0x01562E90 LDR X8, [X21]
+	0x01562E94 LDR X1, [X8]
+	0x01562E98 BL 0xD1DC1C
+	0x01562E9C TBZ X0, 0x0, 0x1562F28
+	0x01562EA0 LDRSW X22, [X31 + 0x20]
+	0x01562EA4 LDR X8, [X21]
+	0x01562EA8 ADD X9, X31, 0x10
+	0x01562EAC STR X8, [X9, X22, LSL #3]
+	0x01562EB0 ADD W8, W22, 0x1
+	0x01562EB4 STR W8, [X31 + 0x20]
+	0x01562EB8 BL 0x1D18620
+	0x01562EBC LDR W8, [X19]
+	0x01562EC0 STR W22, [X31 + 0x20]
+	0x01562EC4 AND W8, W8, 0xFFFFFFBF
+	0x01562EC8 STR W8, [X19]
+	0x01562ECC TBZ X8, 0x7, 0x15623E4
+	0x01562ED0 ADRP X8, 0x8D8000
+	0x01562ED4 LDR X8, [X8 + 0x4B0]
+	0x01562ED8 LDR X0, [X8]
+	0x01562EDC LDR W8, [X0 + 0xE4]
+	0x01562EE0 CBNZ W8, 0x1562EE8
+	0x01562EE4 BL 0xD1D6E8
+	0x01562EE8 MOV X0, X20
+	0x01562EEC MOV X1, X31
+	0x01562EF0 BL 0x1653EE0
+	0x01562EF4 LDR X0, [X23]
+	0x01562EF8 LDRB W9, [X19 + 0x1]
+	0x01562EFC LDR W8, [X0 + 0xE4]
+	0x01562F00 TBNZ X9, 0x0, 0x1562F14
+	0x01562F04 CBZ W8, 0x1562F20
+	0x01562F08 LDR X8, [X0 + 0xB8]
+	0x01562F0C ADD X8, X8, 0x38
+	0x01562F10 B 0x15623A8
+	0x01562F14 CBNZ W8, 0x1562758
+	0x01562F18 BL 0xD1D6E8
+	0x01562F1C B 0x1562754
+	0x01562F20 BL 0xD1D6E8
+	0x01562F24 B 0x1562788
+	0x01562F28 MOVZ W0, 0x8
+	0x01562F2C BL 0x1D18640
+	0x01562F30 LDR X8, [X21]
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31-40], X23
+	003 Move [X31+16], X22
+	004 Move [X31+24], X21
+	005 Move [X31+32], X20
+	006 Move [X31+40], X19
+	007 Compare X2, 0
+	008 JumpIfEqual {54}
+	009 Move X8, [X2]
+	010 Move X21, X1
+	011 Move X0, X2
+	012 Move X19, X3
+	013 Move X20, X2
+	014 Move X9, [X8+664]
+	015 Move X1, [X8+672]
+	016 NotImplemented "Instruction BLR not yet implemented."
+	017 NotImplemented "Instruction CMP not yet implemented."
+	018 NotImplemented "Instruction CSET not yet implemented."
+	019 NotImplemented "Instruction CMP not yet implemented."
+	020 Move W22, W31
+	021 Move X8, [X20]
+	022 Move X0, X20
+	023 Move W1, W22
+	024 Move X9, [X8+744]
+	025 Move X2, [X8+752]
+	026 NotImplemented "Instruction BLR not yet implemented."
+	027 Compare X19, 0
+	028 JumpIfEqual {54}
+	029 Move X8, [X19]
+	030 Move X2, X0
+	031 Move X0, X19
+	032 Move X1, X21
+	033 Move X9, [X8+536]
+	034 Move X3, [X8+544]
+	035 NotImplemented "Instruction BLR not yet implemented."
+	036 Compare W0, 0
+	037 JumpIfEqual {46}
+	038 Move X8, [X20]
+	039 Move X0, X20
+	040 Add W22, W22, 1
+	041 Move X9, [X8+664]
+	042 Move X1, [X8+672]
+	043 NotImplemented "Instruction BLR not yet implemented."
+	044 NotImplemented "Instruction CMP not yet implemented."
+	045 NotImplemented "Instruction CSET not yet implemented."
+	046 Move X20, [X31+32]
+	047 Move X19, [X31+40]
+	048 And W0, W23, 1
+	049 Move X22, [X31+16]
+	050 Move X21, [X31+24]
+	051 Move X30, [X31+48]
+	052 Move X23, [X31+56]
+	053 Return X0
+	054 Call 0xD21814
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x01562F34 STR X8, [X0]
+	0x01562F38 ADRP X1, 0x7BC000
+
+ISIL:
+	001 Move X1, X31
+	002 Call FacetsChecker..ctor, X0
+	003 Return 
+

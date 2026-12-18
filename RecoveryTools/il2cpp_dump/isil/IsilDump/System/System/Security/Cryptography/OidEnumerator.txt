@@ -1,0 +1,127 @@
+Type: System.Security.Cryptography.OidEnumerator
+
+Method: System.Void .ctor(System.Security.Cryptography.OidCollection oids)
+
+Disassembly:
+	0x017051CC BL 0x1142EA4
+	0x017051D0 TBZ X0, 0x0, 0x17051F0
+	0x017051D4 MOV X0, X19
+	0x017051D8 BL 0x1704E44
+	0x017051DC CBZ X0, 0x1705248
+	0x017051E0 LDR X8, [X0]
+	0x017051E4 LDR X9, [X8 + 0x258]
+	0x017051E8 LDR X1, [X8 + 0x260]
+	0x017051EC B 0x1705224
+	0x017051F0 ADRP X8, 0x724000
+	0x017051F4 MOV X0, X20
+	0x017051F8 MOV X2, X31
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Object..ctor, X0
+	008 Move TEMP, 0
+	009 Not TEMP
+	010 Move W8, TEMP
+	011 Move [X20+16], X19
+	012 Move [X20+24], W8
+	013 Move X20, [X31+16]
+	014 Move X19, [X31+24]
+	015 Move X30, [X31+32]
+	016 Return 
+
+Method: System.Security.Cryptography.Oid get_Current()
+
+Disassembly:
+	0x017053B4 LDR X8, [X8]
+	0x017053B8 MOV X0, X8
+	0x017053BC BL 0xD1D804
+	0x017053C0 MOV X1, X20
+	0x017053C4 MOV X23, X0
+	0x017053C8 BL 0x1700C90
+	0x017053CC ADRP X20, 0x746000
+
+ISIL:
+	001 Move X8, [X0+16]
+	002 Compare X8, 0
+	003 JumpIfEqual {8}
+	004 Move W1, [X0+24]
+	005 Move X0, X8
+	006 Call OidCollection.get_Item, X0, X1
+	007 Return X0
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+
+Method: System.Object System.Collections.IEnumerator.get_Current()
+
+Disassembly:
+	0x017053D0 LDR X20, [X20 + 0x618]
+
+ISIL:
+	001 Call OidEnumerator.get_Current, X0
+	002 Return X0
+
+Method: System.Boolean MoveNext()
+
+Disassembly:
+	0x017053D4 LDR X0, [X20]
+	0x017053D8 BL 0xD1D804
+	0x017053DC MOV X1, X23
+	0x017053E0 MOV X2, X21
+	0x017053E4 MOV X24, X0
+	0x017053E8 BL 0x1701594
+	0x017053EC LDR X0, [X20]
+	0x017053F0 BL 0xD1D804
+	0x017053F4 MOV X1, X23
+	0x017053F8 MOV X2, X22
+	0x017053FC MOV X21, X0
+	0x01705400 BL 0x1701594
+	0x01705404 ADRP X8, 0x746000
+	0x01705408 LDR X8, [X8 + 0x630]
+	0x0170540C LDR X0, [X8]
+	0x01705410 BL 0xD1D804
+	0x01705414 MOV X1, X23
+	0x01705418 MOV X2, X24
+	0x0170541C MOV X3, X21
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X0
+	005 Move X0, [X0+16]
+	006 Compare X0, 0
+	007 JumpIfEqual {21}
+	008 Move W20, [X19+24]
+	009 Call OidCollection.get_Count, X0
+	010 Subtract W8, W0, 1
+	011 NotImplemented "Instruction CMP not yet implemented."
+	012 Move W9, [X19+24]
+	013 Add W9, W9, 1
+	014 Move [X19+24], W9
+	015 NotImplemented "Instruction CMP not yet implemented."
+	016 Move X20, [X31+16]
+	017 Move X19, [X31+24]
+	018 NotImplemented "Instruction CSET not yet implemented."
+	019 Move X30, [X31+32]
+	020 Return X0
+	021 Call 0xD21814
+
+Method: System.Void Reset()
+
+Disassembly:
+	0x01705420 MOV X20, X0
+	0x01705424 BL 0x1702954
+	0x01705428 BL 0xD1D630
+
+ISIL:
+	001 Move TEMP, 0
+	002 Not TEMP
+	003 Move W8, TEMP
+	004 Move [X0+24], W8
+	005 Return 
+

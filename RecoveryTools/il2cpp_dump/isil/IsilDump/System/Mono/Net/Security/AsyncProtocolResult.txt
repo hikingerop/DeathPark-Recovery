@@ -1,0 +1,78 @@
+Type: Mono.Net.Security.AsyncProtocolResult
+
+Method: System.Int32 get_UserResult()
+
+Disassembly:
+	0x0142F0EC STR X19, [X31]
+	0x0142F0F0 BL 0x1D18620
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+
+Method: System.Runtime.ExceptionServices.ExceptionDispatchInfo get_Error()
+
+Disassembly:
+	0x0142F0F4 LDR X8, [X31 + 0x8]
+	0x0142F0F8 MOV W20, W31
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Void .ctor(System.Int32 result)
+
+Disassembly:
+	0x0142F0FC B 0x142F098
+	0x0142F100 MOV X19, X0
+	0x0142F104 ADD X0, X31, 0x0
+	0x0142F108 BL 0xC46000
+	0x0142F10C MOV X0, X19
+	0x0142F110 BL 0xE09EDC
+	0x0142F114 BL 0xC44470
+	0x0142F118 SUB X31, X31, 0x70
+	0x0142F11C STP X30, X0, [X31 + 0x50]
+	0x0142F120 STP X20, X19, [X31 + 0x60]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W19, W1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Object..ctor, X0
+	008 Move [X20+16], W19
+	009 Move X20, [X31+16]
+	010 Move X19, [X31+24]
+	011 Move X30, [X31+32]
+	012 Return 
+
+Method: System.Void .ctor(System.Runtime.ExceptionServices.ExceptionDispatchInfo error)
+
+Disassembly:
+	0x0142F124 ADRP X20, 0xC29000
+	0x0142F128 MOV X19, X0
+	0x0142F12C STRB W1, [X31 + 0x4C]
+	0x0142F130 LDRB W8, [X20 + 0xF8F]
+	0x0142F134 TBNZ X8, 0x0, 0x142F158
+	0x0142F138 ADRP X0, 0x9F6000
+	0x0142F13C LDR X0, [X0 + 0xAA8]
+	0x0142F140 BL 0xD1D5B4
+	0x0142F144 ADRP X0, 0xA0F000
+	0x0142F148 LDR X0, [X0 + 0x478]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Object..ctor, X0
+	008 Move [X20+24], X19
+	009 Move X20, [X31+16]
+	010 Move X19, [X31+24]
+	011 Move X30, [X31+32]
+	012 Return 
+

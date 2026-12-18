@@ -1,0 +1,219 @@
+Type: Mono.Unity.UnityTlsConversions
+
+Method: Mono.Unity.UnityTls+unitytls_protocol GetMinProtocol(System.Security.Authentication.SslProtocols protocols)
+
+Disassembly:
+	0x0142B964 BL 0x1D18640
+	0x0142B968 LDR X8, [X20]
+	0x0142B96C STR X8, [X0]
+	0x0142B970 ADRP X1, 0x8F3000
+	0x0142B974 ADD X1, X1, 0xA48
+	0x0142B978 MOV X2, X31
+	0x0142B97C BL 0x1D18650
+	0x0142B980 MOV X21, X0
+	0x0142B984 BL 0x1D18620
+	0x0142B988 MOV X0, X21
+	0x0142B98C BL 0xE09EDC
+	0x0142B990 BL 0xC44470
+
+ISIL:
+	001 Move W8, 3072
+	002 Move W9, 768
+	003 Move W10, 192
+	004 NotImplemented "Instruction BICS not yet implemented."
+	005 NotImplemented "Instruction CSET not yet implemented."
+	006 NotImplemented "Instruction BICS not yet implemented."
+	007 Move W9, 1
+	008 Move W8, W8
+	009 ShiftRight W8, 31
+	010 And W8, W8, 0x3FFFFFFF
+	011 NotImplemented "Instruction CSEL not yet implemented."
+	012 NotImplemented "Instruction BICS not yet implemented."
+	013 NotImplemented "Instruction CSEL not yet implemented."
+	014 Return X0
+
+Method: Mono.Unity.UnityTls+unitytls_protocol GetMaxProtocol(System.Security.Authentication.SslProtocols protocols)
+
+Disassembly:
+	0x0142B994 STR X30, [X31 - 0x20]!
+	0x0142B998 STP X20, X19, [X31 + 0x10]
+	0x0142B99C MOV X19, X0
+	0x0142B9A0 MOV X0, X1
+	0x0142B9A4 MOV X1, X31
+	0x0142B9A8 BL 0x11D9D48
+	0x0142B9AC MOV X20, X0
+	0x0142B9B0 ADD X0, X19, 0x40
+	0x0142B9B4 MOV X2, X31
+	0x0142B9B8 MOV X1, X20
+	0x0142B9BC BL 0xD547CC
+	0x0142B9C0 CMP X0, 0x0
+	0x0142B9C4 CSEL X0, X20, X0, EQ
+	0x0142B9C8 LDP X20, X19, [X31 + 0x10]
+
+ISIL:
+	001 Move W8, 3072
+	002 NotImplemented "Instruction BICS not yet implemented."
+	003 Move W0, 2
+	004 Return X0
+	005 Move W8, 192
+	006 Move W9, 768
+	007 NotImplemented "Instruction BICS not yet implemented."
+	008 NotImplemented "Instruction CSET not yet implemented."
+	009 NotImplemented "Instruction BICS not yet implemented."
+	010 Move W9, 1
+	011 Move W8, W8
+	012 ShiftRight W8, 31
+	013 And W8, W8, 0x3FFFFFFF
+	014 NotImplemented "Instruction CSEL not yet implemented."
+	015 Return X0
+
+Method: Mono.Security.Interface.TlsProtocols ConvertProtocolVersion(Mono.Unity.UnityTls+unitytls_protocol protocol)
+
+Disassembly:
+	0x0142C6C0 SUB W8, W9, W29
+	0x0142C6C4 STR W8, [X19 + 0x38]
+	0x0142C6C8 CBZ X28, 0x142C7E0
+	0x0142C6CC ADD X0, X28, 0x24
+	0x0142C6D0 MOV W1, W31
+	0x0142C6D4 MOV X2, X31
+	0x0142C6D8 BL 0x130566C
+	0x0142C6DC LDR W8, [X19 + 0x38]
+
+ISIL:
+	001 NotImplemented "Instruction CMP not yet implemented."
+	002 Add X8, X8, 176
+	003 Move W0, [X8]
+	004 Return X0
+	005 Move W0, W31
+	006 Return X0
+
+Method: Mono.Security.Interface.AlertDescription VerifyResultToAlertDescription(Mono.Unity.UnityTls+unitytls_x509verify_result verifyResult, Mono.Security.Interface.AlertDescription defaultAlert = 80)
+
+Disassembly:
+	0x01429284 ADRP X23, 0xC2F000
+	0x01429288 ADRP X22, 0xA15000
+	0x0142928C MOV W21, W2
+	0x01429290 LDRB W8, [X23 + 0xF65]
+	0x01429294 LDR X22, [X22 + 0x1B8]
+	0x01429298 MOV X19, X1
+	0x0142929C MOV X20, X0
+	0x014292A0 TBNZ X8, 0x0, 0x14292B8
+	0x014292A4 ADRP X0, 0xA15000
+	0x014292A8 LDR X0, [X0 + 0x1B8]
+	0x014292AC BL 0xD1D5B4
+	0x014292B0 MOVZ W8, 0x1
+	0x014292B4 STRB W8, [X23 + 0xF65]
+	0x014292B8 LDR X0, [X22]
+	0x014292BC AND W22, W21, 0x1
+	0x014292C0 BL 0xD1D804
+	0x014292C4 MOV X1, X31
+	0x014292C8 MOV X21, X0
+	0x014292CC BL 0x170BFC4
+	0x014292D0 MOV X0, X20
+	0x014292D4 MOV X1, X31
+
+ISIL:
+	001 Add W31, W0, 1
+	002 Move W8, W0
+	003 Move TEMP, X0
+	004 And TEMP, TEMP, 1
+	005 Compare TEMP, 1
+	006 JumpIfEqual {26}
+	007 Move TEMP, X8
+	008 And TEMP, TEMP, 2
+	009 Compare TEMP, 2
+	010 JumpIfEqual {28}
+	011 Move TEMP, X8
+	012 And TEMP, TEMP, 4
+	013 Compare TEMP, 4
+	014 JumpIfEqual {30}
+	015 Move TEMP, X8
+	016 And TEMP, TEMP, 8
+	017 Compare TEMP, 8
+	018 JumpIfEqual {24}
+	019 And W31, W8, 0x7F0000
+	020 Move W0, 90
+	021 And W31, W8, 0x800000
+	022 NotImplemented "Instruction CSEL not yet implemented."
+	023 Return X0
+	024 Move W0, 46
+	025 Return X0
+	026 Move W0, 45
+	027 Return X0
+	028 Move W0, 44
+	029 Return X0
+	030 Move W0, 48
+	031 Return X0
+
+Method: System.Net.Security.SslPolicyErrors VerifyResultToPolicyErrror(Mono.Unity.UnityTls+unitytls_x509verify_result verifyResult)
+
+Disassembly:
+	0x0142DB18 BL 0x1D18620
+	0x0142DB1C LDR X8, [X19 + 0x38]
+	0x0142DB20 CBZ X8, 0x142DB2C
+	0x0142DB24 MOVZ W9, 0x1
+	0x0142DB28 STRB W9, [X8 + 0x44]
+	0x0142DB2C MOV X0, X20
+	0x0142DB30 BL 0xD1D80C
+	0x0142DB34 MOVZ W0, 0x8
+	0x0142DB38 BL 0x1D18640
+	0x0142DB3C LDR X8, [X20]
+	0x0142DB40 STR X8, [X0]
+	0x0142DB44 ADRP X1, 0x8F1000
+
+ISIL:
+	001 Add W31, W0, 1
+	002 Compare W0, 0
+	003 JumpIfEqual {14}
+	004 Move W8, W0
+	005 ShiftRight W8, 1
+	006 And W8, W8, 0x7FFFFFFF
+	007 NotImplemented "Instruction CMP not yet implemented."
+	008 Move W9, 2
+	009 And W8, W8, 2
+	010 Or W8, W8, 4
+	011 NotImplemented "Instruction CSEL not yet implemented."
+	012 Return X0
+	013 Move W0, 4
+	014 Return X0
+
+Method: System.Security.Cryptography.X509Certificates.X509ChainStatusFlags VerifyResultToChainStatus(Mono.Unity.UnityTls+unitytls_x509verify_result verifyResult)
+
+Disassembly:
+	0x0142DB48 ADD X1, X1, 0xA48
+	0x0142DB4C MOV X2, X31
+	0x0142DB50 BL 0x1D18650
+	0x0142DB54 MOV X20, X0
+	0x0142DB58 BL 0x1D18620
+	0x0142DB5C MOV X0, X20
+	0x0142DB60 BL 0xE09EDC
+	0x0142DB64 BL 0xC44470
+	0x0142DB68 SUB X31, X31, 0x40
+	0x0142DB6C STP X30, X4, [X31 + 0x20]
+	0x0142DB70 STP X20, X19, [X31 + 0x30]
+	0x0142DB74 CMP X4, 0x0
+	0x0142DB78 MOV X19, X4
+	0x0142DB7C CSET W8, EQ
+	0x0142DB80 STRB W8, [X31 + 0x1C]
+
+ISIL:
+	001 Add W31, W0, 1
+	002 Compare W0, 0
+	003 JumpIfEqual {19}
+	004 Move W8, W0
+	005 ShiftRight W8, 1
+	006 And W8, W8, 0x7FFFFFFF
+	007 Move W10, W0
+	008 ShiftRight W10, 29
+	009 And W10, W10, 0xFFFFFFF
+	010 And W9, W0, 1
+	011 And W31, W0, 8
+	012 NotImplemented "Instruction BFM not yet implemented."
+	013 And W8, W10, 32
+	014 Move W10, 32
+	015 NotImplemented "Instruction CSEL not yet implemented."
+	016 Or W0, W9, W8
+	017 Return X0
+	018 Move W0, 32
+	019 Return X0
+

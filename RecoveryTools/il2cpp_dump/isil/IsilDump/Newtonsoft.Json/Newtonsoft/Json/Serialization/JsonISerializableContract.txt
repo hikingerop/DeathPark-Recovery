@@ -1,0 +1,44 @@
+Type: Newtonsoft.Json.Serialization.JsonISerializableContract
+
+Method: Newtonsoft.Json.Serialization.ObjectConstructor`1<System.Object> get_ISerializableCreator()
+
+Disassembly:
+	0x0135CA40 MOV X19, X1
+	0x0135CA44 MOV X20, X0
+
+ISIL:
+	001 Move X0, [X0+192]
+	002 Return X0
+
+Method: System.Void set_ISerializableCreator(Newtonsoft.Json.Serialization.ObjectConstructor`1<System.Object> value)
+
+Disassembly:
+	0x0135CA48 LDR X8, [X8 + 0x370]
+	0x0135CA4C LDR X8, [X8 + 0xE0]
+
+ISIL:
+	001 Move [X0+192], X1
+	002 Return 
+
+Method: System.Void .ctor(System.Type underlyingType)
+
+Disassembly:
+	0x0135CA50 LDR W9, [X8 + 0xE4]
+	0x0135CA54 CBNZ W9, 0x135CA60
+	0x0135CA58 MOV X0, X8
+	0x0135CA5C BL 0xD1D6E8
+	0x0135CA60 MOV X0, X19
+	0x0135CA64 MOV X1, X31
+	0x0135CA68 MOV X2, X31
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X0
+	004 Call JsonContainerContract..ctor, X0, X1
+	005 Move W8, 7
+	006 Move [X19+36], W8
+	007 Move X30, [X31+16]
+	008 Move X19, [X31+24]
+	009 Return 
+

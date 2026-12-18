@@ -1,0 +1,53 @@
+Type: System.Collections.ObjectModel.ObservableCollection`1+SimpleMonitor
+
+Method: System.Void .ctor(System.Collections.ObjectModel.ObservableCollection`1<T> collection)
+
+Disassembly:
+	0x01051A34 MOV W1, W31
+	0x01051A38 MOV X2, X22
+	0x01051A3C BL 0x1D186C0
+	0x01051A40 MOV X0, X25
+	0x01051A44 MOV W1, W31
+	0x01051A48 MOV X2, X27
+	0x01051A4C BL 0x1D186C0
+	0x01051A50 LDR X23, [X23 + 0xC0]
+	0x01051A54 LDR X8, [X23 + 0xB0]
+	0x01051A58 LDR W8, [X8 + 0x28]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Object..ctor, X0
+	008 Move [X20+24], X19
+	009 Move X20, [X31+16]
+	010 Move X19, [X31+24]
+	011 Move X30, [X31+32]
+	012 Return 
+
+Method: System.Void Dispose()
+
+Disassembly:
+	0x01051A5C TBNZ X8, 0x1F, 0x1051A68
+	0x01051A60 LDR X20, [X20]
+	0x01051A64 B 0x1051A7C
+	0x01051A68 LDUR X20, [X29 - 0x58]
+	0x01051A6C MOV X1, X19
+	0x01051A70 MOV X2, X28
+	0x01051A74 MOV X0, X20
+	0x01051A78 BL 0x1D185E0
+
+ISIL:
+	001 Move X8, [X0+24]
+	002 Compare X8, 0
+	003 JumpIfEqual {8}
+	004 Move W9, [X8+32]
+	005 Subtract W9, W9, 1
+	006 Move [X8+32], W9
+	007 Return 
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+

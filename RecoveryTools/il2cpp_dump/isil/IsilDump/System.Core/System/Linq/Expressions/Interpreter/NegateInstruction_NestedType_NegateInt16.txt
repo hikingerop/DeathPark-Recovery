@@ -1,0 +1,82 @@
+Type: System.Linq.Expressions.Interpreter.NegateInstruction+NegateInt16
+
+Method: System.Int32 Run(System.Linq.Expressions.Interpreter.InterpretedFrame frame)
+
+Disassembly:
+	0x0140D9E4 LDR X8, [X21 + 0x28]
+	0x0140D9E8 LDR X9, [X31 + 0x18]
+	0x0140D9EC CMP X8, X9
+	0x0140D9F0 B.NE 0x140DA10
+	0x0140D9F4 MOV X19, X0
+	0x0140D9F8 ADRP X0, 0xA30000
+	0x0140D9FC LDR X0, [X0 + 0x750]
+	0x0140DA00 BL 0xD1D5C8
+	0x0140DA04 MOV X1, X0
+	0x0140DA08 MOV X0, X19
+	0x0140DA0C BL 0xD1D6D8
+	0x0140DA10 BL 0x1D18670
+	0x0140DA14 SUB X31, X31, 0x50
+	0x0140DA18 STR X30, [X31 + 0x20]
+	0x0140DA1C STP X22, X21, [X31 + 0x30]
+	0x0140DA20 STP X20, X19, [X31 + 0x40]
+	0x0140DA24 MRS X21, 0xC000
+	0x0140DA28 ADRP X22, 0xC4B000
+	0x0140DA2C MOV X19, X1
+	0x0140DA30 LDR X8, [X21 + 0x28]
+	0x0140DA34 MOV X20, X0
+	0x0140DA38 STR X8, [X31 + 0x18]
+	0x0140DA3C LDRB W8, [X22 + 0xE54]
+	0x0140DA40 TBNZ X8, 0x0, 0x140DA58
+	0x0140DA44 ADRP X0, 0xA15000
+	0x0140DA48 LDR X0, [X0 + 0x708]
+	0x0140DA4C BL 0xD1D5B4
+	0x0140DA50 MOVZ W8, 0x1
+	0x0140DA54 STRB W8, [X22 + 0xE54]
+	0x0140DA58 LDR W8, [X20 + 0x14]
+	0x0140DA5C CMP W8, 0x9
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Compare X1, 0
+	004 JumpIfEqual {31}
+	005 Move X19, X1
+	006 Move X0, X1
+	007 Move X1, X31
+	008 Call InterpretedFrame.Pop, X0
+	009 Compare X0, 0
+	010 JumpIfEqual {23}
+	011 Move X8, [0xA15370]
+	012 Move X1, [X8+56]
+	013 Move X8, [X0]
+	014 Move X8, [X8+64]
+	015 Move X9, [X1+64]
+	016 NotImplemented "Instruction CMP not yet implemented."
+	017 Call 0xD216F4
+	018 NotImplemented "Instruction LDRH not yet implemented."
+	019 Move X0, X19
+	020 Move X2, X31
+	021 Subtract W1, W31, W8
+	022 Call InterpretedFrame.Push, X0, X1
+	023 Move X0, X19
+	024 Move X1, X31
+	025 Move X2, X31
+	026 Call InterpretedFrame.Push, X0, X1
+	027 Move W0, 1
+	028 Move X30, [X31+16]
+	029 Move X19, [X31+24]
+	030 Return X0
+	031 Call 0xD21814
+	032 Call 0xD21B94
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0140D9BC LDR X9, [X31 + 0x18]
+	0x0140D9C0 CMP X8, X9
+
+ISIL:
+	001 Move X1, X31
+	002 Call Instruction..ctor, X0
+	003 Return 
+

@@ -1,0 +1,36 @@
+Type: UnityEngine.Purchasing.GooglePurchasesUpdatedListener+<>c__DisplayClass7_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x018B342C MOV X22, X0
+	0x018B3430 ADRP X0, 0x5A4000
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Void <onPurchasesUpdated>b__0()
+
+Disassembly:
+	0x018B371C CBZ W8, 0x18B3858
+	0x018B3720 ADRP X8, 0x56D000
+	0x018B3724 LDR X8, [X8 + 0x808]
+	0x018B3728 LDR X0, [X8]
+	0x018B372C MOVZ W1, 0x2
+	0x018B3730 BL 0xD1D658
+	0x018B3734 MOV X21, X0
+
+ISIL:
+	001 Move X8, [X0+16]
+	002 Compare X8, 0
+	003 JumpIfEqual {9}
+	004 Move X1, [X0+24]
+	005 Move X2, [X0+32]
+	006 Move X0, X8
+	007 Call GooglePurchasesUpdatedListener.HandlePurchasesUpdated, X0, X1, X2
+	008 Return 
+	009 Move [X31-16], X30
+	010 Call 0xD21814
+

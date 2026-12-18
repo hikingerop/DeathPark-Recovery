@@ -1,0 +1,48 @@
+Type: Newtonsoft.Json.Utilities.JsonTokenUtils
+
+Method: System.Boolean IsEndToken(Newtonsoft.Json.JsonToken token)
+
+Disassembly:
+	0x01348230 CMP X11, X1
+	0x01348234 B.EQ 0x1348254
+	0x01348238 SUBS X9, X9, 0x1
+	0x0134823C ADD X10, X10, 0x10
+
+ISIL:
+	001 Subtract W8, W0, 13
+	002 NotImplemented "Instruction CMP not yet implemented."
+	003 NotImplemented "Instruction CSET not yet implemented."
+	004 Return X0
+
+Method: System.Boolean IsStartToken(Newtonsoft.Json.JsonToken token)
+
+Disassembly:
+	0x01348240 B.NE 0x134822C
+	0x01348244 MOV X0, X22
+	0x01348248 MOV W2, W31
+	0x0134824C BL 0xD54F0C
+
+ISIL:
+	001 Subtract W8, W0, 1
+	002 NotImplemented "Instruction CMP not yet implemented."
+	003 NotImplemented "Instruction CSET not yet implemented."
+	004 Return X0
+
+Method: System.Boolean IsPrimitiveToken(Newtonsoft.Json.JsonToken token)
+
+Disassembly:
+	0x01348250 B 0x1348260
+	0x01348254 LDRSW X9, [X10]
+	0x01348258 ADD X8, X8, X9, 0x4, LSL
+	0x0134825C ADD X0, X8, 0x138
+	0x01348260 LDP X8, X1, [X0]
+	0x01348264 MOV X0, X22
+
+ISIL:
+	001 Subtract W8, W0, 7
+	002 NotImplemented "Instruction CMP not yet implemented."
+	003 And W8, W0, 0xFFFFFFFE
+	004 NotImplemented "Instruction CCMP not yet implemented."
+	005 NotImplemented "Instruction CSET not yet implemented."
+	006 Return X0
+

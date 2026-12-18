@@ -1,0 +1,458 @@
+Type: UnityEngine.EventSystems.EventTrigger
+
+Method: System.Collections.Generic.List`1<UnityEngine.EventSystems.EventTrigger+Entry> get_delegates()
+
+Disassembly:
+	0x01D0A010 BL 0x1A33320
+
+ISIL:
+No ISIL was generated
+Method: System.Void set_delegates(System.Collections.Generic.List`1<UnityEngine.EventSystems.EventTrigger+Entry> value)
+
+Disassembly:
+	0x01D0A08C LDRB W8, [X23 + 0xF4B]
+	0x01D0A090 CBNZ W8, 0x1D0A0A8
+
+ISIL:
+	001 Move [X0+32], X1
+	002 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x01D0A094 ADRP X0, 0x11B000
+	0x01D0A098 LDR X0, [X0 + 0x3F8]
+
+ISIL:
+	001 Move X1, X31
+	002 Call MonoBehaviour..ctor, X0
+	003 Return 
+
+Method: System.Collections.Generic.List`1<UnityEngine.EventSystems.EventTrigger+Entry> get_triggers()
+
+Disassembly:
+	0x01D0A014 TBZ X0, 0x0, 0x1D0A028
+	0x01D0A018 LDP X20, X19, [X31 + 0x20]
+	0x01D0A01C LDP X22, X21, [X31 + 0x10]
+	0x01D0A020 LDP X30, X23, [X31], #0x30
+	0x01D0A024 RET
+	0x01D0A028 LDRB W8, [X19 + 0x145]
+	0x01D0A02C CBNZ W8, 0x1D0A0E4
+	0x01D0A030 LDR X8, [X20 + 0x38]
+	0x01D0A034 CBZ X8, 0x1D0A210
+	0x01D0A038 LDRB W9, [X19 + 0x144]
+	0x01D0A03C CBZ W9, 0x1D0A06C
+	0x01D0A040 ADD X9, X19, 0x104
+	0x01D0A044 LDR D0, [X9 + 0x10]
+	0x01D0A048 LDR D1, [X9]
+	0x01D0A04C FSUB V0.2S, V0.2S, V1.2S
+	0x01D0A050 LDR S1, [X8 + 0x3C]
+	0x01D0A054 SCVTF S1, S1
+	0x00000000 INVALID
+	0x01D0A05C FMUL S1, S1, S1
+	0x01D0A060 FADDP S0, V0.2S
+	0x01D0A064 FCMP S0, S1
+	0x01D0A068 B.LT 0x1D0A018
+	0x01D0A06C ADRP X21, 0x11B000
+	0x01D0A070 LDR X21, [X21 + 0x3F8]
+	0x01D0A074 LDR X20, [X19 + 0x40]
+	0x01D0A078 LDR X0, [X21]
+	0x01D0A07C LDR W8, [X0 + 0xE4]
+	0x01D0A080 CBNZ W8, 0x1D0A088
+	0x01D0A084 BL 0xD1D6E8
+	0x01D0A088 ADRP X23, 0x357000
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X0
+	005 Move W8, [0x35BEE3]
+	006 Move TEMP, X8
+	007 And TEMP, TEMP, 1
+	008 Compare TEMP, 1
+	009 JumpIfEqual {16}
+	010 Move X0, [0x16FA20]
+	011 Call 0xD215B4
+	012 Move X0, [0x16FA28]
+	013 Call 0xD215B4
+	014 Move W8, 1
+	015 Move [X20+3811], W8
+	016 Move X20, [X19+32]
+	017 Compare X20, 0
+	018 JumpIfNotEqual {27}
+	019 Move X8, [0x16FA28]
+	020 Move X0, [X8]
+	021 Call 0xD21804
+	022 Move X20, X0
+	023 Move X8, [0x16FA20]
+	024 Move X1, [X8]
+	025 Call 0x1015C90, X0
+	026 Move [X19+32], X20
+	027 Move X0, X20
+	028 Move X20, [X31+16]
+	029 Move X19, [X31+24]
+	030 Move X30, [X31+32]
+	031 Return X0
+
+Method: System.Void set_triggers(System.Collections.Generic.List`1<UnityEngine.EventSystems.EventTrigger+Entry> value)
+
+Disassembly:
+	0x01D0A09C BL 0xD1D5B4
+	0x01D0A0A0 MOVZ W8, 0x1
+
+ISIL:
+	001 Move [X0+32], X1
+	002 Return 
+
+Method: System.Void Execute(UnityEngine.EventSystems.EventTriggerType id, UnityEngine.EventSystems.BaseEventData eventData)
+
+Disassembly:
+	0x01D0A0A4 STRB W8, [X23 + 0xF4B]
+	0x01D0A0A8 LDR X0, [X21]
+	0x01D0A0AC LDR W8, [X0 + 0xE4]
+	0x01D0A0B0 CBNZ W8, 0x1D0A0BC
+	0x01D0A0B4 BL 0xD1D6E8
+	0x01D0A0B8 LDR X0, [X21]
+	0x01D0A0BC ADRP X9, 0x16B000
+	0x01D0A0C0 LDR X8, [X0 + 0xB8]
+	0x01D0A0C4 MOV X0, X20
+	0x01D0A0C8 LDR X9, [X9 + 0xCC8]
+	0x01D0A0CC MOV X1, X19
+	0x01D0A0D0 LDR X2, [X8 + 0x38]
+	0x01D0A0D4 LDR X3, [X9]
+	0x01D0A0D8 BL 0xF22314
+	0x01D0A0DC MOVZ W8, 0x1
+	0x01D0A0E0 STRB W8, [X19 + 0x145]
+	0x01D0A0E4 LDR X0, [X22]
+	0x01D0A0E8 LDR X20, [X19 + 0x28]
+	0x01D0A0EC LDR X21, [X19 + 0x40]
+	0x01D0A0F0 LDR W8, [X0 + 0xE4]
+	0x01D0A0F4 CBNZ W8, 0x1D0A0FC
+	0x01D0A0F8 BL 0xD1D6E8
+	0x01D0A0FC MOV X0, X20
+	0x01D0A100 MOV X1, X21
+	0x01D0A104 MOV X2, X31
+	0x01D0A108 BL 0x1A31904
+	0x01D0A10C TBZ X0, 0x0, 0x1D0A194
+	0x01D0A110 ADRP X21, 0x11B000
+	0x01D0A114 LDR X21, [X21 + 0x3F8]
+	0x01D0A118 LDR X20, [X19 + 0x28]
+	0x01D0A11C LDR X0, [X21]
+	0x01D0A120 LDR W8, [X0 + 0xE4]
+	0x01D0A124 CBNZ W8, 0x1D0A12C
+	0x01D0A128 BL 0xD1D6E8
+	0x01D0A12C ADRP X22, 0x357000
+	0x01D0A130 LDRB W8, [X22 + 0xF4C]
+	0x01D0A134 CBNZ W8, 0x1D0A14C
+	0x01D0A138 ADRP X0, 0x11B000
+	0x01D0A13C LDR X0, [X0 + 0x3F8]
+	0x01D0A140 BL 0xD1D5B4
+	0x01D0A144 MOVZ W8, 0x1
+	0x01D0A148 STRB W8, [X22 + 0xF4C]
+	0x01D0A14C LDR X0, [X21]
+	0x01D0A150 LDR W8, [X0 + 0xE4]
+	0x01D0A154 CBNZ W8, 0x1D0A160
+	0x01D0A158 BL 0xD1D6E8
+	0x01D0A15C LDR X0, [X21]
+	0x01D0A160 ADRP X9, 0x16B000
+	0x01D0A164 LDR X8, [X0 + 0xB8]
+	0x01D0A168 MOV X0, X20
+	0x01D0A16C LDR X9, [X9 + 0xCD8]
+	0x01D0A170 MOV X1, X19
+	0x01D0A174 LDR X2, [X8 + 0x20]
+	0x01D0A178 LDR X3, [X9]
+	0x01D0A17C BL 0xF22314
+	0x01D0A180 MOV X0, X19
+	0x01D0A184 MOV X1, X31
+	0x01D0A188 STRB W31, [X19 + 0xF8]
+	0x01D0A18C BL 0x1D03564
+
+ISIL:
+	001 Move [X31-64], X30
+	002 Move [X31+16], X24
+	003 Move [X31+24], X23
+	004 Move [X31+32], X22
+	005 Move [X31+40], X21
+	006 Move [X31+48], X20
+	007 Move [X31+56], X19
+	008 Move X19, X2
+	009 Move W20, W1
+	010 Move W8, [0x35BEE4]
+	011 Move X21, X0
+	012 Move TEMP, X8
+	013 And TEMP, TEMP, 1
+	014 Compare TEMP, 1
+	015 JumpIfEqual {24}
+	016 Move X0, [0x16FA30]
+	017 Call 0xD215B4
+	018 Move X0, [0x16FA38]
+	019 Call 0xD215B4
+	020 Move X0, [0x16FA40]
+	021 Call 0xD215B4
+	022 Move W8, 1
+	023 Move [X22+3812], W8
+	024 Move X0, X21
+	025 Call EventTrigger.get_triggers, X0
+	026 Compare X0, 0
+	027 JumpIfEqual {57}
+	028 Move W22, W31
+	029 Move X23, [0x16FA38]
+	030 Move X24, [0x16FA40]
+	031 Move W8, [X0+24]
+	032 NotImplemented "Instruction CMP not yet implemented."
+	033 Move X0, X21
+	034 Call EventTrigger.get_triggers, X0
+	035 Compare X0, 0
+	036 JumpIfEqual {57}
+	037 Move X3, [X23]
+	038 Add X2, X31, 8
+	039 Move W1, W22
+	040 Call 0x10161CC, X0, X1
+	041 Move X8, [X31+8]
+	042 Compare X8, 0
+	043 JumpIfEqual {57}
+	044 Move W9, [X8+16]
+	045 NotImplemented "Instruction CMP not yet implemented."
+	046 Move X0, [X8+24]
+	047 Compare X0, 0
+	048 JumpIfEqual {52}
+	049 Move X2, [X24]
+	050 Move X1, X19
+	051 Call 0x10829C8, X0, X1
+	052 Move X0, X21
+	053 Add W22, W22, 1
+	054 Call EventTrigger.get_triggers, X0
+	055 Compare X0, 0
+	056 JumpIfNotEqual {31}
+	057 Call 0xD21814
+	058 Move X20, [X31+48]
+	059 Move X19, [X31+56]
+	060 Move X22, [X31+32]
+	061 Move X21, [X31+40]
+	062 Move X24, [X31+16]
+	063 Move X23, [X31+24]
+	064 Move X30, [X31+64]
+	065 Return 
+
+Method: System.Void OnPointerEnter(UnityEngine.EventSystems.PointerEventData eventData)
+
+Disassembly:
+	0x01D0A190 STR X31, [X19 + 0x38]
+	0x01D0A194 ADRP X21, 0x11B000
+	0x01D0A198 LDR X21, [X21 + 0x3F8]
+
+ISIL:
+	001 Move X2, X1
+	002 Move W1, W31
+	003 Call EventTrigger.Execute, X0, X1, X2
+	004 Return 
+
+Method: System.Void OnPointerExit(UnityEngine.EventSystems.PointerEventData eventData)
+
+Disassembly:
+	0x01D0A19C LDR X20, [X19 + 0x40]
+	0x01D0A1A0 LDR X0, [X21]
+	0x01D0A1A4 LDR W8, [X0 + 0xE4]
+
+ISIL:
+	001 Move X2, X1
+	002 Move W1, 1
+	003 Call EventTrigger.Execute, X0, X1, X2
+	004 Return 
+
+Method: System.Void OnDrag(UnityEngine.EventSystems.PointerEventData eventData)
+
+Disassembly:
+	0x01D0A1A8 CBNZ W8, 0x1D0A1B0
+	0x01D0A1AC BL 0xD1D6E8
+	0x01D0A1B0 ADRP X22, 0x357000
+
+ISIL:
+	001 Move X2, X1
+	002 Move W1, 5
+	003 Call EventTrigger.Execute, X0, X1, X2
+	004 Return 
+
+Method: System.Void OnDrop(UnityEngine.EventSystems.PointerEventData eventData)
+
+Disassembly:
+	0x01D0A1B4 LDRB W8, [X22 + 0xF4D]
+	0x01D0A1B8 CBNZ W8, 0x1D0A1D0
+	0x01D0A1BC ADRP X0, 0x11B000
+
+ISIL:
+	001 Move X2, X1
+	002 Move W1, 6
+	003 Call EventTrigger.Execute, X0, X1, X2
+	004 Return 
+
+Method: System.Void OnPointerDown(UnityEngine.EventSystems.PointerEventData eventData)
+
+Disassembly:
+	0x01D0A1C0 LDR X0, [X0 + 0x3F8]
+	0x01D0A1C4 BL 0xD1D5B4
+	0x01D0A1C8 MOVZ W8, 0x1
+
+ISIL:
+	001 Move X2, X1
+	002 Move W1, 2
+	003 Call EventTrigger.Execute, X0, X1, X2
+	004 Return 
+
+Method: System.Void OnPointerUp(UnityEngine.EventSystems.PointerEventData eventData)
+
+Disassembly:
+	0x01D0A1CC STRB W8, [X22 + 0xF4D]
+	0x01D0A1D0 LDR X0, [X21]
+	0x01D0A1D4 LDR W8, [X0 + 0xE4]
+
+ISIL:
+	001 Move X2, X1
+	002 Move W1, 3
+	003 Call EventTrigger.Execute, X0, X1, X2
+	004 Return 
+
+Method: System.Void OnPointerClick(UnityEngine.EventSystems.PointerEventData eventData)
+
+Disassembly:
+	0x01D0A1D8 CBNZ W8, 0x1D0A1E4
+	0x01D0A1DC BL 0xD1D6E8
+	0x01D0A1E0 LDR X0, [X21]
+
+ISIL:
+	001 Move X2, X1
+	002 Move W1, 4
+	003 Call EventTrigger.Execute, X0, X1, X2
+	004 Return 
+
+Method: System.Void OnSelect(UnityEngine.EventSystems.BaseEventData eventData)
+
+Disassembly:
+	0x01D0A1E4 ADRP X9, 0x16B000
+	0x01D0A1E8 LDR X8, [X0 + 0xB8]
+	0x01D0A1EC MOV X0, X20
+
+ISIL:
+	001 Move X2, X1
+	002 Move W1, 9
+	003 Call EventTrigger.Execute, X0, X1, X2
+	004 Return 
+
+Method: System.Void OnDeselect(UnityEngine.EventSystems.BaseEventData eventData)
+
+Disassembly:
+	0x01D0A1F0 LDR X9, [X9 + 0xCD0]
+	0x01D0A1F4 MOV X1, X19
+	0x01D0A1F8 LDP X20, X19, [X31 + 0x20]
+
+ISIL:
+	001 Move X2, X1
+	002 Move W1, 10
+	003 Call EventTrigger.Execute, X0, X1, X2
+	004 Return 
+
+Method: System.Void OnScroll(UnityEngine.EventSystems.PointerEventData eventData)
+
+Disassembly:
+	0x01D0A1FC LDR X2, [X8 + 0x40]
+	0x01D0A200 LDP X22, X21, [X31 + 0x10]
+	0x01D0A204 LDR X3, [X9]
+
+ISIL:
+	001 Move X2, X1
+	002 Move W1, 7
+	003 Call EventTrigger.Execute, X0, X1, X2
+	004 Return 
+
+Method: System.Void OnMove(UnityEngine.EventSystems.AxisEventData eventData)
+
+Disassembly:
+	0x01D0A208 LDP X30, X23, [X31], #0x30
+	0x01D0A20C B 0xF22314
+	0x01D0A210 BL 0xD1D814
+
+ISIL:
+	001 Move X2, X1
+	002 Move W1, 11
+	003 Call EventTrigger.Execute, X0, X1, X2
+	004 Return 
+
+Method: System.Void OnUpdateSelected(UnityEngine.EventSystems.BaseEventData eventData)
+
+Disassembly:
+	0x01D0A214 SUB X31, X31, 0x30
+	0x01D0A218 STP X30, X21, [X31 + 0x10]
+	0x01D0A21C STP X20, X19, [X31 + 0x20]
+
+ISIL:
+	001 Move X2, X1
+	002 Move W1, 8
+	003 Call EventTrigger.Execute, X0, X1, X2
+	004 Return 
+
+Method: System.Void OnInitializePotentialDrag(UnityEngine.EventSystems.PointerEventData eventData)
+
+Disassembly:
+	0x01D0A220 ADRP X21, 0x357000
+	0x01D0A224 MOV W19, W1
+	0x01D0A228 MOV X20, X0
+
+ISIL:
+	001 Move X2, X1
+	002 Move W1, 12
+	003 Call EventTrigger.Execute, X0, X1, X2
+	004 Return 
+
+Method: System.Void OnBeginDrag(UnityEngine.EventSystems.PointerEventData eventData)
+
+Disassembly:
+	0x01D0A22C LDRB W8, [X21 + 0xF1B]
+	0x01D0A230 TBNZ X8, 0x0, 0x1D0A248
+	0x01D0A234 ADRP X0, 0x113000
+
+ISIL:
+	001 Move X2, X1
+	002 Move W1, 13
+	003 Call EventTrigger.Execute, X0, X1, X2
+	004 Return 
+
+Method: System.Void OnEndDrag(UnityEngine.EventSystems.PointerEventData eventData)
+
+Disassembly:
+	0x01D0A238 LDR X0, [X0 + 0xA10]
+	0x01D0A23C BL 0xD1D5B4
+	0x01D0A240 MOVZ W8, 0x1
+
+ISIL:
+	001 Move X2, X1
+	002 Move W1, 14
+	003 Call EventTrigger.Execute, X0, X1, X2
+	004 Return 
+
+Method: System.Void OnSubmit(UnityEngine.EventSystems.BaseEventData eventData)
+
+Disassembly:
+	0x01D0A244 STRB W8, [X21 + 0xF1B]
+	0x01D0A248 ADD X2, X31, 0x8
+	0x01D0A24C MOV X0, X20
+
+ISIL:
+	001 Move X2, X1
+	002 Move W1, 15
+	003 Call EventTrigger.Execute, X0, X1, X2
+	004 Return 
+
+Method: System.Void OnCancel(UnityEngine.EventSystems.BaseEventData eventData)
+
+Disassembly:
+	0x01D0A250 MOV W1, W19
+	0x01D0A254 MOV W3, W31
+	0x01D0A258 STR X31, [X31 + 0x8]
+
+ISIL:
+	001 Move X2, X1
+	002 Move W1, 16
+	003 Call EventTrigger.Execute, X0, X1, X2
+	004 Return 
+

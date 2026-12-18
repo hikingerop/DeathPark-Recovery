@@ -1,0 +1,164 @@
+Type: UnityEngine.InputForUI.CommandEvent
+
+Method: System.Void set_timestamp(Unity.IntegerTime.DiscreteTime value)
+
+Disassembly:
+	0x01A9D758 LDR W8, [X19 + 0x44]
+	0x01A9D75C CSET W9, EQ
+
+ISIL:
+	001 Move [X0+8], X1
+	002 Return 
+
+Method: UnityEngine.InputForUI.EventSource get_eventSource()
+
+Disassembly:
+	0x01A9D760 BFM W8, W9, 0x1C, 0x0
+	0x01A9D764 B 0x1A9D78C
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+
+Method: System.Void set_eventSource(UnityEngine.InputForUI.EventSource value)
+
+Disassembly:
+	0x01A9D768 CMP W21, 0x4
+	0x01A9D76C LDR W8, [X19 + 0x44]
+
+ISIL:
+	001 Move [X0+16], W1
+	002 Return 
+
+Method: System.Void set_playerId(System.UInt32 value)
+
+Disassembly:
+	0x01A9D770 CSET W9, EQ
+	0x01A9D774 BFM W8, W9, 0x1E, 0x0
+
+ISIL:
+	001 Move [X0+20], W1
+	002 Return 
+
+Method: UnityEngine.InputForUI.EventModifiers get_eventModifiers()
+
+Disassembly:
+	0x01A9D778 B 0x1A9D78C
+	0x01A9D77C CMP W21, 0x4
+
+ISIL:
+	001 Move W0, [X0+24]
+	002 Return X0
+
+Method: System.Void set_eventModifiers(UnityEngine.InputForUI.EventModifiers value)
+
+Disassembly:
+	0x01A9D780 LDR W8, [X19 + 0x44]
+	0x01A9D784 CSET W9, EQ
+
+ISIL:
+	001 Move [X0+24], W1
+	002 Return 
+
+Method: System.String ToString()
+
+Disassembly:
+	0x01A9D788 BFM W8, W9, 0x19, 0x0
+	0x01A9D78C STR W8, [X19 + 0x44]
+	0x01A9D790 LDR X0, [X20]
+	0x01A9D794 CBZ X0, 0x1A9D8EC
+	0x01A9D798 MOV X1, X31
+	0x01A9D79C BL 0x1A7B978
+	0x01A9D7A0 LDRB W8, [X19 + 0x44]
+	0x01A9D7A4 AND W9, W0, 0x1
+	0x01A9D7A8 ANDS W31, W8, 0x3
+	0x01A9D7AC CSET W8, NE
+	0x01A9D7B0 CMP W9, W8
+	0x01A9D7B4 B.EQ 0x1A9D7E4
+	0x01A9D7B8 LDR X0, [X20]
+	0x01A9D7BC CBZ X0, 0x1A9D8EC
+	0x01A9D7C0 MOV X1, X31
+	0x01A9D7C4 BL 0x1A7B978
+	0x01A9D7C8 LDR W8, [X19 + 0x44]
+	0x01A9D7CC ANDS W31, W0, 0x1
+	0x01A9D7D0 MOVZ W9, 0x3
+	0x01A9D7D4 CSEL W9, W9, W31, NE
+	0x01A9D7D8 AND W8, W8, 0xFFFFFFFC
+	0x01A9D7DC ORR W8, W8, W9, 0x0
+	0x01A9D7E0 STR W8, [X19 + 0x44]
+	0x01A9D7E4 LDR X0, [X20]
+	0x01A9D7E8 CBZ X0, 0x1A9D8EC
+	0x01A9D7EC MOV X1, X31
+	0x01A9D7F0 BL 0x1A7B98C
+	0x01A9D7F4 LDRB W8, [X19 + 0x44]
+	0x01A9D7F8 AND W9, W0, 0x1
+	0x01A9D7FC ANDS W31, W8, 0xC
+	0x01A9D800 CSET W8, NE
+	0x01A9D804 CMP W9, W8
+	0x01A9D808 B.EQ 0x1A9D838
+	0x01A9D80C LDR X0, [X20]
+	0x01A9D810 CBZ X0, 0x1A9D8EC
+	0x01A9D814 MOV X1, X31
+	0x01A9D818 BL 0x1A7B98C
+	0x01A9D81C LDR W8, [X19 + 0x44]
+	0x01A9D820 ANDS W31, W0, 0x1
+	0x01A9D824 MOVZ W9, 0xC
+	0x01A9D828 CSEL W9, W9, W31, NE
+	0x01A9D82C AND W8, W8, 0xFFFFFFF3
+	0x01A9D830 ORR W8, W8, W9, 0x0
+	0x01A9D834 STR W8, [X19 + 0x44]
+	0x01A9D838 LDR X0, [X20]
+	0x01A9D83C CBZ X0, 0x1A9D8EC
+	0x01A9D840 MOV X1, X31
+
+ISIL:
+	001 Subtract X31, X31, 64
+	002 Move [X31+16], X30
+	003 Move [X31+24], X23
+	004 Move [X31+32], X22
+	005 Move [X31+40], X21
+	006 Move [X31+48], X20
+	007 Move [X31+56], X19
+	008 Move X20, [0x3CB0B0]
+	009 Move W8, [0x5C6B22]
+	010 Move X22, [0x3CB0B8]
+	011 Move X21, [0x3966C8]
+	012 Move X19, X0
+	013 Move TEMP, X8
+	014 And TEMP, TEMP, 1
+	015 Compare TEMP, 1
+	016 JumpIfEqual {25}
+	017 Move X0, [0x3CB0B8]
+	018 Call 0xD215B4
+	019 Move X0, [0x3CB0B0]
+	020 Call 0xD215B4
+	021 Move X0, [0x3966C8]
+	022 Call 0xD215B4
+	023 Move W8, 1
+	024 Move [X23+2850], W8
+	025 Move W8, [X19]
+	026 Move X0, [X20]
+	027 Add X1, X31, 12
+	028 Move [X31+12], W8
+	029 Call 0xD216F0
+	030 Move X20, X0
+	031 Move W8, [X19+4]
+	032 Move X0, [X22]
+	033 Add X1, X31, 8
+	034 Move [X31+8], W8
+	035 Call 0xD216F0
+	036 Move X8, [X21]
+	037 Move X2, X0
+	038 Move X1, X20
+	039 Move X3, X31
+	040 Move X0, X8
+	041 Call String.Format, X0, X1, X2
+	042 Move X20, [X31+48]
+	043 Move X19, [X31+56]
+	044 Move X22, [X31+32]
+	045 Move X21, [X31+40]
+	046 Move X30, [X31+16]
+	047 Move X23, [X31+24]
+	048 Add X31, X31, 64
+	049 Return X0
+

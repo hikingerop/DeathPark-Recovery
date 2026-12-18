@@ -1,0 +1,222 @@
+Type: System.Xml.XmlNotation
+
+Method: System.Void .ctor(System.String name, System.String publicId, System.String systemId, System.Xml.XmlDocument doc)
+
+Disassembly:
+	0x016469A4 ADRP X0, 0x7FD000
+	0x016469A8 LDR X0, [X0 + 0x920]
+	0x016469AC BL 0xD1D5B4
+	0x016469B0 ADRP X0, 0x7DC000
+	0x016469B4 LDR X0, [X0 + 0xBC0]
+	0x016469B8 BL 0xD1D5B4
+	0x016469BC MOVZ W8, 0x1
+	0x016469C0 STRB W8, [X20 + 0xF28]
+	0x016469C4 ADRP X21, 0x7FD000
+	0x016469C8 ADRP X22, 0x800000
+	0x016469CC ADRP X23, 0x800000
+	0x016469D0 ADRP X20, 0x7D8000
+	0x016469D4 LDR X21, [X21 + 0x920]
+	0x016469D8 LDR X22, [X22 + 0xEF0]
+	0x016469DC LDR X23, [X23 + 0xEF8]
+	0x016469E0 LDR X20, [X20 + 0x370]
+	0x016469E4 MOV X0, X19
+	0x016469E8 MOV W1, W31
+	0x016469EC BL 0x1645880
+	0x016469F0 LDR W24, [X19 + 0x84]
+	0x016469F4 CMP W0, 0xE
+	0x016469F8 B.LE 0x1646A70
+	0x016469FC CMP W0, 0x11
+	0x01646A00 B.LT 0x1646AB0
+	0x01646A04 B.LE 0x1646ACC
+	0x01646A08 CMP W0, 0x12
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31-40], X23
+	003 Move [X31+16], X22
+	004 Move [X31+24], X21
+	005 Move [X31+32], X20
+	006 Move [X31+40], X19
+	007 Move X22, X1
+	008 Move X1, X4
+	009 Move X23, X4
+	010 Move X19, X3
+	011 Move X21, X2
+	012 Move X20, X0
+	013 Call XmlNode..ctor, X0, X1
+	014 Compare X23, 0
+	015 JumpIfEqual {36}
+	016 Move X0, X23
+	017 Move X1, X31
+	018 Call XmlDocument.get_NameTable, X0
+	019 Compare X0, 0
+	020 JumpIfEqual {36}
+	021 Move X8, [X0]
+	022 Move X1, X22
+	023 Move X9, [X8+408]
+	024 Move X2, [X8+416]
+	025 NotImplemented "Instruction BLR not yet implemented."
+	026 Move [X20+24], X21
+	027 Move [X20+32], X19
+	028 Move X22, [X31+16]
+	029 Move X21, [X31+24]
+	030 Move [X20+40], X0
+	031 Move X20, [X31+32]
+	032 Move X19, [X31+40]
+	033 Move X30, [X31+48]
+	034 Move X23, [X31+56]
+	035 Return 
+	036 Call 0xD21814
+
+Method: System.String get_Name()
+
+Disassembly:
+	0x01646A0C B.NE 0x1646B4C
+	0x01646A10 LDR W8, [X19 + 0x98]
+
+ISIL:
+	001 Move X0, [X0+40]
+	002 Return X0
+
+Method: System.String get_LocalName()
+
+Disassembly:
+	0x01646A14 SUBS W8, W8, 0x1
+	0x01646A18 B.LT 0x1646B28
+
+ISIL:
+	001 Move X0, [X0+40]
+	002 Return X0
+
+Method: System.Xml.XmlNodeType get_NodeType()
+
+Disassembly:
+	0x01646A1C LDRB W9, [X19 + 0x49]
+	0x01646A20 STR W8, [X19 + 0x98]
+
+ISIL:
+	001 Move W0, 12
+	002 Return X0
+
+Method: System.Xml.XmlNode CloneNode(System.Boolean deep)
+
+Disassembly:
+	0x01646A24 CBZ W9, 0x1646B5C
+	0x01646A28 LDR X9, [X19 + 0xC0]
+	0x01646A2C CBZ X9, 0x1646D00
+	0x01646A30 LDR W10, [X9 + 0x18]
+	0x01646A34 CMP W8, W10
+	0x01646A38 B.CS 0x1646D04
+	0x01646A3C ADD X8, X9, W8, 0x2, UXTW
+	0x01646A40 LDR W8, [X8 + 0x20]
+	0x01646A44 CMP W24, W8
+	0x01646A48 B.EQ 0x1646B5C
+	0x01646A4C LDR X8, [X20 + 0x90]
+	0x01646A50 LDR W1, [X19 + 0x5C]
+	0x01646A54 MOV X0, X19
+	0x01646A58 LDR X3, [X21]
+	0x01646A5C MOV W2, W31
+	0x01646A60 LDR X8, [X8 + 0xB8]
+	0x01646A64 LDR X4, [X8]
+	0x01646A68 BL 0x1648164
+	0x01646A6C B 0x1646B5C
+	0x01646A70 CMP W0, 0xC
+	0x01646A74 B.GT 0x1646A94
+	0x01646A78 CMP W0, 0xB
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X0, [0x804C10]
+	005 Call 0xD215C8
+	006 Move X1, X31
+	007 Call Res.GetString, X0
+	008 Move X19, X0
+	009 Move X0, [0x7E20E0]
+	010 Call 0xD215C8
+	011 Call 0xD21804
+	012 Move X1, X19
+	013 Move X2, X31
+	014 Move X20, X0
+	015 Call InvalidOperationException..ctor, X0, X1
+	016 Move X0, [0x804DE0]
+	017 Call 0xD215C8
+	018 Move X1, X0
+	019 Move X0, X20
+	020 Call 0xD216D8
+
+Method: System.Boolean get_IsReadOnly()
+
+Disassembly:
+	0x01646A7C B.EQ 0x1646B04
+	0x01646A80 CMP W0, 0xC
+
+ISIL:
+	001 Move W0, 1
+	002 Return X0
+
+Method: System.Void set_InnerXml(System.String value)
+
+Disassembly:
+	0x01646A84 B.NE 0x1646B5C
+	0x01646A88 MOV X0, X19
+	0x01646A8C BL 0x1647268
+	0x01646A90 B 0x1646B5C
+	0x01646A94 CMP W0, 0xD
+	0x01646A98 B.EQ 0x1646B10
+	0x01646A9C CMP W0, 0xE
+	0x01646AA0 B.NE 0x1646B5C
+	0x01646AA4 MOV X0, X19
+	0x01646AA8 BL 0x1647974
+	0x01646AAC B 0x1646B5C
+	0x01646AB0 CMP W0, 0xF
+	0x01646AB4 B.EQ 0x1646B1C
+	0x01646AB8 CMP W0, 0x10
+	0x01646ABC B.NE 0x1646B5C
+	0x01646AC0 MOV X0, X19
+	0x01646AC4 BL 0x1647DB8
+	0x01646AC8 B 0x1646B5C
+	0x01646ACC LDR W8, [X19 + 0x80]
+	0x01646AD0 CBNZ W8, 0x1646AF4
+	0x01646AD4 LDR X8, [X20 + 0x90]
+	0x01646AD8 LDR W9, [X19 + 0x5C]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X0, [0x804C30]
+	005 Call 0xD215C8
+	006 Move X1, X31
+	007 Call Res.GetString, X0
+	008 Move X19, X0
+	009 Move X0, [0x7E20E0]
+	010 Call 0xD215C8
+	011 Call 0xD21804
+	012 Move X1, X19
+	013 Move X2, X31
+	014 Move X20, X0
+	015 Call InvalidOperationException..ctor, X0, X1
+	016 Move X0, [0x804DE8]
+	017 Call 0xD215C8
+	018 Move X1, X0
+	019 Move X0, X20
+	020 Call 0xD216D8
+
+Method: System.Void WriteTo(System.Xml.XmlWriter w)
+
+Disassembly:
+	0x01646ADC MOV X0, X19
+
+ISIL:
+	001 Return 
+
+Method: System.Void WriteContentTo(System.Xml.XmlWriter w)
+
+Disassembly:
+	0x01646AE0 LDR X2, [X22]
+
+ISIL:
+	001 Return 
+

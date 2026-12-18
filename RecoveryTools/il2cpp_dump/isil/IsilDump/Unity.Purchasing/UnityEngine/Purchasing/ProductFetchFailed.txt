@@ -1,0 +1,45 @@
+Type: UnityEngine.Purchasing.ProductFetchFailed
+
+Method: System.String get_FailureReason()
+
+Disassembly:
+	0x01882FF4 LDP X20, X19, [X31 + 0x20]
+	0x01882FF8 LDP X22, X21, [X31 + 0x10]
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Void .ctor(System.Collections.Generic.List`1<UnityEngine.Purchasing.ProductDefinition> products, System.String reason)
+
+Disassembly:
+	0x01882FFC LDR X0, [X8 + 0x40]
+	0x01883000 LDR X2, [X8 + 0x28]
+	0x01883004 LDR X3, [X8 + 0x18]
+	0x01883008 LDR X30, [X31], #0x30
+	0x0188300C BR X3
+	0x01883010 MOVZ W0, 0x8
+	0x01883014 BL 0x1D18640
+	0x01883018 LDR X8, [X21]
+	0x0188301C STR X8, [X0]
+	0x01883020 ADRP X1, 0x49B000
+	0x01883024 ADD X1, X1, 0xA48
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X20, X1
+	006 Move X1, X31
+	007 Move X19, X2
+	008 Move X21, X0
+	009 Call Object..ctor, X0
+	010 Move [X21+16], X20
+	011 Move [X21+24], X19
+	012 Move X20, [X31+16]
+	013 Move X19, [X31+24]
+	014 Move X30, [X31+32]
+	015 Move X21, [X31+40]
+	016 Return 
+

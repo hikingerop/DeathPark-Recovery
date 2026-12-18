@@ -1,0 +1,233 @@
+Type: System.ConsoleKeyInfo
+
+Method: System.Void .ctor(System.Char keyChar, System.ConsoleKey key, System.Boolean shift, System.Boolean alt, System.Boolean control)
+
+Disassembly:
+	0x012BB924 MOV X20, X1
+	0x012BB928 MOV W1, W31
+	0x012BB92C MOV X19, X2
+	0x012BB930 MOV X21, X0
+	0x012BB934 BL 0xD2B2E0
+	0x012BB938 MOV W22, W0
+	0x012BB93C MOV X0, X21
+	0x012BB940 BL 0x12B0328
+	0x012BB944 MOV W2, W0
+	0x012BB948 MOV X0, X21
+	0x012BB94C MOV W1, W22
+	0x012BB950 MOV X3, X20
+	0x012BB954 MOV X4, X19
+	0x012BB958 LDP X20, X19, [X31 + 0x20]
+	0x012BB95C LDP X22, X21, [X31 + 0x10]
+	0x012BB960 LDR X30, [X31], #0x30
+	0x012BB964 B 0x12BACEC
+	0x012BB968 ADRP X0, 0xB68000
+	0x012BB96C LDR X0, [X0 + 0xB50]
+	0x012BB970 BL 0xD1D5C8
+	0x012BB974 BL 0xD1D804
+	0x012BB978 MOV X19, X0
+	0x012BB97C ADRP X0, 0xB69000
+	0x012BB980 LDR X0, [X0 + 0x128]
+	0x012BB984 BL 0xD1D5C8
+	0x012BB988 MOV X1, X0
+	0x012BB98C MOV X0, X19
+	0x012BB990 MOV X2, X31
+	0x012BB994 BL 0x121E2B0
+	0x012BB998 ADRP X0, 0xB79000
+	0x012BB99C LDR X0, [X0 + 0xF88]
+	0x012BB9A0 BL 0xD1D5C8
+	0x012BB9A4 MOV X1, X0
+	0x012BB9A8 MOV X0, X19
+	0x012BB9AC BL 0xD1D6D8
+	0x012BB9B0 SUB W8, W1, W0
+	0x012BB9B4 ADD W0, W0, W8, 0x1, ASR
+
+ISIL:
+	001 NotImplemented "Instruction CMP not yet implemented."
+	002 And W31, W3, 1
+	003 Move W8, 2
+	004 NotImplemented "Instruction STRH not yet implemented."
+	005 NotImplemented "Instruction CSEL not yet implemented."
+	006 And W31, W5, 1
+	007 NotImplemented "Instruction BFM not yet implemented."
+	008 Or W9, W8, 4
+	009 NotImplemented "Instruction CSEL not yet implemented."
+	010 Move [X0+4], W2
+	011 Move [X0+8], W8
+	012 Return 
+	013 Move [X31-32], X30
+	014 Move [X31+16], X20
+	015 Move [X31+24], X19
+	016 Move X0, [0xB69750]
+	017 Call 0xD215C8
+	018 Call 0xD21804
+	019 Move X19, X0
+	020 Move X0, [0xB6F520]
+	021 Call 0xD215C8
+	022 Move X20, X0
+	023 Move X0, [0xB7DB38]
+	024 Call 0xD215C8
+	025 Move X2, X0
+	026 Move X0, X19
+	027 Move X1, X20
+	028 Move X3, X31
+	029 Call ArgumentOutOfRangeException..ctor, X0, X1, X2
+	030 Move X0, [0xB7DB40]
+	031 Call 0xD215C8
+	032 Move X1, X0
+	033 Move X0, X19
+	034 Call 0xD216D8
+
+Method: System.Char get_KeyChar()
+
+Disassembly:
+	0x012BB9B8 RET
+	0x012BB9BC STR X30, [X31 - 0x40]!
+
+ISIL:
+	001 NotImplemented "Instruction LDRH not yet implemented."
+	002 Return X0
+
+Method: System.ConsoleKey get_Key()
+
+Disassembly:
+	0x012BB9C0 STP X24, X23, [X31 + 0x10]
+	0x012BB9C4 STP X22, X21, [X31 + 0x20]
+
+ISIL:
+	001 Move W0, [X0+4]
+	002 Return X0
+
+Method: System.Boolean Equals(System.Object value)
+
+Disassembly:
+	0x012BB9C8 STP X20, X19, [X31 + 0x30]
+	0x012BB9CC ADRP X20, 0xD9D000
+	0x012BB9D0 MOV W22, W3
+	0x012BB9D4 MOV W19, W2
+	0x012BB9D8 LDRB W8, [X20 + 0x213]
+	0x012BB9DC MOV X21, X1
+	0x012BB9E0 MOV X23, X0
+	0x012BB9E4 TBNZ X8, 0x0, 0x12BB9FC
+	0x012BB9E8 ADRP X0, 0xB65000
+	0x012BB9EC LDR X0, [X0 + 0x738]
+	0x012BB9F0 BL 0xD1D5B4
+	0x012BB9F4 MOVZ W8, 0x1
+	0x012BB9F8 STRB W8, [X20 + 0x213]
+	0x012BB9FC CBZ X23, 0x12BBBE8
+	0x012BBA00 MOV X0, X23
+	0x012BBA04 BL 0xD2B320
+	0x012BBA08 CMP W0, 0x1
+	0x012BBA0C B.NE 0x12BBC1C
+	0x012BBA10 MOV X0, X23
+	0x012BBA14 MOV W1, W31
+	0x012BBA18 BL 0xD2B2E0
+	0x012BBA1C SUBS W24, W0, W19
+	0x012BBA20 B.GT 0x12BBB70
+	0x012BBA24 MOV W20, W0
+	0x012BBA28 MOV X0, X23
+	0x012BBA2C BL 0x12B0328
+	0x012BBA30 ADD W8, W0, W20
+	0x012BBA34 CMP W8, W19
+	0x012BBA38 B.LT 0x12BBB70
+	0x012BBA3C TBNZ X22, 0x1F, 0x12BBBA0
+	0x012BBA40 MOV X0, X23
+	0x012BBA44 BL 0x12B0328
+	0x012BBA48 ADD W8, W24, W0
+	0x012BBA4C CMP W8, W22
+	0x012BBA50 B.LT 0x12BBBA0
+	0x012BBA54 ADRP X8, 0xB65000
+	0x012BBA58 MOV X0, X23
+	0x012BBA5C LDR X8, [X8 + 0x738]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X20, X1
+	006 Move X19, X0
+	007 Move W8, [0xDA11F1]
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0xB7DB48]
+	013 Call 0xD215B4
+	014 Move W8, 1
+	015 Move [X21+497], W8
+	016 Compare X20, 0
+	017 JumpIfEqual {36}
+	018 Move X8, [0xB7DB48]
+	019 Move X9, [X20]
+	020 Move X8, [X8]
+	021 NotImplemented "Instruction CMP not yet implemented."
+	022 Move X0, X20
+	023 Call 0xD216F4
+	024 NotImplemented "Instruction LDRH not yet implemented."
+	025 Move X8, [X0]
+	026 NotImplemented "Instruction CMP not yet implemented."
+	027 Move X8, X8
+	028 ShiftRight X8, 32
+	029 And X8, X8, 0x7FFFFFFF
+	030 Move W9, [X19+4]
+	031 NotImplemented "Instruction CMP not yet implemented."
+	032 Move W8, [X0+8]
+	033 Move W9, [X19+8]
+	034 NotImplemented "Instruction CMP not yet implemented."
+	035 NotImplemented "Instruction CSET not yet implemented."
+	036 Move W0, W31
+	037 Move X20, [X31+16]
+	038 Move X19, [X31+24]
+	039 Move X30, [X31+32]
+	040 Move X21, [X31+40]
+	041 Return X0
+
+Method: System.Boolean Equals(System.ConsoleKeyInfo obj)
+
+Disassembly:
+	0x012BBA60 LDR X1, [X8]
+	0x012BBA64 BL 0xD1D6EC
+	0x012BBA68 ADD W8, W22, W19
+	0x012BBA6C CBZ X0, 0x12BBACC
+	0x012BBA70 MOV X24, X0
+	0x012BBA74 CBZ X21, 0x12BBB10
+	0x012BBA78 CMP W8, W19
+	0x012BBA7C B.LE 0x12BBB4C
+	0x012BBA80 SXTW X8, W8
+	0x012BBA84 ADD X9, X24, W19, 0x3, SXTW
+	0x012BBA88 SUB X22, X8, W19, SXTW
+	0x012BBA8C ADD X23, X9, 0x20
+	0x012BBA90 LDR W8, [X24 + 0x18]
+
+ISIL:
+	001 NotImplemented "Instruction LDRH not yet implemented."
+	002 NotImplemented "Instruction CMP not yet implemented."
+	003 Move X8, X1
+	004 ShiftRight X8, 32
+	005 And X8, X8, 0x7FFFFFFF
+	006 Move W9, [X0+4]
+	007 NotImplemented "Instruction CMP not yet implemented."
+	008 Move W8, [X0+8]
+	009 NotImplemented "Instruction CMP not yet implemented."
+	010 NotImplemented "Instruction CSET not yet implemented."
+	011 Return X0
+	012 Move W0, W31
+	013 Return X0
+
+Method: System.Int32 GetHashCode()
+
+Disassembly:
+	0x012BBA94 CMP W19, W8
+	0x012BBA98 B.CS 0x12BBB6C
+	0x012BBA9C LDR X0, [X23]
+	0x012BBAA0 CBZ X0, 0x12BBAB8
+	0x012BBAA4 LDR X8, [X0]
+
+ISIL:
+	001 Move W9, [X0+4]
+	002 Move W10, [X0+8]
+	003 NotImplemented "Instruction LDRH not yet implemented."
+	004 Or W8, W8, W9
+	005 Or W0, W8, W10
+	006 Return X0
+

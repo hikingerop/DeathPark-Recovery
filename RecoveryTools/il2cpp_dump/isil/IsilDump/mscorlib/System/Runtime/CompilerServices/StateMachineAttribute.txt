@@ -1,0 +1,40 @@
+Type: System.Runtime.CompilerServices.StateMachineAttribute
+
+Method: System.Void .ctor(System.Type stateMachineType)
+
+Disassembly:
+	0x011DE344 MOV X19, X31
+	0x011DE348 MOVN W22, 0x0
+	0x011DE34C B 0x11DE3A8
+	0x011DE350 LDR X0, [X19 + 0x10]
+	0x011DE354 CBZ X0, 0x11DE42C
+	0x011DE358 LDR X8, [X0]
+	0x011DE35C LDR X1, [X8 + 0x230]
+	0x011DE360 LDR X9, [X8 + 0x228]
+	0x011DE364 BLR X9
+	0x011DE368 MOV W22, W0
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Attribute..ctor, X0
+	008 Move [X20+16], X19
+	009 Move X20, [X31+16]
+	010 Move X19, [X31+24]
+	011 Move X30, [X31+32]
+	012 Return 
+
+Method: System.Type get_StateMachineType()
+
+Disassembly:
+	0x011DE904 BL 0x12977C8
+	0x011DE908 ADRP X0, 0xC50000
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+

@@ -1,0 +1,141 @@
+Type: System.Net.Dns+GetHostAddressesCallback
+
+Method: System.Void .ctor(System.Object object, System.IntPtr method)
+
+Disassembly:
+	0x0177E548 LDR X0, [X0 + 0x310]
+	0x0177E54C BL 0xD1D5B4
+	0x0177E550 ADRP X0, 0x6D0000
+	0x0177E554 LDR X0, [X0 + 0xDA8]
+	0x0177E558 BL 0xD1D5B4
+	0x0177E55C ADRP X0, 0x6A7000
+	0x0177E560 LDR X0, [X0 + 0xF00]
+	0x0177E564 BL 0xD1D5B4
+	0x0177E568 ADRP X0, 0x6D0000
+	0x0177E56C LDR X0, [X0 + 0xD38]
+	0x0177E570 BL 0xD1D5B4
+	0x0177E574 MOVZ W8, 0x1
+	0x0177E578 STRB W8, [X22 + 0x90A]
+	0x0177E57C TBZ X21, 0x0, 0x177E5A8
+	0x0177E580 MOV X0, X20
+	0x0177E584 BL 0x177BAE8
+	0x0177E588 TBZ X0, 0x0, 0x177E614
+	0x0177E58C LDR X0, [X20 + 0xF8]
+	0x0177E590 CBZ X0, 0x177E708
+	0x0177E594 MOV X1, X31
+	0x0177E598 BL 0x1790560
+	0x0177E59C CBZ W0, 0x177E614
+	0x0177E5A0 LDR X8, [X20 + 0x68]
+	0x0177E5A4 CBZ X8, 0x177E614
+	0x0177E5A8 LDR X8, [X20]
+	0x0177E5AC MOV X0, X20
+	0x0177E5B0 LDR X9, [X8 + 0x2D8]
+	0x0177E5B4 LDR X1, [X8 + 0x2E0]
+	0x0177E5B8 BLR X9
+	0x0177E5BC TBZ X0, 0x0, 0x177E630
+	0x0177E5C0 LDR X0, [X20 + 0xF8]
+	0x0177E5C4 CBZ X0, 0x177E708
+	0x0177E5C8 MOV X1, X31
+	0x0177E5CC BL 0x17905A4
+	0x0177E5D0 ADRP X8, 0x6A2000
+	0x0177E5D4 MOV X19, X0
+	0x0177E5D8 LDR X8, [X8 + 0x310]
+	0x0177E5DC LDR X8, [X8]
+	0x0177E5E0 LDR W9, [X8 + 0xE4]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X8, [X2+8]
+	006 Move X19, X0
+	007 Move [X0+32], X1
+	008 Move [X0+40], X2
+	009 Move W21, [X2+82]
+	010 Move [X0+64], X0
+	011 Move X20, X1
+	012 Move [X0+16], X8
+	013 Move X0, X2
+	014 Call 0xD21670
+	015 Move TEMP, X0
+	016 And TEMP, TEMP, 1
+	017 Compare TEMP, 1
+	018 JumpIfNotEqual {21}
+	019 NotImplemented "Instruction CMP not yet implemented."
+	020 Add X8, X8, 2792
+	021 Compare W21, 0
+	022 Invalid "Jump target not found in method."
+	023 Compare X20, 0
+	024 Invalid "Jump target not found in method."
+	025 Move X8, [X19+16]
+	026 Move X9, [X19+32]
+	027 Move [X19+24], X8
+	028 Move [X19+64], X9
+	029 Add X8, X8, 2764
+	030 Move [X19+24], X8
+	031 Add X8, X8, 2684
+	032 Move [X19+56], X8
+	033 Move X20, [X31+16]
+	034 Move X19, [X31+24]
+	035 Move X30, [X31+32]
+	036 Move X21, [X31+40]
+	037 Return 
+	038 Add X1, X1, 2348
+	039 Move X0, X31
+	040 Call 0xD21830
+	041 Move X1, X31
+	042 Call 0xD216D8
+
+Method: System.Net.IPAddress[] Invoke(System.String hostName)
+
+Disassembly:
+	0x0177F1A0 MOV X4, X31
+	0x0177F1A4 BL 0x1145348
+	0x0177F1A8 LDP X20, X19, [X31 + 0x30]
+	0x0177F1AC LDP X22, X21, [X31 + 0x20]
+	0x0177F1B0 LDP X24, X23, [X31 + 0x10]
+
+ISIL:
+	001 Move X8, [X0+64]
+	002 Move X2, [X0+40]
+	003 Move X3, [X0+24]
+	004 Move X0, X8
+	005 CallNoReturn X3
+
+Method: System.IAsyncResult BeginInvoke(System.String hostName, System.AsyncCallback callback, System.Object object)
+
+Disassembly:
+	0x0177E5E4 CBNZ W9, 0x177E5F0
+	0x0177E5E8 MOV X0, X8
+	0x0177E5EC BL 0xD1D6E8
+	0x0177E5F0 ADRP X8, 0x6D0000
+	0x0177E5F4 MOV X0, X19
+	0x0177E5F8 LDR X8, [X8 + 0xDA0]
+	0x0177E5FC LDR X1, [X8]
+	0x0177E600 BL 0xF54FC8
+
+ISIL:
+	001 Subtract X31, X31, 32
+	002 Move [X31+8], X31
+	003 Move [X31+16], X30
+	004 Move [X31], X1
+	005 Add X1, X31, 0
+	006 Call 0xD21570
+	007 Move X30, [X31+16]
+	008 Add X31, X31, 32
+	009 Return X0
+
+Method: System.Net.IPAddress[] EndInvoke(System.IAsyncResult result)
+
+Disassembly:
+	0x0177E70C SUB X31, X31, 0x50
+	0x0177E710 STP X30, X25, [X31 + 0x10]
+	0x0177E714 STP X24, X23, [X31 + 0x20]
+
+ISIL:
+	001 Move X0, X1
+	002 Move X1, X31
+	003 Call 0xD21574
+	004 Return X0
+

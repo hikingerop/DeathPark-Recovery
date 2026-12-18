@@ -1,0 +1,35 @@
+Type: UnityEngine.UIElements.MeshGenerationNode
+
+Method: System.Void Create(System.Runtime.InteropServices.GCHandle handle, out UnityEngine.UIElements.MeshGenerationNode node)
+
+Disassembly:
+	0x01CC8CC8 ADD X8, X31, 0x68
+	0x01CC8CCC ADD X9, X31, 0x60
+
+ISIL:
+	001 Move [X1], X0
+	002 Return 
+
+Method: UnityEngine.UIElements.UIR.Entry GetParentEntry()
+
+Disassembly:
+	0x01CC8CD0 STP X8, X9, [X31 + 0x28]
+	0x01CC8CD4 ADD X8, X31, 0xA4
+	0x01CC8CD8 ADD X9, X31, 0x5C
+	0x01CC8CDC STP X8, X9, [X31 + 0x38]
+	0x01CC8CE0 ADD X8, X31, 0x50
+	0x01CC8CE4 MOVZ W9, 0x1
+	0x01CC8CE8 STP X8, X31, [X31 + 0x48]
+	0x01CC8CEC LDR W8, [X0 + 0xE4]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X1, X31
+	003 Call 0x1B9E578
+	004 Compare X0, 0
+	005 JumpIfEqual {9}
+	006 Move X0, [X0+24]
+	007 Move X30, [X31+16]
+	008 Return X0
+	009 Call 0xD21814
+

@@ -1,0 +1,73 @@
+Type: TentPatrolEnemyState+PatrolPoint
+
+Method: System.Int32 get_Index()
+
+Disassembly:
+	0x00E26304 MOV X19, X0
+	0x00E26308 LDRB W8, [X20 + 0xFF]
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+
+Method: System.Void set_Index(System.Int32 value)
+
+Disassembly:
+	0x00E2630C TBNZ X8, 0x0, 0xE26330
+	0x00E26310 ADRP X0, 0xFF8000
+
+ISIL:
+	001 Move [X0+16], W1
+	002 Return 
+
+Method: UnityEngine.GameObject get_Point()
+
+Disassembly:
+	0x00E26314 LDR X0, [X0 + 0x258]
+	0x00E26318 BL 0xD1D5B4
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Void set_Point(UnityEngine.GameObject value)
+
+Disassembly:
+	0x00E2631C ADRP X0, 0xFF7000
+	0x00E26320 LDR X0, [X0 + 0xBA0]
+
+ISIL:
+	001 Move [X0+24], X1
+	002 Return 
+
+Method: System.Single get_DistanceToEnemy()
+
+Disassembly:
+	0x00E26324 BL 0xD1D5B4
+	0x00E26328 MOVZ W8, 0x1
+
+ISIL:
+	001 Move S0, [X0+32]
+	002 Return V0
+
+Method: System.Void set_DistanceToEnemy(System.Single value)
+
+Disassembly:
+	0x00E2632C STRB W8, [X20 + 0xFF]
+	0x00E26330 LDR W8, [X19 + 0x10]
+
+ISIL:
+	001 Move [X0+32], S0
+	002 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x00E262FC STP X20, X19, [X31 + 0x20]
+	0x00E26300 ADRP X20, 0x1230000
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

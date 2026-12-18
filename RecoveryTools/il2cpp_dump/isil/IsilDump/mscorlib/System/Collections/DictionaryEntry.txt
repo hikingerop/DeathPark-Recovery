@@ -1,0 +1,33 @@
+Type: System.Collections.DictionaryEntry
+
+Method: System.Void .ctor(System.Object key, System.Object value)
+
+Disassembly:
+	0x01249100 BLR X9
+	0x01249104 CMP W0, 0x1
+
+ISIL:
+	001 Move [X0], X1
+	002 Move [X0+8], X2
+	003 Return 
+
+Method: System.Object get_Key()
+
+Disassembly:
+	0x01249108 B.LT 0x124919C
+	0x0124910C ADRP X22, 0xBDD000
+
+ISIL:
+	001 Move X0, [X0]
+	002 Return X0
+
+Method: System.Object get_Value()
+
+Disassembly:
+	0x01249110 MOV W21, W21
+	0x01249114 MOVZ W23, 0x4
+
+ISIL:
+	001 Move X0, [X0+8]
+	002 Return X0
+

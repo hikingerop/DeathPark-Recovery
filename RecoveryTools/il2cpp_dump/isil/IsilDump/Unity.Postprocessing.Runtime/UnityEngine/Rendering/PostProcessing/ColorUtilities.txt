@@ -1,0 +1,572 @@
+Type: UnityEngine.Rendering.PostProcessing.ColorUtilities
+
+Method: System.Single StandardIlluminantY(System.Single x)
+
+Disassembly:
+	0x017D2F78 STR W0, [X9 + 0x28]
+	0x017D2F7C LDR X8, [X8]
+	0x017D2F80 MOV X0, X8
+	0x017D2F84 BL 0x1A05FB0
+	0x017D2F88 LDR X8, [X19]
+	0x017D2F8C MOV X1, X31
+	0x017D2F90 LDR X9, [X8 + 0xB8]
+	0x017D2F94 ADRP X8, 0x67F000
+	0x017D2F98 LDR X8, [X8 + 0x238]
+	0x017D2F9C STR W0, [X9 + 0x2C]
+	0x017D2FA0 LDR X8, [X8]
+
+ISIL:
+	001 Move S1, -3
+	002 Move S2, [18505004]
+	003 Multiply S1, S0, S1
+	004 Multiply S2, S0, S2
+	005 Multiply S0, S1, S0
+	006 Move S1, [18505320]
+	007 Add S0, S2, S0
+	008 Add S0, S0, S1
+	009 Return V0
+
+Method: UnityEngine.Vector3 CIExyToLMS(System.Single x, System.Single y)
+
+Disassembly:
+	0x017D2FA4 MOV X0, X8
+	0x017D2FA8 BL 0x1A05FB0
+	0x017D2FAC LDR X8, [X19]
+	0x017D2FB0 MOV X1, X31
+	0x017D2FB4 LDR X9, [X8 + 0xB8]
+	0x017D2FB8 ADRP X8, 0x67F000
+	0x017D2FBC LDR X8, [X8 + 0xD0]
+	0x017D2FC0 STR W0, [X9 + 0x30]
+	0x017D2FC4 LDR X8, [X8]
+	0x017D2FC8 MOV X0, X8
+	0x017D2FCC BL 0x1A05FB0
+	0x017D2FD0 LDR X8, [X19]
+	0x017D2FD4 MOV X1, X31
+	0x017D2FD8 LDR X9, [X8 + 0xB8]
+	0x017D2FDC ADRP X8, 0x67F000
+	0x017D2FE0 LDR X8, [X8 + 0x358]
+	0x017D2FE4 STR W0, [X9 + 0x34]
+	0x017D2FE8 LDR X8, [X8]
+	0x017D2FEC MOV X0, X8
+	0x017D2FF0 BL 0x1A05FB0
+	0x017D2FF4 LDR X8, [X19]
+	0x017D2FF8 MOV X1, X31
+	0x017D2FFC LDR X9, [X8 + 0xB8]
+	0x017D3000 ADRP X8, 0x67E000
+	0x017D3004 LDR X8, [X8 + 0x268]
+	0x017D3008 STR W0, [X9 + 0x38]
+	0x017D300C LDR X8, [X8]
+	0x017D3010 MOV X0, X8
+	0x017D3014 BL 0x1A05FB0
+	0x017D3018 LDR X8, [X19]
+	0x017D301C MOV X1, X31
+	0x017D3020 LDR X9, [X8 + 0xB8]
+	0x017D3024 ADRP X8, 0x67E000
+	0x017D3028 LDR X8, [X8 + 0x2F8]
+	0x017D302C STR W0, [X9 + 0x3C]
+	0x017D3030 LDR X8, [X8]
+
+ISIL:
+	001 Move S2, 1
+	002 NotImplemented "Instruction FDIV not yet implemented."
+	003 Move S5, [18505424]
+	004 Move S6, [18505500]
+	005 Subtract S0, S2, S0
+	006 Move S7, [18505104]
+	007 Move S16, [18505560]
+	008 Subtract S0, S0, S1
+	009 NotImplemented "Instruction FDIV not yet implemented."
+	010 Move S1, [18505264]
+	011 Move S2, [18505412]
+	012 Move S4, [18505452]
+	013 Multiply S1, S3, S1
+	014 Multiply S2, S3, S2
+	015 Multiply S3, S3, S4
+	016 Move S4, [18505244]
+	017 Move S17, [18509612]
+	018 Add S1, S1, S5
+	019 Add S2, S2, S4
+	020 Add S3, S3, S16
+	021 Multiply S4, S0, S6
+	022 Multiply S5, S0, S7
+	023 Multiply S0, S0, S17
+	024 Add S1, S1, S4
+	025 Add S2, S2, S5
+	026 Add S0, S3, S0
+	027 Return X0
+
+Method: UnityEngine.Vector3 ComputeColorBalance(System.Single temperature, System.Single tint)
+
+Disassembly:
+	0x017D3034 MOV X0, X8
+	0x017D3038 BL 0x1A05FB0
+	0x017D303C LDR X8, [X19]
+	0x017D3040 MOV X1, X31
+	0x017D3044 LDR X9, [X8 + 0xB8]
+	0x017D3048 ADRP X8, 0x67E000
+	0x017D304C LDR X8, [X8 + 0x248]
+	0x017D3050 STR W0, [X9 + 0x40]
+	0x017D3054 LDR X8, [X8]
+	0x017D3058 MOV X0, X8
+	0x017D305C BL 0x1A05FB0
+	0x017D3060 LDR X8, [X19]
+	0x017D3064 MOV X1, X31
+	0x017D3068 LDR X9, [X8 + 0xB8]
+	0x017D306C ADRP X8, 0x67E000
+	0x017D3070 LDR X8, [X8 + 0x1D8]
+	0x017D3074 STR W0, [X9 + 0x44]
+	0x017D3078 LDR X8, [X8]
+	0x017D307C MOV X0, X8
+	0x017D3080 BL 0x1A05FB0
+	0x017D3084 LDR X8, [X19]
+	0x017D3088 MOV X1, X31
+	0x017D308C LDR X9, [X8 + 0xB8]
+	0x017D3090 ADRP X8, 0x67E000
+	0x017D3094 LDR X8, [X8 + 0x190]
+	0x017D3098 STR W0, [X9 + 0x48]
+	0x017D309C LDR X8, [X8]
+	0x017D30A0 MOV X0, X8
+	0x017D30A4 BL 0x1A05FB0
+	0x017D30A8 LDR X8, [X19]
+	0x017D30AC MOV X1, X31
+	0x017D30B0 LDR X9, [X8 + 0xB8]
+	0x017D30B4 ADRP X8, 0x67E000
+	0x017D30B8 LDR X8, [X8 + 0x1B8]
+	0x017D30BC STR W0, [X9 + 0x4C]
+	0x017D30C0 LDR X8, [X8]
+	0x017D30C4 MOV X0, X8
+	0x017D30C8 BL 0x1A05FB0
+	0x017D30CC LDR X8, [X19]
+	0x017D30D0 MOV X1, X31
+	0x017D30D4 LDR X9, [X8 + 0xB8]
+	0x017D30D8 ADRP X8, 0x67E000
+	0x017D30DC LDR X8, [X8 + 0x260]
+	0x017D30E0 STR W0, [X9 + 0x50]
+	0x017D30E4 LDR X8, [X8]
+	0x017D30E8 MOV X0, X8
+	0x017D30EC BL 0x1A05FB0
+	0x017D30F0 LDR X8, [X19]
+	0x017D30F4 MOV X1, X31
+	0x017D30F8 LDR X9, [X8 + 0xB8]
+	0x017D30FC ADRP X8, 0x67E000
+	0x017D3100 LDR X8, [X8 + 0xE0]
+	0x017D3104 STR W0, [X9 + 0x54]
+	0x017D3108 LDR X8, [X8]
+	0x017D310C MOV X0, X8
+	0x017D3110 BL 0x1A05FB0
+	0x017D3114 LDR X8, [X19]
+	0x017D3118 MOV X1, X31
+	0x017D311C LDR X9, [X8 + 0xB8]
+	0x017D3120 ADRP X8, 0x67E000
+	0x017D3124 LDR X8, [X8 + 0x370]
+	0x017D3128 STR W0, [X9 + 0x58]
+	0x017D312C LDR X8, [X8]
+	0x017D3130 MOV X0, X8
+	0x017D3134 BL 0x1A05FB0
+
+ISIL:
+	001 Move W8, 0x42700000
+	002 Add X9, X9, 1184
+	003 Move S2, W8
+	004 NotImplemented "Instruction FDIV not yet implemented."
+	005 NotImplemented "Instruction FDIV not yet implemented."
+	006 NotImplemented "Instruction FCMP not yet implemented."
+	007 NotImplemented "Instruction CSET not yet implemented."
+	008 Move V3, [X9]
+	009 Move S4, [18509392]
+	010 Multiply S0, S0, S3
+	011 Move S3, [18509732]
+	012 Subtract S0, S3, S0
+	013 Move S3, -3
+	014 Multiply S1, S1, S4
+	015 Multiply S2, S0, S3
+	016 Move S3, [18509100]
+	017 Multiply S3, S0, S3
+	018 Multiply S2, S0, S2
+	019 Add S2, S3, S2
+	020 Move S3, [18509416]
+	021 Add S2, S2, S3
+	022 Add S1, S1, S2
+	023 Move S2, 1
+	024 NotImplemented "Instruction FDIV not yet implemented."
+	025 Subtract S0, S2, S0
+	026 Subtract S0, S0, S1
+	027 NotImplemented "Instruction FDIV not yet implemented."
+	028 Move D1, [18503000]
+	029 Move W8, 0xD289
+	030 NotImplemented "Instruction MOVK not yet implemented."
+	031 NotImplemented "Instruction UNIMPLEMENTED not yet implemented."
+	032 NotImplemented "Instruction INVALID not yet implemented."
+	033 Move S4, [18509520]
+	034 Subtract V4, V4, V1
+	035 Add V1, V1, V2
+	036 Move D2, [18504536]
+	037 Move V4.S[1], V1.S[1]
+	038 Move S1, [18509548]
+	039 NotImplemented "Instruction INVALID not yet implemented."
+	040 Multiply S3, S3, S1
+	041 Add V2, V4, V2
+	042 Move D4, [18505000]
+	043 Move S5, [18509656]
+	044 Add S3, S3, S5
+	045 NotImplemented "Instruction INVALID not yet implemented."
+	046 Move S2, [18509612]
+	047 Multiply S0, S0, S2
+	048 Move S2, [18509728]
+	049 Add S0, S3, S0
+	050 NotImplemented "Instruction FDIV not yet implemented."
+	051 Move S2, V1.S[1]
+	052 Return X0
+
+Method: UnityEngine.Vector3 ColorToLift(UnityEngine.Vector4 color)
+
+Disassembly:
+	0x017D3138 LDR X8, [X19]
+	0x017D313C MOV X1, X31
+	0x017D3140 LDR X9, [X8 + 0xB8]
+	0x017D3144 ADRP X8, 0x67E000
+	0x017D3148 LDR X8, [X8 + 0x2E0]
+	0x017D314C STR W0, [X9 + 0x5C]
+	0x017D3150 LDR X8, [X8]
+	0x017D3154 MOV X0, X8
+	0x017D3158 BL 0x1A05FB0
+	0x017D315C LDR X8, [X19]
+	0x017D3160 MOV X1, X31
+	0x017D3164 LDR X9, [X8 + 0xB8]
+	0x017D3168 ADRP X8, 0x67E000
+	0x017D316C LDR X8, [X8 + 0x2D8]
+	0x017D3170 STR W0, [X9 + 0x60]
+	0x017D3174 LDR X8, [X8]
+	0x017D3178 MOV X0, X8
+	0x017D317C BL 0x1A05FB0
+
+ISIL:
+	001 Move S4, [18509724]
+	002 Move S5, [18509784]
+	003 Move S6, [18509172]
+	004 Multiply S4, S0, S4
+	005 Multiply S5, S1, S5
+	006 Add S4, S4, S5
+	007 Multiply S5, S2, S6
+	008 Add S4, S5, S4
+	009 Subtract S0, S0, S4
+	010 Subtract S1, S1, S4
+	011 Subtract S2, S2, S4
+	012 Add S0, S3, S0
+	013 Add S1, S3, S1
+	014 Add S2, S3, S2
+	015 Return X0
+
+Method: UnityEngine.Vector3 ColorToInverseGamma(UnityEngine.Vector4 color)
+
+Disassembly:
+	0x017D3180 LDR X8, [X19]
+	0x017D3184 MOV X1, X31
+	0x017D3188 LDR X9, [X8 + 0xB8]
+	0x017D318C ADRP X8, 0x67E000
+	0x017D3190 LDR X8, [X8 + 0x1A0]
+	0x017D3194 STR W0, [X9 + 0x64]
+	0x017D3198 LDR X8, [X8]
+	0x017D319C MOV X0, X8
+	0x017D31A0 BL 0x1A05FB0
+	0x017D31A4 LDR X8, [X19]
+	0x017D31A8 MOV X1, X31
+	0x017D31AC LDR X9, [X8 + 0xB8]
+	0x017D31B0 ADRP X8, 0x67E000
+	0x017D31B4 LDR X8, [X8 + 0x368]
+	0x017D31B8 STR W0, [X9 + 0x68]
+	0x017D31BC LDR X8, [X8]
+	0x017D31C0 MOV X0, X8
+	0x017D31C4 BL 0x1A05FB0
+	0x017D31C8 LDR X8, [X19]
+	0x017D31CC MOV X1, X31
+	0x017D31D0 LDR X9, [X8 + 0xB8]
+	0x017D31D4 ADRP X8, 0x67E000
+	0x017D31D8 LDR X8, [X8 + 0x118]
+	0x017D31DC STR W0, [X9 + 0x6C]
+	0x017D31E0 LDR X8, [X8]
+	0x017D31E4 MOV X0, X8
+	0x017D31E8 BL 0x1A05FB0
+	0x017D31EC LDR X8, [X19]
+
+ISIL:
+	001 Move S4, [18509724]
+	002 Move S5, [18509784]
+	003 Move S6, [18509172]
+	004 Multiply S4, S0, S4
+	005 Multiply S5, S1, S5
+	006 Multiply S6, S2, S6
+	007 Add S4, S4, S5
+	008 Move S5, 1
+	009 Add S3, S3, S5
+	010 Add S4, S6, S4
+	011 Move S6, [18509060]
+	012 Subtract S0, S0, S4
+	013 Subtract S1, S1, S4
+	014 Subtract S2, S2, S4
+	015 Add S0, S3, S0
+	016 Add S1, S3, S1
+	017 Add S2, S3, S2
+	018 NotImplemented "Instruction FMAXNM not yet implemented."
+	019 NotImplemented "Instruction FMAXNM not yet implemented."
+	020 NotImplemented "Instruction FMAXNM not yet implemented."
+	021 NotImplemented "Instruction FDIV not yet implemented."
+	022 NotImplemented "Instruction FDIV not yet implemented."
+	023 NotImplemented "Instruction FDIV not yet implemented."
+	024 Return X0
+
+Method: UnityEngine.Vector3 ColorToGain(UnityEngine.Vector4 color)
+
+Disassembly:
+	0x017D31F0 MOV X1, X31
+	0x017D31F4 LDR X9, [X8 + 0xB8]
+	0x017D31F8 ADRP X8, 0x67E000
+	0x017D31FC LDR X8, [X8 + 0x108]
+	0x017D3200 STR W0, [X9 + 0x70]
+	0x017D3204 LDR X8, [X8]
+	0x017D3208 MOV X0, X8
+	0x017D320C BL 0x1A05FB0
+	0x017D3210 LDR X8, [X19]
+	0x017D3214 MOV X1, X31
+	0x017D3218 LDR X9, [X8 + 0xB8]
+	0x017D321C ADRP X8, 0x67E000
+	0x017D3220 LDR X8, [X8 + 0x2D0]
+	0x017D3224 STR W0, [X9 + 0x74]
+	0x017D3228 LDR X8, [X8]
+	0x017D322C MOV X0, X8
+	0x017D3230 BL 0x1A05FB0
+	0x017D3234 LDR X8, [X19]
+	0x017D3238 MOV X1, X31
+	0x017D323C LDR X9, [X8 + 0xB8]
+
+ISIL:
+	001 Move S4, [18509724]
+	002 Move S5, [18509784]
+	003 Move S6, [18509172]
+	004 Multiply S4, S0, S4
+	005 Multiply S5, S1, S5
+	006 Add S4, S4, S5
+	007 Multiply S5, S2, S6
+	008 Add S4, S5, S4
+	009 Move S5, 1
+	010 Add S3, S3, S5
+	011 Subtract S0, S0, S4
+	012 Subtract S1, S1, S4
+	013 Subtract S2, S2, S4
+	014 Add S0, S3, S0
+	015 Add S1, S3, S1
+	016 Add S2, S3, S2
+	017 Return X0
+
+Method: System.Single LogCToLinear(System.Single x)
+
+Disassembly:
+	0x017D3240 ADRP X8, 0x67E000
+	0x017D3244 LDR X8, [X8 + 0x2B8]
+	0x017D3248 STR W0, [X9 + 0x78]
+	0x017D324C LDR X8, [X8]
+	0x017D3250 MOV X0, X8
+	0x017D3254 BL 0x1A05FB0
+	0x017D3258 LDR X8, [X19]
+	0x017D325C MOV X1, X31
+	0x017D3260 LDR X9, [X8 + 0xB8]
+	0x017D3264 ADRP X8, 0x67E000
+	0x017D3268 LDR X8, [X8 + 0x270]
+	0x017D326C STR W0, [X9 + 0x7C]
+	0x017D3270 LDR X8, [X8]
+	0x017D3274 MOV X0, X8
+	0x017D3278 BL 0x1A05FB0
+	0x017D327C LDR X8, [X19]
+	0x017D3280 MOV X1, X31
+	0x017D3284 LDR X9, [X8 + 0xB8]
+	0x017D3288 ADRP X8, 0x67E000
+	0x017D328C LDR X8, [X8 + 0x298]
+	0x017D3290 STR W0, [X9 + 0x80]
+	0x017D3294 LDR X8, [X8]
+	0x017D3298 MOV X0, X8
+	0x017D329C BL 0x1A05FB0
+	0x017D32A0 LDR X8, [X19]
+	0x017D32A4 MOV X1, X31
+	0x017D32A8 LDR X9, [X8 + 0xB8]
+	0x017D32AC ADRP X8, 0x67E000
+
+ISIL:
+	001 Move S1, [18509120]
+	002 NotImplemented "Instruction FCMP not yet implemented."
+	003 Move [X31-16], X30
+	004 Move S1, [18509328]
+	005 Add S0, S0, S1
+	006 Move S1, [18509056]
+	007 NotImplemented "Instruction FDIV not yet implemented."
+	008 Move S0, 10
+	009 Call 0x1D1C690
+	010 Move S1, [18509504]
+	011 Add S0, S0, S1
+	012 Move S1, [18509412]
+	013 NotImplemented "Instruction FDIV not yet implemented."
+	014 Move X30, [X31+16]
+	015 Return V0
+	016 Move S1, [18509288]
+	017 Add S0, S0, S1
+	018 Move S1, [18509544]
+	019 NotImplemented "Instruction FDIV not yet implemented."
+	020 Return V0
+
+Method: System.Single LinearToLogC(System.Single x)
+
+Disassembly:
+	0x017D32B0 LDR X8, [X8 + 0x1C0]
+	0x017D32B4 STR W0, [X9 + 0x84]
+	0x017D32B8 LDR X8, [X8]
+	0x017D32BC MOV X0, X8
+	0x017D32C0 BL 0x1A05FB0
+	0x017D32C4 LDR X8, [X19]
+	0x017D32C8 MOV X1, X31
+	0x017D32CC LDR X9, [X8 + 0xB8]
+	0x017D32D0 ADRP X8, 0x67E000
+	0x017D32D4 LDR X8, [X8 + 0x338]
+	0x017D32D8 STR W0, [X9 + 0x88]
+	0x017D32DC LDR X8, [X8]
+	0x017D32E0 MOV X0, X8
+	0x017D32E4 BL 0x1A05FB0
+	0x017D32E8 LDR X8, [X19]
+	0x017D32EC MOV X1, X31
+	0x017D32F0 LDR X9, [X8 + 0xB8]
+	0x017D32F4 ADRP X8, 0x67E000
+	0x017D32F8 LDR X8, [X8 + 0x280]
+	0x017D32FC STR W0, [X9 + 0x8C]
+	0x017D3300 LDR X8, [X8]
+	0x017D3304 MOV X0, X8
+	0x017D3308 BL 0x1A05FB0
+	0x017D330C LDR X8, [X19]
+	0x017D3310 MOV X1, X31
+	0x017D3314 LDR X9, [X8 + 0xB8]
+	0x017D3318 ADRP X8, 0x67E000
+
+ISIL:
+	001 Move S1, [18509708]
+	002 NotImplemented "Instruction FCMP not yet implemented."
+	003 Move [X31-16], X30
+	004 Move S1, [18509412]
+	005 Multiply S0, S0, S1
+	006 Move S1, [18509116]
+	007 Add S0, S0, S1
+	008 Call 0x1D1C6D0
+	009 Move S1, [18509056]
+	010 Multiply S0, S0, S1
+	011 Move S1, [18509684]
+	012 Add S0, S0, S1
+	013 Move X30, [X31+16]
+	014 Return V0
+	015 Move S1, [18509544]
+	016 Multiply S0, S0, S1
+	017 Move S1, [18509224]
+	018 Add S0, S0, S1
+	019 Return V0
+
+Method: System.UInt32 ToHex(UnityEngine.Color c)
+
+Disassembly:
+	0x017D331C LDR X8, [X8 + 0x128]
+	0x017D3320 STR W0, [X9 + 0x90]
+	0x017D3324 LDR X8, [X8]
+	0x017D3328 MOV X0, X8
+	0x017D332C BL 0x1A05FB0
+	0x017D3330 LDR X8, [X19]
+	0x017D3334 MOV X1, X31
+	0x017D3338 LDR X9, [X8 + 0xB8]
+	0x017D333C ADRP X8, 0x67D000
+	0x017D3340 LDR X8, [X8 + 0x1F8]
+	0x017D3344 STR W0, [X9 + 0x94]
+	0x017D3348 LDR X8, [X8]
+	0x017D334C MOV X0, X8
+	0x017D3350 BL 0x1A05FB0
+	0x017D3354 LDR X8, [X19]
+	0x017D3358 MOV X1, X31
+	0x017D335C LDR X9, [X8 + 0xB8]
+	0x017D3360 ADRP X8, 0x67E000
+	0x017D3364 LDR X8, [X8 + 0x188]
+	0x017D3368 STR W0, [X9 + 0x98]
+	0x017D336C LDR X8, [X8]
+	0x017D3370 MOV X0, X8
+	0x017D3374 BL 0x1A05FB0
+	0x017D3378 LDR X8, [X19]
+	0x017D337C MOV X1, X31
+	0x017D3380 LDR X9, [X8 + 0xB8]
+	0x017D3384 ADRP X8, 0x67E000
+	0x017D3388 LDR X8, [X8 + 0x220]
+
+ISIL:
+	001 Move W8, 0x437F0000
+	002 Move V3.S[1], V1.S[0]
+	003 NotImplemented "Instruction UNIMPLEMENTED not yet implemented."
+	004 NotImplemented "Instruction INVALID not yet implemented."
+	005 Move S3, W8
+	006 Multiply S0, S0, S3
+	007 Multiply S2, S2, S3
+	008 NotImplemented "Instruction UNIMPLEMENTED not yet implemented."
+	009 NotImplemented "Instruction UNIMPLEMENTED not yet implemented."
+	010 NotImplemented "Instruction UNIMPLEMENTED not yet implemented."
+	011 NotImplemented "Instruction FCVTZS not yet implemented."
+	012 NotImplemented "Instruction FCVTZU not yet implemented."
+	013 NotImplemented "Instruction FCMP not yet implemented."
+	014 NotImplemented "Instruction INVALID not yet implemented."
+	015 Move D0, [18504992]
+	016 NotImplemented "Instruction FCVTZS not yet implemented."
+	017 NotImplemented "Instruction FCVTZU not yet implemented."
+	018 NotImplemented "Instruction CSEL not yet implemented."
+	019 NotImplemented "Instruction FCMP not yet implemented."
+	020 NotImplemented "Instruction INVALID not yet implemented."
+	021 NotImplemented "Instruction CSEL not yet implemented."
+	022 NotImplemented "Instruction UNIMPLEMENTED not yet implemented."
+	023 Or W8, W9, W8
+	024 Move W9, S0
+	025 Or W8, W8, W9
+	026 Or W0, W8, W10
+	027 Return X0
+
+Method: UnityEngine.Color ToRGBA(System.UInt32 hex)
+
+Disassembly:
+	0x017D338C STR W0, [X9 + 0x9C]
+	0x017D3390 LDR X8, [X8]
+	0x017D3394 MOV X0, X8
+	0x017D3398 BL 0x1A05FB0
+	0x017D339C LDR X8, [X19]
+	0x017D33A0 MOV X1, X31
+	0x017D33A4 LDR X9, [X8 + 0xB8]
+	0x017D33A8 ADRP X8, 0x67E000
+	0x017D33AC LDR X8, [X8 + 0x2B0]
+	0x017D33B0 STR W0, [X9 + 0xA0]
+	0x017D33B4 LDR X8, [X8]
+	0x017D33B8 MOV X0, X8
+	0x017D33BC BL 0x1A05FB0
+	0x017D33C0 LDR X8, [X19]
+	0x017D33C4 MOV X1, X31
+	0x017D33C8 LDR X9, [X8 + 0xB8]
+	0x017D33CC ADRP X8, 0x67E000
+	0x017D33D0 LDR X8, [X8 + 0x168]
+	0x017D33D4 STR W0, [X9 + 0xA4]
+
+ISIL:
+	001 NotImplemented "Instruction UNIMPLEMENTED not yet implemented."
+	002 NotImplemented "Instruction MOVI not yet implemented."
+	003 Move D1, [18502520]
+	004 Move W8, 0x437F0000
+	005 And W9, W0, 255
+	006 Move S3, W8
+	007 NotImplemented "Instruction INVALID not yet implemented."
+	008 NotImplemented "Instruction UNIMPLEMENTED not yet implemented."
+	009 Move W8, W0
+	010 ShiftRight W8, 24
+	011 And W8, W8, 0x7FFFFFFF
+	012 And V0, V0, V2
+	013 NotImplemented "Instruction UNIMPLEMENTED not yet implemented."
+	014 NotImplemented "Instruction INVALID not yet implemented."
+	015 NotImplemented "Instruction UCVTF not yet implemented."
+	016 NotImplemented "Instruction FDIV not yet implemented."
+	017 NotImplemented "Instruction UCVTF not yet implemented."
+	018 NotImplemented "Instruction FDIV not yet implemented."
+	019 Move S1, V0.S[1]
+	020 Return X0
+

@@ -1,0 +1,24 @@
+Type: UnityEngine.Rendering.ProbeVolumeBakingSet+CellCounts
+
+Method: System.Void Add(UnityEngine.Rendering.ProbeVolumeBakingSet+CellCounts o)
+
+Disassembly:
+	0x019264B4 LDR W8, [X0 + 0xE4]
+	0x019264B8 CBNZ W8, 0x19264C4
+	0x019264BC BL 0xD1D6E8
+	0x019264C0 LDR X0, [X21]
+	0x019264C4 LDR X8, [X0 + 0xB8]
+	0x019264C8 LDR X8, [X8]
+
+ISIL:
+	001 Move W8, [X0]
+	002 Move W10, [X0+4]
+	003 Move X9, X1
+	004 ShiftRight X9, 32
+	005 And X9, X9, 0x7FFFFFFF
+	006 Add W8, W8, W1
+	007 Add W9, W10, W9
+	008 Move [X0], W8
+	009 Move [X0+4], W9
+	010 Return 
+

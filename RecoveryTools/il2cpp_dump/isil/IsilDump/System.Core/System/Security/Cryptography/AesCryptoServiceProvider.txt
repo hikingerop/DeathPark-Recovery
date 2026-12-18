@@ -1,0 +1,634 @@
+Type: System.Security.Cryptography.AesCryptoServiceProvider
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x013ADD08 LDR W0, [X0 + 0x20]
+	0x013ADD0C LDR W5, [X5 + 0x20]
+	0x013ADD10 LDR W7, [X7 + 0x20]
+	0x013ADD14 EOR W17, W0, W17, 0x0
+	0x013ADD18 EOR W0, W5, W7, 0x0
+	0x013ADD1C EOR W17, W17, W0, 0x0
+	0x013ADD20 EOR W0, W17, W25, 0x0
+	0x013ADD24 UBFM W17, W0, 0x18, 0x1F
+	0x013ADD28 CMP W17, W12
+	0x013ADD2C B.CS 0x13AE440
+	0x013ADD30 ADD X5, X8, W19, 0x2, UXTW
+	0x013ADD34 ADD X7, X9, W23, 0x2, UXTW
+	0x013ADD38 ADD X19, X10, W24, 0x2, UXTW
+	0x013ADD3C ADD X22, X11, W22, 0x2, UXTW
+	0x013ADD40 LDR W23, [X20 + 0xEC]
+	0x013ADD44 LDR W5, [X5 + 0x20]
+	0x013ADD48 LDR W7, [X7 + 0x20]
+	0x013ADD4C LDR W19, [X19 + 0x20]
+	0x013ADD50 LDR W22, [X22 + 0x20]
+	0x013ADD54 EOR W5, W7, W5, 0x0
+	0x013ADD58 EOR W7, W19, W22, 0x0
+	0x013ADD5C EOR W5, W5, W7, 0x0
+	0x013ADD60 EOR W7, W5, W23, 0x0
+	0x013ADD64 UBFM W5, W7, 0x10, 0x17
+	0x013ADD68 CMP W5, W13
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X19, X0
+	006 Move W8, [0xCAFA46]
+	007 Move X21, [0xA82FD0]
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0xA82FD0]
+	013 Call 0xD215B4
+	014 Move W8, 1
+	015 Move [X20+2630], W8
+	016 Move X0, [X21]
+	017 Move W8, [X0+228]
+	018 Compare W8, 0
+	019 JumpIfNotEqual {21}
+	020 Call 0xD216E8
+	021 Move X0, X19
+	022 Move X1, X31
+	023 Call Aes..ctor, X0
+	024 Move W8, 8
+	025 Move [X19+20], W8
+	026 Move X20, [X31+16]
+	027 Move X19, [X31+24]
+	028 Move X30, [X31+32]
+	029 Move X21, [X31+40]
+	030 Return 
+
+Method: System.Void GenerateIV()
+
+Disassembly:
+	0x013ADD6C B.CS 0x13AE440
+	0x013ADD70 ADD X6, X8, W6, 0x2, UXTW
+	0x013ADD74 ADD X19, X9, W21, 0x2, UXTW
+	0x013ADD78 ADD X21, X10, W27, 0x2, UXTW
+	0x013ADD7C ADD X22, X11, W28, 0x2, UXTW
+	0x013ADD80 LDR W23, [X20 + 0xE8]
+	0x013ADD84 LDR W6, [X6 + 0x20]
+	0x013ADD88 LDR W19, [X19 + 0x20]
+	0x013ADD8C LDR W21, [X21 + 0x20]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move W8, [X0+16]
+	004 Move X19, X0
+	005 Move X1, X31
+	006 NotImplemented "Instruction SBFM not yet implemented."
+	007 Call KeyBuilder.IV, X0
+	008 Move [X19+24], X0
+	009 Move X30, [X31+16]
+	010 Move X19, [X31+24]
+	011 Return 
+
+Method: System.Void GenerateKey()
+
+Disassembly:
+	0x013ADD90 LDR W22, [X22 + 0x20]
+	0x013ADD94 EOR W6, W19, W6, 0x0
+	0x013ADD98 EOR W19, W21, W22, 0x0
+	0x013ADD9C EOR W6, W6, W19, 0x0
+	0x013ADDA0 EOR W21, W6, W23, 0x0
+	0x013ADDA4 UBFM W6, W21, 0x8, 0xF
+	0x013ADDA8 CMP W6, W14
+	0x013ADDAC B.CS 0x13AE440
+	0x013ADDB0 ADD X1, X8, W1, 0x2, UXTW
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move W8, [X0+56]
+	004 Move X19, X0
+	005 Move X1, X31
+	006 NotImplemented "Instruction SBFM not yet implemented."
+	007 Call KeyBuilder.Key, X0
+	008 Move [X19+32], X0
+	009 Move X30, [X31+16]
+	010 Move X19, [X31+24]
+	011 Return 
+
+Method: System.Security.Cryptography.ICryptoTransform CreateDecryptor(System.Byte[] key, System.Byte[] iv)
+
+Disassembly:
+	0x013ADDB4 ADD X2, X9, W2, 0x2, UXTW
+	0x013ADDB8 ADD X3, X10, W3, 0x2, UXTW
+	0x013ADDBC ADD X4, X11, W4, 0x2, UXTW
+	0x013ADDC0 LDR W19, [X20 + 0xE4]
+	0x013ADDC4 LDR W1, [X1 + 0x20]
+	0x013ADDC8 LDR W2, [X2 + 0x20]
+	0x013ADDCC LDR W3, [X3 + 0x20]
+	0x013ADDD0 LDR W4, [X4 + 0x20]
+	0x013ADDD4 EOR W1, W2, W1, 0x0
+	0x013ADDD8 EOR W2, W3, W4, 0x0
+	0x013ADDDC EOR W1, W1, W2, 0x0
+	0x013ADDE0 EOR W23, W1, W19, 0x0
+	0x013ADDE4 AND W1, W23, 0xFF
+	0x013ADDE8 CMP W1, W15
+	0x013ADDEC B.CS 0x13AE440
+	0x013ADDF0 CMP W16, 0x34
+	0x013ADDF4 B.LS 0x13AE440
+	0x013ADDF8 UBFM W3, W23, 0x18, 0x1F
+	0x013ADDFC CMP W3, W12
+	0x013ADE00 B.CS 0x13AE440
+	0x013ADE04 UBFM W24, W0, 0x10, 0x17
+	0x013ADE08 CMP W24, W13
+	0x013ADE0C B.CS 0x13AE440
+	0x013ADE10 UBFM W26, W7, 0x8, 0xF
+	0x013ADE14 CMP W26, W14
+	0x013ADE18 B.CS 0x13AE440
+	0x013ADE1C AND W27, W21, 0xFF
+	0x013ADE20 CMP W27, W15
+	0x013ADE24 B.CS 0x13AE440
+	0x013ADE28 CMP W16, 0x35
+	0x013ADE2C B.EQ 0x13AE440
+	0x013ADE30 UBFM W2, W21, 0x18, 0x1F
+	0x013ADE34 CMP W2, W12
+	0x013ADE38 B.CS 0x13AE440
+	0x013ADE3C UBFM W22, W23, 0x10, 0x17
+	0x013ADE40 CMP W22, W13
+	0x013ADE44 B.CS 0x13AE440
+	0x013ADE48 UBFM W4, W0, 0x8, 0xF
+	0x013ADE4C CMP W4, W14
+	0x013ADE50 B.CS 0x13AE440
+	0x013ADE54 AND W25, W7, 0xFF
+	0x013ADE58 CMP W25, W15
+	0x013ADE5C B.CS 0x13AE440
+	0x013ADE60 CMP W16, 0x36
+	0x013ADE64 B.LS 0x13AE440
+	0x013ADE68 UBFM W7, W7, 0x18, 0x1F
+	0x013ADE6C CMP W7, W12
+	0x013ADE70 B.CS 0x13AE440
+	0x013ADE74 UBFM W12, W21, 0x10, 0x17
+	0x013ADE78 CMP W12, W13
+	0x013ADE7C B.CS 0x13AE440
+	0x013ADE80 UBFM W13, W23, 0x8, 0xF
+	0x013ADE84 CMP W13, W14
+	0x013ADE88 B.CS 0x13AE440
+	0x013ADE8C AND W14, W0, 0xFF
+	0x013ADE90 CMP W14, W15
+	0x013ADE94 B.CS 0x13AE440
+	0x013ADE98 CMP W16, 0x37
+	0x013ADE9C B.EQ 0x13AE440
+	0x013ADEA0 ADD X15, X8, W17, 0x2, UXTW
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move X19, X2
+	007 Move X20, X1
+	008 Move W8, [0xCAFA47]
+	009 Move X21, X0
+	010 Move TEMP, X8
+	011 And TEMP, TEMP, 1
+	012 Compare TEMP, 1
+	013 JumpIfEqual {18}
+	014 Move X0, [0xA91E78]
+	015 Call 0xD215B4
+	016 Move W8, 1
+	017 Move [X22+2631], W8
+	018 Move X8, [X21]
+	019 Move X0, X21
+	020 Move X9, [X8+568]
+	021 Move X1, [X8+576]
+	022 NotImplemented "Instruction BLR not yet implemented."
+	023 NotImplemented "Instruction CMP not yet implemented."
+	024 Move X8, [X21]
+	025 Move X0, X21
+	026 Move X9, [X8+440]
+	027 Move X1, [X8+448]
+	028 NotImplemented "Instruction BLR not yet implemented."
+	029 NotImplemented "Instruction CMP not yet implemented."
+	030 Move X8, [0xA91E78]
+	031 Move X0, [X8]
+	032 Call 0xD21804
+	033 Move X1, X21
+	034 Move W2, W31
+	035 Move X3, X20
+	036 Move X4, X19
+	037 Move X22, X0
+	038 Call AesTransform..ctor, X0, X1, X2, X3, X4
+	039 Move X0, X22
+	040 Move X20, [X31+32]
+	041 Move X19, [X31+40]
+	042 Move X22, [X31+16]
+	043 Move X21, [X31+24]
+	044 Move X30, [X31+48]
+	045 Return X0
+	046 Move X0, [0xA7FFD8]
+	047 Call 0xD215C8
+	048 Call 0xD21804
+	049 Move X19, X0
+	050 Move X0, [0xA91E80]
+	051 Call 0xD215C8
+	052 Move X1, X0
+	053 Move X0, X19
+	054 Move X2, X31
+	055 Call CryptographicException..ctor, X0, X1
+	056 Move X0, [0xA91E88]
+	057 Call 0xD215C8
+	058 Move X1, X0
+	059 Move X0, X19
+	060 Call 0xD216D8
+
+Method: System.Security.Cryptography.ICryptoTransform CreateEncryptor(System.Byte[] key, System.Byte[] iv)
+
+Disassembly:
+	0x013AE560 BL 0xD1D5B4
+	0x013AE564 MOVZ W8, 0x1
+	0x013AE568 STRB W8, [X25 + 0xA4D]
+	0x013AE56C LDR X0, [X21]
+	0x013AE570 MOVZ W1, 0x1E
+	0x013AE574 BL 0xD1D658
+	0x013AE578 LDR X1, [X19]
+	0x013AE57C MOV X2, X31
+	0x013AE580 MOV X19, X0
+	0x013AE584 BL 0x11DD0B8
+	0x013AE588 LDR X8, [X20]
+	0x013AE58C MOVZ W1, 0x100
+	0x013AE590 LDR X8, [X8 + 0xB8]
+	0x013AE594 STR X19, [X8]
+	0x013AE598 LDR X0, [X23]
+	0x013AE59C BL 0xD1D658
+	0x013AE5A0 LDR X1, [X24]
+	0x013AE5A4 MOV X2, X31
+	0x013AE5A8 MOV X19, X0
+	0x013AE5AC BL 0x11DD0B8
+	0x013AE5B0 LDR X8, [X20]
+	0x013AE5B4 LDR X0, [X23]
+	0x013AE5B8 MOVZ W1, 0x100
+	0x013AE5BC LDR X8, [X8 + 0xB8]
+	0x013AE5C0 STR X19, [X8 + 0x8]
+	0x013AE5C4 BL 0xD1D658
+	0x013AE5C8 LDR X1, [X22]
+	0x013AE5CC MOV X2, X31
+	0x013AE5D0 MOV X19, X0
+	0x013AE5D4 BL 0x11DD0B8
+	0x013AE5D8 LDR X8, [X20]
+	0x013AE5DC LDR X0, [X21]
+	0x013AE5E0 MOVZ W1, 0x100
+	0x013AE5E4 LDR X8, [X8 + 0xB8]
+	0x013AE5E8 STR X19, [X8 + 0x10]
+	0x013AE5EC BL 0xD1D658
+	0x013AE5F0 LDR X1, [X29]
+	0x013AE5F4 MOV X2, X31
+	0x013AE5F8 MOV X19, X0
+	0x013AE5FC BL 0x11DD0B8
+	0x013AE600 LDR X8, [X20]
+	0x013AE604 LDR X0, [X21]
+	0x013AE608 MOVZ W1, 0x100
+	0x013AE60C LDR X8, [X8 + 0xB8]
+	0x013AE610 STR X19, [X8 + 0x18]
+	0x013AE614 BL 0xD1D658
+	0x013AE618 LDR X1, [X28]
+	0x013AE61C MOV X2, X31
+	0x013AE620 MOV X19, X0
+	0x013AE624 BL 0x11DD0B8
+	0x013AE628 LDR X8, [X20]
+	0x013AE62C LDR X0, [X21]
+	0x013AE630 MOVZ W1, 0x100
+	0x013AE634 LDR X8, [X8 + 0xB8]
+	0x013AE638 STR X19, [X8 + 0x20]
+	0x013AE63C BL 0xD1D658
+	0x013AE640 LDR X1, [X27]
+	0x013AE644 MOV X2, X31
+	0x013AE648 MOV X19, X0
+	0x013AE64C BL 0x11DD0B8
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move X19, X2
+	007 Move X20, X1
+	008 Move W8, [0xCAEA48]
+	009 Move X21, X0
+	010 Move TEMP, X8
+	011 And TEMP, TEMP, 1
+	012 Compare TEMP, 1
+	013 JumpIfEqual {18}
+	014 Move X0, [0xA90E78]
+	015 Call 0xD215B4
+	016 Move W8, 1
+	017 Move [X22+2632], W8
+	018 Move X8, [X21]
+	019 Move X0, X21
+	020 Move X9, [X8+568]
+	021 Move X1, [X8+576]
+	022 NotImplemented "Instruction BLR not yet implemented."
+	023 NotImplemented "Instruction CMP not yet implemented."
+	024 Move X8, [X21]
+	025 Move X0, X21
+	026 Move X9, [X8+440]
+	027 Move X1, [X8+448]
+	028 NotImplemented "Instruction BLR not yet implemented."
+	029 NotImplemented "Instruction CMP not yet implemented."
+	030 Move X8, [0xA90E78]
+	031 Move X0, [X8]
+	032 Call 0xD21804
+	033 Move X1, X21
+	034 Move W2, 1
+	035 Move X3, X20
+	036 Move X4, X19
+	037 Move X22, X0
+	038 Call AesTransform..ctor, X0, X1, X2, X3, X4
+	039 Move X0, X22
+	040 Move X20, [X31+32]
+	041 Move X19, [X31+40]
+	042 Move X22, [X31+16]
+	043 Move X21, [X31+24]
+	044 Move X30, [X31+48]
+	045 Return X0
+	046 Move X0, [0xA7EFD8]
+	047 Call 0xD215C8
+	048 Call 0xD21804
+	049 Move X19, X0
+	050 Move X0, [0xA90E80]
+	051 Call 0xD215C8
+	052 Move X1, X0
+	053 Move X0, X19
+	054 Move X2, X31
+	055 Call CryptographicException..ctor, X0, X1
+	056 Move X0, [0xA90EB0]
+	057 Call 0xD215C8
+	058 Move X1, X0
+	059 Move X0, X19
+	060 Call 0xD216D8
+
+Method: System.Byte[] get_IV()
+
+Disassembly:
+	0x013AE650 LDR X8, [X20]
+	0x013AE654 LDR X0, [X21]
+
+ISIL:
+	001 Move X1, X31
+	002 Call SymmetricAlgorithm.get_IV, X0
+	003 Return X0
+
+Method: System.Void set_IV(System.Byte[] value)
+
+Disassembly:
+	0x013AE658 MOVZ W1, 0x100
+	0x013AE65C LDR X8, [X8 + 0xB8]
+
+ISIL:
+	001 Move X2, X31
+	002 Call SymmetricAlgorithm.set_IV, X0, X1
+	003 Return 
+
+Method: System.Byte[] get_Key()
+
+Disassembly:
+	0x013AE660 STR X19, [X8 + 0x28]
+	0x013AE664 BL 0xD1D658
+
+ISIL:
+	001 Move X1, X31
+	002 Call SymmetricAlgorithm.get_Key, X0
+	003 Return X0
+
+Method: System.Void set_Key(System.Byte[] value)
+
+Disassembly:
+	0x013AE668 LDR X1, [X26]
+	0x013AE66C MOV X2, X31
+
+ISIL:
+	001 Move X2, X31
+	002 Call SymmetricAlgorithm.set_Key, X0, X1
+	003 Return 
+
+Method: System.Int32 get_KeySize()
+
+Disassembly:
+	0x013AE670 MOV X19, X0
+	0x013AE674 BL 0x11DD0B8
+
+ISIL:
+	001 Move W0, [X0+56]
+	002 Return X0
+
+Method: System.Void set_KeySize(System.Int32 value)
+
+Disassembly:
+	0x013AE678 LDR X8, [X20]
+	0x013AE67C LDR X0, [X21]
+
+ISIL:
+	001 Move X2, X31
+	002 Call SymmetricAlgorithm.set_KeySize, X0, X1
+	003 Return 
+
+Method: System.Int32 get_FeedbackSize()
+
+Disassembly:
+	0x013AE680 MOVZ W1, 0x100
+	0x013AE684 LDR X8, [X8 + 0xB8]
+
+ISIL:
+	001 Move W0, [X0+20]
+	002 Return X0
+
+Method: System.Security.Cryptography.CipherMode get_Mode()
+
+Disassembly:
+	0x013AE688 STR X19, [X8 + 0x30]
+	0x013AE68C BL 0xD1D658
+
+ISIL:
+	001 Move W0, [X0+60]
+	002 Return X0
+
+Method: System.Void set_Mode(System.Security.Cryptography.CipherMode value)
+
+Disassembly:
+	0x013AE690 ADRP X8, 0xA8C000
+	0x013AE694 MOV X2, X31
+	0x013AE698 MOV X19, X0
+	0x013AE69C LDR X8, [X8 + 0xF00]
+	0x013AE6A0 LDR X1, [X8]
+	0x013AE6A4 BL 0x11DD0B8
+	0x013AE6A8 LDR X8, [X20]
+	0x013AE6AC LDR X0, [X21]
+	0x013AE6B0 MOVZ W1, 0x100
+	0x013AE6B4 LDR X8, [X8 + 0xB8]
+	0x013AE6B8 STR X19, [X8 + 0x38]
+	0x013AE6BC BL 0xD1D658
+	0x013AE6C0 ADRP X8, 0xA8C000
+	0x013AE6C4 MOV X2, X31
+	0x013AE6C8 MOV X19, X0
+	0x013AE6CC LDR X8, [X8 + 0xF10]
+	0x013AE6D0 LDR X1, [X8]
+	0x013AE6D4 BL 0x11DD0B8
+	0x013AE6D8 LDR X8, [X20]
+	0x013AE6DC LDR X0, [X21]
+	0x013AE6E0 MOVZ W1, 0x100
+	0x013AE6E4 LDR X8, [X8 + 0xB8]
+	0x013AE6E8 STR X19, [X8 + 0x40]
+
+ISIL:
+	001 NotImplemented "Instruction CMP not yet implemented."
+	002 Move X2, X31
+	003 Call SymmetricAlgorithm.set_Mode, X0, X1
+	004 Return 
+	005 Move [X31-16], X30
+	006 Move [X31-8], X19
+	007 Move X0, [0xA7EFD8]
+	008 Call 0xD215C8
+	009 Call 0xD21804
+	010 Move X19, X0
+	011 Move X0, [0xA90EB8]
+	012 Call 0xD215C8
+	013 Move X1, X0
+	014 Move X0, X19
+	015 Move X2, X31
+	016 Call CryptographicException..ctor, X0, X1
+	017 Move X0, [0xA90EC0]
+	018 Call 0xD215C8
+	019 Move X1, X0
+	020 Move X0, X19
+	021 Call 0xD216D8
+
+Method: System.Security.Cryptography.PaddingMode get_Padding()
+
+Disassembly:
+	0x013AE6EC BL 0xD1D658
+	0x013AE6F0 ADRP X8, 0xA8C000
+
+ISIL:
+	001 Move W0, [X0+64]
+	002 Return X0
+
+Method: System.Void set_Padding(System.Security.Cryptography.PaddingMode value)
+
+Disassembly:
+	0x013AE6F4 MOV X2, X31
+	0x013AE6F8 MOV X19, X0
+
+ISIL:
+	001 Move X2, X31
+	002 Call SymmetricAlgorithm.set_Padding, X0, X1
+	003 Return 
+
+Method: System.Security.Cryptography.ICryptoTransform CreateDecryptor()
+
+Disassembly:
+	0x013AE6FC LDR X8, [X8 + 0xF18]
+	0x013AE700 LDR X1, [X8]
+	0x013AE704 BL 0x11DD0B8
+	0x013AE708 LDR X8, [X20]
+	0x013AE70C LDR X0, [X21]
+	0x013AE710 MOVZ W1, 0x100
+	0x013AE714 LDR X8, [X8 + 0xB8]
+	0x013AE718 STR X19, [X8 + 0x48]
+	0x013AE71C BL 0xD1D658
+	0x013AE720 ADRP X8, 0xA8C000
+	0x013AE724 MOV X2, X31
+	0x013AE728 MOV X19, X0
+	0x013AE72C LDR X8, [X8 + 0xF08]
+	0x013AE730 LDR X1, [X8]
+	0x013AE734 BL 0x11DD0B8
+	0x013AE738 LDR X8, [X20]
+	0x013AE73C LDP X22, X21, [X31 + 0x40]
+	0x013AE740 LDP X24, X23, [X31 + 0x30]
+	0x013AE744 LDR X8, [X8 + 0xB8]
+	0x013AE748 LDP X26, X25, [X31 + 0x20]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X8, [X0]
+	005 Move X19, X0
+	006 Move X9, [X8+488]
+	007 Move X1, [X8+496]
+	008 NotImplemented "Instruction BLR not yet implemented."
+	009 Move X8, [X19]
+	010 Move X20, X0
+	011 Move X0, X19
+	012 Move X9, [X8+456]
+	013 Move X1, [X8+464]
+	014 NotImplemented "Instruction BLR not yet implemented."
+	015 Move X8, [X19]
+	016 Move X2, X0
+	017 Move X0, X19
+	018 Move X1, X20
+	019 Move X20, [X31+16]
+	020 Move X19, [X31+24]
+	021 Move X3, [X8+688]
+	022 Move X4, [X8+680]
+	023 Move X30, [X31+32]
+	024 CallNoReturn X4
+
+Method: System.Security.Cryptography.ICryptoTransform CreateEncryptor()
+
+Disassembly:
+	0x013AE74C LDP X28, X27, [X31 + 0x10]
+	0x013AE750 STR X19, [X8 + 0x50]
+	0x013AE754 LDP X20, X19, [X31 + 0x50]
+	0x013AE758 LDP X29, X30, [X31], #0x60
+	0x013AE75C RET
+	0x013AE760 STR X30, [X31 - 0x20]!
+	0x013AE764 STP X20, X19, [X31 + 0x10]
+	0x013AE768 ADRP X20, 0xCAA000
+	0x013AE76C MOV X19, X0
+	0x013AE770 LDRB W8, [X20 + 0xA4E]
+	0x013AE774 TBNZ X8, 0x0, 0x13AE78C
+	0x013AE778 ADRP X0, 0xA7B000
+	0x013AE77C LDR X0, [X0 + 0x458]
+	0x013AE780 BL 0xD1D5B4
+	0x013AE784 MOVZ W8, 0x1
+	0x013AE788 STRB W8, [X20 + 0xA4E]
+	0x013AE78C CBZ X19, 0x13AE7F4
+	0x013AE790 MOV X0, X19
+	0x013AE794 MOV X1, X31
+	0x013AE798 BL 0x1705300
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X8, [X0]
+	005 Move X19, X0
+	006 Move X9, [X8+488]
+	007 Move X1, [X8+496]
+	008 NotImplemented "Instruction BLR not yet implemented."
+	009 Move X8, [X19]
+	010 Move X20, X0
+	011 Move X0, X19
+	012 Move X9, [X8+456]
+	013 Move X1, [X8+464]
+	014 NotImplemented "Instruction BLR not yet implemented."
+	015 Move X8, [X19]
+	016 Move X2, X0
+	017 Move X0, X19
+	018 Move X1, X20
+	019 Move X20, [X31+16]
+	020 Move X19, [X31+24]
+	021 Move X3, [X8+656]
+	022 Move X4, [X8+648]
+	023 Move X30, [X31+32]
+	024 CallNoReturn X4
+
+Method: System.Void Dispose(System.Boolean disposing)
+
+Disassembly:
+	0x013AE79C CBZ X0, 0x13AE83C
+	0x013AE7A0 MOV X1, X31
+
+ISIL:
+	001 Move X2, X31
+	002 Call SymmetricAlgorithm.Dispose, X0, X1
+	003 Return 
+

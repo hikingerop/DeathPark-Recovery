@@ -1,0 +1,183 @@
+Type: UnityEngine.UIElements.StartDragArgs
+
+Method: System.Void .ctor(System.String title, UnityEngine.UIElements.DragVisualMode visualMode)
+
+Disassembly:
+	0x01C7C3EC B.NE 0x1C7C414
+	0x01C7C3F0 MOV X0, X20
+	0x01C7C3F4 BL 0x1D18610
+	0x01C7C3F8 LDR X20, [X0]
+	0x01C7C3FC STR X20, [X31 + 0x8]
+
+ISIL:
+	001 Move [X0], X1
+	002 Move [X0+8], W2
+	003 Move [X0+24], X31
+	004 Move [X0+32], X31
+	005 Move [X0+16], X31
+	006 Return 
+
+Method: System.String get_title()
+
+Disassembly:
+	0x01C7C400 BL 0x1D18620
+	0x01C7C404 LDR X8, [X31 + 0x10]
+
+ISIL:
+	001 Move X0, [X0]
+	002 Return X0
+
+Method: UnityEngine.UIElements.DragVisualMode get_visualMode()
+
+Disassembly:
+	0x01C7C408 MOV W23, W31
+	0x01C7C40C B 0x1C7C138
+
+ISIL:
+	001 Move W0, [X0+8]
+	002 Return X0
+
+Method: System.Collections.Hashtable get_genericData()
+
+Disassembly:
+	0x01C7C410 MOV X20, X0
+	0x01C7C414 ADD X0, X31, 0x8
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Void set_genericData(System.Collections.Hashtable value)
+
+Disassembly:
+	0x01C7C418 BL 0xC4450C
+	0x01C7C41C MOV X0, X20
+
+ISIL:
+	001 Move [X0+16], X1
+	002 Return 
+
+Method: System.Collections.Generic.IEnumerable`1<UnityEngine.Object> get_unityObjectReferences()
+
+Disassembly:
+	0x01C7C420 BL 0xE09EDC
+	0x01C7C424 BL 0xC44470
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Void set_unityObjectReferences(System.Collections.Generic.IEnumerable`1<UnityEngine.Object> value)
+
+Disassembly:
+	0x01C7C428 STP X30, X21, [X31 - 0x20]!
+	0x01C7C42C STP X20, X19, [X31 + 0x10]
+
+ISIL:
+	001 Move [X0+24], X1
+	002 Return 
+
+Method: System.String[] get_assetPaths()
+
+Disassembly:
+	0x01C7C430 ADRP X19, 0x3E5000
+	0x01C7C434 MOV X20, X0
+
+ISIL:
+	001 Move X0, [X0+32]
+	002 Return X0
+
+Method: System.Void set_assetPaths(System.String[] value)
+
+Disassembly:
+	0x01C7C438 LDRB W8, [X19 + 0x6AB]
+	0x01C7C43C TBNZ X8, 0x0, 0x1C7C454
+
+ISIL:
+	001 Move [X0+32], X1
+	002 Return 
+
+Method: System.Void SetGenericData(System.String key, System.Object data)
+
+Disassembly:
+	0x01C7C440 ADRP X0, 0x1A9000
+	0x01C7C444 LDR X0, [X0 + 0x6F0]
+	0x01C7C448 BL 0xD1D5B4
+	0x01C7C44C MOVZ W8, 0x1
+	0x01C7C450 STRB W8, [X19 + 0x6AB]
+	0x01C7C454 LDR X0, [X20 + 0x50]
+	0x01C7C458 CBZ X0, 0x1C7C508
+	0x01C7C45C MOV X1, X31
+	0x01C7C460 BL 0x1B63524
+	0x01C7C464 MOV X19, X0
+	0x01C7C468 MOV X0, X20
+	0x01C7C46C BL 0x1C784D0
+	0x01C7C470 CBZ X0, 0x1C7C508
+	0x01C7C474 MOV X1, X31
+	0x01C7C478 BL 0x1B6548C
+	0x01C7C47C FMOV S0, S2
+	0x01C7C480 MOV X0, X31
+	0x01C7C484 BL 0x1B82D64
+	0x01C7C488 CBZ X19, 0x1C7C508
+	0x01C7C48C ADRP X10, 0x1A9000
+	0x01C7C490 LDR X8, [X19]
+	0x01C7C494 MOV X21, X1
+	0x01C7C498 LDR X10, [X10 + 0x6F0]
+	0x01C7C49C MOV X20, X0
+	0x01C7C4A0 LDRH W9, [X8 + 0x12E]
+	0x01C7C4A4 LDR X1, [X10]
+	0x01C7C4A8 CBZ X9, 0x1C7C4CC
+	0x01C7C4AC LDR X10, [X8 + 0xB0]
+	0x01C7C4B0 ADD X10, X10, 0x8
+	0x01C7C4B4 LDUR X11, [X10 - 0x8]
+	0x01C7C4B8 CMP X11, X1
+	0x01C7C4BC B.EQ 0x1C7C4DC
+	0x01C7C4C0 SUBS X9, X9, 0x1
+	0x01C7C4C4 ADD X10, X10, 0x10
+	0x01C7C4C8 B.NE 0x1C7C4B4
+	0x01C7C4CC MOV X0, X19
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move X19, X2
+	007 Move X20, X1
+	008 Move W8, [0x3E9698]
+	009 Move X21, X0
+	010 Move TEMP, X8
+	011 And TEMP, TEMP, 1
+	012 Compare TEMP, 1
+	013 JumpIfEqual {18}
+	014 Move X0, [0x1B4D90]
+	015 Call 0xD215B4
+	016 Move W8, 1
+	017 Move [X22+1688], W8
+	018 Move X22, [X21+16]
+	019 Compare X22, 0
+	020 JumpIfNotEqual {30}
+	021 Move X8, [0x1B4D90]
+	022 Move X0, [X8]
+	023 Call 0xD21804
+	024 Move X1, X31
+	025 Move X22, X0
+	026 Call Hashtable..ctor, X0
+	027 Move [X21+16], X22
+	028 Compare X22, 0
+	029 JumpIfEqual {42}
+	030 Move X8, [X22]
+	031 Move X0, X22
+	032 Move X1, X20
+	033 Move X2, X19
+	034 Move X20, [X31+32]
+	035 Move X19, [X31+40]
+	036 Move X22, [X31+16]
+	037 Move X21, [X31+24]
+	038 Move X3, [X8+784]
+	039 Move X4, [X8+776]
+	040 Move X30, [X31+48]
+	041 CallNoReturn X4
+	042 Call 0xD21814
+

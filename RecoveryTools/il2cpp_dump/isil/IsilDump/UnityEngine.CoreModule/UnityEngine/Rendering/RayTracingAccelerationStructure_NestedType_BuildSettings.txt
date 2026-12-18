@@ -1,0 +1,79 @@
+Type: UnityEngine.Rendering.RayTracingAccelerationStructure+BuildSettings
+
+Method: System.Void set_buildFlags(UnityEngine.Rendering.RayTracingAccelerationStructureBuildFlags value)
+
+Disassembly:
+	0x01A536A0 STR X0, [X24 + 0xD20]
+	0x01A536A4 MOV X0, X23
+
+ISIL:
+	001 Move [X0], W1
+	002 Return 
+
+Method: System.Void set_relativeOrigin(UnityEngine.Vector3 value)
+
+Disassembly:
+	0x01A536A8 MOV X1, X22
+	0x01A536AC MOV W2, W21
+	0x01A536B0 MOV W3, W20
+
+ISIL:
+	001 Move [X0+4], S0
+	002 Move [X0+12], S1
+	003 Move [X0+12], S2
+	004 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x01A536B4 MOV X4, X19
+	0x01A536B8 LDP X20, X19, [X31 + 0x30]
+	0x01A536BC LDP X22, X21, [X31 + 0x20]
+	0x01A536C0 LDP X24, X23, [X31 + 0x10]
+	0x01A536C4 LDR X30, [X31], #0x40
+	0x01A536C8 BR X5
+	0x01A536CC SUB X31, X31, 0x70
+	0x01A536D0 STR X30, [X31 + 0x20]
+	0x01A536D4 STP X26, X25, [X31 + 0x30]
+	0x01A536D8 STP X24, X23, [X31 + 0x40]
+	0x01A536DC STP X22, X21, [X31 + 0x50]
+	0x01A536E0 STP X20, X19, [X31 + 0x60]
+	0x01A536E4 ADRP X23, 0x60B000
+	0x01A536E8 MOV X22, X6
+	0x01A536EC MOV W19, W5
+	0x01A536F0 LDRB W8, [X23 + 0xB62]
+	0x01A536F4 MOV W20, W4
+	0x01A536F8 MOV W21, W3
+	0x01A536FC MOV X25, X2
+	0x01A53700 MOV X26, X1
+	0x01A53704 MOV X24, X0
+	0x01A53708 TBNZ X8, 0x0, 0x1A53750
+	0x01A5370C ADRP X0, 0x40F000
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X19, X0
+	006 Move W21, 1
+	007 Move W8, [0x6071E6]
+	008 Move [X0], W21
+	009 Compare W8, 0
+	010 Invalid "Jump target not found in method."
+	011 Move X0, [0x3CEA18]
+	012 Call 0xD215B4
+	013 Move [X20+486], W21
+	014 Move X8, [0x3CEA18]
+	015 Move X8, [X8]
+	016 Move X8, [X8+184]
+	017 Move D0, [X8]
+	018 Move S1, [X8+8]
+	019 Move [X19+4], D0
+	020 Move [X19+12], S1
+	021 Move X20, [X31+16]
+	022 Move X19, [X31+24]
+	023 Move X30, [X31+32]
+	024 Move X21, [X31+40]
+	025 Return 
+

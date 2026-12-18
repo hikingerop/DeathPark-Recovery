@@ -1,0 +1,110 @@
+Type: UnityEngine.Scripting.APIUpdating.MovedFromAttribute
+
+Method: System.Void .ctor(System.Boolean autoUpdateAPI, System.String sourceNamespace = null, System.String sourceAssembly = null, System.String sourceClassName = null)
+
+Disassembly:
+	0x01A48D14 STP X20, X19, [X31 + 0x10]
+	0x01A48D18 ADRP X21, 0x616000
+	0x01A48D1C ADRP X20, 0x41A000
+	0x01A48D20 MOV X19, X0
+	0x01A48D24 LDRB W8, [X21 + 0x82C]
+	0x01A48D28 LDR X20, [X20 + 0x888]
+	0x01A48D2C TBNZ X8, 0x0, 0x1A48D44
+	0x01A48D30 ADRP X0, 0x41A000
+	0x01A48D34 LDR X0, [X0 + 0x888]
+	0x01A48D38 BL 0xD1D5B4
+	0x01A48D3C MOVZ W8, 0x1
+	0x01A48D40 STRB W8, [X21 + 0x82C]
+	0x01A48D44 LDR X0, [X20]
+	0x01A48D48 STR W31, [X19 + 0x18]
+	0x01A48D4C BL 0xD1D804
+	0x01A48D50 MOV X20, X0
+	0x01A48D54 BL 0x1A48D9C
+	0x01A48D58 MOV X0, X19
+	0x01A48D5C STR X20, [X19 + 0x20]
+	0x01A48D60 MOV X1, X31
+	0x01A48D64 LDP X20, X19, [X31 + 0x10]
+	0x01A48D68 LDP X30, X21, [X31], #0x20
+	0x01A48D6C B 0x12D8828
+	0x01A48D70 SUB X31, X31, 0x20
+	0x01A48D74 STP X30, X19, [X31 + 0x10]
+	0x01A48D78 MOV X19, X0
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31-40], X23
+	003 Move [X31+16], X22
+	004 Move [X31+24], X21
+	005 Move [X31+32], X20
+	006 Move [X31+40], X19
+	007 Move W22, W1
+	008 Move X1, X31
+	009 Move X19, X4
+	010 Move X20, X3
+	011 Move X21, X2
+	012 Move X23, X0
+	013 Call Attribute..ctor, X0
+	014 NotImplemented "Instruction CMP not yet implemented."
+	015 Move [X23+16], X19
+	016 Move [X23+24], X21
+	017 NotImplemented "Instruction CSET not yet implemented."
+	018 NotImplemented "Instruction CMP not yet implemented."
+	019 Move [X23+32], X20
+	020 Move [X23+40], W8
+	021 NotImplemented "Instruction CSET not yet implemented."
+	022 NotImplemented "Instruction CMP not yet implemented."
+	023 Move [X23+43], W22
+	024 Move X20, [X31+32]
+	025 Move X19, [X31+40]
+	026 Move X22, [X31+16]
+	027 Move X21, [X31+24]
+	028 Move [X23+41], W8
+	029 NotImplemented "Instruction CSET not yet implemented."
+	030 Move [X23+42], W8
+	031 Move X30, [X31+48]
+	032 Move X23, [X31+56]
+	033 Return 
+
+Method: System.Void .ctor(System.String sourceNamespace)
+
+Disassembly:
+	0x01A48D7C STP X1, X2, [X31]
+	0x01A48D80 ADD X0, X31, 0x0
+	0x01A48D84 MOV X1, X31
+	0x01A48D88 BL 0x1291740
+	0x01A48D8C STR X0, [X19 + 0x10]
+	0x01A48D90 LDP X30, X19, [X31 + 0x10]
+	0x01A48D94 ADD X31, X31, 0x20
+	0x01A48D98 RET
+	0x01A48D9C STP X30, X21, [X31 - 0x20]!
+	0x01A48DA0 STP X20, X19, [X31 + 0x10]
+	0x01A48DA4 ADRP X20, 0x616000
+	0x01A48DA8 ADRP X21, 0x41A000
+	0x01A48DAC MOV X19, X0
+	0x01A48DB0 LDRB W8, [X20 + 0x82A]
+	0x01A48DB4 LDR X21, [X21 + 0x960]
+	0x01A48DB8 TBNZ X8, 0x0, 0x1A48DD0
+	0x01A48DBC ADRP X0, 0x41A000
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Attribute..ctor, X0
+	008 NotImplemented "Instruction CMP not yet implemented."
+	009 Move [X20+40], W31
+	010 NotImplemented "Instruction CSET not yet implemented."
+	011 Move [X20+16], X31
+	012 Move [X20+24], X19
+	013 Move [X20+41], W8
+	014 Move W8, 256
+	015 Move [X20+32], X31
+	016 NotImplemented "Instruction STRH not yet implemented."
+	017 Move X20, [X31+16]
+	018 Move X19, [X31+24]
+	019 Move X30, [X31+32]
+	020 Return 
+

@@ -1,0 +1,115 @@
+Type: UnityEngine.InputForUI.PointerEvent+ButtonsState
+
+Method: System.Void Set(UnityEngine.InputForUI.PointerEvent+Button button, System.Boolean pressed)
+
+Disassembly:
+	0x01A9FB5C ORR X8, X8, 0x7
+	0x01A9FB60 MOVZ W22, 0x1
+	0x01A9FB64 STR X8, [X31 + 0x38]
+	0x01A9FB68 LDR X0, [X24]
+	0x01A9FB6C LDR W8, [X0 + 0xE4]
+	0x01A9FB70 CBNZ W8, 0x1A9FB78
+	0x01A9FB74 BL 0xD1D6E8
+
+ISIL:
+	001 Move W8, [X0]
+	002 And W31, W2, 1
+	003 NotImplemented "Instruction BIC not yet implemented."
+	004 Or W8, W8, W1
+	005 NotImplemented "Instruction CSEL not yet implemented."
+	006 Move [X0], W8
+	007 Return 
+
+Method: System.Boolean Get(UnityEngine.InputForUI.PointerEvent+Button button)
+
+Disassembly:
+	0x01A9FB78 LSLV W9, W22, W21
+	0x01A9FB7C LDR W8, [X20 + 0x74]
+	0x01A9FB80 LDR X26, [X20 + 0x58]
+	0x01A9FB84 ANDS W23, W8, W9, 0x0
+
+ISIL:
+	001 Move W8, [X0]
+	002 And W31, W8, W1
+	003 NotImplemented "Instruction CSET not yet implemented."
+	004 Return X0
+
+Method: System.Void Reset()
+
+Disassembly:
+	0x01A9FB88 STR W9, [X31 + 0x48]
+	0x01A9FB8C CSET W25, NE
+
+ISIL:
+	001 Move [X0], W31
+	002 Return 
+
+Method: System.String ToString()
+
+Disassembly:
+	0x01A9FB90 CBZ X26, 0x1A9FEB4
+	0x01A9FB94 LDR X8, [X26]
+	0x01A9FB98 LDR X1, [X19]
+	0x01A9FB9C LDRH W9, [X8 + 0x12E]
+	0x01A9FBA0 CBZ X9, 0x1A9FBC4
+	0x01A9FBA4 LDR X10, [X8 + 0xB0]
+	0x01A9FBA8 ADD X10, X10, 0x8
+	0x01A9FBAC LDUR X11, [X10 - 0x8]
+	0x01A9FBB0 CMP X11, X1
+	0x01A9FBB4 B.EQ 0x1A9FBD4
+	0x01A9FBB8 SUBS X9, X9, 0x1
+	0x01A9FBBC ADD X10, X10, 0x10
+	0x01A9FBC0 B.NE 0x1A9FBAC
+	0x01A9FBC4 MOV X0, X26
+	0x01A9FBC8 MOVZ W2, 0xA
+	0x01A9FBCC BL 0xD54F0C
+	0x01A9FBD0 B 0x1A9FBE4
+	0x01A9FBD4 LDR W9, [X10]
+	0x01A9FBD8 ADD W9, W9, 0xA
+	0x01A9FBDC ADD X8, X8, W9, 0x4, SXTW
+	0x01A9FBE0 ADD X0, X8, 0x138
+	0x01A9FBE4 LDP X8, X2, [X0]
+	0x01A9FBE8 MOV X0, X26
+	0x01A9FBEC MOV W1, W21
+	0x01A9FBF0 BLR X8
+	0x01A9FBF4 LDR X26, [X20 + 0x58]
+	0x01A9FBF8 CBZ X26, 0x1A9FEB4
+	0x01A9FBFC LDR X8, [X26]
+	0x01A9FC00 LDR X1, [X19]
+	0x01A9FC04 LDRH W9, [X8 + 0x12E]
+
+ISIL:
+	001 Subtract X31, X31, 48
+	002 Move [X31+16], X30
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move X19, X0
+	007 Move W8, [0x5C4B3B]
+	008 Move X20, [0x3C9208]
+	009 Move TEMP, X8
+	010 And TEMP, TEMP, 1
+	011 Compare TEMP, 1
+	012 Invalid "Jump target not found in method."
+	013 Move X0, [0x3C9208]
+	014 Call 0xD215B4
+	015 Move W8, 1
+	016 Move [X21+2875], W8
+	017 Add X1, X31, 12
+	018 Move X8, [0x383370]
+	019 Move W9, [X19]
+	020 Move X0, [X8+80]
+	021 Move [X31+12], W9
+	022 Call 0xD216F0
+	023 Move X8, [X20]
+	024 Move X1, X0
+	025 Move X2, X31
+	026 Move X0, X8
+	027 Call String.Format, X0, X1
+	028 Move X20, [X31+32]
+	029 Move X19, [X31+40]
+	030 Move X30, [X31+16]
+	031 Move X21, [X31+24]
+	032 Add X31, X31, 48
+	033 Return X0
+

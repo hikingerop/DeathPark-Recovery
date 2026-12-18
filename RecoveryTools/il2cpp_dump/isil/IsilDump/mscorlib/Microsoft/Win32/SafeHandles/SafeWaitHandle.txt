@@ -1,0 +1,52 @@
+Type: Microsoft.Win32.SafeHandles.SafeWaitHandle
+
+Method: System.Void .ctor(System.IntPtr existingHandle, System.Boolean ownsHandle)
+
+Disassembly:
+	0x01145044 MOV X0, X19
+	0x01145048 BL 0xD1D5B4
+	0x0114504C STRB W26, [X24 + 0x4B2]
+	0x01145050 CBZ X20, 0x11451A0
+	0x01145054 LDR X9, [X20 + 0x18]
+	0x01145058 CMP W9, 0x2
+	0x0114505C B.LT 0x1145158
+	0x01145060 AND X9, X9, 0x0
+	0x01145064 MOV X8, X31
+	0x01145068 MOV X21, X31
+	0x0114506C UBFM X9, X9, 0x3D, 0x3C
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X1
+	005 Move X1, X31
+	006 Move X3, X31
+	007 Move X20, X0
+	008 Call SafeHandle..ctor, X0, X1, X2
+	009 Move [X20+16], X19
+	010 Move X20, [X31+16]
+	011 Move X19, [X31+24]
+	012 Move X30, [X31+32]
+	013 Return 
+
+Method: System.Boolean ReleaseHandle()
+
+Disassembly:
+	0x01145070 ADD X10, X20, X8
+	0x01145074 LDR X10, [X10 + 0x20]
+	0x01145078 CBZ X10, 0x1145084
+	0x0114507C LDRSW X10, [X10 + 0x10]
+	0x01145080 ADD X21, X21, X10
+	0x01145084 ADD X8, X8, 0x8
+	0x01145088 CMP X9, X8
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+16]
+	003 Move X1, X31
+	004 Call NativeEventCalls.CloseEvent_internal, X0
+	005 Move W0, 1
+	006 Move X30, [X31+16]
+	007 Return X0
+

@@ -1,0 +1,74 @@
+Type: UnityEngine.Purchasing.FetchProductsUseCase+<>c__DisplayClass12_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x01885144 LDR X0, [X20]
+	0x01885148 STP X31, X31, [X31 + 0x28]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <InvokeFailureIfIncomplete>b__0(UnityEngine.Purchasing.ProductDefinition def)
+
+Disassembly:
+	0x018852C4 LDR X22, [X31 + 0x30]
+	0x018852C8 CBZ X22, 0x188559C
+	0x018852CC LDR X8, [X22]
+	0x018852D0 LDR X1, [X27]
+	0x018852D4 LDRH W9, [X8 + 0x12E]
+	0x018852D8 CBZ X9, 0x18852FC
+	0x018852DC LDR X10, [X8 + 0xB0]
+	0x018852E0 ADD X10, X10, 0x8
+	0x018852E4 LDUR X11, [X10 - 0x8]
+	0x018852E8 CMP X11, X1
+	0x018852EC B.EQ 0x188530C
+	0x018852F0 SUBS X9, X9, 0x1
+	0x018852F4 ADD X10, X10, 0x10
+	0x018852F8 B.NE 0x18852E4
+	0x018852FC MOV X0, X22
+	0x01885300 MOV W2, W31
+	0x01885304 BL 0xD54F0C
+	0x01885308 B 0x1885318
+	0x0188530C LDRSW X9, [X10]
+	0x01885310 ADD X8, X8, X9, 0x4, LSL
+	0x01885314 ADD X0, X8, 0x138
+	0x01885318 LDP X8, X1, [X0]
+	0x0188531C MOV X0, X22
+	0x01885320 BLR X8
+	0x01885324 CBZ X0, 0x18853B0
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X19, X1
+	006 Move X20, X0
+	007 Move W8, [0x7D9F49]
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x5D5B70]
+	013 Call 0xD215B4
+	014 Move W8, 1
+	015 Move [X21+3913], W8
+	016 Move X0, [X20+16]
+	017 Compare X0, 0
+	018 JumpIfEqual {30}
+	019 Move X1, X19
+	020 Move X8, [0x5D5B70]
+	021 Move X2, [X8]
+	022 Call 0x1016FA8, X0, X1
+	023 Move X20, [X31+16]
+	024 Move X19, [X31+24]
+	025 Move W8, 1
+	026 NotImplemented "Instruction BIC not yet implemented."
+	027 Move X30, [X31+32]
+	028 Move X21, [X31+40]
+	029 Return X0
+	030 Call 0xD21814
+

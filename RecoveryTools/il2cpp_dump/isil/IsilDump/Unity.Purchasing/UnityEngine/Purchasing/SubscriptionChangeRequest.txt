@@ -1,0 +1,22 @@
+Type: UnityEngine.Purchasing.SubscriptionChangeRequest
+
+Method: UnityEngine.Purchasing.Order get_CurrentOrder()
+
+Disassembly:
+	0x018864CC LDR X0, [X22]
+	0x018864D0 LDR W8, [X0 + 0xE4]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: UnityEngine.Purchasing.Product get_NewSubscription()
+
+Disassembly:
+	0x018864D4 CBNZ W8, 0x18864E0
+	0x018864D8 BL 0xD1D6E8
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+

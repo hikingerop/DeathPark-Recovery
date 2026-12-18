@@ -1,0 +1,112 @@
+Type: UnityEngine.Purchasing.Services.AppleStoreExtendedProductService
+
+Method: System.Void .ctor(UnityEngine.Purchasing.UseCases.Interfaces.IFetchStorePromotionOrderUseCase fetchStorePromotionOrderUseCase, UnityEngine.Purchasing.UseCases.Interfaces.IFetchStorePromotionVisibilityUseCase fetchStorePromotionVisibilityUseCase, UnityEngine.Purchasing.UseCases.Interfaces.IGetIntroductoryPriceDictionaryUseCase getIntroductoryPriceDictionaryUseCase, UnityEngine.Purchasing.UseCases.Interfaces.IGetProductDetailsUseCase getProductDetailsUseCase, UnityEngine.Purchasing.UseCases.Interfaces.ISetStorePromotionOrderUseCase setStorePromotionOrderUseCase, UnityEngine.Purchasing.UseCases.Interfaces.ISetStorePromotionVisibilityUseCase setStorePromotionVisibilityUseCase, UnityEngine.Purchasing.IFetchProductsUseCase fetchProductsUseCase, UnityEngine.Purchasing.IStoreWrapper storeWrapper)
+
+Disassembly:
+	0x018D9C14 BL 0x1011D04
+	0x018D9C18 LDR X0, [X21]
+	0x018D9C1C STR X20, [X19 + 0x10]
+	0x018D9C20 BL 0xD1D804
+	0x018D9C24 MOV X1, X31
+	0x018D9C28 MOV X20, X0
+	0x018D9C2C BL 0x12D8828
+	0x018D9C30 STR X19, [X20 + 0x10]
+	0x018D9C34 LDP X22, X21, [X31 + 0x10]
+	0x018D9C38 STR X20, [X19 + 0x18]
+	0x018D9C3C LDP X20, X19, [X31 + 0x20]
+	0x018D9C40 LDP X30, X23, [X31], #0x30
+	0x018D9C44 RET
+	0x018D9C48 STP X29, X30, [X31 - 0x30]!
+	0x018D9C4C STP X22, X21, [X31 + 0x10]
+	0x018D9C50 STP X20, X19, [X31 + 0x20]
+	0x018D9C54 SUB X31, X31, 0x730
+	0x018D9C58 MRS X21, 0xC000
+	0x018D9C5C ADRP X22, 0x782000
+	0x018D9C60 ADRP X20, 0x580000
+	0x018D9C64 LDR X8, [X21 + 0x28]
+	0x018D9C68 MOV X19, X0
+	0x018D9C6C STR X8, [X31 + 0x728]
+	0x018D9C70 LDRB W8, [X22 + 0x2C4]
+	0x018D9C74 LDR X20, [X20 + 0xBC8]
+	0x018D9C78 TBNZ X8, 0x0, 0x18D9C9C
+	0x018D9C7C ADRP X0, 0x580000
+	0x018D9C80 LDR X0, [X0 + 0xBD0]
+	0x018D9C84 BL 0xD1D5B4
+	0x018D9C88 ADRP X0, 0x580000
+	0x018D9C8C LDR X0, [X0 + 0xBC8]
+	0x018D9C90 BL 0xD1D5B4
+	0x018D9C94 MOVZ W8, 0x1
+	0x018D9C98 STRB W8, [X22 + 0x2C4]
+	0x018D9C9C LDR X0, [X20]
+	0x018D9CA0 ADRP X20, 0x580000
+	0x018D9CA4 LDR W8, [X0 + 0xE4]
+	0x018D9CA8 LDR X20, [X20 + 0xBD0]
+	0x018D9CAC CBNZ W8, 0x18D9CB4
+	0x018D9CB0 BL 0xD1D6E8
+	0x018D9CB4 LDR X1, [X20]
+	0x018D9CB8 ADD X0, X31, 0x0
+	0x018D9CBC BL 0xFF2C88
+	0x018D9CC0 LDR X20, [X31]
+
+ISIL:
+	001 Move [X31-96], X29
+	002 Move [X31-88], X30
+	003 Move [X31+16], X28
+	004 Move [X31+24], X27
+	005 Move [X31+32], X26
+	006 Move [X31+40], X25
+	007 Move [X31+48], X24
+	008 Move [X31+56], X23
+	009 Move [X31+64], X22
+	010 Move [X31+72], X21
+	011 Move [X31+80], X20
+	012 Move [X31+88], X19
+	013 Move X27, [X31+96]
+	014 Move W8, [0x78629D]
+	015 Move X29, [0x581980]
+	016 Move X24, X7
+	017 Move X19, X6
+	018 Move X20, X5
+	019 Move X21, X4
+	020 Move X22, X3
+	021 Move X23, X2
+	022 Move X25, X1
+	023 Move X26, X0
+	024 Move TEMP, X8
+	025 And TEMP, TEMP, 1
+	026 Compare TEMP, 1
+	027 JumpIfEqual {32}
+	028 Move X0, [0x581980]
+	029 Call 0xD215B4
+	030 Move W8, 1
+	031 Move [X28+669], W8
+	032 Move X0, [X29]
+	033 Move W8, [X0+228]
+	034 Compare W8, 0
+	035 JumpIfNotEqual {37}
+	036 Call 0xD216E8
+	037 Move X0, X26
+	038 Move X1, X24
+	039 Move X2, X27
+	040 Move X3, X31
+	041 Call ProductService..ctor, X0, X1, X2
+	042 Move [X26+56], X25
+	043 Move [X26+64], X23
+	044 Move X24, [X31+48]
+	045 Move X23, [X31+56]
+	046 Move [X26+72], X22
+	047 Move [X26+80], X21
+	048 Move X22, [X31+64]
+	049 Move X21, [X31+72]
+	050 Move [X26+88], X20
+	051 Move [X26+96], X19
+	052 Move X20, [X31+80]
+	053 Move X19, [X31+88]
+	054 Move X26, [X31+32]
+	055 Move X25, [X31+40]
+	056 Move X28, [X31+16]
+	057 Move X27, [X31+24]
+	058 Move X29, [X31+96]
+	059 Move X30, [X31+104]
+	060 Return 
+

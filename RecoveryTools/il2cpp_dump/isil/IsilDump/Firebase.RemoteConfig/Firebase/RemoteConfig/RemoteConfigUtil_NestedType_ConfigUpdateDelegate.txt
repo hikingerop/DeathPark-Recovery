@@ -1,0 +1,105 @@
+Type: Firebase.RemoteConfig.RemoteConfigUtil+ConfigUpdateDelegate
+
+Method: System.Void .ctor(System.Object object, System.IntPtr method)
+
+Disassembly:
+	0x00EED2C0 ADD X10, X10, 0x8
+	0x00EED2C4 LDUR X11, [X10 - 0x8]
+	0x00EED2C8 CMP X11, X1
+	0x00EED2CC B.EQ 0xEED2EC
+	0x00EED2D0 SUBS X9, X9, 0x1
+	0x00EED2D4 ADD X10, X10, 0x10
+	0x00EED2D8 B.NE 0xEED2C4
+	0x00EED2DC MOV X0, X20
+	0x00EED2E0 MOV W2, W31
+	0x00EED2E4 BL 0xD54F0C
+	0x00EED2E8 B 0xEED2F8
+	0x00EED2EC LDRSW X9, [X10]
+	0x00EED2F0 ADD X8, X8, X9, 0x4, LSL
+	0x00EED2F4 ADD X0, X8, 0x138
+	0x00EED2F8 LDP X8, X1, [X0]
+	0x00EED2FC MOV X0, X20
+	0x00EED300 BLR X8
+	0x00EED304 SUB X8, X29, 0x18
+	0x00EED308 STUR X31, [X29 - 0x28]
+	0x00EED30C STP X8, X0, [X29 - 0x20]
+	0x00EED310 LDUR X20, [X29 - 0x18]
+	0x00EED314 CBZ X20, 0xEED600
+	0x00EED318 LDR X8, [X20]
+	0x00EED31C ADRP X10, 0xF32000
+	0x00EED320 LDRH W9, [X8 + 0x12E]
+	0x00EED324 LDR X10, [X10 + 0xF58]
+	0x00EED328 LDR X1, [X10]
+	0x00EED32C CBZ X9, 0xEED350
+	0x00EED330 LDR X10, [X8 + 0xB0]
+	0x00EED334 ADD X10, X10, 0x8
+	0x00EED338 LDUR X11, [X10 - 0x8]
+	0x00EED33C CMP X11, X1
+	0x00EED340 B.EQ 0xEED360
+	0x00EED344 SUBS X9, X9, 0x1
+	0x00EED348 ADD X10, X10, 0x10
+	0x00EED34C B.NE 0xEED338
+	0x00EED350 MOV X0, X20
+	0x00EED354 MOV W2, W31
+	0x00EED358 BL 0xD54F0C
+	0x00EED35C B 0xEED36C
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X8, [X2+8]
+	006 Move X19, X0
+	007 Move [X0+32], X1
+	008 Move [X0+40], X2
+	009 Move W21, [X2+82]
+	010 Move [X0+64], X0
+	011 Move X20, X1
+	012 Move [X0+16], X8
+	013 Move X0, X2
+	014 Call 0xD21670
+	015 Move TEMP, X0
+	016 And TEMP, TEMP, 1
+	017 Compare TEMP, 1
+	018 JumpIfNotEqual {21}
+	019 NotImplemented "Instruction CMP not yet implemented."
+	020 Add X8, X8, 1008
+	021 NotImplemented "Instruction CMP not yet implemented."
+	022 Add X8, X8, 972
+	023 Move [X19+24], X8
+	024 Compare X20, 0
+	025 Invalid "Jump target not found in method."
+	026 Move X8, [X19+16]
+	027 Move X9, [X19+32]
+	028 Move [X19+24], X8
+	029 Move [X19+64], X9
+	030 Add X8, X8, 876
+	031 Move [X19+56], X8
+	032 Move X20, [X31+16]
+	033 Move X19, [X31+24]
+	034 Move X30, [X31+32]
+	035 Move X21, [X31+40]
+	036 Return 
+	037 Add X1, X1, 2348
+	038 Move X0, X31
+	039 Call 0xD21830
+	040 Move X1, X31
+	041 Call 0xD216D8
+
+Method: System.Void Invoke(System.String appName, System.IntPtr configUpdatePtr, System.Int32 error)
+
+Disassembly:
+	0x00EEFECC LDR W8, [X19 + 0xC]
+	0x00EEFED0 LDR X1, [X19]
+	0x00EEFED4 CMP W22, W8
+	0x00EEFED8 MOV X0, X23
+	0x00EEFEDC MOV X3, X31
+
+ISIL:
+	001 Move X8, [X0+64]
+	002 Move X4, [X0+40]
+	003 Move X5, [X0+24]
+	004 Move X0, X8
+	005 CallNoReturn X5
+

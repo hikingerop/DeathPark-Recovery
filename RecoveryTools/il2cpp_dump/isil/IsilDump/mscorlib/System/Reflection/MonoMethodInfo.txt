@@ -1,0 +1,253 @@
+Type: System.Reflection.MonoMethodInfo
+
+Method: System.Void get_method_info(System.IntPtr handle, out System.Reflection.MonoMethodInfo info)
+
+Disassembly:
+	0x011F5468 TBNZ X8, 0x2, 0x11F5488
+
+ISIL:
+	001 Call 0xD2B81C
+	002 Return 
+
+Method: System.Int32 get_method_attributes(System.IntPtr handle)
+
+Disassembly:
+	0x011F546C ADD X1, X19, 0x20
+
+ISIL:
+	001 Call 0xD2B8A8
+	002 Return X0
+
+Method: System.Reflection.MonoMethodInfo GetMethodInfo(System.IntPtr handle)
+
+Disassembly:
+	0x011F5470 MOV X0, X19
+	0x011F5474 MOVZ W2, 0x4
+	0x011F5478 BL 0xD28C08
+	0x011F547C LDR W8, [X19 + 0x50]
+	0x011F5480 ORR W8, W8, 0x4
+	0x011F5484 STR W8, [X19 + 0x50]
+	0x011F5488 LDR X0, [X19 + 0x40]
+	0x011F548C MOV X1, X31
+	0x011F5490 MOV X2, X31
+	0x011F5494 LDP X30, X19, [X31], #0x10
+	0x011F5498 B 0x11E57D4
+	0x011F549C STP X30, X19, [X31 - 0x10]!
+
+ISIL:
+	001 Subtract X31, X31, 48
+	002 Move [X31+32], X30
+	003 Move [X31+40], X19
+	004 NotImplemented "Instruction MOVI not yet implemented."
+	005 Add X1, X31, 0
+	006 Move X19, X8
+	007 Move [X31], V0
+	008 Move [X31+8], V0
+	009 Call 0xD2B81C
+	010 Move V0, [X31]
+	011 Move V1, [X31+16]
+	012 Move [X19], V0
+	013 Move [X19+8], V1
+	014 Move X30, [X31+32]
+	015 Move X19, [X31+40]
+	016 Add X31, X31, 48
+	017 Return X0
+
+Method: System.Type GetDeclaringType(System.IntPtr handle)
+
+Disassembly:
+	0x011F54A0 LDR W8, [X0 + 0x50]
+	0x011F54A4 MOVZ W9, 0x6
+	0x011F54A8 MOV X19, X0
+	0x011F54AC BICS W31, W9, W8, 0x0
+	0x011F54B0 B.EQ 0x11F54D0
+	0x011F54B4 ADD X1, X19, 0x20
+	0x011F54B8 MOV X0, X19
+	0x011F54BC MOVZ W2, 0x6
+	0x011F54C0 BL 0xD28C08
+	0x011F54C4 LDR W8, [X19 + 0x50]
+
+ISIL:
+	001 Subtract X31, X31, 48
+	002 Move [X31+32], X30
+	003 NotImplemented "Instruction MOVI not yet implemented."
+	004 Add X1, X31, 0
+	005 Move [X31], V0
+	006 Move [X31+8], V0
+	007 Call 0xD2B81C
+	008 Move X0, [X31]
+	009 Move X30, [X31+32]
+	010 Add X31, X31, 48
+	011 Return X0
+
+Method: System.Type GetReturnType(System.IntPtr handle)
+
+Disassembly:
+	0x011F54C8 ORR W8, W8, 0x6
+	0x011F54CC STR W8, [X19 + 0x50]
+	0x011F54D0 LDR X0, [X19 + 0x38]
+	0x011F54D4 MOV X1, X31
+	0x011F54D8 MOV X2, X31
+	0x011F54DC BL 0x11E57D4
+	0x011F54E0 TBZ X0, 0x0, 0x11F54FC
+	0x011F54E4 LDR X0, [X19 + 0x38]
+	0x011F54E8 CBZ X0, 0x11F5544
+	0x011F54EC LDR X8, [X0]
+
+ISIL:
+	001 Subtract X31, X31, 48
+	002 Move [X31+32], X30
+	003 NotImplemented "Instruction MOVI not yet implemented."
+	004 Add X1, X31, 0
+	005 Move [X31], V0
+	006 Move [X31+8], V0
+	007 Call 0xD2B81C
+	008 Move X0, [X31+8]
+	009 Move X30, [X31+32]
+	010 Add X31, X31, 48
+	011 Return X0
+
+Method: System.Reflection.MethodAttributes GetAttributes(System.IntPtr handle)
+
+Disassembly:
+	0x011F54F0 LDR X1, [X8 + 0x3E0]
+
+ISIL:
+	001 Call 0xD2B8A8
+	002 Return X0
+
+Method: System.Reflection.CallingConventions GetCallingConvention(System.IntPtr handle)
+
+Disassembly:
+	0x011F54F4 LDR X2, [X8 + 0x3D8]
+	0x011F54F8 B 0x11F553C
+	0x011F54FC LDR X0, [X19 + 0x40]
+	0x011F5500 CBZ X0, 0x11F5544
+	0x011F5504 LDR X8, [X0]
+	0x011F5508 LDR X9, [X8 + 0x378]
+	0x011F550C LDR X1, [X8 + 0x380]
+	0x011F5510 BLR X9
+	0x011F5514 CBZ X0, 0x11F5544
+	0x011F5518 LDR W8, [X0 + 0x18]
+
+ISIL:
+	001 Subtract X31, X31, 48
+	002 Move [X31+32], X30
+	003 NotImplemented "Instruction MOVI not yet implemented."
+	004 Add X1, X31, 0
+	005 Move [X31], V0
+	006 Move [X31+8], V0
+	007 Call 0xD2B81C
+	008 Move W0, [X31+24]
+	009 Move X30, [X31+32]
+	010 Add X31, X31, 48
+	011 Return X0
+
+Method: System.Reflection.MethodImplAttributes GetMethodImplementationFlags(System.IntPtr handle)
+
+Disassembly:
+	0x011F551C CBZ X8, 0x11F5548
+	0x011F5520 MOV X9, INVALID
+	0x011F5524 ADD X8, X9, X8, 0x20, LSL
+	0x011F5528 ADD X8, X0, X8, 0x1D, ASR
+	0x011F552C LDR X0, [X8 + 0x20]
+	0x011F5530 CBZ X0, 0x11F5544
+	0x011F5534 LDR X8, [X0]
+	0x011F5538 LDP X2, X1, [X8 + 0x1E8]
+	0x011F553C LDP X30, X19, [X31], #0x10
+	0x011F5540 BR X2
+
+ISIL:
+	001 Subtract X31, X31, 48
+	002 Move [X31+32], X30
+	003 NotImplemented "Instruction MOVI not yet implemented."
+	004 Add X1, X31, 0
+	005 Move [X31], V0
+	006 Move [X31+8], V0
+	007 Call 0xD2B81C
+	008 Move W0, [X31+20]
+	009 Move X30, [X31+32]
+	010 Add X31, X31, 48
+	011 Return X0
+
+Method: System.Reflection.ParameterInfo[] get_parameter_info(System.IntPtr handle, System.Reflection.MemberInfo member)
+
+Disassembly:
+	0x011F5544 BL 0xD1D814
+
+ISIL:
+	001 Call 0xD2B874
+	002 Return X0
+
+Method: System.Reflection.ParameterInfo[] GetParametersInfo(System.IntPtr handle, System.Reflection.MemberInfo member)
+
+Disassembly:
+	0x011F5548 BL 0xD1D81C
+
+ISIL:
+	001 Call 0xD2B874
+	002 Return X0
+
+Method: System.Runtime.InteropServices.MarshalAsAttribute get_retval_marshal(System.IntPtr handle)
+
+Disassembly:
+	0x011F554C STP X30, X19, [X31 - 0x10]!
+
+ISIL:
+	001 Call 0xD22CEC
+	002 Return X0
+
+Method: System.Reflection.ParameterInfo GetReturnParameterInfo(System.Reflection.RuntimeMethodInfo method)
+
+Disassembly:
+	0x011F5550 LDRB W8, [X0 + 0x50]
+	0x011F5554 MOV X19, X0
+	0x011F5558 TBNZ X8, 0x3, 0x11F5578
+	0x011F555C ADD X1, X19, 0x20
+	0x011F5560 MOV X0, X19
+	0x011F5564 MOVZ W2, 0x8
+	0x011F5568 BL 0xD28C08
+	0x011F556C LDR W8, [X19 + 0x50]
+	0x011F5570 ORR W8, W8, 0x8
+	0x011F5574 STR W8, [X19 + 0x50]
+	0x011F5578 LDR X0, [X19 + 0x20]
+	0x011F557C LDP X30, X19, [X31], #0x10
+	0x011F5580 RET
+	0x011F5584 STP X30, X19, [X31 - 0x10]!
+	0x011F5588 LDRB W8, [X0 + 0x50]
+	0x011F558C MOV X19, X0
+	0x011F5590 TBNZ X8, 0x4, 0x11F55B0
+	0x011F5594 ADD X1, X19, 0x20
+	0x011F5598 MOV X0, X19
+	0x011F559C MOVZ W2, 0x10
+	0x011F55A0 BL 0xD28C08
+	0x011F55A4 LDR W8, [X19 + 0x50]
+
+ISIL:
+	001 Subtract X31, X31, 64
+	002 Move [X31+32], X30
+	003 Move [X31+48], X20
+	004 Move [X31+56], X19
+	005 Compare X0, 0
+	006 JumpIfEqual {26}
+	007 NotImplemented "Instruction MOVI not yet implemented."
+	008 Move X19, X0
+	009 Move X0, [X0+16]
+	010 Add X1, X31, 0
+	011 Move [X31], V0
+	012 Move [X31+8], V0
+	013 Call 0xD2B81C
+	014 Move X0, [X19+16]
+	015 Move X20, [X31+8]
+	016 Call 0xD22CEC
+	017 Move X2, X0
+	018 Move X0, X20
+	019 Move X1, X19
+	020 Call RuntimeParameterInfo.New, X0, X1, X2
+	021 Move X20, [X31+48]
+	022 Move X19, [X31+56]
+	023 Move X30, [X31+32]
+	024 Add X31, X31, 64
+	025 Return X0
+	026 Call 0xD21814
+

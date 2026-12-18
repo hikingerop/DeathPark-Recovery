@@ -1,0 +1,51 @@
+Type: GooglePlayGames.PlayGamesLocalUser+<>c__DisplayClass22_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x010D1F44 CMP W23, W9
+	0x010D1F48 B.CS 0x10D2188
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Void <GetStats>b__0(GooglePlayGames.BasicApi.CommonStatusCodes rc, GooglePlayGames.BasicApi.PlayerStats stats)
+
+Disassembly:
+	0x010D2108 LDR X21, [X19 + 0x10]
+	0x010D210C LDR X19, [X19 + 0x28]
+	0x010D2110 LDRH W9, [X8 + 0x12E]
+	0x010D2114 LDR X1, [X10]
+	0x010D2118 CBZ X9, 0x10D213C
+	0x010D211C LDR X10, [X8 + 0xB0]
+	0x010D2120 ADD X10, X10, 0x8
+	0x010D2124 LDUR X11, [X10 - 0x8]
+	0x010D2128 CMP X11, X1
+	0x010D212C B.EQ 0x10D214C
+	0x010D2130 SUBS X9, X9, 0x1
+	0x010D2134 ADD X10, X10, 0x10
+	0x010D2138 B.NE 0x10D2124
+	0x010D213C MOV X0, X20
+	0x010D2140 MOVZ W2, 0xC
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X9, [X0+16]
+	003 Compare X9, 0
+	004 JumpIfEqual {17}
+	005 Move X8, [X0+24]
+	006 Move [X9+64], X2
+	007 Compare X8, 0
+	008 JumpIfEqual {17}
+	009 Move X9, [X8+24]
+	010 Move X0, [X8+64]
+	011 Move X3, [X8+40]
+	012 Move [X31+12], W1
+	013 Add X1, X31, 12
+	014 NotImplemented "Instruction BLR not yet implemented."
+	015 Move X30, [X31+16]
+	016 Return 
+	017 Call 0xD21814
+

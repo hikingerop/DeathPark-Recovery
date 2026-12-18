@@ -1,0 +1,41 @@
+Type: HiddenObject
+
+Method: System.Void .ctor(ItemData item)
+
+Disassembly:
+	0x00E2E004 LDR X8, [X0]
+	0x00E2E008 CMP X8, X1
+	0x00E2E00C B.EQ 0xE2E018
+	0x00E2E010 BL 0xD1DB94
+	0x00E2E014 STR X31, [X22 + 0x30]
+	0x00E2E018 LDP X20, X19, [X31 + 0x20]
+	0x00E2E01C LDP X22, X21, [X31 + 0x10]
+	0x00E2E020 LDP X30, X23, [X31], #0x30
+	0x00E2E024 RET
+	0x00E2E028 BL 0xD1D814
+	0x00E2E02C SUB X31, X31, 0x40
+	0x00E2E030 STP X30, X23, [X31 + 0x10]
+	0x00E2E034 STP X22, X21, [X31 + 0x20]
+	0x00E2E038 STP X20, X19, [X31 + 0x30]
+	0x00E2E03C ADRP X21, 0x1228000
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X20, X1
+	005 Move X1, X31
+	006 Move X19, X0
+	007 Call Object..ctor, X0
+	008 Compare X20, 0
+	009 JumpIfEqual {18}
+	010 NotImplemented "Instruction LDUR not yet implemented."
+	011 Move [X19+1], V0
+	012 Move X8, [X20+48]
+	013 Move [X19+32], X8
+	014 Move X20, [X31+16]
+	015 Move X19, [X31+24]
+	016 Move X30, [X31+32]
+	017 Return 
+	018 Call 0xD21814
+

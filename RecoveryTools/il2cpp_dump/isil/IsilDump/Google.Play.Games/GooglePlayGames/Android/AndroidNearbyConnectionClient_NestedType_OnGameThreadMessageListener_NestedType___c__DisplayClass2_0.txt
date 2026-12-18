@@ -1,0 +1,125 @@
+Type: GooglePlayGames.Android.AndroidNearbyConnectionClient+OnGameThreadMessageListener+<>c__DisplayClass2_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x010EDAD8 STR X31, [X21 + 0x20]
+	0x010EDADC CBZ X20, 0x10EDB7C
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Void <OnMessageReceived>b__0()
+
+Disassembly:
+	0x010EDBC0 LDR X8, [X22 + 0x38]
+	0x010EDBC4 CBNZ X8, 0x10EDBD4
+	0x010EDBC8 MOV X0, X22
+	0x010EDBCC BL 0xD54C34
+	0x010EDBD0 LDR X8, [X22 + 0x38]
+	0x010EDBD4 LDR X0, [X8 + 0x10]
+	0x010EDBD8 ADD X8, X0, 0x135
+	0x010EDBDC LDRH W8, [X8]
+	0x010EDBE0 TBNZ X8, 0x0, 0x10EDBE8
+	0x010EDBE4 BL 0xD54BD8
+	0x010EDBE8 LDR W8, [X0 + 0xE4]
+	0x010EDBEC CBNZ W8, 0x10EDBF4
+	0x010EDBF0 BL 0xD1D6E8
+	0x010EDBF4 LDR X8, [X22 + 0x38]
+	0x010EDBF8 LDR X0, [X8 + 0x10]
+	0x010EDBFC ADD X8, X0, 0x135
+	0x010EDC00 LDRH W8, [X8]
+	0x010EDC04 TBNZ X8, 0x0, 0x10EDC0C
+	0x010EDC08 BL 0xD54BD8
+	0x010EDC0C CBZ X21, 0x10EDD14
+	0x010EDC10 ADRP X8, 0xD3B000
+	0x010EDC14 LDR X8, [X8 + 0x488]
+	0x010EDC18 LDR X9, [X0 + 0xB8]
+	0x010EDC1C LDR X1, [X8]
+	0x010EDC20 LDR X2, [X9]
+	0x010EDC24 MOV X0, X21
+	0x010EDC28 MOV X3, X31
+	0x010EDC2C BL 0x19DF5BC
+	0x010EDC30 LDR X8, [X19 + 0x10]
+	0x010EDC34 CBZ X8, 0x10EDD18
+	0x010EDC38 LDR X0, [X8 + 0x40]
+	0x010EDC3C MOVZ W9, 0x1
+	0x010EDC40 LDR X10, [X8 + 0x18]
+	0x010EDC44 LDR X3, [X8 + 0x28]
+	0x010EDC48 STR W9, [X31 + 0x10]
+	0x010EDC4C ADD X1, X31, 0x10
+	0x010EDC50 MOV X2, X20
+	0x010EDC54 BLR X10
+	0x010EDC58 LDR X8, [X31 + 0x30]
+	0x010EDC5C LDR X19, [X8]
+	0x010EDC60 CBZ X19, 0x10EDCC4
+	0x010EDC64 LDR X8, [X19]
+	0x010EDC68 ADRP X10, 0xD32000
+	0x010EDC6C LDRH W9, [X8 + 0x12E]
+	0x010EDC70 LDR X10, [X10 + 0x6D8]
+	0x010EDC74 LDR X1, [X10]
+	0x010EDC78 CBZ X9, 0x10EDC9C
+	0x010EDC7C LDR X10, [X8 + 0xB0]
+	0x010EDC80 ADD X10, X10, 0x8
+	0x010EDC84 LDUR X11, [X10 - 0x8]
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move X22, X0
+	007 Move W8, [0xF6E166]
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0xD3F980]
+	013 Call 0xD215B4
+	014 Move W8, 1
+	015 Move [X19+358], W8
+	016 Move X8, [X22+16]
+	017 Compare X8, 0
+	018 JumpIfEqual {56}
+	019 Move X19, [X8+16]
+	020 Compare X19, 0
+	021 JumpIfEqual {56}
+	022 Move X8, [X19]
+	023 Move X10, [0xD3F980]
+	024 Move X20, [X22+24]
+	025 Move X21, [X22+32]
+	026 NotImplemented "Instruction LDRH not yet implemented."
+	027 Move W22, [X22+40]
+	028 Move X1, [X10]
+	029 Compare X9, 0
+	030 JumpIfEqual {37}
+	031 Move X10, [X8+176]
+	032 Add X10, X10, 8
+	033 NotImplemented "Instruction LDUR not yet implemented."
+	034 NotImplemented "Instruction CMP not yet implemented."
+	035 Subtract X9, X9, 1
+	036 Add X10, X10, 16
+	037 Move X0, X19
+	038 Move W2, W31
+	039 Call 0xD58F0C
+	040 NotImplemented "Instruction LDRSW not yet implemented."
+	041 Add X8, X8, X9
+	042 Add X0, X8, 312
+	043 NotImplemented "Instruction CMP not yet implemented."
+	044 Move X5, [X0]
+	045 Move X4, [X0+8]
+	046 Move X0, X19
+	047 Move X1, X20
+	048 Move X2, X21
+	049 Move X20, [X31+32]
+	050 Move X19, [X31+40]
+	051 NotImplemented "Instruction CSET not yet implemented."
+	052 Move X22, [X31+16]
+	053 Move X21, [X31+24]
+	054 Move X30, [X31+48]
+	055 CallNoReturn X5
+	056 Call 0xD21814
+

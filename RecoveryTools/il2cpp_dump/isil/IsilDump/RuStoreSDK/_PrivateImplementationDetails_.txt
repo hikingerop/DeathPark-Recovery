@@ -1,0 +1,72 @@
+Type: <PrivateImplementationDetails>
+
+Method: System.UInt32 ComputeStringHash(System.String s)
+
+Disassembly:
+	0x013AAF6C LDR W3, [X3 + 0x20]
+	0x013AAF70 LDR W4, [X4 + 0x20]
+	0x013AAF74 LDR W5, [X5 + 0x20]
+	0x013AAF78 LDR W6, [X6 + 0x20]
+	0x013AAF7C EOR W3, W4, W3, 0x0
+	0x013AAF80 EOR W4, W5, W6, 0x0
+	0x013AAF84 EOR W3, W3, W4, 0x0
+	0x013AAF88 EOR W4, W3, W7, 0x0
+	0x013AAF8C UBFM W3, W4, 0x10, 0x17
+	0x013AAF90 CMP W3, W14
+	0x013AAF94 B.CS 0x13AC664
+	0x013AAF98 ADD X5, X8, W24, 0x2, UXTW
+	0x013AAF9C ADD X6, X10, W27, 0x2, UXTW
+	0x013AAFA0 ADD X7, X11, W29, 0x2, UXTW
+	0x013AAFA4 ADD X9, X12, W9, 0x2, UXTW
+	0x013AAFA8 LDR W19, [X20 + 0x58]
+	0x013AAFAC LDR W5, [X5 + 0x20]
+	0x013AAFB0 LDR W6, [X6 + 0x20]
+	0x013AAFB4 LDR W7, [X7 + 0x20]
+	0x013AAFB8 LDR W9, [X9 + 0x20]
+	0x013AAFBC EOR W5, W6, W5, 0x0
+	0x013AAFC0 EOR W9, W7, W9, 0x0
+	0x013AAFC4 EOR W9, W5, W9, 0x0
+	0x013AAFC8 EOR W6, W9, W19, 0x0
+	0x013AAFCC UBFM W5, W6, 0x8, 0xF
+	0x013AAFD0 CMP W5, W15
+	0x013AAFD4 B.CS 0x13AC664
+	0x013AAFD8 ADD X9, X8, W28, 0x2, UXTW
+	0x013AAFDC ADD X7, X10, W30, 0x2, UXTW
+	0x013AAFE0 ADD X19, X11, W23, 0x2, UXTW
+	0x013AAFE4 ADD X0, X12, W0, 0x2, UXTW
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Compare X0, 0
+	007 JumpIfEqual {26}
+	008 Move W8, [X0+16]
+	009 Move W20, 0x9DC5
+	010 Move X19, X0
+	011 NotImplemented "Instruction MOVK not yet implemented."
+	012 NotImplemented "Instruction CMP not yet implemented."
+	013 Move W22, 403
+	014 Move W21, W31
+	015 NotImplemented "Instruction MOVK not yet implemented."
+	016 Move X0, X19
+	017 Move W1, W21
+	018 Move X2, X31
+	019 Call String.get_Chars, X0, X1
+	020 And W9, W0, 0xFFFF
+	021 Move W8, [X19+16]
+	022 Add W21, W21, 1
+	023 Xor W9, W20, W9
+	024 Multiply W20, W9, W22
+	025 NotImplemented "Instruction CMP not yet implemented."
+	026 Move W20, W31
+	027 Move W0, W20
+	028 Move X20, [X31+32]
+	029 Move X19, [X31+40]
+	030 Move X22, [X31+16]
+	031 Move X21, [X31+24]
+	032 Move X30, [X31+48]
+	033 Return X0
+

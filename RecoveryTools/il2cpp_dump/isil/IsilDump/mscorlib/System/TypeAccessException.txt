@@ -1,0 +1,69 @@
+Type: System.TypeAccessException
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x012B6E70 MOV W0, W31
+	0x012B6E74 STR W31, [X19]
+	0x012B6E78 B 0x12B6EC8
+	0x012B6E7C MOV X0, X22
+	0x012B6E80 MOV X1, X31
+	0x012B6E84 BL 0x114DD5C
+	0x012B6E88 MOV W4, W0
+	0x012B6E8C MOV X0, X22
+	0x012B6E90 MOV W1, W31
+	0x012B6E94 MOV X2, X21
+	0x012B6E98 MOV X3, X20
+	0x012B6E9C MOV X5, X31
+	0x012B6EA0 BL 0x114DF88
+	0x012B6EA4 MOV X0, X22
+	0x012B6EA8 MOV X1, X31
+	0x012B6EAC BL 0x1151008
+	0x012B6EB0 MOV X0, X22
+	0x012B6EB4 MOV X1, X31
+	0x012B6EB8 BL 0x114DD5C
+	0x012B6EBC MOV W8, W0
+	0x012B6EC0 MOVZ W0, 0x1
+	0x012B6EC4 STR W8, [X19]
+	0x012B6EC8 LDP X20, X19, [X31 + 0x30]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X19, X0
+	006 Move W8, [0xDA6194]
+	007 Move X21, [0xB82A10]
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0xB82A10]
+	013 Call 0xD215B4
+	014 Move W8, 1
+	015 Move [X20+404], W8
+	016 Move X1, [X21]
+	017 Move X0, X19
+	018 Move X2, X31
+	019 Call TypeLoadException..ctor, X0, X1
+	020 Move W8, 0x1543
+	021 NotImplemented "Instruction MOVK not yet implemented."
+	022 Move [X19+96], W8
+	023 Move X20, [X31+16]
+	024 Move X19, [X31+24]
+	025 Move X30, [X31+32]
+	026 Move X21, [X31+40]
+	027 Return 
+
+Method: System.Void .ctor(System.Runtime.Serialization.SerializationInfo info, System.Runtime.Serialization.StreamingContext context)
+
+Disassembly:
+	0x012B6ECC LDP X22, X21, [X31 + 0x20]
+	0x012B6ED0 LDP X24, X23, [X31 + 0x10]
+
+ISIL:
+	001 Move X4, X31
+	002 Call TypeLoadException..ctor, X0, X1, X2
+	003 Return 
+

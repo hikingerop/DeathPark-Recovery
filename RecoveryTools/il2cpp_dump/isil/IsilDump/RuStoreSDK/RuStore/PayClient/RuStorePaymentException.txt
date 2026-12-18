@@ -1,0 +1,53 @@
+Type: RuStore.PayClient.RuStorePaymentException
+
+Method: RuStore.RuStoreError get_cause()
+
+Disassembly:
+	0x013A456C LDR X20, [X8 + 0x20]
+	0x013A4570 ADD X8, X31, 0x20
+
+ISIL:
+	001 Move X0, [X0+32]
+	002 Return X0
+
+Method: System.Void .ctor(System.String name, System.String description, RuStore.RuStoreError cause)
+
+Disassembly:
+	0x013A4574 ADRP X23, 0xA7B000
+	0x013A4578 LDR X22, [X8]
+	0x013A457C LDR X23, [X23 + 0x6D8]
+	0x013A4580 CBZ X22, 0x13A45DC
+	0x013A4584 LDR X8, [X22]
+	0x013A4588 LDR X1, [X23]
+	0x013A458C LDRH W9, [X8 + 0x12E]
+	0x013A4590 CBZ X9, 0x13A45B4
+	0x013A4594 LDR X10, [X8 + 0xB0]
+	0x013A4598 ADD X10, X10, 0x8
+	0x013A459C LDUR X11, [X10 - 0x8]
+	0x013A45A0 CMP X11, X1
+	0x013A45A4 B.EQ 0x13A45C4
+	0x013A45A8 SUBS X9, X9, 0x1
+	0x013A45AC ADD X10, X10, 0x10
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move X21, X1
+	007 Move X1, X31
+	008 Move X19, X3
+	009 Move X20, X2
+	010 Move X22, X0
+	011 Call Object..ctor, X0
+	012 Move [X22+16], X21
+	013 Move [X22+24], X20
+	014 Move [X22+32], X19
+	015 Move X20, [X31+32]
+	016 Move X19, [X31+40]
+	017 Move X22, [X31+16]
+	018 Move X21, [X31+24]
+	019 Move X30, [X31+48]
+	020 Return 
+

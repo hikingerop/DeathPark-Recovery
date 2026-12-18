@@ -1,0 +1,251 @@
+Type: UnityEngine.Rendering.CoreUnsafeUtils+FixedBufferStringQueue
+
+Method: System.Int32 get_Count()
+
+Disassembly:
+	0x018E7D60 ADD X10, X10, 0x8
+	0x018E7D64 LDUR X11, [X10 - 0x8]
+
+ISIL:
+	001 Move W0, [X0+36]
+	002 Return X0
+
+Method: System.Void set_Count(System.Int32 value)
+
+Disassembly:
+	0x018E7D68 CMP X11, X1
+	0x018E7D6C B.EQ 0x18E7D8C
+
+ISIL:
+	001 Move [X0+36], W1
+	002 Return 
+
+Method: System.Void .ctor(System.Byte* ptr, System.Int32 length)
+
+Disassembly:
+	0x018E7D70 SUBS X9, X9, 0x1
+	0x018E7D74 ADD X10, X10, 0x10
+	0x018E7D78 B.NE 0x18E7D64
+	0x018E7D7C MOV X0, X20
+	0x018E7D80 MOVZ W2, 0x1
+	0x018E7D84 BL 0xD54F0C
+	0x018E7D88 B 0x18E7D9C
+	0x018E7D8C LDR W9, [X10]
+	0x018E7D90 ADD W9, W9, 0x1
+	0x018E7D94 ADD X8, X8, W9, 0x4, SXTW
+	0x018E7D98 ADD X0, X8, 0x138
+	0x018E7D9C ADRP X23, 0x573000
+
+ISIL:
+	001 Move W8, W2
+	002 Move X10, X1
+	003 Move [X0], X1
+	004 Move [X0+8], X1
+	005 Add X11, X1, W8
+	006 Move X1, W8
+	007 Move X9, X0
+	008 Move X2, X31
+	009 Move [X0+32], W8
+	010 Move [X0+16], X11
+	011 Move [X0+24], X10
+	012 Move X0, X10
+	013 Move [X9+36], W31
+	014 Call UnsafeUtility.MemClear, X0, X1
+	015 Return 
+
+Method: System.Boolean TryPush(System.String v)
+
+Disassembly:
+	0x018E7DBC LDR X1, [X24]
+	0x018E7DC0 LDRH W9, [X8 + 0x12E]
+	0x018E7DC4 CBZ X9, 0x18E7DE8
+	0x018E7DC8 LDR X10, [X8 + 0xB0]
+	0x018E7DCC ADD X10, X10, 0x8
+	0x018E7DD0 LDUR X11, [X10 - 0x8]
+	0x018E7DD4 CMP X11, X1
+	0x018E7DD8 B.EQ 0x18E7DF8
+	0x018E7DDC SUBS X9, X9, 0x1
+	0x018E7DE0 ADD X10, X10, 0x10
+	0x018E7DE4 B.NE 0x18E7DD0
+	0x018E7DE8 MOV X0, X20
+	0x018E7DEC MOV W2, W31
+	0x018E7DF0 BL 0xD54F0C
+	0x018E7DF4 B 0x18E7E04
+	0x018E7DF8 LDRSW X9, [X10]
+	0x018E7DFC ADD X8, X8, X9, 0x4, LSL
+	0x018E7E00 ADD X0, X8, 0x138
+	0x018E7E04 LDP X8, X1, [X0]
+	0x018E7E08 MOV X0, X20
+	0x018E7E0C BLR X8
+	0x018E7E10 LDR X8, [X23]
+	0x018E7E14 LDR X9, [X20]
+	0x018E7E18 MOV X23, X0
+	0x018E7E1C LDRB W11, [X9 + 0x130]
+	0x018E7E20 LDRB W10, [X8 + 0x130]
+	0x018E7E24 CMP W11, W10
+	0x018E7E28 B.CC 0x18E7E40
+	0x018E7E2C LDR X9, [X9 + 0xC8]
+	0x018E7E30 ADD X9, X9, X10, 0x3, LSL
+	0x018E7E34 LDUR X9, [X9 - 0x8]
+	0x018E7E38 CMP X9, X8
+	0x018E7E3C B.EQ 0x18E7F18
+	0x018E7E40 MOV W3, W31
+	0x018E7E44 CBZ X22, 0x18E7F30
+	0x018E7E48 MOV X0, X22
+	0x018E7E4C MOV X1, X23
+	0x018E7E50 MOVZ W2, 0x1
+	0x018E7E54 MOV W4, W31
+	0x018E7E58 MOV X5, X31
+	0x018E7E5C BL 0x18EC47C
+	0x018E7E60 CBZ X0, 0x18E7F30
+	0x018E7E64 LDR X8, [X20]
+	0x018E7E68 LDR X22, [X0 + 0x28]
+
+ISIL:
+	001 Move [X31-64], X30
+	002 Move [X31+16], X24
+	003 Move [X31+24], X23
+	004 Move [X31+32], X22
+	005 Move [X31+40], X21
+	006 Move [X31+48], X20
+	007 Move [X31+56], X19
+	008 Compare X1, 0
+	009 JumpIfEqual {53}
+	010 Move W8, [X1+16]
+	011 Move X24, [X0+8]
+	012 Move X22, [X0+16]
+	013 Move X20, X1
+	014 Move X19, X0
+	015 Move W9, W8
+	016 ShiftRight W9, 31
+	017 And W9, W9, 0x3FFFFFFF
+	018 Add W9, W9, 4
+	019 Add X23, X24, W9
+	020 NotImplemented "Instruction CMP not yet implemented."
+	021 Move [X24+4], W8
+	022 Move W8, [X20+16]
+	023 Move [X19+8], X24
+	024 NotImplemented "Instruction CMP not yet implemented."
+	025 Move W21, W31
+	026 Move X0, X20
+	027 Move W1, W21
+	028 Move X2, X31
+	029 Call String.get_Chars, X0, X1
+	030 Move W8, [X20+16]
+	031 Add W21, W21, 1
+	032 NotImplemented "Instruction STRH not yet implemented."
+	033 NotImplemented "Instruction CMP not yet implemented."
+	034 Move X24, [X19+8]
+	035 Move W8, W8
+	036 ShiftRight W8, 31
+	037 And W8, W8, 0x3FFFFFFF
+	038 Move W9, [X19+36]
+	039 Add X8, X24, W8
+	040 Add W9, W9, 1
+	041 Move [X19+36], W9
+	042 Move [X19+8], X8
+	043 NotImplemented "Instruction CMP not yet implemented."
+	044 Move X20, [X31+48]
+	045 Move X19, [X31+56]
+	046 Move X22, [X31+32]
+	047 Move X21, [X31+40]
+	048 NotImplemented "Instruction CSET not yet implemented."
+	049 Move X24, [X31+16]
+	050 Move X23, [X31+24]
+	051 Move X30, [X31+64]
+	052 Return X0
+	053 Call 0xD21814
+
+Method: System.Boolean TryPop(out System.String v)
+
+Disassembly:
+	0x018E7E6C MOV X23, X0
+	0x018E7E70 LDR X1, [X24]
+	0x018E7E74 LDRH W9, [X8 + 0x12E]
+	0x018E7E78 CBZ X9, 0x18E7E9C
+	0x018E7E7C LDR X10, [X8 + 0xB0]
+	0x018E7E80 ADD X10, X10, 0x8
+	0x018E7E84 LDUR X11, [X10 - 0x8]
+	0x018E7E88 CMP X11, X1
+	0x018E7E8C B.EQ 0x18E7EAC
+	0x018E7E90 SUBS X9, X9, 0x1
+	0x018E7E94 ADD X10, X10, 0x10
+	0x018E7E98 B.NE 0x18E7E84
+	0x018E7E9C MOV X0, X20
+	0x018E7EA0 MOVZ W2, 0x2
+	0x018E7EA4 BL 0xD54F0C
+	0x018E7EA8 B 0x18E7EBC
+	0x018E7EAC LDR W9, [X10]
+	0x018E7EB0 ADD W9, W9, 0x2
+	0x018E7EB4 ADD X8, X8, W9, 0x4, SXTW
+	0x018E7EB8 ADD X0, X8, 0x138
+	0x018E7EBC LDP X8, X1, [X0]
+	0x018E7EC0 MOV X0, X20
+	0x018E7EC4 BLR X8
+	0x018E7EC8 LDR X8, [X19 + 0x18]
+	0x018E7ECC STR W0, [X23 + 0x10]
+	0x018E7ED0 CBZ X8, 0x18E7F30
+	0x018E7ED4 ADRP X9, 0x573000
+	0x018E7ED8 MOV X0, X8
+	0x018E7EDC MOV X1, X20
+	0x018E7EE0 LDR X9, [X9 + 0x1D0]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X9, [X0]
+	006 Move X10, [X0+16]
+	007 Move X20, X1
+	008 Add X8, X9, 4
+	009 NotImplemented "Instruction CMP not yet implemented."
+	010 Move W21, [X9]
+	011 Compare W21, 0
+	012 JumpIfEqual {29}
+	013 Move X19, X0
+	014 Move [X0], X8
+	015 Move X0, X31
+	016 Move X1, X8
+	017 Move W2, W31
+	018 Move W3, W21
+	019 Move X4, X31
+	020 Call String.CreateString, X0, X1, X2, X3
+	021 Move [X20], X0
+	022 Move W8, W21
+	023 ShiftRight W8, 31
+	024 And W8, W8, 0x3FFFFFFF
+	025 Move W0, 1
+	026 Move X9, [X19]
+	027 Add X8, X9, W8
+	028 Move [X19], X8
+	029 Move W0, W31
+	030 Move [X20], X31
+	031 Move X20, [X31+16]
+	032 Move X19, [X31+24]
+	033 Move X30, [X31+32]
+	034 Move X21, [X31+40]
+	035 Return X0
+
+Method: System.Void Clear()
+
+Disassembly:
+	0x018E7DA0 LDR X23, [X23 + 0x1C0]
+	0x018E7DA4 LDP X8, X1, [X0]
+	0x018E7DA8 MOV X0, X20
+	0x018E7DAC BLR X8
+	0x018E7DB0 LDR X8, [X20]
+	0x018E7DB4 LDR X22, [X19 + 0x10]
+	0x018E7DB8 MOV X21, X0
+
+ISIL:
+	001 Move X8, X0
+	002 Move X0, [X0+24]
+	003 Move X2, X31
+	004 NotImplemented "Instruction LDRSW not yet implemented."
+	005 Move [X8+36], W31
+	006 Move [X8], X0
+	007 Move [X8+8], X0
+	008 Call UnsafeUtility.MemClear, X0, X1
+	009 Return 
+

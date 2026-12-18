@@ -1,0 +1,107 @@
+Type: UnityEngine.UIElements.TimeValue+PropertyBag+ValueProperty
+
+Method: System.String get_Name()
+
+Disassembly:
+	0x01B88AE8 STR V0, [X31]
+	0x01B88AEC BL 0x1CB1FD4
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Boolean get_IsReadOnly()
+
+Disassembly:
+	0x01B88AF0 LDP X20, X19, [X31 + 0x30]
+	0x01B88AF4 LDP X30, X21, [X31 + 0x20]
+
+ISIL:
+	001 Move W0, [X0+32]
+	002 Return X0
+
+Method: System.Single GetValue(ref UnityEngine.UIElements.TimeValue container)
+
+Disassembly:
+	0x01B88AF8 ADD X31, X31, 0x40
+	0x01B88AFC RET
+
+ISIL:
+	001 Move S0, [X1]
+	002 Return V0
+
+Method: System.Void SetValue(ref UnityEngine.UIElements.TimeValue container, System.Single value)
+
+Disassembly:
+	0x01B88B00 BL 0xD1D814
+	0x01B88B04 BL 0xD1D81C
+
+ISIL:
+	001 Move [X1], S0
+	002 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x01B88A08 BL 0x1CB1FD4
+	0x01B88A0C ADD X21, X21, 0x1
+	0x01B88A10 ADD X22, X22, 0x70
+	0x01B88A14 CMP W20, W21
+	0x01B88A18 B.NE 0x1B88970
+	0x01B88A1C LDP X20, X19, [X31 + 0x40]
+	0x01B88A20 LDR X30, [X31 + 0x20]
+	0x01B88A24 LDP X22, X21, [X31 + 0x30]
+	0x01B88A28 ADD X31, X31, 0x50
+	0x01B88A2C RET
+	0x01B88A30 BL 0xD1D814
+	0x01B88A34 BL 0xD1D81C
+	0x01B88A38 SUB X31, X31, 0x40
+	0x01B88A3C STP X30, X21, [X31 + 0x20]
+	0x01B88A40 STP X20, X19, [X31 + 0x30]
+	0x01B88A44 LDR X8, [X0 + 0x28]
+	0x01B88A48 CBZ X8, 0x1B88B00
+	0x01B88A4C LDR W9, [X8 + 0x18]
+	0x01B88A50 MOV W19, W1
+	0x01B88A54 CMP W9, W1
+	0x01B88A58 B.LS 0x1B88B04
+	0x01B88A5C SXTW X21, W19
+	0x01B88A60 MOV X20, X0
+	0x01B88A64 ADD X8, X8, X21, 0x3, LSL
+	0x01B88A68 LDR X0, [X8 + 0x20]
+	0x01B88A6C CBZ X0, 0x1B88B00
+	0x01B88A70 MOV X1, X31
+	0x01B88A74 BL 0x1B5C208
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move W8, [0x4DCC35]
+	007 Move X22, [0x29D010]
+	008 Move X20, [0x2E71B8]
+	009 Move X19, X0
+	010 Move TEMP, X8
+	011 And TEMP, TEMP, 1
+	012 Compare TEMP, 1
+	013 JumpIfEqual {20}
+	014 Move X0, [0x2E71B8]
+	015 Call 0xD215B4
+	016 Move X0, [0x29D010]
+	017 Call 0xD215B4
+	018 Move W8, 1
+	019 Move [X21+3125], W8
+	020 Move X8, [X22]
+	021 Move X1, [X20]
+	022 Move X0, X19
+	023 Move [X19+32], W31
+	024 Move X22, [X31+16]
+	025 Move X21, [X31+24]
+	026 Move [X19+24], X8
+	027 Move X20, [X31+32]
+	028 Move X19, [X31+40]
+	029 Move X30, [X31+48]
+	030 Call 0x1039D70, X0
+	031 Return 
+

@@ -1,0 +1,644 @@
+Type: System.Net.Sockets.SocketAsyncEventArgs
+
+Method: System.Net.Sockets.Socket get_AcceptSocket()
+
+Disassembly:
+	0x016D8B7C MOV X1, X31
+	0x016D8B80 BL 0x12B0808
+
+ISIL:
+	001 Move X0, [X0+48]
+	002 Return X0
+
+Method: System.Void set_AcceptSocket(System.Net.Sockets.Socket value)
+
+Disassembly:
+	0x016D8B84 TBZ X0, 0x0, 0x16D8BA0
+	0x016D8B88 LDR W8, [X19 + 0x18]
+
+ISIL:
+	001 Move [X0+48], X1
+	002 Return 
+
+Method: System.Int32 get_BytesTransferred()
+
+Disassembly:
+	0x016D8B8C ADD X20, X20, 0x1
+	0x016D8B90 CMP W20, W8
+
+ISIL:
+	001 Move W0, [X0+56]
+	002 Return X0
+
+Method: System.Void set_BytesTransferred(System.Int32 value)
+
+Disassembly:
+	0x016D8B94 B.LT 0x16D8B6C
+	0x016D8B98 B 0x16D8BA0
+
+ISIL:
+	001 Move [X0+56], W1
+	002 Return 
+
+Method: System.Void set_LastOperation(System.Net.Sockets.SocketAsyncOperation value)
+
+Disassembly:
+	0x016D8B9C MOVZ W0, 0x1
+	0x016D8BA0 LDP X20, X19, [X31 + 0x10]
+
+ISIL:
+	001 Move [X0+60], W1
+	002 Return 
+
+Method: System.Void set_RemoteEndPoint(System.Net.EndPoint value)
+
+Disassembly:
+	0x016D8BA4 AND W0, W0, 0x1
+	0x016D8BA8 LDP X30, X21, [X31], #0x20
+
+ISIL:
+	001 Move [X0+24], X1
+	002 Return 
+
+Method: System.Net.Sockets.SocketError get_SocketError()
+
+Disassembly:
+	0x016D8BAC RET
+	0x016D8BB0 BL 0xD1D814
+
+ISIL:
+	001 Move W0, [X0+64]
+	002 Return X0
+
+Method: System.Void set_SocketError(System.Net.Sockets.SocketError value)
+
+Disassembly:
+	0x016D8BB4 BL 0xD1D81C
+	0x016D8BB8 STR X30, [X31 - 0x30]!
+
+ISIL:
+	001 Move [X0+64], W1
+	002 Return 
+
+Method: System.Void set_SocketFlags(System.Net.Sockets.SocketFlags value)
+
+Disassembly:
+	0x016D8BBC STP X22, X21, [X31 + 0x10]
+	0x016D8BC0 STP X20, X19, [X31 + 0x20]
+
+ISIL:
+	001 Move [X0+68], W1
+	002 Return 
+
+Method: System.Object get_UserToken()
+
+Disassembly:
+	0x016D8BC4 CBZ X0, 0x16D8CA0
+	0x016D8BC8 LDR X8, [X0]
+
+ISIL:
+	001 Move X0, [X0+72]
+	002 Return X0
+
+Method: System.Void set_UserToken(System.Object value)
+
+Disassembly:
+	0x016D8BCC MOV X21, X1
+	0x016D8BD0 MOV X19, X2
+
+ISIL:
+	001 Move [X0+72], X1
+	002 Return 
+
+Method: System.Void .ctor(System.Boolean flowExecutionContext)
+
+Disassembly:
+	0x016D2BCC LDR X0, [X0 + 0xAA8]
+	0x016D2BD0 BL 0xD1D5C8
+	0x016D2BD4 LDR X8, [X19]
+	0x016D2BD8 LDR X1, [X8]
+	0x016D2BDC BL 0xD1DC1C
+	0x016D2BE0 TBZ X0, 0x0, 0x16D2C2C
+	0x016D2BE4 LDRSW X21, [X31 + 0x20]
+	0x016D2BE8 LDR X19, [X19]
+	0x016D2BEC ADD X8, X31, 0x18
+	0x016D2BF0 STR X19, [X8, X21, LSL #3]
+	0x016D2BF4 ADD W8, W21, 0x1
+	0x016D2BF8 STR W8, [X31 + 0x20]
+	0x016D2BFC BL 0x1D18620
+	0x016D2C00 LDR X8, [X31 + 0x28]
+	0x016D2C04 TBZ X20, 0x0, 0x16D2C18
+	0x016D2C08 CBZ X19, 0x16D2C4C
+	0x016D2C0C CBZ X8, 0x16D2C50
+	0x016D2C10 LDR W9, [X19 + 0x8C]
+	0x016D2C14 B 0x16D2C20
+	0x016D2C18 CBZ X8, 0x16D2C54
+	0x016D2C1C MOVZ W9, 0x3E3
+	0x016D2C20 STR W9, [X8 + 0x40]
+	0x016D2C24 STR W21, [X31 + 0x20]
+	0x016D2C28 B 0x16D2ADC
+	0x016D2C2C MOVZ W0, 0x8
+	0x016D2C30 BL 0x1D18640
+	0x016D2C34 LDR X8, [X19]
+	0x016D2C38 STR X8, [X0]
+	0x016D2C3C ADRP X1, 0x64C000
+	0x016D2C40 ADD X1, X1, 0xA48
+	0x016D2C44 MOV X2, X31
+	0x016D2C48 BL 0x1D18650
+	0x016D2C4C BL 0xD1D814
+	0x016D2C50 BL 0xD1D814
+	0x016D2C54 BL 0xD1D814
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move W8, [0x98C3C3]
+	007 Move X22, [0x77B170]
+	008 Move X21, [0x750DD8]
+	009 Move X19, X0
+	010 Move TEMP, X8
+	011 And TEMP, TEMP, 1
+	012 Compare TEMP, 1
+	013 JumpIfEqual {20}
+	014 Move X0, [0x750DD8]
+	015 Call 0xD215B4
+	016 Move X0, [0x77B170]
+	017 Call 0xD215B4
+	018 Move W8, 1
+	019 Move [X20+963], W8
+	020 Move X0, [X22]
+	021 Call 0xD21804
+	022 Move X1, X31
+	023 Move X20, X0
+	024 Call IOAsyncResult..ctor, X0
+	025 Move X0, [X21]
+	026 Move [X19+40], X20
+	027 Move W8, [X0+228]
+	028 Compare W8, 0
+	029 JumpIfNotEqual {31}
+	030 Call 0xD216E8
+	031 Move X0, X19
+	032 Move X20, [X31+32]
+	033 Move X19, [X31+40]
+	034 Move X22, [X31+16]
+	035 Move X21, [X31+24]
+	036 Move X1, X31
+	037 Move X30, [X31+48]
+	038 Call EventArgs..ctor, X0
+	039 Return 
+
+Method: System.Void Finalize()
+
+Disassembly:
+	0x016D8BDC BLR X9
+	0x016D8BE0 ADRP X8, 0x746000
+	0x016D8BE4 MOV X22, X0
+	0x016D8BE8 LDR X8, [X8 + 0x370]
+
+ISIL:
+	001 Move W8, 1
+	002 Move X1, X31
+	003 Move [X0+16], W8
+	004 Call Object.Finalize, X0
+	005 Return 
+
+Method: System.Void Dispose(System.Boolean disposing)
+
+Disassembly:
+	0x016D8BEC LDR X8, [X8 + 0xE0]
+	0x016D8BF0 LDR W9, [X8 + 0xE4]
+	0x016D8BF4 CBNZ W9, 0x16D8C00
+	0x016D8BF8 MOV X0, X8
+	0x016D8BFC BL 0xD1D6E8
+
+ISIL:
+	001 Move W8, 1
+	002 Move [X0+16], W8
+	003 Move TEMP, X1
+	004 And TEMP, TEMP, 1
+	005 Compare TEMP, 1
+	006 JumpIfNotEqual {9}
+	007 Call 0xD21630
+	008 Return 
+	009 Return 
+
+Method: System.Void Dispose()
+
+Disassembly:
+	0x016D8C00 MOV X0, X22
+	0x016D8C04 MOV X1, X31
+	0x016D8C08 MOV X2, X31
+	0x016D8C0C BL 0x12AFA48
+	0x016D8C10 TBZ X0, 0x0, 0x16D8C54
+	0x016D8C14 MOV X0, X20
+	0x016D8C18 MOV X1, X31
+	0x016D8C1C BL 0x11E5720
+	0x016D8C20 TBZ X0, 0x0, 0x16D8C30
+	0x016D8C24 MOV X0, X20
+	0x016D8C28 BL 0x16D8B18
+	0x016D8C2C TBNZ X0, 0x0, 0x16D8C80
+	0x016D8C30 LDR X8, [X20]
+	0x016D8C34 MOV X0, X20
+	0x016D8C38 LDP X9, X1, [X8 + 0x1E8]
+	0x016D8C3C BLR X9
+	0x016D8C40 CBZ X0, 0x16D8CA0
+	0x016D8C44 LDR X8, [X0]
+	0x016D8C48 LDP X9, X1, [X8 + 0x1B8]
+	0x016D8C4C BLR X9
+	0x016D8C50 B 0x16D8C80
+	0x016D8C54 CBZ X22, 0x16D8CA0
+	0x016D8C58 MOV X0, X22
+	0x016D8C5C MOV X1, X31
+	0x016D8C60 BL 0x12B0808
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X19, X0
+	006 Move W8, [0x9863C4]
+	007 Move X20, [0x750078]
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x750078]
+	013 Call 0xD215B4
+	014 Move W8, 1
+	015 Move [X21+964], W8
+	016 Move W8, 1
+	017 Move [X19+16], W8
+	018 Call 0xD21630
+	019 Move X0, [X20]
+	020 Move W8, [X0+228]
+	021 Compare W8, 0
+	022 JumpIfNotEqual {24}
+	023 Call 0xD216E8
+	024 Move X0, X19
+	025 Move X20, [X31+16]
+	026 Move X19, [X31+24]
+	027 Move X1, X31
+	028 Move X30, [X31+32]
+	029 Move X21, [X31+40]
+	030 Call GC.SuppressFinalize, X0
+	031 Return 
+
+Method: System.Void SetBytesTransferred(System.Int32 value)
+
+Disassembly:
+	0x016D23E0 STR X20, [X31 + 0x8]
+	0x016D23E4 BL 0x1D18620
+
+ISIL:
+	001 Move [X0+56], W1
+	002 Return 
+
+Method: System.Net.Sockets.Socket get_CurrentSocket()
+
+Disassembly:
+	0x016D8C64 TBZ X0, 0x0, 0x16D8C80
+	0x016D8C68 MOV X0, X20
+
+ISIL:
+	001 Move X0, [X0+32]
+	002 Return X0
+
+Method: System.Void SetCurrentSocket(System.Net.Sockets.Socket socket)
+
+Disassembly:
+	0x016D8C6C MOV X1, X31
+	0x016D8C70 BL 0x11E5720
+
+ISIL:
+	001 Move [X0+32], X1
+	002 Return 
+
+Method: System.Void SetLastOperation(System.Net.Sockets.SocketAsyncOperation op)
+
+Disassembly:
+	0x016D2324 LDR X9, [X9 + 0xE50]
+	0x016D2328 LDR X20, [X8 + 0x30]
+	0x016D232C LDR X21, [X31 + 0x40]
+	0x016D2330 LDP W22, W23, [X19 + 0x64]
+	0x016D2334 LDR X0, [X9]
+	0x016D2338 LDRB W24, [X8 + 0x50]
+	0x016D233C LDR W9, [X0 + 0xE4]
+	0x016D2340 CBNZ W9, 0x16D2348
+	0x016D2344 BL 0xD1D6E8
+	0x016D2348 CMP W24, 0x0
+	0x016D234C CSET W5, NE
+	0x016D2350 ADD X4, X19, 0xA4
+	0x016D2354 MOV X0, X20
+	0x016D2358 MOV X1, X21
+	0x016D235C MOV W2, W22
+	0x016D2360 MOV W3, W23
+	0x016D2364 BL 0x16CC728
+	0x016D2368 MOV W21, W0
+	0x016D236C MOV X20, X31
+	0x016D2370 ADD X0, X31, 0x40
+	0x016D2374 MOV X1, X31
+	0x016D2378 BL 0x12554F0
+	0x016D237C CBNZ X20, 0x16D23B4
+	0x016D2380 MOV X0, X19
+	0x016D2384 STR W21, [X19 + 0xA0]
+	0x016D2388 BL 0x16D19C8
+	0x016D238C LDP X20, X19, [X31 + 0x90]
+	0x016D2390 LDR X30, [X31 + 0x60]
+	0x016D2394 LDP X22, X21, [X31 + 0x80]
+	0x016D2398 LDP X24, X23, [X31 + 0x70]
+	0x016D239C ADD X31, X31, 0xA0
+	0x016D23A0 RET
+	0x016D23A4 BL 0xD1D814
+	0x016D23A8 MOV X0, X19
+	0x016D23AC BL 0xD1DB94
+	0x016D23B0 BL 0xD1D814
+	0x016D23B4 MOV X0, X20
+	0x016D23B8 BL 0xD1D80C
+	0x016D23BC B 0x16D23C4
+	0x016D23C0 B 0x16D23C4
+	0x016D23C4 MOV X21, X1
+	0x016D23C8 MOV X20, X0
+	0x016D23CC CMP W21, 0x1
+	0x016D23D0 B.NE 0x16D23FC
+	0x016D23D4 MOV X0, X20
+	0x016D23D8 BL 0x1D18610
+	0x016D23DC LDR X20, [X0]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W8, [X0+16]
+	005 Compare W8, 0
+	006 Invalid "Jump target not found in method."
+	007 Move X19, X0
+	008 Move W20, W1
+	009 Call 0xD21630
+	010 Add X0, X19, 20
+	011 Move W1, 1
+	012 Move X2, X31
+	013 Call Interlocked.Exchange, X0, X1
+	014 Compare W0, 0
+	015 Invalid "Jump target not found in method."
+	016 Move [X19+60], W20
+	017 Move X20, [X31+16]
+	018 Move X19, [X31+24]
+	019 Move X30, [X31+32]
+	020 Return 
+	021 Move X0, [0x757AA8]
+	022 Call 0xD215C8
+	023 Call 0xD21804
+	024 Move X19, X0
+	025 Move X0, [0x77B388]
+	026 Call 0xD215C8
+	027 Move X1, X0
+	028 Move X0, X19
+	029 Move X2, X31
+	030 Call ObjectDisposedException..ctor, X0, X1
+	031 Move X0, [0x7560E0]
+	032 Call 0xD215C8
+	033 Call 0xD21804
+	034 Move X19, X0
+	035 Move X0, [0x77B390]
+	036 Call 0xD215C8
+	037 Move X1, X0
+	038 Move X0, X19
+	039 Move X2, X31
+	040 Call InvalidOperationException..ctor, X0, X1
+	041 Move X0, [0x77B398]
+	042 Call 0xD215C8
+	043 Move X1, X0
+	044 Move X0, X19
+	045 Call 0xD216D8
+
+Method: System.Void Complete_internal()
+
+Disassembly:
+	0x016D8C74 TBZ X0, 0x0, 0x16D8C80
+	0x016D8C78 MOV X0, X20
+	0x016D8C7C BL 0x16D8B18
+	0x016D8C80 MOV X0, X20
+	0x016D8C84 MOV X1, X21
+	0x016D8C88 MOV X2, X19
+	0x016D8C8C LDP X20, X19, [X31 + 0x20]
+	0x016D8C90 MOV X3, X31
+	0x016D8C94 LDP X22, X21, [X31 + 0x10]
+	0x016D8C98 LDR X30, [X31], #0x30
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X0
+	004 Call 0xD21630
+	005 Move X8, [X19]
+	006 Move X0, X19
+	007 Move X1, X19
+	008 Move [X19+20], W31
+	009 Move X3, [X8+392]
+	010 Move X2, [X8+400]
+	011 Move X30, [X31+16]
+	012 Move X19, [X31+24]
+	013 CallNoReturn X3
+
+Method: System.Void OnCompleted(System.Net.Sockets.SocketAsyncEventArgs e)
+
+Disassembly:
+	0x016D8C9C B 0x11E3DC8
+	0x016D8CA0 BL 0xD1D814
+	0x016D8CA4 STP X30, X21, [X31 - 0x20]!
+	0x016D8CA8 STP X20, X19, [X31 + 0x10]
+	0x016D8CAC ADRP X21, 0x982000
+	0x016D8CB0 ADRP X20, 0x748000
+	0x016D8CB4 MOV X19, X0
+	0x016D8CB8 LDRB W8, [X21 + 0x3FE]
+	0x016D8CBC LDR X20, [X20 + 0xE80]
+	0x016D8CC0 TBNZ X8, 0x0, 0x16D8CD8
+
+ISIL:
+	001 Compare X1, 0
+	002 JumpIfEqual {12}
+	003 Move X8, [X1+80]
+	004 Move X2, X1
+	005 Compare X8, 0
+	006 JumpIfEqual {12}
+	007 Move X0, [X8+64]
+	008 Move X1, [X2+32]
+	009 Move X3, [X8+40]
+	010 Move X4, [X8+24]
+	011 CallNoReturn X4
+	012 Return 
+
+Method: System.Memory`1<System.Byte> get_MemoryBuffer()
+
+Disassembly:
+	0x016D8CC4 ADRP X0, 0x748000
+	0x016D8CC8 LDR X0, [X0 + 0xE80]
+	0x016D8CCC BL 0xD1D5B4
+
+ISIL:
+	001 Move X8, [X0+88]
+	002 Move X1, [X0+96]
+	003 Move X0, X8
+	004 Return X0
+
+Method: System.Int32 get_Offset()
+
+Disassembly:
+	0x016D8CD0 MOVZ W8, 0x1
+	0x016D8CD4 STRB W8, [X21 + 0x3FE]
+
+ISIL:
+	001 Move W0, [X0+104]
+	002 Return X0
+
+Method: System.Int32 get_Count()
+
+Disassembly:
+	0x016D8CD8 MOV X0, X19
+	0x016D8CDC MOV X1, X31
+
+ISIL:
+	001 Move W0, [X0+108]
+	002 Return X0
+
+Method: System.Collections.Generic.IList`1<System.ArraySegment`1<System.Byte>> get_BufferList()
+
+Disassembly:
+	0x016D8CE0 BL 0x12D8828
+	0x016D8CE4 LDR X0, [X20]
+
+ISIL:
+	001 Move X0, [X0+120]
+	002 Return X0
+
+Method: System.Void SetBuffer(System.Memory`1<System.Byte> buffer)
+
+Disassembly:
+	0x016CA32C LDR X0, [X25]
+	0x016CA330 LDR W24, [X19 + 0x28]
+	0x016CA334 LDP W22, W23, [X19 + 0x20]
+	0x016CA338 BL 0xD1D804
+	0x016CA33C MOV W1, W22
+	0x016CA340 MOV W2, W23
+	0x016CA344 MOV W3, W24
+	0x016CA348 MOV X4, X21
+	0x016CA34C MOV X20, X0
+	0x016CA350 BL 0x16C9778
+	0x016CA354 CBZ X20, 0x16CA3D4
+	0x016CA358 LDR X8, [X19 + 0x38]
+	0x016CA35C LDRB W1, [X19 + 0x50]
+	0x016CA360 MOV X0, X20
+	0x016CA364 STR X8, [X20 + 0x38]
+	0x016CA368 BL 0x16C9B58
+	0x016CA36C MOV X0, X20
+	0x016CA370 LDP X20, X19, [X31 + 0x40]
+	0x016CA374 LDP X22, X21, [X31 + 0x30]
+	0x016CA378 LDP X24, X23, [X31 + 0x20]
+	0x016CA37C LDP X30, X25, [X31 + 0x10]
+	0x016CA380 ADD X31, X31, 0x50
+	0x016CA384 RET
+	0x016CA388 STR W8, [X31 + 0x8]
+	0x016CA38C LDRB W8, [X19 + 0x18]
+	0x016CA390 CBZ W8, 0x16CA3A0
+	0x016CA394 MOVZ W9, 0x2714
+	0x016CA398 MOVZ W8, 0x2714
+	0x016CA39C STP W8, W9, [X31 + 0x8]
+	0x016CA3A0 ADRP X0, 0x77E000
+	0x016CA3A4 LDR X0, [X0 + 0xE68]
+	0x016CA3A8 BL 0xD1D5C8
+	0x016CA3AC BL 0xD1D804
+	0x016CA3B0 LDR W1, [X31 + 0x8]
+	0x016CA3B4 MOV X19, X0
+	0x016CA3B8 BL 0x16C3720
+	0x016CA3BC ADRP X0, 0x77F000
+	0x016CA3C0 LDR X0, [X0 + 0x1C8]
+	0x016CA3C4 BL 0xD1D5C8
+	0x016CA3C8 MOV X1, X0
+	0x016CA3CC MOV X0, X19
+	0x016CA3D0 BL 0xD1D6D8
+	0x016CA3D4 BL 0xD1D814
+	0x016CA3D8 SUB X31, X31, 0x40
+	0x016CA3DC STP X30, X0, [X31 + 0x10]
+	0x016CA3E0 STP X22, X21, [X31 + 0x20]
+	0x016CA3E4 STP X20, X19, [X31 + 0x30]
+	0x016CA3E8 ADRP X22, 0x990000
+	0x016CA3EC MOV W20, W2
+	0x016CA3F0 MOV X19, X1
+	0x016CA3F4 LDRB W8, [X22 + 0x357]
+	0x016CA3F8 MOV X21, X0
+	0x016CA3FC TBNZ X8, 0x0, 0x16CA420
+	0x016CA400 ADRP X0, 0x77F000
+	0x016CA404 LDR X0, [X0 + 0x90]
+	0x016CA408 BL 0xD1D5B4
+	0x016CA40C ADRP X0, 0x77E000
+	0x016CA410 LDR X0, [X0 + 0xE50]
+	0x016CA414 BL 0xD1D5B4
+
+ISIL:
+	001 Subtract X31, X31, 48
+	002 Move [X31+16], X30
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move X19, X0
+	007 Move W8, [0x9943C5]
+	008 Move X20, [0x76D520]
+	009 Move [X31], X1
+	010 Move [X31+8], X2
+	011 Move TEMP, X8
+	012 And TEMP, TEMP, 1
+	013 Compare TEMP, 1
+	014 JumpIfEqual {19}
+	015 Move X0, [0x76D520]
+	016 Call 0xD215B4
+	017 Move W8, 1
+	018 Move [X21+965], W8
+	019 Move X1, [X20]
+	020 Add X0, X31, 0
+	021 Call 0x101EEF8, X0
+	022 Compare W0, 0
+	023 JumpIfEqual {27}
+	024 Move X8, [X19+120]
+	025 Compare X8, 0
+	026 Invalid "Jump target not found in method."
+	027 Move V0, [X31]
+	028 Move X1, [X20]
+	029 Add X0, X31, 0
+	030 Move [X19+104], W31
+	031 Move [X19+88], V0
+	032 Call 0x101EEF8, X0
+	033 Move [X19+112], W31
+	034 Move X30, [X31+16]
+	035 Move X21, [X31+24]
+	036 Move [X19+108], W0
+	037 Move X20, [X31+32]
+	038 Move X19, [X31+40]
+	039 Add X31, X31, 48
+	040 Return 
+	041 Move X0, [0x783008]
+	042 Call 0xD215C8
+	043 Move X19, X0
+	044 Move X0, [0x783010]
+	045 Call 0xD215C8
+	046 Move X1, X0
+	047 Move X0, X19
+	048 Move X2, X31
+	049 Call SR.Format, X0, X1
+	050 Move X19, X0
+	051 Move X0, [0x75D178]
+	052 Call 0xD215C8
+	053 Call 0xD21804
+	054 Move X1, X19
+	055 Move X2, X31
+	056 Move X20, X0
+	057 Call ArgumentException..ctor, X0, X1
+	058 Move X0, [0x783018]
+	059 Call 0xD215C8
+	060 Move X1, X0
+	061 Move X0, X20
+	062 Call 0xD216D8
+

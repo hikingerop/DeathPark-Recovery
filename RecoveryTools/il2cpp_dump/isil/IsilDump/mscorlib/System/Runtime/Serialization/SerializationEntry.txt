@@ -1,0 +1,35 @@
+Type: System.Runtime.Serialization.SerializationEntry
+
+Method: System.Void .ctor(System.String entryName, System.Object entryValue, System.Type entryType)
+
+Disassembly:
+	0x011BB7A8 B.GE 0x11BB7EC
+	0x011BB7AC LDR W9, [X0 + 0xE4]
+	0x011BB7B0 CBNZ W9, 0x11BB7C8
+
+ISIL:
+	001 Move [X0], X1
+	002 Move [X0+8], X2
+	003 Move [X0+16], X3
+	004 Return 
+
+Method: System.Object get_Value()
+
+Disassembly:
+	0x011BB7B4 BL 0xD1D6E8
+	0x011BB7B8 LDR X0, [X21]
+
+ISIL:
+	001 Move X0, [X0+8]
+	002 Return X0
+
+Method: System.String get_Name()
+
+Disassembly:
+	0x011BB7BC LDR X8, [X0 + 0xB8]
+	0x011BB7C0 LDR X8, [X8]
+
+ISIL:
+	001 Move X0, [X0]
+	002 Return X0
+

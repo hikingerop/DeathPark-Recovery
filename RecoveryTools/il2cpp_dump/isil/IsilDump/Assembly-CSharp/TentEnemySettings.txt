@@ -1,0 +1,62 @@
+Type: TentEnemySettings
+
+Method: System.Void .ctor(LocationType settingsType)
+
+Disassembly:
+	0x00E88888 LDR X8, [X19]
+	0x00E8888C MOV X0, X19
+	0x00E88890 STR S8, [X19 + 0x5C]
+	0x00E88894 LDP X20, X19, [X31 + 0x20]
+	0x00E88898 LDR X30, [X31 + 0x10]
+	0x00E8889C LDR X1, [X8 + 0x360]
+	0x00E888A0 LDR X2, [X8 + 0x358]
+	0x00E888A4 LDP D9, D8, [X31], #0x30
+	0x00E888A8 BR X2
+	0x00E888AC LDR S0, [X0 + 0x60]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W19, W1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Object..ctor, X0
+	008 Move [X20+16], W19
+	009 Move X20, [X31+16]
+	010 Move X19, [X31+24]
+	011 Move X30, [X31+32]
+	012 Return 
+
+Method: System.Single get_LookDistance()
+
+Disassembly:
+	0x00E889B0 FCSEL S1, S1, S0, GT
+	0x00E889B4 FCMP S0, 0x0
+
+ISIL:
+	001 Move S0, 30
+	002 Return V0
+
+Method: System.Single get_LookAngle()
+
+Disassembly:
+	0x00E889B8 FCSEL S8, S2, S1, MI
+	0x00E889BC CBNZ W8, 0xE889D4
+	0x00E889C0 ADRP X0, 0xF99000
+
+ISIL:
+	001 Move W8, 0x43870000
+	002 Move S0, W8
+	003 Return V0
+
+Method: System.Single get_SpeedHunting()
+
+Disassembly:
+	0x00E889C4 LDR X0, [X0 + 0x9D8]
+	0x00E889C8 BL 0xD1D5B4
+
+ISIL:
+	001 Move S0, 2
+	002 Return V0
+

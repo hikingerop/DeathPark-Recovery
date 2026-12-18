@@ -1,0 +1,419 @@
+Type: Mono.Security.BitConverterLE
+
+Method: System.Byte[] GetUIntBytes(System.Byte* bytes)
+
+Disassembly:
+	0x010F9948 ADRP X0, 0xD30000
+	0x010F994C LDR X0, [X0 + 0x198]
+	0x010F9950 BL 0xD1D5B4
+	0x010F9954 ADRP X0, 0xD26000
+	0x010F9958 LDR X0, [X0 + 0x6D8]
+	0x010F995C BL 0xD1D5B4
+	0x010F9960 MOVZ W8, 0x1
+	0x010F9964 STRB W8, [X24 + 0x217]
+	0x010F9968 MOV X0, X23
+	0x010F996C MOV X1, X22
+	0x010F9970 MOV X2, X21
+	0x010F9974 MOV W3, W20
+	0x010F9978 STR X31, [X31 + 0x18]
+	0x010F997C BL 0x10F9148
+	0x010F9980 ADD X8, X31, 0x18
+	0x010F9984 STR X0, [X31 + 0x18]
+	0x010F9988 STP X31, X8, [X31]
+	0x010F998C CBZ X0, 0x10F9AB4
+	0x010F9990 LDR X8, [X0]
+	0x010F9994 LDR X1, [X8 + 0x280]
+	0x010F9998 LDR X9, [X8 + 0x278]
+	0x010F999C BLR X9
+	0x010F99A0 CBZ X19, 0x10F9AC0
+	0x010F99A4 MOV X20, X0
+	0x010F99A8 CBZ X0, 0x10F9AC0
+	0x010F99AC ADRP X10, 0xD30000
+	0x010F99B0 LDR X8, [X20]
+	0x010F99B4 LDR X10, [X10 + 0x198]
+	0x010F99B8 LDR W21, [X19 + 0x18]
+	0x010F99BC LDRH W9, [X8 + 0x12E]
+	0x010F99C0 LDR X1, [X10]
+	0x010F99C4 CBZ X9, 0x10F99E8
+	0x010F99C8 LDR X10, [X8 + 0xB0]
+	0x010F99CC ADD X10, X10, 0x8
+	0x010F99D0 LDUR X11, [X10 - 0x8]
+	0x010F99D4 CMP X11, X1
+	0x010F99D8 B.EQ 0x10F99F8
+	0x010F99DC SUBS X9, X9, 0x1
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X19, X0
+	006 Move W8, [0xF62203]
+	007 Move X21, [0xD289C8]
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0xD289C8]
+	013 Call 0xD215B4
+	014 Move W8, 1
+	015 Move [X20+515], W8
+	016 Move X0, [X21]
+	017 Move W1, 4
+	018 Call 0xD21658
+	019 Compare X0, 0
+	020 JumpIfEqual {41}
+	021 Move W8, [X0+24]
+	022 Compare W8, 0
+	023 JumpIfEqual {40}
+	024 Move W9, [X19]
+	025 NotImplemented "Instruction CMP not yet implemented."
+	026 Move [X0+32], W9
+	027 Move W9, [X19+1]
+	028 NotImplemented "Instruction CMP not yet implemented."
+	029 Move [X0+33], W9
+	030 Move W9, [X19+2]
+	031 NotImplemented "Instruction CMP not yet implemented."
+	032 Move [X0+34], W9
+	033 Move W8, [X19+3]
+	034 Move X20, [X31+16]
+	035 Move X19, [X31+24]
+	036 Move [X0+35], W8
+	037 Move X30, [X31+32]
+	038 Move X21, [X31+40]
+	039 Return X0
+	040 Call 0xD2181C
+	041 Call 0xD21814
+
+Method: System.Byte[] GetULongBytes(System.Byte* bytes)
+
+Disassembly:
+	0x010F99E0 ADD X10, X10, 0x10
+	0x010F99E4 B.NE 0x10F99D0
+	0x010F99E8 MOV X0, X20
+	0x010F99EC MOVZ W2, 0x4
+	0x010F99F0 BL 0xD54F0C
+	0x010F99F4 B 0x10F9A08
+	0x010F99F8 LDR W9, [X10]
+	0x010F99FC ADD W9, W9, 0x4
+	0x010F9A00 ADD X8, X8, W9, 0x4, SXTW
+	0x010F9A04 ADD X0, X8, 0x138
+	0x010F9A08 LDP X8, X4, [X0]
+	0x010F9A0C MOV X0, X20
+	0x010F9A10 MOV X1, X19
+	0x010F9A14 MOV W2, W31
+	0x010F9A18 MOV W3, W21
+	0x010F9A1C BLR X8
+	0x010F9A20 MOV X20, X0
+	0x010F9A24 MOV X19, X31
+	0x010F9A28 ADD X8, X31, 0x18
+	0x010F9A2C LDR X21, [X8]
+	0x010F9A30 CBZ X21, 0x10F9A94
+	0x010F9A34 ADRP X10, 0xD26000
+	0x010F9A38 LDR X8, [X21]
+	0x010F9A3C LDR X10, [X10 + 0x6D8]
+	0x010F9A40 LDRH W9, [X8 + 0x12E]
+	0x010F9A44 LDR X1, [X10]
+	0x010F9A48 CBZ X9, 0x10F9A6C
+	0x010F9A4C LDR X10, [X8 + 0xB0]
+	0x010F9A50 ADD X10, X10, 0x8
+	0x010F9A54 LDUR X11, [X10 - 0x8]
+	0x010F9A58 CMP X11, X1
+	0x010F9A5C B.EQ 0x10F9A7C
+	0x010F9A60 SUBS X9, X9, 0x1
+	0x010F9A64 ADD X10, X10, 0x10
+	0x010F9A68 B.NE 0x10F9A54
+	0x010F9A6C MOV X0, X21
+	0x010F9A70 MOV W2, W31
+	0x010F9A74 BL 0xD54F0C
+	0x010F9A78 B 0x10F9A88
+	0x010F9A7C LDRSW X9, [X10]
+	0x010F9A80 ADD X8, X8, X9, 0x4, LSL
+	0x010F9A84 ADD X0, X8, 0x138
+	0x010F9A88 LDP X8, X1, [X0]
+	0x010F9A8C MOV X0, X21
+	0x010F9A90 BLR X8
+	0x010F9A94 CBNZ X19, 0x10F9AB8
+	0x010F9A98 MOV X0, X20
+	0x010F9A9C LDP X20, X19, [X31 + 0x40]
+	0x010F9AA0 LDP X22, X21, [X31 + 0x30]
+	0x010F9AA4 LDR X30, [X31 + 0x10]
+	0x010F9AA8 LDP X24, X23, [X31 + 0x20]
+	0x010F9AAC ADD X31, X31, 0x50
+	0x010F9AB0 RET
+	0x010F9AB4 BL 0xD1D814
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X19, X0
+	006 Move W8, [0xF62204]
+	007 Move X21, [0xD289C8]
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0xD289C8]
+	013 Call 0xD215B4
+	014 Move W8, 1
+	015 Move [X20+516], W8
+	016 Move X0, [X21]
+	017 Move W1, 8
+	018 Call 0xD21658
+	019 Compare X0, 0
+	020 JumpIfEqual {53}
+	021 Move W8, [X0+24]
+	022 Compare W8, 0
+	023 JumpIfEqual {52}
+	024 Move W9, [X19]
+	025 NotImplemented "Instruction CMP not yet implemented."
+	026 Move [X0+32], W9
+	027 Move W9, [X19+1]
+	028 NotImplemented "Instruction CMP not yet implemented."
+	029 Move [X0+33], W9
+	030 Move W9, [X19+2]
+	031 NotImplemented "Instruction CMP not yet implemented."
+	032 Move [X0+34], W9
+	033 Move W9, [X19+3]
+	034 NotImplemented "Instruction CMP not yet implemented."
+	035 Move [X0+35], W9
+	036 Move W9, [X19+4]
+	037 NotImplemented "Instruction CMP not yet implemented."
+	038 Move [X0+36], W9
+	039 Move W9, [X19+5]
+	040 NotImplemented "Instruction CMP not yet implemented."
+	041 Move [X0+37], W9
+	042 Move W9, [X19+6]
+	043 NotImplemented "Instruction CMP not yet implemented."
+	044 Move [X0+38], W9
+	045 Move W8, [X19+7]
+	046 Move X20, [X31+16]
+	047 Move X19, [X31+24]
+	048 Move [X0+39], W8
+	049 Move X30, [X31+32]
+	050 Move X21, [X31+40]
+	051 Return X0
+	052 Call 0xD2181C
+	053 Call 0xD21814
+
+Method: System.Byte[] GetBytes(System.Int32 value)
+
+Disassembly:
+	0x010F8E64 LDP X8, X1, [X0]
+	0x010F8E68 MOV X0, X20
+	0x010F8E6C BLR X8
+	0x010F8E70 TBZ X0, 0x0, 0x10F8FA8
+	0x010F8E74 LDR X20, [X31 + 0x28]
+	0x010F8E78 CBZ X20, 0x10F9070
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31+12], W0
+	003 Add X0, X31, 12
+	004 Call BitConverterLE.GetUIntBytes, X0
+	005 Move X30, [X31+16]
+	006 Return X0
+
+Method: System.Byte[] GetBytes(System.Int64 value)
+
+Disassembly:
+	0x010F9AB8 MOV X0, X19
+	0x010F9ABC BL 0xD1D80C
+	0x010F9AC0 BL 0xD1D814
+	0x010F9AC4 B 0x10F9AD0
+	0x010F9AC8 B 0x10F9AD0
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X0
+	003 Add X0, X31, 8
+	004 Call BitConverterLE.GetULongBytes, X0
+	005 Move X30, [X31+16]
+	006 Return X0
+
+Method: System.Void UShortFromBytes(System.Byte* dst, System.Byte[] src, System.Int32 startIndex)
+
+Disassembly:
+	0x010F9ACC B 0x10F9AD0
+	0x010F9AD0 MOV X19, X0
+	0x010F9AD4 CMP W1, 0x1
+	0x010F9AD8 B.NE 0x10F9B00
+	0x010F9ADC MOV X0, X19
+	0x010F9AE0 BL 0x1D18610
+	0x010F9AE4 LDR X19, [X0]
+	0x010F9AE8 STR X19, [X31]
+	0x010F9AEC BL 0x1D18620
+	0x010F9AF0 LDR X8, [X31 + 0x8]
+	0x010F9AF4 MOV X20, X31
+	0x010F9AF8 B 0x10F9A2C
+	0x010F9AFC MOV X19, X0
+	0x010F9B00 ADD X0, X31, 0x0
+	0x010F9B04 BL 0xC4450C
+	0x010F9B08 MOV X0, X19
+	0x010F9B0C BL 0xE09EDC
+	0x010F9B10 BL 0xC44470
+	0x010F9B14 SUB X31, X31, 0xF0
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X1, 0
+	003 JumpIfEqual {18}
+	004 Move W8, [X1+24]
+	005 NotImplemented "Instruction CMP not yet implemented."
+	006 Add X8, X1, W2
+	007 Move W8, [X8+32]
+	008 Move [X0], W8
+	009 Add W8, W2, 1
+	010 Move W9, [X1+24]
+	011 NotImplemented "Instruction CMP not yet implemented."
+	012 Add X8, X1, W8
+	013 Move W8, [X8+32]
+	014 Move [X0+1], W8
+	015 Move X30, [X31+16]
+	016 Return 
+	017 Call 0xD2181C
+	018 Call 0xD21814
+
+Method: System.Void UIntFromBytes(System.Byte* dst, System.Byte[] src, System.Int32 startIndex)
+
+Disassembly:
+	0x010F9B18 STP X30, X25, [X31 + 0xB0]
+	0x010F9B1C STP X24, X23, [X31 + 0xC0]
+	0x010F9B20 STP X22, X21, [X31 + 0xD0]
+	0x010F9B24 STP X20, X19, [X31 + 0xE0]
+	0x010F9B28 ADRP X22, 0xF5E000
+	0x010F9B2C MOV X20, X1
+	0x010F9B30 MOV X21, X0
+	0x010F9B34 LDRB W9, [X22 + 0x218]
+	0x010F9B38 MOV X19, X8
+	0x010F9B3C TBNZ X9, 0x0, 0x10F9B54
+	0x010F9B40 ADRP X0, 0xD26000
+	0x010F9B44 LDR X0, [X0 + 0x6D8]
+	0x010F9B48 BL 0xD1D5B4
+	0x010F9B4C MOVZ W8, 0x1
+	0x010F9B50 STRB W8, [X22 + 0x218]
+	0x010F9B54 MOVI V0.2D, 0x0
+	0x010F9B58 MOV X0, X21
+	0x010F9B5C STR X31, [X31 + 0xA8]
+	0x010F9B60 STR X31, [X31 + 0x58]
+	0x010F9B64 STP V0, V0, [X31 + 0x60]
+	0x010F9B68 STP V0, V0, [X31 + 0x80]
+	0x010F9B6C BL 0x10F8D28
+	0x010F9B70 CBZ X0, 0x10F9CFC
+	0x010F9B74 BL 0x10F9D68
+	0x010F9B78 ADD X8, X31, 0xA8
+	0x010F9B7C STR X0, [X31 + 0xA8]
+	0x010F9B80 STP X31, X8, [X31 + 0x40]
+	0x010F9B84 ADD X8, X31, 0x58
+	0x010F9B88 STR X8, [X31 + 0x50]
+	0x010F9B8C CBZ X0, 0x10F9BD4
+	0x010F9B90 BL 0x10FA138
+	0x010F9B94 TBZ X0, 0x0, 0x10F9BD8
+	0x010F9B98 LDR X0, [X31 + 0xA8]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X1, 0
+	003 JumpIfEqual {30}
+	004 Move W8, [X1+24]
+	005 NotImplemented "Instruction CMP not yet implemented."
+	006 Add X8, X1, W2
+	007 Move W8, [X8+32]
+	008 Move [X0], W8
+	009 Add W8, W2, 1
+	010 Move W9, [X1+24]
+	011 NotImplemented "Instruction CMP not yet implemented."
+	012 Add X8, X1, W8
+	013 Move W8, [X8+32]
+	014 Move [X0+1], W8
+	015 Add W8, W2, 2
+	016 Move W9, [X1+24]
+	017 NotImplemented "Instruction CMP not yet implemented."
+	018 Add X8, X1, W8
+	019 Move W8, [X8+32]
+	020 Move [X0+2], W8
+	021 Add W8, W2, 3
+	022 Move W9, [X1+24]
+	023 NotImplemented "Instruction CMP not yet implemented."
+	024 Add X8, X1, W8
+	025 Move W8, [X8+32]
+	026 Move [X0+3], W8
+	027 Move X30, [X31+16]
+	028 Return 
+	029 Call 0xD2181C
+	030 Call 0xD21814
+
+Method: System.Int32 ToInt32(System.Byte[] value, System.Int32 startIndex)
+
+Disassembly:
+	0x010F9B9C CBZ X0, 0x10F9CF4
+	0x010F9BA0 BL 0x10F9DC0
+	0x010F9BA4 MOV X21, X0
+	0x010F9BA8 CBZ X0, 0x10F9CF8
+	0x010F9BAC LDR X8, [X21]
+	0x010F9BB0 LDP X9, X1, [X8 + 0x1A8]
+	0x010F9BB4 MOV X0, X21
+	0x010F9BB8 BLR X9
+	0x010F9BBC CBZ X0, 0x10F9BCC
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move W2, W1
+	003 Move X1, X0
+	004 Add X0, X31, 12
+	005 Move [X31+12], W31
+	006 Call BitConverterLE.UIntFromBytes, X0, X1, X2
+	007 Move W0, [X31+12]
+	008 Move X30, [X31+16]
+	009 Return X0
+
+Method: System.UInt16 ToUInt16(System.Byte[] value, System.Int32 startIndex)
+
+Disassembly:
+	0x010F9BC0 MOV X0, X21
+	0x010F9BC4 BL 0x10F9EB0
+	0x010F9BC8 CBNZ X0, 0x10F9BEC
+	0x010F9BCC LDR X0, [X31 + 0xA8]
+	0x010F9BD0 CBNZ X0, 0x10F9B90
+	0x010F9BD4 BL 0xD1D814
+	0x010F9BD8 MOV X21, X31
+	0x010F9BDC MOVZ W23, 0x5
+	0x010F9BE0 ADD X8, X31, 0xA8
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move W2, W1
+	003 Move X1, X0
+	004 Add X0, X31, 12
+	005 NotImplemented "Instruction STRH not yet implemented."
+	006 Call BitConverterLE.UShortFromBytes, X0, X1, X2
+	007 NotImplemented "Instruction LDRH not yet implemented."
+	008 Move X30, [X31+16]
+	009 Return X0
+
+Method: System.UInt32 ToUInt32(System.Byte[] value, System.Int32 startIndex)
+
+Disassembly:
+	0x010F9BE4 ADD X24, X31, 0x58
+	0x010F9BE8 B 0x10F9C28
+	0x010F9BEC MOVZ W8, 0x1
+	0x010F9BF0 STRB W8, [X20]
+	0x010F9BF4 LDR X8, [X0]
+	0x010F9BF8 LDP X9, X2, [X8 + 0x1E8]
+	0x010F9BFC ADD X8, X31, 0x0
+	0x010F9C00 MOV W1, W31
+	0x010F9C04 BLR X9
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move W2, W1
+	003 Move X1, X0
+	004 Add X0, X31, 12
+	005 Move [X31+12], W31
+	006 Call BitConverterLE.UIntFromBytes, X0, X1, X2
+	007 Move W0, [X31+12]
+	008 Move X30, [X31+16]
+	009 Return X0
+

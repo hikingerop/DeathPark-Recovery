@@ -1,0 +1,492 @@
+Type: System.Reflection.CustomAttributeExtensions
+
+Method: System.Attribute GetCustomAttribute(System.Reflection.Assembly element, System.Type attributeType)
+
+Disassembly:
+	0x011EF694 LDR W8, [X19 + 0x1C]
+	0x011EF698 LDR X0, [X21]
+
+ISIL:
+	001 Move X2, X31
+	002 Call Attribute.GetCustomAttribute, X0, X1
+	003 Return X0
+
+Method: System.Attribute GetCustomAttribute(System.Reflection.MemberInfo element, System.Type attributeType)
+
+Disassembly:
+	0x011EF69C ADD X1, X31, 0x1C
+	0x011EF6A0 STR W8, [X31 + 0x1C]
+
+ISIL:
+	001 Move X2, X31
+	002 Call Attribute.GetCustomAttribute, X0, X1
+	003 Return X0
+
+Method: T GetCustomAttribute(System.Reflection.Assembly element)
+
+Disassembly:
+	0x00F11188 B.NE 0xF11258
+	0x00F1118C BL 0xD1D814
+	0x00F11190 LDUR X8, [X29 - 0x90]
+	0x00F11194 LDR X8, [X8 + 0x28]
+	0x00F11198 LDUR X9, [X29 - 0x30]
+	0x00F1119C CMP X8, X9
+	0x00F111A0 B.NE 0xF11258
+	0x00F111A4 BL 0xD1D814
+	0x00F111A8 LDUR X8, [X29 - 0x90]
+	0x00F111AC LDR X8, [X8 + 0x28]
+	0x00F111B0 LDUR X9, [X29 - 0x30]
+	0x00F111B4 CMP X8, X9
+	0x00F111B8 B.NE 0xF11258
+	0x00F111BC BL 0xD1D814
+	0x00F111C0 LDUR X8, [X29 - 0x90]
+	0x00F111C4 LDR X8, [X8 + 0x28]
+	0x00F111C8 LDUR X9, [X29 - 0x30]
+	0x00F111CC CMP X8, X9
+	0x00F111D0 B.NE 0xF11258
+	0x00F111D4 BL 0xD1DB94
+	0x00F111D8 B 0xF1120C
+	0x00F111DC B 0xF1120C
+	0x00F111E0 B 0xF1120C
+	0x00F111E4 B 0xF1120C
+	0x00F111E8 B 0xF1120C
+	0x00F111EC B 0xF1120C
+	0x00F111F0 B 0xF1120C
+	0x00F111F4 B 0xF1120C
+	0x00F111F8 B 0xF1120C
+	0x00F111FC B 0xF1120C
+	0x00F11200 B 0xF1120C
+	0x00F11204 B 0xF1120C
+	0x00F11208 B 0xF1120C
+	0x00F1120C MOV X19, X0
+	0x00F11210 CMP W1, 0x1
+	0x00F11214 B.NE 0xF11234
+	0x00F11218 MOV X0, X19
+	0x00F1121C BL 0x1D18610
+	0x00F11220 LDR X8, [X0]
+	0x00F11224 STUR X8, [X29 - 0x88]
+	0x00F11228 BL 0x1D18620
+	0x00F1122C B 0xF1103C
+	0x00F11230 MOV X19, X0
+	0x00F11234 SUB X0, X29, 0x88
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X8, [X1+56]
+	006 Move X19, X1
+	007 Move X20, X0
+	008 Compare X8, 0
+	009 Invalid "Jump target not found in method."
+	010 Move X0, X19
+	011 Call 0xD58C34
+	012 Move X8, [X19+56]
+	013 Move X9, [0xF11370]
+	014 Move X21, [X8]
+	015 Move X0, [X9+224]
+	016 Move W9, [X0+228]
+	017 Compare W9, 0
+	018 JumpIfNotEqual {20}
+	019 Call 0xD216E8
+	020 Move X0, X21
+	021 Move X1, X31
+	022 Call Type.GetTypeFromHandle, X0
+	023 Move X1, X0
+	024 Move X0, X20
+	025 Move X2, X31
+	026 Call CustomAttributeExtensions.GetCustomAttribute, X0, X1
+	027 Move X8, [X19+56]
+	028 Move X20, X0
+	029 Move X19, [X8+8]
+	030 Add X8, X19, 309
+	031 NotImplemented "Instruction LDRH not yet implemented."
+	032 Move TEMP, X8
+	033 And TEMP, TEMP, 1
+	034 Compare TEMP, 1
+	035 JumpIfEqual {39}
+	036 Move X0, X19
+	037 Call 0xD58BD8
+	038 Move X19, X0
+	039 Compare X20, 0
+	040 JumpIfEqual {49}
+	041 Move X0, X20
+	042 Move X1, X19
+	043 Call 0xD216EC
+	044 Compare X0, 0
+	045 JumpIfNotEqual {50}
+	046 Move X0, X20
+	047 Move X1, X19
+	048 Call 0xD21B94
+	049 Move X0, X31
+	050 Move X20, [X31+16]
+	051 Move X19, [X31+24]
+	052 Move X30, [X31+32]
+	053 Move X21, [X31+40]
+	054 Return X0
+
+Method: T GetCustomAttribute(System.Reflection.MemberInfo element)
+
+Disassembly:
+	0x00F11238 BL 0xC4450C
+	0x00F1123C LDUR X8, [X29 - 0x90]
+	0x00F11240 LDR X8, [X8 + 0x28]
+	0x00F11244 LDUR X9, [X29 - 0x30]
+	0x00F11248 CMP X8, X9
+	0x00F1124C B.NE 0xF11258
+	0x00F11250 MOV X0, X19
+	0x00F11254 BL 0xE09EDC
+	0x00F11258 BL 0x1D18670
+	0x00F1125C BL 0xC44470
+	0x00F11260 STR X30, [X31 - 0x20]!
+	0x00F11264 STP X20, X19, [X31 + 0x10]
+	0x00F11268 ADRP X20, 0x1145000
+	0x00F1126C MOV X19, X0
+	0x00F11270 LDRB W8, [X20 + 0xCE7]
+	0x00F11274 CBNZ W8, 0xF11298
+	0x00F11278 ADRP X0, 0xFC7000
+	0x00F1127C ADD X0, X0, 0xEC8
+	0x00F11280 BL 0xD1D5B4
+	0x00F11284 ADRP X0, 0xFCC000
+	0x00F11288 ADD X0, X0, 0xA20
+	0x00F1128C BL 0xD1D5B4
+	0x00F11290 MOVZ W8, 0x1
+	0x00F11294 STRB W8, [X20 + 0xCE7]
+	0x00F11298 ADRP X20, 0xFCC000
+	0x00F1129C ADD X20, X20, 0xA20
+	0x00F112A0 LDR X0, [X20]
+	0x00F112A4 LDR W8, [X0 + 0xE4]
+	0x00F112A8 CBNZ W8, 0xF112B4
+	0x00F112AC BL 0xD1D6E8
+	0x00F112B0 LDR X0, [X20]
+	0x00F112B4 LDR X8, [X0 + 0xB8]
+	0x00F112B8 LDRB W8, [X8 + 0x10]
+	0x00F112BC CBZ W8, 0xF112EC
+	0x00F112C0 ADRP X8, 0xFC7000
+	0x00F112C4 ADD X8, X8, 0xEC8
+	0x00F112C8 LDR X0, [X8]
+	0x00F112CC LDR W8, [X0 + 0xE4]
+	0x00F112D0 CBNZ W8, 0xF112D8
+	0x00F112D4 BL 0xD1D6E8
+	0x00F112D8 MOV X0, X19
+	0x00F112DC LDP X20, X19, [X31 + 0x10]
+	0x00F112E0 MOV X1, X31
+	0x00F112E4 LDR X30, [X31], #0x20
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X8, [X1+56]
+	006 Move X19, X1
+	007 Move X20, X0
+	008 Compare X8, 0
+	009 Invalid "Jump target not found in method."
+	010 Move X0, X19
+	011 Call 0xD58C34
+	012 Move X8, [X19+56]
+	013 Move X9, [0xF11370]
+	014 Move X21, [X8]
+	015 Move X0, [X9+224]
+	016 Move W9, [X0+228]
+	017 Compare W9, 0
+	018 JumpIfNotEqual {20}
+	019 Call 0xD216E8
+	020 Move X0, X21
+	021 Move X1, X31
+	022 Call Type.GetTypeFromHandle, X0
+	023 Move X1, X0
+	024 Move X0, X20
+	025 Move X2, X31
+	026 Call CustomAttributeExtensions.GetCustomAttribute, X0, X1
+	027 Move X8, [X19+56]
+	028 Move X20, X0
+	029 Move X19, [X8+8]
+	030 Add X8, X19, 309
+	031 NotImplemented "Instruction LDRH not yet implemented."
+	032 Move TEMP, X8
+	033 And TEMP, TEMP, 1
+	034 Compare TEMP, 1
+	035 JumpIfEqual {39}
+	036 Move X0, X19
+	037 Call 0xD58BD8
+	038 Move X19, X0
+	039 Compare X20, 0
+	040 JumpIfEqual {49}
+	041 Move X0, X20
+	042 Move X1, X19
+	043 Call 0xD216EC
+	044 Compare X0, 0
+	045 JumpIfNotEqual {50}
+	046 Move X0, X20
+	047 Move X1, X19
+	048 Call 0xD21B94
+	049 Move X0, X31
+	050 Move X20, [X31+16]
+	051 Move X19, [X31+24]
+	052 Move X30, [X31+32]
+	053 Move X21, [X31+40]
+	054 Return X0
+
+Method: System.Attribute GetCustomAttribute(System.Reflection.MemberInfo element, System.Type attributeType, System.Boolean inherit)
+
+Disassembly:
+	0x011EF6A4 BL 0xD1D6F0
+	0x011EF6A8 CBZ X20, 0x11EF8B0
+
+ISIL:
+	001 Move X3, X31
+	002 Call Attribute.GetCustomAttribute, X0, X1, X2
+	003 Return X0
+
+Method: T GetCustomAttribute(System.Reflection.MemberInfo element, System.Boolean inherit)
+
+Disassembly:
+	0x00F112E8 B 0x13093CC
+	0x00F112EC LDP X20, X19, [X31 + 0x10]
+	0x00F112F0 LDR X30, [X31], #0x20
+	0x00F112F4 RET
+	0x00F112F8 STP X30, X21, [X31 - 0x20]!
+	0x00F112FC STP X20, X19, [X31 + 0x10]
+	0x00F11300 LDR X8, [X2 + 0x38]
+	0x00F11304 MOV X20, X2
+	0x00F11308 MOV X19, X1
+	0x00F1130C MOV X21, X0
+	0x00F11310 CBNZ X8, 0xF1131C
+	0x00F11314 MOV X0, X20
+	0x00F11318 BL 0xD54C34
+	0x00F1131C LDR X0, [X20 + 0x20]
+	0x00F11320 ADD X8, X0, 0x135
+	0x00F11324 LDRH W8, [X8]
+	0x00F11328 TBNZ X8, 0x0, 0xF11330
+	0x00F1132C BL 0xD54BD8
+	0x00F11330 LDR X8, [X0 + 0xC0]
+	0x00F11334 LDR X0, [X8 + 0x10]
+	0x00F11338 ADD X8, X0, 0x135
+	0x00F1133C LDRH W8, [X8]
+	0x00F11340 TBNZ X8, 0x0, 0xF11348
+	0x00F11344 BL 0xD54BD8
+	0x00F11348 LDR W8, [X0 + 0xE4]
+	0x00F1134C CBNZ W8, 0xF11354
+	0x00F11350 BL 0xD1D6E8
+	0x00F11354 LDR X0, [X20 + 0x20]
+	0x00F11358 ADD X8, X0, 0x135
+	0x00F1135C LDRH W8, [X8]
+	0x00F11360 TBNZ X8, 0x0, 0xF11368
+	0x00F11364 BL 0xD54BD8
+	0x00F11368 LDR X8, [X0 + 0xC0]
+	0x00F1136C MOV X0, X21
+	0x00F11370 LDR X8, [X8]
+	0x00F11374 LDR X1, [X8 + 0x80]
+	0x00F11378 BL 0xD1D5D8
+	0x00F1137C LDR X8, [X20 + 0x38]
+	0x00F11380 MOV X1, X19
+	0x00F11384 LDP X20, X19, [X31 + 0x10]
+	0x00F11388 LDR X2, [X8 + 0x8]
+	0x00F1138C LDP X30, X21, [X31], #0x20
+	0x00F11390 B 0xEEC1F0
+	0x00F11394 STR X30, [X31 - 0x20]!
+	0x00F11398 STP X20, X19, [X31 + 0x10]
+	0x00F1139C MOV X19, X0
+	0x00F113A0 LDR X0, [X0 + 0x20]
+	0x00F113A4 ADD X8, X0, 0x135
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move X8, [X2+56]
+	007 Move X19, X2
+	008 Move W20, W1
+	009 Move X21, X0
+	010 Compare X8, 0
+	011 Invalid "Jump target not found in method."
+	012 Move X0, X19
+	013 Call 0xD58C34
+	014 Move X8, [X19+56]
+	015 Move X9, [0xF11370]
+	016 Move X22, [X8]
+	017 Move X0, [X9+224]
+	018 Move W9, [X0+228]
+	019 Compare W9, 0
+	020 JumpIfNotEqual {22}
+	021 Call 0xD216E8
+	022 Move X0, X22
+	023 Move X1, X31
+	024 Call Type.GetTypeFromHandle, X0
+	025 Move X1, X0
+	026 And W2, W20, 1
+	027 Move X0, X21
+	028 Move X3, X31
+	029 Call CustomAttributeExtensions.GetCustomAttribute, X0, X1, X2
+	030 Move X8, [X19+56]
+	031 Move X20, X0
+	032 Move X19, [X8+8]
+	033 Add X8, X19, 309
+	034 NotImplemented "Instruction LDRH not yet implemented."
+	035 Move TEMP, X8
+	036 And TEMP, TEMP, 1
+	037 Compare TEMP, 1
+	038 JumpIfEqual {42}
+	039 Move X0, X19
+	040 Call 0xD58BD8
+	041 Move X19, X0
+	042 Compare X20, 0
+	043 JumpIfEqual {52}
+	044 Move X0, X20
+	045 Move X1, X19
+	046 Call 0xD216EC
+	047 Compare X0, 0
+	048 JumpIfNotEqual {53}
+	049 Move X0, X20
+	050 Move X1, X19
+	051 Call 0xD21B94
+	052 Move X0, X31
+	053 Move X20, [X31+32]
+	054 Move X19, [X31+40]
+	055 Move X22, [X31+16]
+	056 Move X21, [X31+24]
+	057 Move X30, [X31+48]
+	058 Return X0
+
+Method: System.Collections.Generic.IEnumerable`1<System.Attribute> GetCustomAttributes(System.Reflection.MemberInfo element)
+
+Disassembly:
+	0x011EF6AC MOV X21, X0
+	0x011EF6B0 CBZ X0, 0x11EF6C8
+
+ISIL:
+	001 Move X1, X31
+	002 Call Attribute.GetCustomAttributes, X0
+	003 Return X0
+
+Method: System.Collections.Generic.IEnumerable`1<System.Attribute> GetCustomAttributes(System.Reflection.MemberInfo element, System.Type attributeType)
+
+Disassembly:
+	0x011EF6B4 LDR X8, [X20]
+	0x011EF6B8 MOV X0, X21
+
+ISIL:
+	001 Move X2, X31
+	002 Call Attribute.GetCustomAttributes, X0, X1
+	003 Return X0
+
+Method: System.Collections.Generic.IEnumerable`1<T> GetCustomAttributes(System.Reflection.MemberInfo element)
+
+Disassembly:
+	0x00F113A8 LDRH W8, [X8]
+	0x00F113AC TBNZ X8, 0x0, 0xF113B4
+	0x00F113B0 BL 0xD54BD8
+	0x00F113B4 LDR X8, [X0 + 0xC0]
+	0x00F113B8 LDR X0, [X8 + 0x10]
+	0x00F113BC ADD X8, X0, 0x135
+	0x00F113C0 LDRH W8, [X8]
+	0x00F113C4 TBNZ X8, 0x0, 0xF113CC
+	0x00F113C8 BL 0xD54BD8
+	0x00F113CC LDR X8, [X0 + 0xB8]
+	0x00F113D0 LDR X20, [X8]
+	0x00F113D4 BL 0xD1D630
+	0x00F113D8 CBNZ X20, 0xF11464
+	0x00F113DC LDR X0, [X19 + 0x20]
+	0x00F113E0 ADD X8, X0, 0x135
+	0x00F113E4 LDRH W8, [X8]
+	0x00F113E8 TBNZ X8, 0x0, 0xF113F0
+	0x00F113EC BL 0xD54BD8
+	0x00F113F0 LDR X8, [X0 + 0xC0]
+	0x00F113F4 LDR X0, [X8 + 0x18]
+	0x00F113F8 BL 0xFE4F98
+	0x00F113FC MOV X20, X0
+	0x00F11400 BL 0xD1D630
+	0x00F11404 LDR X0, [X19 + 0x20]
+	0x00F11408 ADD X8, X0, 0x135
+	0x00F1140C LDRH W8, [X8]
+	0x00F11410 TBNZ X8, 0x0, 0xF11418
+	0x00F11414 BL 0xD54BD8
+	0x00F11418 LDR X8, [X0 + 0xC0]
+	0x00F1141C LDR X0, [X8 + 0x10]
+	0x00F11420 ADD X8, X0, 0x135
+	0x00F11424 LDRH W8, [X8]
+	0x00F11428 TBNZ X8, 0x0, 0xF11430
+	0x00F1142C BL 0xD54BD8
+	0x00F11430 LDR X8, [X0 + 0xB8]
+	0x00F11434 LDR X0, [X19 + 0x20]
+	0x00F11438 STR X20, [X8]
+	0x00F1143C ADD X8, X0, 0x135
+	0x00F11440 LDRH W8, [X8]
+	0x00F11444 TBNZ X8, 0x0, 0xF1144C
+	0x00F11448 BL 0xD54BD8
+	0x00F1144C LDR X8, [X0 + 0xC0]
+	0x00F11450 LDR X0, [X8 + 0x10]
+	0x00F11454 ADD X8, X0, 0x135
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X8, [X1+56]
+	006 Move X19, X1
+	007 Move X20, X0
+	008 Compare X8, 0
+	009 Invalid "Jump target not found in method."
+	010 Move X0, X19
+	011 Call 0xD58C34
+	012 Move X8, [X19+56]
+	013 Move X9, [0xF11370]
+	014 Move X21, [X8]
+	015 Move X0, [X9+224]
+	016 Move W9, [X0+228]
+	017 Compare W9, 0
+	018 JumpIfNotEqual {20}
+	019 Call 0xD216E8
+	020 Move X0, X21
+	021 Move X1, X31
+	022 Call Type.GetTypeFromHandle, X0
+	023 Move X1, X0
+	024 Move X0, X20
+	025 Move X2, X31
+	026 Call CustomAttributeExtensions.GetCustomAttributes, X0, X1
+	027 Move X8, [X19+56]
+	028 Move X20, X0
+	029 Move X19, [X8+8]
+	030 Add X8, X19, 309
+	031 NotImplemented "Instruction LDRH not yet implemented."
+	032 Move TEMP, X8
+	033 And TEMP, TEMP, 1
+	034 Compare TEMP, 1
+	035 JumpIfEqual {39}
+	036 Move X0, X19
+	037 Call 0xD58BD8
+	038 Move X19, X0
+	039 Compare X20, 0
+	040 JumpIfEqual {49}
+	041 Move X0, X20
+	042 Move X1, X19
+	043 Call 0xD216EC
+	044 Compare X0, 0
+	045 JumpIfNotEqual {50}
+	046 Move X0, X20
+	047 Move X1, X19
+	048 Call 0xD21B94
+	049 Move X0, X31
+	050 Move X20, [X31+16]
+	051 Move X19, [X31+24]
+	052 Move X30, [X31+32]
+	053 Move X21, [X31+40]
+	054 Return X0
+
+Method: System.Boolean IsDefined(System.Reflection.MemberInfo element, System.Type attributeType)
+
+Disassembly:
+	0x011EF6BC LDR X1, [X8 + 0x40]
+	0x011EF6C0 BL 0xD1D6EC
+
+ISIL:
+	001 Move X2, X31
+	002 Call Attribute.IsDefined, X0, X1
+	003 Return X0
+

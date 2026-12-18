@@ -1,0 +1,49 @@
+Type: System.Xml.Schema.IdRefNode
+
+Method: System.Void .ctor(System.Xml.Schema.IdRefNode next, System.String id, System.Int32 lineNo, System.Int32 linePos)
+
+Disassembly:
+	0x015CA110 LDR X8, [X20 + 0x48]
+	0x015CA114 CBZ X8, 0x15CA130
+	0x015CA118 LDR W8, [X8 + 0x1C]
+	0x015CA11C STR W8, [X19 + 0x38]
+	0x015CA120 LDP X20, X19, [X31 + 0x20]
+	0x015CA124 LDP X22, X21, [X31 + 0x10]
+	0x015CA128 LDR X30, [X31], #0x30
+	0x015CA12C RET
+	0x015CA130 BL 0xD1D814
+	0x015CA134 BL 0xD1D81C
+	0x015CA138 SUB X31, X31, 0x80
+	0x015CA13C STR X30, [X31 + 0x40]
+	0x015CA140 STP X24, X23, [X31 + 0x50]
+	0x015CA144 STP X22, X21, [X31 + 0x60]
+	0x015CA148 STP X20, X19, [X31 + 0x70]
+	0x015CA14C ADRP X21, 0xA8F000
+	0x015CA150 MOV X20, X1
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31-40], X23
+	003 Move [X31+16], X22
+	004 Move [X31+24], X21
+	005 Move [X31+32], X20
+	006 Move [X31+40], X19
+	007 Move X22, X1
+	008 Move X1, X31
+	009 Move W19, W4
+	010 Move W20, W3
+	011 Move X21, X2
+	012 Move X23, X0
+	013 Call Object..ctor, X0
+	014 Move [X23+16], X21
+	015 Move [X23+24], W20
+	016 Move [X23+28], W19
+	017 Move X20, [X31+32]
+	018 Move X19, [X31+40]
+	019 Move [X23+32], X22
+	020 Move X22, [X31+16]
+	021 Move X21, [X31+24]
+	022 Move X30, [X31+48]
+	023 Move X23, [X31+56]
+	024 Return 
+

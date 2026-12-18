@@ -1,0 +1,100 @@
+Type: UnityEngine.Rendering.PostProcessing.ColorParameter
+
+Method: System.Void Interp(UnityEngine.Color from, UnityEngine.Color to, System.Single t)
+
+Disassembly:
+	0x017C3BD4 RET
+	0x017C3BD8 MOV X0, X22
+	0x017C3BDC BL 0xD1DB94
+	0x017C3BE0 BL 0xD1D814
+	0x017C3BE4 BL 0xD1D814
+	0x017C3BE8 B 0x17C3C00
+	0x017C3BEC B 0x17C3C00
+	0x017C3BF0 B 0x17C3C00
+	0x017C3BF4 B 0x17C3C00
+	0x017C3BF8 B 0x17C3C00
+	0x017C3BFC B 0x17C3C00
+	0x017C3C00 MOV X20, X0
+
+ISIL:
+	001 Move V4.S[1], V5.S[0]
+	002 Move V0.S[1], V1.S[0]
+	003 Move V4.S[2], V6.S[0]
+	004 Move V0.S[2], V2.S[0]
+	005 Move S2, [X31]
+	006 Move V4.S[3], V7.S[0]
+	007 Move V0.S[3], V3.S[0]
+	008 Subtract V1, V4, V0
+	009 NotImplemented "Instruction INVALID not yet implemented."
+	010 Add V0, V0, V1
+	011 Move [X0+20], V0
+	012 Return 
+
+Method: UnityEngine.Vector4 op_Implicit(UnityEngine.Rendering.PostProcessing.ColorParameter prop)
+
+Disassembly:
+	0x017C3C04 CMP W1, 0x1
+	0x017C3C08 B.NE 0x17C3C44
+	0x017C3C0C MOV X0, X20
+	0x017C3C10 BL 0x1D18610
+	0x017C3C14 LDR X20, [X0]
+	0x017C3C18 STR X20, [X31 + 0x8]
+
+ISIL:
+	001 Compare X0, 0
+	002 JumpIfEqual {8}
+	003 Move S0, [X0+20]
+	004 Move S1, [X0+24]
+	005 Move S2, [X0+28]
+	006 Move S3, [X0+32]
+	007 Return X0
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x017C3C1C BL 0x1D18620
+	0x017C3C20 ADRP X8, 0x68D000
+	0x017C3C24 LDR X8, [X8 + 0x990]
+	0x017C3C28 LDR X0, [X31 + 0x10]
+	0x017C3C2C LDR X1, [X8]
+	0x017C3C30 BL 0xFE2E0C
+	0x017C3C34 CBZ X20, 0x17C3AE0
+	0x017C3C38 MOV X0, X20
+	0x017C3C3C BL 0xD1D80C
+	0x017C3C40 MOV X20, X0
+	0x017C3C44 ADD X0, X31, 0x8
+	0x017C3C48 BL 0xCEF094
+	0x017C3C4C MOV X0, X20
+	0x017C3C50 BL 0xE09EDC
+	0x017C3C54 BL 0xC44470
+	0x017C3C58 MOV X1, X31
+	0x017C3C5C B 0x12D8828
+	0x017C3C60 STR X30, [X31 - 0x30]!
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X19, X0
+	006 Move W8, [0x89BB1D]
+	007 Move X21, [0x6917B0]
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x6917B0]
+	013 Call 0xD215B4
+	014 Move W8, 1
+	015 Move [X20+2845], W8
+	016 Move X0, X19
+	017 Move X20, [X31+16]
+	018 Move X19, [X31+24]
+	019 Move X1, [X21]
+	020 Move X30, [X31+32]
+	021 Move X21, [X31+40]
+	022 Call 0x10302DC, X0
+	023 Return 
+

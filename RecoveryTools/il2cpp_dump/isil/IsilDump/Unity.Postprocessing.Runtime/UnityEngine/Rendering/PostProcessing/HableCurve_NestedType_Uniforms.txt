@@ -1,0 +1,309 @@
+Type: UnityEngine.Rendering.PostProcessing.HableCurve+Uniforms
+
+Method: System.Void .ctor(UnityEngine.Rendering.PostProcessing.HableCurve parent)
+
+Disassembly:
+	0x017D353C STR W0, [X9 + 0xCC]
+	0x017D3540 LDR X8, [X8]
+	0x017D3544 MOV X0, X8
+	0x017D3548 BL 0x1A05FB0
+	0x017D354C LDR X8, [X19]
+	0x017D3550 MOV X1, X31
+	0x017D3554 LDR X9, [X8 + 0xB8]
+	0x017D3558 ADRP X8, 0x67E000
+	0x017D355C LDR X8, [X8 + 0x250]
+	0x017D3560 STR W0, [X9 + 0xD0]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Object..ctor, X0
+	008 Move [X20+16], X19
+	009 Move X20, [X31+16]
+	010 Move X19, [X31+24]
+	011 Move X30, [X31+32]
+	012 Return 
+
+Method: UnityEngine.Vector4 get_curve()
+
+Disassembly:
+	0x017D3B70 LDR X8, [X8]
+	0x017D3B74 MOV X0, X8
+	0x017D3B78 BL 0x1A05FB0
+	0x017D3B7C LDR X8, [X19]
+	0x017D3B80 MOV X1, X31
+	0x017D3B84 LDR X9, [X8 + 0xB8]
+	0x017D3B88 ADRP X8, 0x67D000
+	0x017D3B8C LDR X8, [X8 + 0x398]
+
+ISIL:
+	001 Move X8, [X0+16]
+	002 Compare X8, 0
+	003 JumpIfEqual {9}
+	004 NotImplemented "Instruction MOVI not yet implemented."
+	005 Move S0, [X8+20]
+	006 Move S1, [X8+24]
+	007 Move S2, [X8+28]
+	008 Return X0
+	009 Move [X31-16], X30
+	010 Call 0xD21814
+
+Method: UnityEngine.Vector4 get_toeSegmentA()
+
+Disassembly:
+	0x017D3B90 STR W0, [X9 + 0x180]
+	0x017D3B94 LDR X8, [X8]
+	0x017D3B98 MOV X0, X8
+	0x017D3B9C BL 0x1A05FB0
+	0x017D3BA0 LDR X8, [X19]
+	0x017D3BA4 MOV X1, X31
+	0x017D3BA8 LDR X9, [X8 + 0xB8]
+	0x017D3BAC ADRP X8, 0x67D000
+	0x017D3BB0 LDR X8, [X8 + 0x3A8]
+	0x017D3BB4 STR W0, [X9 + 0x184]
+	0x017D3BB8 LDR X8, [X8]
+	0x017D3BBC MOV X0, X8
+	0x017D3BC0 BL 0x1A05FB0
+	0x017D3BC4 LDR X8, [X19]
+	0x017D3BC8 MOV X1, X31
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X8, [X0+16]
+	003 Compare X8, 0
+	004 JumpIfEqual {20}
+	005 Move X8, [X8+32]
+	006 Compare X8, 0
+	007 JumpIfEqual {20}
+	008 Move W9, [X8+24]
+	009 Compare W9, 0
+	010 JumpIfEqual {21}
+	011 Move X8, [X8+32]
+	012 Compare X8, 0
+	013 JumpIfEqual {20}
+	014 Move S0, [X8+16]
+	015 Move S1, [X8+20]
+	016 Move S2, [X8+24]
+	017 Move S3, [X8+28]
+	018 Move X30, [X31+16]
+	019 Return X0
+	020 Call 0xD21814
+	021 Call 0xD2181C
+
+Method: UnityEngine.Vector4 get_toeSegmentB()
+
+Disassembly:
+	0x017D3BCC LDR X9, [X8 + 0xB8]
+	0x017D3BD0 ADRP X8, 0x67D000
+	0x017D3BD4 LDR X8, [X8 + 0x358]
+	0x017D3BD8 STR W0, [X9 + 0x188]
+	0x017D3BDC LDR X8, [X8]
+	0x017D3BE0 MOV X0, X8
+	0x017D3BE4 BL 0x1A05FB0
+	0x017D3BE8 LDR X8, [X19]
+	0x017D3BEC MOV X1, X31
+	0x017D3BF0 LDR X9, [X8 + 0xB8]
+	0x017D3BF4 ADRP X8, 0x67D000
+	0x017D3BF8 LDR X8, [X8 + 0x330]
+	0x017D3BFC STR W0, [X9 + 0x18C]
+	0x017D3C00 LDR X8, [X8]
+	0x017D3C04 MOV X0, X8
+	0x017D3C08 BL 0x1A05FB0
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X8, [X0+16]
+	003 Compare X8, 0
+	004 JumpIfEqual {20}
+	005 Move X8, [X8+32]
+	006 Compare X8, 0
+	007 JumpIfEqual {20}
+	008 Move W9, [X8+24]
+	009 Compare W9, 0
+	010 JumpIfEqual {21}
+	011 Move X8, [X8+32]
+	012 Compare X8, 0
+	013 JumpIfEqual {20}
+	014 Move S0, [X8+32]
+	015 Move S1, [X8+36]
+	016 NotImplemented "Instruction MOVI not yet implemented."
+	017 NotImplemented "Instruction MOVI not yet implemented."
+	018 Move X30, [X31+16]
+	019 Return X0
+	020 Call 0xD21814
+	021 Call 0xD2181C
+
+Method: UnityEngine.Vector4 get_midSegmentA()
+
+Disassembly:
+	0x017D3C0C LDR X8, [X19]
+	0x017D3C10 MOV X1, X31
+	0x017D3C14 LDR X9, [X8 + 0xB8]
+	0x017D3C18 ADRP X8, 0x67D000
+	0x017D3C1C LDR X8, [X8 + 0x350]
+	0x017D3C20 STR W0, [X9 + 0x190]
+	0x017D3C24 LDR X8, [X8]
+	0x017D3C28 MOV X0, X8
+	0x017D3C2C BL 0x1A05FB0
+	0x017D3C30 LDR X8, [X19]
+	0x017D3C34 MOV X1, X31
+	0x017D3C38 LDR X9, [X8 + 0xB8]
+	0x017D3C3C ADRP X8, 0x67E000
+	0x017D3C40 LDR X8, [X8 + 0x138]
+	0x017D3C44 STR W0, [X9 + 0x194]
+	0x017D3C48 LDR X8, [X8]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X8, [X0+16]
+	003 Compare X8, 0
+	004 JumpIfEqual {19}
+	005 Move X8, [X8+32]
+	006 Compare X8, 0
+	007 JumpIfEqual {19}
+	008 Move W9, [X8+24]
+	009 And W31, W9, 0xFFFFFFFE
+	010 Move X8, [X8+40]
+	011 Compare X8, 0
+	012 JumpIfEqual {19}
+	013 Move S0, [X8+16]
+	014 Move S1, [X8+20]
+	015 Move S2, [X8+24]
+	016 Move S3, [X8+28]
+	017 Move X30, [X31+16]
+	018 Return X0
+	019 Call 0xD21814
+	020 Call 0xD2181C
+
+Method: UnityEngine.Vector4 get_midSegmentB()
+
+Disassembly:
+	0x017D3C4C MOV X0, X8
+	0x017D3C50 BL 0x1A05FB0
+	0x017D3C54 LDR X8, [X19]
+	0x017D3C58 MOV X1, X31
+	0x017D3C5C LDR X9, [X8 + 0xB8]
+	0x017D3C60 ADRP X8, 0x67E000
+	0x017D3C64 LDR X8, [X8 + 0x1E0]
+	0x017D3C68 STR W0, [X9 + 0x198]
+	0x017D3C6C LDR X8, [X8]
+	0x017D3C70 MOV X0, X8
+	0x017D3C74 BL 0x1A05FB0
+	0x017D3C78 LDR X8, [X19]
+	0x017D3C7C MOV X1, X31
+	0x017D3C80 LDR X9, [X8 + 0xB8]
+	0x017D3C84 ADRP X8, 0x67E000
+	0x017D3C88 LDR X8, [X8 + 0x308]
+	0x017D3C8C STR W0, [X9 + 0x19C]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X8, [X0+16]
+	003 Compare X8, 0
+	004 JumpIfEqual {19}
+	005 Move X8, [X8+32]
+	006 Compare X8, 0
+	007 JumpIfEqual {19}
+	008 Move W9, [X8+24]
+	009 And W31, W9, 0xFFFFFFFE
+	010 Move X8, [X8+40]
+	011 Compare X8, 0
+	012 JumpIfEqual {19}
+	013 Move S0, [X8+32]
+	014 Move S1, [X8+36]
+	015 NotImplemented "Instruction MOVI not yet implemented."
+	016 NotImplemented "Instruction MOVI not yet implemented."
+	017 Move X30, [X31+16]
+	018 Return X0
+	019 Call 0xD21814
+	020 Call 0xD2181C
+
+Method: UnityEngine.Vector4 get_shoSegmentA()
+
+Disassembly:
+	0x017D3C90 LDR X8, [X8]
+	0x017D3C94 MOV X0, X8
+	0x017D3C98 BL 0x1A05FB0
+	0x017D3C9C LDR X8, [X19]
+	0x017D3CA0 MOV X1, X31
+	0x017D3CA4 LDR X9, [X8 + 0xB8]
+	0x017D3CA8 ADRP X8, 0x67E000
+	0x017D3CAC LDR X8, [X8 + 0x240]
+	0x017D3CB0 STR W0, [X9 + 0x1A0]
+	0x017D3CB4 LDR X8, [X8]
+	0x017D3CB8 MOV X0, X8
+	0x017D3CBC BL 0x1A05FB0
+	0x017D3CC0 LDR X8, [X19]
+	0x017D3CC4 MOV X1, X31
+	0x017D3CC8 LDR X9, [X8 + 0xB8]
+	0x017D3CCC ADRP X8, 0x67E000
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X8, [X0+16]
+	003 Compare X8, 0
+	004 JumpIfEqual {19}
+	005 Move X8, [X8+32]
+	006 Compare X8, 0
+	007 JumpIfEqual {19}
+	008 Move W9, [X8+24]
+	009 NotImplemented "Instruction CMP not yet implemented."
+	010 Move X8, [X8+48]
+	011 Compare X8, 0
+	012 JumpIfEqual {19}
+	013 Move S0, [X8+16]
+	014 Move S1, [X8+20]
+	015 Move S2, [X8+24]
+	016 Move S3, [X8+28]
+	017 Move X30, [X31+16]
+	018 Return X0
+	019 Call 0xD21814
+	020 Call 0xD2181C
+
+Method: UnityEngine.Vector4 get_shoSegmentB()
+
+Disassembly:
+	0x017D3CD0 LDR X8, [X8 + 0x2A0]
+	0x017D3CD4 STR W0, [X9 + 0x1A4]
+	0x017D3CD8 LDR X8, [X8]
+	0x017D3CDC MOV X0, X8
+	0x017D3CE0 BL 0x1A05FB0
+	0x017D3CE4 LDR X8, [X19]
+	0x017D3CE8 MOV X1, X31
+	0x017D3CEC LDR X9, [X8 + 0xB8]
+	0x017D3CF0 ADRP X8, 0x67E000
+	0x017D3CF4 LDR X8, [X8 + 0x2C0]
+	0x017D3CF8 STR W0, [X9 + 0x1A8]
+	0x017D3CFC LDR X8, [X8]
+	0x017D3D00 MOV X0, X8
+	0x017D3D04 BL 0x1A05FB0
+	0x017D3D08 LDR X8, [X19]
+	0x017D3D0C MOV X1, X31
+	0x017D3D10 LDR X9, [X8 + 0xB8]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X8, [X0+16]
+	003 Compare X8, 0
+	004 JumpIfEqual {19}
+	005 Move X8, [X8+32]
+	006 Compare X8, 0
+	007 JumpIfEqual {19}
+	008 Move W9, [X8+24]
+	009 NotImplemented "Instruction CMP not yet implemented."
+	010 Move X8, [X8+48]
+	011 Compare X8, 0
+	012 JumpIfEqual {19}
+	013 Move S0, [X8+32]
+	014 Move S1, [X8+36]
+	015 NotImplemented "Instruction MOVI not yet implemented."
+	016 NotImplemented "Instruction MOVI not yet implemented."
+	017 Move X30, [X31+16]
+	018 Return X0
+	019 Call 0xD21814
+	020 Call 0xD2181C
+

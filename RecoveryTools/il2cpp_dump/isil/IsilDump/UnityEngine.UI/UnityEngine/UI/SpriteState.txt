@@ -1,0 +1,243 @@
+Type: UnityEngine.UI.SpriteState
+
+Method: UnityEngine.Sprite get_highlightedSprite()
+
+Disassembly:
+	0x01CFC928 LDR X0, [X23 + 0xE0]
+	0x01CFC92C LDR X8, [X8 + 0x608]
+
+ISIL:
+	001 Move X0, [X0]
+	002 Return X0
+
+Method: System.Void set_highlightedSprite(UnityEngine.Sprite value)
+
+Disassembly:
+	0x01CFC930 LDR W9, [X0 + 0xE4]
+	0x01CFC934 LDR X21, [X8]
+
+ISIL:
+	001 Move [X0], X1
+	002 Return 
+
+Method: UnityEngine.Sprite get_pressedSprite()
+
+Disassembly:
+	0x01CFC938 CBNZ W9, 0x1CFC940
+	0x01CFC93C BL 0xD1D6E8
+
+ISIL:
+	001 Move X0, [X0+8]
+	002 Return X0
+
+Method: System.Void set_pressedSprite(UnityEngine.Sprite value)
+
+Disassembly:
+	0x01CFC940 MOV X0, X21
+	0x01CFC944 MOV X1, X31
+
+ISIL:
+	001 Move [X0+8], X1
+	002 Return 
+
+Method: UnityEngine.Sprite get_selectedSprite()
+
+Disassembly:
+	0x01CFC948 BL 0x12A6C78
+	0x01CFC94C MOV X1, X20
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Void set_selectedSprite(UnityEngine.Sprite value)
+
+Disassembly:
+	0x01CFC950 MOV X2, X31
+	0x01CFC954 BL 0x12DFD80
+
+ISIL:
+	001 Move [X0+16], X1
+	002 Return 
+
+Method: UnityEngine.Sprite get_disabledSprite()
+
+Disassembly:
+	0x01CFC958 CBZ X0, 0x1CFC988
+	0x01CFC95C ADRP X8, 0x179000
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Void set_disabledSprite(UnityEngine.Sprite value)
+
+Disassembly:
+	0x01CFC960 LDR X8, [X8 + 0x610]
+	0x01CFC964 LDR X1, [X8]
+
+ISIL:
+	001 Move [X0+24], X1
+	002 Return 
+
+Method: System.Boolean Equals(UnityEngine.UI.SpriteState other)
+
+Disassembly:
+	0x01CFC968 LDR X8, [X0]
+	0x01CFC96C CMP X8, X1
+	0x01CFC970 B.NE 0x1CFD064
+	0x01CFC974 STR X0, [X19 + 0x18]
+	0x01CFC978 LDR X8, [X0]
+	0x01CFC97C CMP X8, X1
+	0x01CFC980 B.EQ 0x1CFC98C
+	0x01CFC984 B 0x1CFD064
+	0x01CFC988 STR X31, [X19 + 0x18]
+	0x01CFC98C LDR X0, [X23 + 0xE0]
+	0x01CFC990 LDR X20, [X27]
+	0x01CFC994 LDR W8, [X0 + 0xE4]
+	0x01CFC998 CBNZ W8, 0x1CFC9A0
+	0x01CFC99C BL 0xD1D6E8
+	0x01CFC9A0 MOV X0, X20
+	0x01CFC9A4 MOV X1, X31
+	0x01CFC9A8 BL 0x12A6C78
+	0x01CFC9AC LDR X8, [X25]
+	0x01CFC9B0 MOV X20, X0
+	0x01CFC9B4 MOVZ W1, 0x4
+	0x01CFC9B8 MOV X0, X8
+	0x01CFC9BC BL 0xD1D658
+	0x01CFC9C0 LDR X8, [X24]
+	0x01CFC9C4 MOV X21, X0
+	0x01CFC9C8 MOV X1, X31
+	0x01CFC9CC MOV X0, X8
+	0x01CFC9D0 BL 0x12A6C78
+	0x01CFC9D4 CBZ X21, 0x1CFD098
+	0x01CFC9D8 MOV X22, X0
+	0x01CFC9DC CBZ X0, 0x1CFC9F4
+	0x01CFC9E0 LDR X8, [X21]
+	0x01CFC9E4 MOV X0, X22
+	0x01CFC9E8 LDR X1, [X8 + 0x40]
+	0x01CFC9EC BL 0xD1D6EC
+	0x01CFC9F0 CBZ X0, 0x1CFD08C
+	0x01CFC9F4 LDR W8, [X21 + 0x18]
+	0x01CFC9F8 CBZ W8, 0x1CFD088
+	0x01CFC9FC ADRP X8, 0x179000
+	0x01CFCA00 MOV X1, X31
+	0x01CFCA04 LDR X8, [X8 + 0x620]
+	0x01CFCA08 STR X22, [X21 + 0x20]
+	0x01CFCA0C LDR X0, [X8]
+	0x01CFCA10 BL 0x12A6C78
+	0x01CFCA14 MOV X22, X0
+	0x01CFCA18 CBZ X0, 0x1CFCA30
+	0x01CFCA1C LDR X8, [X21]
+	0x01CFCA20 MOV X0, X22
+	0x01CFCA24 LDR X1, [X8 + 0x40]
+	0x01CFCA28 BL 0xD1D6EC
+	0x01CFCA2C CBZ X0, 0x1CFD08C
+	0x01CFCA30 LDR W8, [X21 + 0x18]
+	0x01CFCA34 ANDS W31, W8, 0xFFFFFFFE
+	0x01CFCA38 B.EQ 0x1CFD088
+	0x01CFCA3C STR X22, [X21 + 0x28]
+	0x01CFCA40 MOV X1, X31
+	0x01CFCA44 LDR X8, [X23 + 0x78]
+	0x01CFCA48 ADD X0, X8, 0x20
+	0x01CFCA4C BL 0x12A6C78
+	0x01CFCA50 MOV X22, X0
+	0x01CFCA54 CBZ X0, 0x1CFCA6C
+	0x01CFCA58 LDR X8, [X21]
+	0x01CFCA5C MOV X0, X22
+	0x01CFCA60 LDR X1, [X8 + 0x40]
+	0x01CFCA64 BL 0xD1D6EC
+	0x01CFCA68 CBZ X0, 0x1CFD08C
+	0x01CFCA6C LDR W8, [X21 + 0x18]
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31-40], X23
+	003 Move [X31+16], X22
+	004 Move [X31+24], X21
+	005 Move [X31+32], X20
+	006 Move [X31+40], X19
+	007 Move X19, X1
+	008 Move W8, [0x369E53]
+	009 Move X23, [0x125A10]
+	010 Move X20, X0
+	011 Move TEMP, X8
+	012 And TEMP, TEMP, 1
+	013 Compare TEMP, 1
+	014 JumpIfEqual {19}
+	015 Move X0, [0x125A10]
+	016 Call 0xD215B4
+	017 Move W8, 1
+	018 Move [X21+3667], W8
+	019 Move X0, [X23]
+	020 Move X21, [X20]
+	021 Move X22, [X19]
+	022 Move W8, [X0+228]
+	023 Compare W8, 0
+	024 JumpIfNotEqual {26}
+	025 Call 0xD216E8
+	026 Move X0, X21
+	027 Move X1, X22
+	028 Move X2, X31
+	029 Call Object.op_Equality, X0, X1
+	030 Move TEMP, X0
+	031 And TEMP, TEMP, 1
+	032 Compare TEMP, 1
+	033 JumpIfNotEqual {82}
+	034 Move X0, [X23]
+	035 Move X21, [X20+8]
+	036 Move X22, [X19+8]
+	037 Move W8, [X0+228]
+	038 Compare W8, 0
+	039 JumpIfNotEqual {41}
+	040 Call 0xD216E8
+	041 Move X0, X21
+	042 Move X1, X22
+	043 Move X2, X31
+	044 Call Object.op_Equality, X0, X1
+	045 Move TEMP, X0
+	046 And TEMP, TEMP, 1
+	047 Compare TEMP, 1
+	048 JumpIfNotEqual {82}
+	049 Move X0, [X23]
+	050 Move X21, [X20+16]
+	051 Move X22, [X19+16]
+	052 Move W8, [X0+228]
+	053 Compare W8, 0
+	054 JumpIfNotEqual {56}
+	055 Call 0xD216E8
+	056 Move X0, X21
+	057 Move X1, X22
+	058 Move X2, X31
+	059 Call Object.op_Equality, X0, X1
+	060 Move TEMP, X0
+	061 And TEMP, TEMP, 1
+	062 Compare TEMP, 1
+	063 JumpIfNotEqual {82}
+	064 Move X0, [X23]
+	065 Move X20, [X20+24]
+	066 Move X19, [X19+24]
+	067 Move W8, [X0+228]
+	068 Compare W8, 0
+	069 JumpIfNotEqual {71}
+	070 Call 0xD216E8
+	071 Move X0, X20
+	072 Move X1, X19
+	073 Move X2, X31
+	074 Move X20, [X31+32]
+	075 Move X19, [X31+40]
+	076 Move X22, [X31+16]
+	077 Move X21, [X31+24]
+	078 Move X30, [X31+48]
+	079 Move X23, [X31+56]
+	080 Call Object.op_Equality, X0, X1
+	081 Return X0
+	082 Move X20, [X31+32]
+	083 Move X19, [X31+40]
+	084 Move W0, W31
+	085 Move X22, [X31+16]
+	086 Move X21, [X31+24]
+	087 Move X30, [X31+48]
+	088 Move X23, [X31+56]
+	089 Return X0
+

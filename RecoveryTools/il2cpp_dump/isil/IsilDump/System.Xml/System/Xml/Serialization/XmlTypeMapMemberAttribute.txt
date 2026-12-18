@@ -1,0 +1,121 @@
+Type: System.Xml.Serialization.XmlTypeMapMemberAttribute
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0168B938 LDR X0, [X8 + 0x28]
+	0x0168B93C LDR X1, [X8 + 0x38]
+	0x0168B940 MOV X2, X21
+	0x0168B944 MOV X3, X20
+	0x0168B948 BL 0x168B60C
+	0x0168B94C TBZ X0, 0x0, 0x168B878
+	0x0168B950 MOV X0, X19
+	0x0168B954 LDP X20, X19, [X31 + 0x30]
+	0x0168B958 LDP X22, X21, [X31 + 0x20]
+	0x0168B95C LDP X24, X23, [X31 + 0x10]
+	0x0168B960 LDR X30, [X31], #0x40
+	0x0168B964 B 0x168B7E8
+	0x0168B968 BL 0xD1DB94
+	0x0168B96C STP X30, X25, [X31 - 0x40]!
+	0x0168B970 STP X24, X23, [X31 + 0x10]
+	0x0168B974 STP X22, X21, [X31 + 0x20]
+	0x0168B978 STP X20, X19, [X31 + 0x30]
+	0x0168B97C ADRP X23, 0x9CF000
+	0x0168B980 MOV W19, W3
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X19, X0
+	006 Move W8, [0x9D30FF]
+	007 Move X21, [0x7986E8]
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x7986E8]
+	013 Call 0xD215B4
+	014 Move W8, 1
+	015 Move [X20+255], W8
+	016 Move X8, [X21]
+	017 Move X0, X19
+	018 Move [X19+96], X8
+	019 Move X20, [X31+16]
+	020 Move X19, [X31+24]
+	021 Move X30, [X31+32]
+	022 Move X21, [X31+40]
+	023 Call XmlTypeMapMember..ctor, X0
+	024 Return 
+
+Method: System.String get_AttributeName()
+
+Disassembly:
+	0x0168B984 MOV X20, X2
+	0x0168B988 LDRB W8, [X23 + 0x126]
+
+ISIL:
+	001 Move X0, [X0+88]
+	002 Return X0
+
+Method: System.Void set_AttributeName(System.String value)
+
+Disassembly:
+	0x0168B98C MOV X21, X1
+	0x0168B990 MOV X22, X0
+
+ISIL:
+	001 Move [X0+88], X1
+	002 Return 
+
+Method: System.String get_Namespace()
+
+Disassembly:
+	0x0168B994 TBNZ X8, 0x0, 0x168B9AC
+	0x0168B998 ADRP X0, 0x7BC000
+
+ISIL:
+	001 Move X0, [X0+96]
+	002 Return X0
+
+Method: System.Void set_Namespace(System.String value)
+
+Disassembly:
+	0x0168B99C LDR X0, [X0 + 0xFE0]
+	0x0168B9A0 BL 0xD1D5B4
+
+ISIL:
+	001 Move [X0+96], X1
+	002 Return 
+
+Method: System.Void set_Form(System.Xml.Schema.XmlSchemaForm value)
+
+Disassembly:
+	0x0168B9A4 MOVZ W8, 0x1
+	0x0168B9A8 STRB W8, [X23 + 0x126]
+
+ISIL:
+	001 Move [X0+104], W1
+	002 Return 
+
+Method: System.Xml.Serialization.XmlTypeMapping get_MappedType()
+
+Disassembly:
+	0x0168B9AC LDR X8, [X22 + 0x18]
+	0x0168B9B0 CBZ X8, 0x168BA8C
+
+ISIL:
+	001 Move X0, [X0+112]
+	002 Return X0
+
+Method: System.Void set_MappedType(System.Xml.Serialization.XmlTypeMapping value)
+
+Disassembly:
+	0x0168B9B4 LDRB W9, [X8 + 0x21]
+	0x0168B9B8 CBZ W9, 0x168B9E8
+
+ISIL:
+	001 Move [X0+112], X1
+	002 Return 
+

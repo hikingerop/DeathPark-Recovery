@@ -1,0 +1,51 @@
+Type: System.Xml.XmlRawWriterBase64Encoder
+
+Method: System.Void .ctor(System.Xml.XmlRawWriter rawWriter)
+
+Disassembly:
+	0x01537A48 MOV X20, X0
+	0x01537A4C CBZ X0, 0x1537A64
+	0x01537A50 LDR X8, [X19]
+	0x01537A54 MOV X0, X20
+	0x01537A58 LDR X1, [X8 + 0x40]
+	0x01537A5C BL 0xD1D6EC
+	0x01537A60 CBZ X0, 0x15382E0
+	0x01537A64 LDR W8, [X19 + 0x18]
+	0x01537A68 CMP W8, 0x88
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X1
+	005 Move X20, X0
+	006 Call Base64Encoder..ctor, X0
+	007 Move [X20+40], X19
+	008 Move X20, [X31+16]
+	009 Move X19, [X31+24]
+	010 Move X30, [X31+32]
+	011 Return 
+
+Method: System.Void WriteChars(System.Char[] chars, System.Int32 index, System.Int32 count)
+
+Disassembly:
+	0x01537A6C B.LS 0x15382DC
+	0x01537A70 STR X20, [X19 + 0x460]
+	0x01537A74 MOV X1, X31
+	0x01537A78 LDR X8, [X21 + 0x38]
+	0x01537A7C ADD X0, X8, 0x20
+	0x01537A80 BL 0x12A6C78
+	0x01537A84 MOV X20, X0
+	0x01537A88 CBZ X0, 0x1537AA0
+
+ISIL:
+	001 Move X0, [X0+40]
+	002 Compare X0, 0
+	003 JumpIfEqual {8}
+	004 Move X8, [X0]
+	005 Move X4, [X8+688]
+	006 Move X5, [X8+680]
+	007 CallNoReturn X5
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+

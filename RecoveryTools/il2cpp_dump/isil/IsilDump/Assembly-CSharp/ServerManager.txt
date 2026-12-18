@@ -1,0 +1,223 @@
+Type: ServerManager
+
+Method: System.Void GetShopInfo(System.Action`2<System.Boolean, System.String> callback = null)
+
+Disassembly:
+	0x00E738DC LDR X0, [X0 + 0xB68]
+	0x00E738E0 BL 0xD1D5B4
+	0x00E738E4 ADRP X0, 0xFAE000
+	0x00E738E8 LDR X0, [X0 + 0x88]
+	0x00E738EC BL 0xD1D5B4
+	0x00E738F0 ADRP X0, 0xFAE000
+	0x00E738F4 LDR X0, [X0 + 0x90]
+	0x00E738F8 BL 0xD1D5B4
+	0x00E738FC ADRP X0, 0xFAC000
+	0x00E73900 LDR X0, [X0 + 0xBC8]
+	0x00E73904 BL 0xD1D5B4
+	0x00E73908 ADRP X0, 0xFAE000
+	0x00E7390C LDR X0, [X0 + 0x98]
+	0x00E73910 BL 0xD1D5B4
+	0x00E73914 ADRP X0, 0xFAE000
+	0x00E73918 LDR X0, [X0 + 0xA0]
+	0x00E7391C BL 0xD1D5B4
+	0x00E73920 MOVZ W8, 0x1
+	0x00E73924 STRB W8, [X20 + 0x449]
+	0x00E73928 ADRP X23, 0xFAA000
+	0x00E7392C ADRP X21, 0xFAE000
+	0x00E73930 MOV X0, X19
+	0x00E73934 LDR X23, [X23 + 0xB68]
+	0x00E73938 LDR X21, [X21 + 0x90]
+	0x00E7393C BL 0xE73A28
+	0x00E73940 LDR X0, [X22]
+	0x00E73944 LDR W8, [X0 + 0xE4]
+	0x00E73948 CBNZ W8, 0xE73954
+	0x00E7394C BL 0xD1D6E8
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move X20, X1
+	007 Move W8, [0x11E740C]
+	008 Move X21, [0xFB1DF8]
+	009 Move X19, X0
+	010 Move TEMP, X8
+	011 And TEMP, TEMP, 1
+	012 Compare TEMP, 1
+	013 JumpIfEqual {18}
+	014 Move X0, [0xFB1DF8]
+	015 Call 0xD215B4
+	016 Move W8, 1
+	017 Move [X22+1036], W8
+	018 Move X0, [X19+32]
+	019 Move X1, [X21]
+	020 Move X2, X31
+	021 Call String.Concat, X0, X1
+	022 Move X1, X20
+	023 Move X2, X31
+	024 Call RestClient.Get, X0, X1
+	025 Move X1, X0
+	026 Move X0, X19
+	027 Move X2, X31
+	028 Move X20, [X31+32]
+	029 Move X19, [X31+40]
+	030 Move X22, [X31+16]
+	031 Move X21, [X31+24]
+	032 Move X30, [X31+48]
+	033 Call MonoBehaviour.StartCoroutine, X0, X1
+	034 Return 
+
+Method: System.Void SendPlayerInfo(System.Action`2<System.Boolean, System.String> callback = null)
+
+Disassembly:
+	0x00E73950 LDR X0, [X22]
+
+ISIL:
+	001 Return 
+
+Method: System.Void GetPlayerInfo(System.Action`2<System.Boolean, System.String> callback = null)
+
+Disassembly:
+	0x00E73954 LDR X8, [X0 + 0xB8]
+	0x00E73958 LDR X0, [X23]
+	0x00E7395C LDR X20, [X8 + 0x20]
+	0x00E73960 BL 0xD1D804
+	0x00E73964 LDR X2, [X21]
+	0x00E73968 MOV X1, X19
+	0x00E7396C MOV X3, X31
+	0x00E73970 MOV X21, X0
+	0x00E73974 BL 0x1224448
+	0x00E73978 MOV X0, X20
+	0x00E7397C MOV X1, X21
+	0x00E73980 MOV X2, X31
+	0x00E73984 BL 0x12DB724
+	0x00E73988 CBZ X0, 0xE739B8
+	0x00E7398C LDR X1, [X23]
+	0x00E73990 LDR X8, [X0]
+	0x00E73994 CMP X8, X1
+	0x00E73998 B.NE 0xE739B4
+	0x00E7399C LDR X8, [X22]
+	0x00E739A0 LDR X8, [X8 + 0xB8]
+	0x00E739A4 STR X0, [X8 + 0x20]
+	0x00E739A8 LDR X8, [X0]
+	0x00E739AC CMP X8, X1
+	0x00E739B0 B.EQ 0xE739C4
+	0x00E739B4 BL 0xD1DB94
+	0x00E739B8 LDR X8, [X22]
+	0x00E739BC LDR X8, [X8 + 0xB8]
+	0x00E739C0 STR X31, [X8 + 0x20]
+	0x00E739C4 LDR X8, [X19 + 0x28]
+	0x00E739C8 CBZ X8, 0xE73A24
+	0x00E739CC ADRP X9, 0xFAE000
+	0x00E739D0 ADRP X21, 0xFAE000
+	0x00E739D4 LDR X9, [X9 + 0x98]
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move X20, X1
+	007 Move W8, [0x11E740D]
+	008 Move X22, [0xFB1E00]
+	009 Move X19, X0
+	010 Move TEMP, X8
+	011 And TEMP, TEMP, 1
+	012 Compare TEMP, 1
+	013 JumpIfEqual {18}
+	014 Move X0, [0xFB1E00]
+	015 Call 0xD215B4
+	016 Move W8, 1
+	017 Move [X21+1037], W8
+	018 Move X21, [X19+32]
+	019 Move X0, X31
+	020 Call JsonHelper.get_DeviceId
+	021 Move X1, [X22]
+	022 Move X2, X0
+	023 Move X0, X21
+	024 Move X3, X31
+	025 Call String.Concat, X0, X1, X2
+	026 Move X1, X20
+	027 Move X2, X31
+	028 Call RestClient.Get, X0, X1
+	029 Move X1, X0
+	030 Move X0, X19
+	031 Move X2, X31
+	032 Move X20, [X31+32]
+	033 Move X19, [X31+40]
+	034 Move X22, [X31+16]
+	035 Move X21, [X31+24]
+	036 Move X30, [X31+48]
+	037 Call MonoBehaviour.StartCoroutine, X0, X1
+	038 Return 
+
+Method: System.Void SendPlayerReview(System.Int32 rating, System.String review, System.Action`2<System.Boolean, System.String> callback = null)
+
+Disassembly:
+	0x00E739D8 LDR X21, [X21 + 0x88]
+
+ISIL:
+	001 Return 
+
+Method: System.Void SendPurchasedProduct(System.Int32 productId, System.Action`2<System.Boolean, System.String> callback = null)
+
+Disassembly:
+	0x00E739DC LDR X20, [X8 + 0x138]
+
+ISIL:
+	001 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x00E739E0 LDR X0, [X9]
+	0x00E739E4 BL 0xD1D804
+	0x00E739E8 LDR X2, [X21]
+	0x00E739EC MOV X1, X19
+	0x00E739F0 MOV X3, X31
+	0x00E739F4 MOV X21, X0
+	0x00E739F8 BL 0x107E300
+	0x00E739FC CBZ X20, 0xE73A24
+	0x00E73A00 ADRP X8, 0xFAE000
+	0x00E73A04 MOV X0, X20
+	0x00E73A08 MOV X1, X21
+	0x00E73A0C LDR X8, [X8 + 0xA0]
+	0x00E73A10 LDP X20, X19, [X31 + 0x20]
+	0x00E73A14 LDP X22, X21, [X31 + 0x10]
+	0x00E73A18 LDR X2, [X8]
+	0x00E73A1C LDP X30, X23, [X31], #0x30
+	0x00E73A20 B 0x107E778
+	0x00E73A24 BL 0xD1D814
+	0x00E73A28 SUB X31, X31, 0x90
+	0x00E73A2C STR X30, [X31 + 0x40]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X19, X0
+	006 Move W8, [0x11E740E]
+	007 Move X21, [0xFB1E08]
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0xFB1E08]
+	013 Call 0xD215B4
+	014 Move W8, 1
+	015 Move [X20+1038], W8
+	016 Move X8, [X21]
+	017 Move X0, X19
+	018 Move X1, X31
+	019 Move [X19+32], X8
+	020 Move X20, [X31+16]
+	021 Move X19, [X31+24]
+	022 Move X30, [X31+32]
+	023 Move X21, [X31+40]
+	024 Call MonoBehaviour..ctor, X0
+	025 Return 
+

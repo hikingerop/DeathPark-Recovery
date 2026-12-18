@@ -1,0 +1,122 @@
+Type: System.Runtime.CompilerServices.FormattableStringFactory+ConcreteFormattableString
+
+Method: System.Void .ctor(System.String format, System.Object[] arguments)
+
+Disassembly:
+	0x011DE5B0 MOV X21, X0
+	0x011DE5B4 LDR X9, [X9 + 0x370]
+	0x011DE5B8 LDR X8, [X9 + 0xE0]
+	0x011DE5BC LDR X22, [X9 + 0x90]
+	0x011DE5C0 LDR W10, [X8 + 0xE4]
+	0x011DE5C4 CBNZ W10, 0x11DE5D0
+	0x011DE5C8 MOV X0, X8
+	0x011DE5CC BL 0xD1D6E8
+	0x011DE5D0 ADD X0, X22, 0x20
+	0x011DE5D4 MOV X1, X31
+	0x011DE5D8 BL 0x12A6C78
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X20, X1
+	006 Move X1, X31
+	007 Move X19, X2
+	008 Move X21, X0
+	009 Call FormattableString..ctor, X0
+	010 Move [X21+16], X20
+	011 Move [X21+24], X19
+	012 Move X20, [X31+16]
+	013 Move X19, [X31+24]
+	014 Move X30, [X31+32]
+	015 Move X21, [X31+40]
+	016 Return 
+
+Method: System.String get_Format()
+
+Disassembly:
+	0x011DE5DC MOV X1, X0
+	0x011DE5E0 MOV X0, X21
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Object[] GetArguments()
+
+Disassembly:
+	0x011DE5E4 MOV X2, X31
+	0x011DE5E8 BL 0x12B069C
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Int32 get_ArgumentCount()
+
+Disassembly:
+	0x011DE5EC TBZ X0, 0x0, 0x11DE67C
+	0x011DE5F0 ADRP X0, 0xC42000
+	0x011DE5F4 LDR X0, [X0 + 0x738]
+	0x011DE5F8 BL 0xD1D5C8
+	0x011DE5FC MOVZ W1, 0x1
+	0x011DE600 BL 0xD1D658
+
+ISIL:
+	001 Move X8, [X0+24]
+	002 Compare X8, 0
+	003 JumpIfEqual {6}
+	004 Move W0, [X8+24]
+	005 Return X0
+	006 Move [X31-16], X30
+	007 Call 0xD21814
+
+Method: System.Object GetArgument(System.Int32 index)
+
+Disassembly:
+	0x011DE604 MOV X21, X0
+	0x011DE608 MOV X0, X19
+	0x011DE60C MOV W1, W20
+	0x011DE610 BL 0x11E0EB0
+	0x011DE614 MOV X19, X0
+	0x011DE618 BL 0xC44BE4
+	0x011DE61C LDR X8, [X19]
+	0x011DE620 MOV X0, X19
+	0x011DE624 LDR X9, [X8 + 0x2F8]
+	0x011DE628 LDR X1, [X8 + 0x300]
+	0x011DE62C BLR X9
+	0x011DE630 MOV X19, X0
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X8, [X0+24]
+	003 Compare X8, 0
+	004 JumpIfEqual {11}
+	005 Move W9, [X8+24]
+	006 NotImplemented "Instruction CMP not yet implemented."
+	007 Add X8, X8, W1
+	008 Move X0, [X8+32]
+	009 Move X30, [X31+16]
+	010 Return X0
+	011 Call 0xD21814
+	012 Call 0xD2181C
+
+Method: System.String ToString(System.IFormatProvider formatProvider)
+
+Disassembly:
+	0x011DE634 MOV X0, X21
+	0x011DE638 BL 0xC44BE4
+	0x011DE63C MOV X0, X21
+	0x011DE640 MOV X1, X19
+	0x011DE644 BL 0xC44668
+
+ISIL:
+	001 Move X8, X1
+	002 Move X1, [X0+16]
+	003 Move X2, [X0+24]
+	004 Move X0, X8
+	005 Move X3, X31
+	006 Call String.Format, X0, X1, X2
+	007 Return X0
+

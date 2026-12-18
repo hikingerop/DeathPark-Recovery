@@ -1,0 +1,17 @@
+Type: Unity.Collections.NativeBitArrayDisposeJob
+
+Method: System.Void Execute()
+
+Disassembly:
+	0x017AD82C LDR X21, [X21 + 0x1A0]
+	0x017AD830 TBNZ X8, 0x0, 0x17AD848
+	0x017AD834 ADRP X0, 0x6A3000
+	0x017AD838 LDR X0, [X0 + 0x1A0]
+
+ISIL:
+	001 Move X8, [X0]
+	002 Move W1, [X0+8]
+	003 Move X0, X8
+	004 Call UnsafeBitArray.Free, X0, X1
+	005 Return 
+

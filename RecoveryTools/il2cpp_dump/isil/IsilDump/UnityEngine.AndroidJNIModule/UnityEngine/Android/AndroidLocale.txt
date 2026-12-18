@@ -1,0 +1,55 @@
+Type: UnityEngine.Android.AndroidLocale
+
+Method: System.String get_country()
+
+Disassembly:
+	0x019E6A40 AND W1, W19, 0x1
+	0x019E6A44 MOV X0, X20
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.String get_language()
+
+Disassembly:
+	0x019E6A48 LDP X20, X19, [X31 + 0x10]
+	0x019E6A4C LDP X30, X21, [X31], #0x20
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Void .ctor(System.String _country, System.String _language)
+
+Disassembly:
+	0x019E6A50 BR X2
+	0x019E6A54 LDP X8, X1, [X0]
+	0x019E6A58 MOV X0, X8
+	0x019E6A5C RET
+	0x019E6A60 SUB X31, X31, 0x40
+	0x019E6A64 STR X30, [X31 + 0x10]
+	0x019E6A68 STP X22, X21, [X31 + 0x20]
+	0x019E6A6C STP X20, X19, [X31 + 0x30]
+	0x019E6A70 ADRP X22, 0x676000
+	0x019E6A74 ADRP X21, 0x479000
+	0x019E6A78 MOV X19, X1
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X20, X1
+	006 Move X1, X31
+	007 Move X19, X2
+	008 Move X21, X0
+	009 Call Object..ctor, X0
+	010 Move [X21+16], X20
+	011 Move [X21+24], X19
+	012 Move X20, [X31+16]
+	013 Move X19, [X31+24]
+	014 Move X30, [X31+32]
+	015 Move X21, [X31+40]
+	016 Return 
+

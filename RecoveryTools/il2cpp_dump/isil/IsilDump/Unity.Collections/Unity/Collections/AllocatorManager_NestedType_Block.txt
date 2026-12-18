@@ -1,0 +1,144 @@
+Type: Unity.Collections.AllocatorManager+Block
+
+Method: System.Int64 get_Bytes()
+
+Disassembly:
+	0x017ACF84 LDP X22, X21, [X31 + 0x10]
+	0x017ACF88 LDR X30, [X31], #0x30
+	0x017ACF8C RET
+	0x017ACF90 BL 0xD1D81C
+
+ISIL:
+	001 NotImplemented "Instruction LDRSW not yet implemented."
+	002 NotImplemented "Instruction LDRSW not yet implemented."
+	003 NotImplemented "Instruction SMADDL not yet implemented."
+	004 Return X0
+
+Method: System.Int64 get_AllocatedBytes()
+
+Disassembly:
+	0x017AD3C8 LDR W20, [X19 + 0x6C]
+	0x017AD3CC LDR W8, [X0 + 0xE4]
+	0x017AD3D0 CBNZ W8, 0x17AD3D8
+
+ISIL:
+	001 NotImplemented "Instruction LDPSW not yet implemented."
+	002 NotImplemented "Instruction SMADDL not yet implemented."
+	003 Return X0
+
+Method: System.Int32 get_Alignment()
+
+Disassembly:
+	0x017ACF94 BL 0xD1D838
+	0x017ACF98 MOV X1, X31
+	0x017ACF9C BL 0xD1D6D8
+	0x017ACFA0 BL 0xD1D814
+
+ISIL:
+	001 Move W8, [X0+24]
+	002 Move W9, 1
+	003 NotImplemented "Instruction LSLV not yet implemented."
+	004 Return X0
+
+Method: System.Void set_Alignment(System.Int32 value)
+
+Disassembly:
+	0x017AD3D4 BL 0xD1D6E8
+	0x017AD3D8 MOV W0, W20
+	0x017AD3DC MOV W1, W31
+	0x017AD3E0 MOV X2, X31
+	0x017AD3E4 BL 0x1A6FF88
+	0x017AD3E8 MOVZ W1, 0x400
+	0x017AD3EC MOV X2, X31
+	0x017AD3F0 BL 0x1A3C308
+	0x017AD3F4 TBNZ X0, 0x0, 0x17AD430
+	0x017AD3F8 LDR X0, [X22]
+	0x017AD3FC LDR W8, [X0 + 0xE4]
+	0x017AD400 CBNZ W8, 0x17AD408
+	0x017AD404 BL 0xD1D6E8
+	0x017AD408 MOVZ W0, 0xE
+	0x017AD40C MOV W1, W31
+
+ISIL:
+	001 NotImplemented "Instruction CMP not yet implemented."
+	002 NotImplemented "Instruction CSINC not yet implemented."
+	003 Subtract W8, W8, 1
+	004 Move X9, 0x43300000
+	005 Or X8, X8, X9
+	006 Move X9, 0xC3300000
+	007 Move D0, X8
+	008 Move D1, X9
+	009 Add D0, D0, D1
+	010 Move X8, D0
+	011 Move X8, X8
+	012 ShiftRight X8, 52
+	013 And X8, X8, 0x7FFFFFFF
+	014 Add W8, W8, 2
+	015 Move [X0+24], W8
+	016 Return 
+
+Method: System.Void Dispose()
+
+Disassembly:
+	0x017AD3C4 LDR X0, [X22]
+
+ISIL:
+	001 Call Block.TryFree, X0
+	002 Return 
+
+Method: System.Int32 TryFree()
+
+Disassembly:
+	0x017AD410 MOV X2, X31
+	0x017AD414 MOVZ W20, 0xE
+	0x017AD418 BL 0x1A6FF88
+	0x017AD41C MOVZ W1, 0x400
+	0x017AD420 MOV X2, X31
+	0x017AD424 BL 0x1A3C308
+	0x017AD428 TBZ X0, 0x0, 0x17AD430
+	0x017AD42C STR W20, [X19 + 0x6C]
+	0x017AD430 LDP X20, X19, [X31 + 0x70]
+	0x017AD434 LDP X22, X21, [X31 + 0x60]
+	0x017AD438 LDP X30, X23, [X31 + 0x50]
+	0x017AD43C ADD X31, X31, 0x80
+	0x017AD440 RET
+	0x017AD444 BL 0xD1D81C
+	0x017AD448 BL 0xD1D814
+	0x017AD44C STP X30, X21, [X31 - 0x20]!
+	0x017AD450 STP X20, X19, [X31 + 0x10]
+	0x017AD454 ADRP X21, 0x8AD000
+	0x017AD458 MOV X19, X1
+	0x017AD45C MOV X20, X0
+	0x017AD460 LDRB W8, [X21 + 0xAA9]
+	0x017AD464 TBNZ X8, 0x0, 0x17AD47C
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X19, X0
+	006 Move W8, [0x8B1A71]
+	007 Move X20, [0x67BE18]
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x67BE18]
+	013 Call 0xD215B4
+	014 Move W8, 1
+	015 Move [X21+2673], W8
+	016 Move X0, [X20]
+	017 Move [X19+8], W31
+	018 Move W8, [X0+228]
+	019 Compare W8, 0
+	020 JumpIfNotEqual {22}
+	021 Call 0xD216E8
+	022 Move X0, X19
+	023 Move X20, [X31+16]
+	024 Move X19, [X31+24]
+	025 Move X30, [X31+32]
+	026 Move X21, [X31+40]
+	027 Call AllocatorManager.Try, X0
+	028 Return X0
+

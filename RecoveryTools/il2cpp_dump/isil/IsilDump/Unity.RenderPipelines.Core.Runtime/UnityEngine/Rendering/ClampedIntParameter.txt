@@ -1,0 +1,66 @@
+Type: UnityEngine.Rendering.ClampedIntParameter
+
+Method: System.Int32 get_value()
+
+Disassembly:
+	0x0195DCE0 B.NE 0x195DC8C
+	0x0195DCE4 LDR X8, [X19 + 0x68]
+
+ISIL:
+	001 Move W0, [X0+20]
+	002 Return X0
+
+Method: System.Void set_value(System.Int32 value)
+
+Disassembly:
+	0x0195DCE8 CBZ X8, 0x195DD54
+	0x0195DCEC LDR X0, [X19 + 0x20]
+	0x0195DCF0 CBZ X0, 0x195DD58
+	0x0195DCF4 LDR X1, [X19 + 0x40]
+	0x0195DCF8 LDRB W3, [X19 + 0xAE]
+	0x0195DCFC LDR X2, [X8 + 0x10]
+	0x0195DD00 MOV X4, X31
+
+ISIL:
+	001 Move W9, [X0+24]
+	002 Move W8, [X0+28]
+	003 NotImplemented "Instruction CMP not yet implemented."
+	004 NotImplemented "Instruction CSEL not yet implemented."
+	005 NotImplemented "Instruction CMP not yet implemented."
+	006 NotImplemented "Instruction CSEL not yet implemented."
+	007 Move [X0+20], W8
+	008 Return 
+
+Method: System.Void .ctor(System.Int32 value, System.Int32 min, System.Int32 max, System.Boolean overrideState = False)
+
+Disassembly:
+	0x0195DD04 BL 0x1977900
+	0x0195DD08 LDR X20, [X19 + 0x10]
+	0x0195DD0C ADD X0, X31, 0x2C
+	0x0195DD10 MOV X1, X31
+	0x0195DD14 BL 0x18F9574
+	0x0195DD18 MOV X0, X20
+	0x0195DD1C LDP X20, X19, [X31 + 0x60]
+	0x0195DD20 LDP X22, X21, [X31 + 0x50]
+	0x0195DD24 LDR X30, [X31 + 0x30]
+	0x0195DD28 LDP X24, X23, [X31 + 0x40]
+	0x0195DD2C ADD X31, X31, 0x70
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W20, W2
+	006 Move W2, W4
+	007 Move W19, W3
+	008 Move X21, X0
+	009 Call IntParameter..ctor, X0, X1, X2
+	010 Move [X21+24], W20
+	011 Move [X21+28], W19
+	012 Move X20, [X31+16]
+	013 Move X19, [X31+24]
+	014 Move X30, [X31+32]
+	015 Move X21, [X31+40]
+	016 Return 
+

@@ -1,0 +1,295 @@
+Type: UnityEngine.ProBuilder.Clipping
+
+Method: UnityEngine.ProBuilder.Clipping+OutCode ComputeOutCode(UnityEngine.Rect rect, System.Single x, System.Single y)
+
+Disassembly:
+	0x017F96A8 LDR W24, [X10 + 0x20]
+	0x017F96AC LDR W11, [X0 + 0xE4]
+	0x017F96B0 LDR W22, [X9 + 0x20]
+	0x017F96B4 CBNZ W11, 0x17F96C4
+	0x017F96B8 BL 0xD1D6E8
+	0x017F96BC LDR X8, [X19 + 0x10]
+	0x017F96C0 CBZ X8, 0x17F97A0
+	0x017F96C4 LDR W9, [X8 + 0x18]
+	0x017F96C8 CMP W23, W9
+	0x017F96CC B.CS 0x17F9800
+	0x017F96D0 ADD W27, W23, 0x1
+	0x017F96D4 CMP W27, W9
+	0x017F96D8 B.CS 0x17F9800
+	0x017F96DC CBZ X20, 0x17F97A0
+	0x017F96E0 ADD X9, X8, X23, 0x2, LSL
+
+ISIL:
+	001 Add S2, S2, S0
+	002 Move W8, 2
+	003 Move W9, 1
+	004 NotImplemented "Instruction FCMP not yet implemented."
+	005 Add S2, S3, S1
+	006 NotImplemented "Instruction CSEL not yet implemented."
+	007 NotImplemented "Instruction FCMP not yet implemented."
+	008 NotImplemented "Instruction CSEL not yet implemented."
+	009 NotImplemented "Instruction FCMP not yet implemented."
+	010 Or W9, W8, 8
+	011 NotImplemented "Instruction CSEL not yet implemented."
+	012 NotImplemented "Instruction FCMP not yet implemented."
+	013 Or W8, W8, 4
+	014 NotImplemented "Instruction CSEL not yet implemented."
+	015 Return X0
+
+Method: System.Boolean RectContainsLineSegment(UnityEngine.Rect rect, System.Single x0, System.Single y0, System.Single x1, System.Single y1)
+
+Disassembly:
+	0x017F96E4 ADD W10, W28, 0x2
+	0x017F96E8 ADD X8, X8, 0x20
+	0x017F96EC ORR X23, X22, X24, 0x20
+	0x017F96F0 LDR X2, [X25]
+	0x017F96F4 LDR W28, [X8, W10, SXTW]
+	0x017F96F8 LDR W22, [X9 + 0x20]
+	0x017F96FC LDR W29, [X8, X29, LSL #2]
+	0x017F9700 ADD X1, X31, 0x8
+	0x017F9704 MOV X0, X20
+	0x017F9708 STR X23, [X31 + 0x8]
+	0x017F970C BL 0xFF6290
+	0x017F9710 TBNZ X0, 0x0, 0x17F972C
+	0x017F9714 CBZ X21, 0x17F97A0
+	0x017F9718 LDR X2, [X26]
+	0x017F971C ADD X1, X31, 0x8
+	0x017F9720 MOV X0, X21
+	0x017F9724 STR X23, [X31 + 0x8]
+	0x017F9728 BL 0xE231F8
+	0x017F972C ORR X22, X22, X28, 0x20
+	0x017F9730 LDR X2, [X25]
+	0x017F9734 ADD X1, X31, 0x8
+	0x017F9738 MOV X0, X20
+	0x017F973C STR X22, [X31 + 0x8]
+	0x017F9740 BL 0xFF6290
+	0x017F9744 TBNZ X0, 0x0, 0x17F9760
+	0x017F9748 CBZ X21, 0x17F97A0
+	0x017F974C LDR X2, [X26]
+	0x017F9750 ADD X1, X31, 0x8
+	0x017F9754 MOV X0, X21
+	0x017F9758 STR X22, [X31 + 0x8]
+	0x017F975C BL 0xE231F8
+	0x017F9760 ORR X22, X28, X29, 0x20
+	0x017F9764 LDR X2, [X25]
+	0x017F9768 ADD X1, X31, 0x8
+	0x017F976C MOV X0, X20
+	0x017F9770 STR X22, [X31 + 0x8]
+	0x017F9774 BL 0xFF6290
+	0x017F9778 TBNZ X0, 0x0, 0x17F9794
+	0x017F977C CBZ X21, 0x17F97A0
+	0x017F9780 LDR X2, [X26]
+	0x017F9784 ADD X1, X31, 0x8
+	0x017F9788 MOV X0, X21
+	0x017F978C STR X22, [X31 + 0x8]
+	0x017F9790 BL 0xE231F8
+	0x017F9794 LDR X8, [X19 + 0x10]
+	0x017F9798 ADD W28, W27, 0x1
+	0x017F979C CBNZ X8, 0x17F966C
+	0x017F97A0 BL 0xD1D814
+	0x017F97A4 CBZ X20, 0x17F97A0
+	0x017F97A8 ADRP X8, 0x65A000
+	0x017F97AC MOV X0, X20
+	0x017F97B0 MOV X1, X21
+	0x017F97B4 LDR X8, [X8 + 0xE40]
+	0x017F97B8 LDR X2, [X8]
+	0x017F97BC BL 0xFF6778
+	0x017F97C0 ADRP X8, 0x65A000
+	0x017F97C4 MOV X0, X20
+	0x017F97C8 LDR X8, [X8 + 0xE30]
+	0x017F97CC LDR X1, [X8]
+	0x017F97D0 BL 0xF1B8C0
+	0x017F97D4 STR X0, [X19 + 0x60]
+	0x017F97D8 B 0x17F97E0
+	0x017F97DC MOV X0, X31
+	0x017F97E0 LDP X20, X19, [X31 + 0x60]
+	0x017F97E4 LDP X22, X21, [X31 + 0x50]
+	0x017F97E8 LDP X24, X23, [X31 + 0x40]
+	0x017F97EC LDP X26, X25, [X31 + 0x30]
+	0x017F97F0 LDP X28, X27, [X31 + 0x20]
+	0x017F97F4 LDP X29, X30, [X31 + 0x10]
+	0x017F97F8 ADD X31, X31, 0x70
+	0x017F97FC RET
+	0x017F9800 BL 0xD1D81C
+	0x017F9804 STR X30, [X31 - 0x30]!
+	0x017F9808 STP X22, X21, [X31 + 0x10]
+	0x017F980C STP X20, X19, [X31 + 0x20]
+	0x017F9810 ADRP X20, 0x861000
+	0x017F9814 MOV X19, X0
+	0x017F9818 LDRB W8, [X20 + 0xC77]
+	0x017F981C TBNZ X8, 0x0, 0x17F9840
+	0x017F9820 ADRP X0, 0x65A000
+	0x017F9824 LDR X0, [X0 + 0xE70]
+	0x017F9828 BL 0xD1D5B4
+	0x017F982C ADRP X0, 0x65A000
+	0x017F9830 LDR X0, [X0 + 0xE78]
+	0x017F9834 BL 0xD1D5B4
+	0x017F9838 MOVZ W8, 0x1
+	0x017F983C STRB W8, [X20 + 0xC77]
+	0x017F9840 ADRP X22, 0x65A000
+	0x017F9844 ADRP X21, 0x65A000
+	0x017F9848 LDR X22, [X22 + 0xE78]
+	0x017F984C LDR X20, [X19 + 0x60]
+	0x017F9850 LDR X21, [X21 + 0xE70]
+	0x017F9854 CBNZ X20, 0x17F9864
+	0x017F9858 MOV X0, X19
+	0x017F985C BL 0x17F9560
+	0x017F9860 MOV X20, X0
+	0x017F9864 LDR X0, [X22]
+	0x017F9868 BL 0xD1D804
+	0x017F986C LDR X2, [X21]
+	0x017F9870 MOV X1, X20
+	0x017F9874 MOV X19, X0
+	0x017F9878 BL 0x103F83C
+	0x017F987C MOV X0, X19
+	0x017F9880 LDP X20, X19, [X31 + 0x20]
+	0x017F9884 LDP X22, X21, [X31 + 0x10]
+	0x017F9888 LDR X30, [X31], #0x30
+	0x017F988C RET
+	0x017F9890 LDR W0, [X0 + 0x18]
+	0x017F9894 RET
+	0x017F9898 STR W1, [X0 + 0x18]
+	0x017F989C RET
+	0x017F98A0 LDR X0, [X0 + 0x40]
+	0x017F98A4 RET
+	0x017F98A8 STR X1, [X0 + 0x40]
+	0x017F98AC RET
+	0x017F98B0 LDR W0, [X0 + 0x48]
+	0x017F98B4 RET
+	0x017F98B8 STR W1, [X0 + 0x48]
+	0x017F98BC RET
+	0x017F98C0 LDUR V0, [X0 + 0x1C]
+	0x017F98C4 LDUR V1, [X0 + 0x2C]
+	0x017F98C8 STP V0, V1, [X8]
+	0x017F98CC RET
+	0x017F98D0 LDP V1, V0, [X1]
+	0x017F98D4 STUR V0, [X0 + 0x2C]
+	0x017F98D8 STUR V1, [X0 + 0x1C]
+	0x017F98DC RET
+	0x017F98E0 STR X30, [X31 - 0x10]!
+	0x017F98E4 LDR X8, [X0 + 0x10]
+	0x017F98E8 CBZ X8, 0x17F9908
+	0x017F98EC LDR W9, [X8 + 0x18]
+	0x017F98F0 CMP W9, W1
+
+ISIL:
+	001 NotImplemented "Instruction FCMP not yet implemented."
+	002 Move W8, 1
+	003 Add S16, S2, S0
+	004 NotImplemented "Instruction FCMP not yet implemented."
+	005 Move W8, 2
+	006 Move W8, W31
+	007 NotImplemented "Instruction FCMP not yet implemented."
+	008 Or W8, W8, 4
+	009 Add S16, S3, S1
+	010 Or W9, W8, 8
+	011 NotImplemented "Instruction FCMP not yet implemented."
+	012 NotImplemented "Instruction CSEL not yet implemented."
+	013 NotImplemented "Instruction FCMP not yet implemented."
+	014 Move W9, 1
+	015 Add S16, S2, S0
+	016 NotImplemented "Instruction FCMP not yet implemented."
+	017 Move W9, 2
+	018 Move W9, W31
+	019 NotImplemented "Instruction FCMP not yet implemented."
+	020 Or W9, W9, 4
+	021 Add S16, S3, S1
+	022 Or W10, W9, 8
+	023 NotImplemented "Instruction FCMP not yet implemented."
+	024 NotImplemented "Instruction CSEL not yet implemented."
+	025 Or W10, W8, W9
+	026 NotImplemented "Instruction CMP not yet implemented."
+	027 NotImplemented "Instruction CSET not yet implemented."
+	028 And W31, W8, W9
+	029 Compare W10, 0
+	030 JumpIfEqual {119}
+	031 Add S3, S3, S1
+	032 Add S2, S2, S0
+	033 NotImplemented "Instruction CMP not yet implemented."
+	034 NotImplemented "Instruction CSEL not yet implemented."
+	035 Move TEMP, X10
+	036 And TEMP, TEMP, 8
+	037 Compare TEMP, 8
+	038 JumpIfEqual {59}
+	039 Move TEMP, X10
+	040 And TEMP, TEMP, 4
+	041 Compare TEMP, 4
+	042 JumpIfEqual {66}
+	043 Move TEMP, X10
+	044 And TEMP, TEMP, 2
+	045 Compare TEMP, 2
+	046 JumpIfEqual {73}
+	047 NotImplemented "Instruction MOVI not yet implemented."
+	048 NotImplemented "Instruction MOVI not yet implemented."
+	049 Move TEMP, X10
+	050 And TEMP, TEMP, 1
+	051 Compare TEMP, 1
+	052 JumpIfNotEqual {80}
+	053 Subtract S16, S7, S5
+	054 Subtract S17, S0, S4
+	055 Multiply S16, S16, S17
+	056 Subtract S17, S6, S4
+	057 NotImplemented "Instruction FDIV not yet implemented."
+	058 Move S17, S0
+	059 Subtract S16, S6, S4
+	060 Subtract S17, S3, S5
+	061 Multiply S16, S17, S16
+	062 Subtract S17, S7, S5
+	063 NotImplemented "Instruction FDIV not yet implemented."
+	064 Add S17, S4, S16
+	065 Move S16, S3
+	066 Subtract S16, S6, S4
+	067 Subtract S17, S1, S5
+	068 Multiply S16, S17, S16
+	069 Subtract S17, S7, S5
+	070 NotImplemented "Instruction FDIV not yet implemented."
+	071 Add S17, S4, S16
+	072 Move S16, S1
+	073 Subtract S16, S7, S5
+	074 Subtract S17, S2, S4
+	075 Multiply S16, S16, S17
+	076 Subtract S17, S6, S4
+	077 NotImplemented "Instruction FDIV not yet implemented."
+	078 Move S17, S2
+	079 Add S16, S5, S16
+	080 NotImplemented "Instruction CMP not yet implemented."
+	081 NotImplemented "Instruction FCMP not yet implemented."
+	082 Move W8, 1
+	083 NotImplemented "Instruction FCMP not yet implemented."
+	084 Move W8, 2
+	085 Move W8, W31
+	086 NotImplemented "Instruction FCMP not yet implemented."
+	087 Or W10, W8, 8
+	088 NotImplemented "Instruction CSEL not yet implemented."
+	089 NotImplemented "Instruction FCMP not yet implemented."
+	090 Or W8, W8, 4
+	091 NotImplemented "Instruction CSEL not yet implemented."
+	092 Or W10, W8, W9
+	093 NotImplemented "Instruction CMP not yet implemented."
+	094 NotImplemented "Instruction CSET not yet implemented."
+	095 And W31, W8, W9
+	096 Move S4, S17
+	097 Move S5, S16
+	098 Compare W10, 0
+	099 JumpIfNotEqual {33}
+	100 NotImplemented "Instruction FCMP not yet implemented."
+	101 Move W9, 1
+	102 NotImplemented "Instruction FCMP not yet implemented."
+	103 Move W9, 2
+	104 Move W9, W31
+	105 NotImplemented "Instruction FCMP not yet implemented."
+	106 Or W10, W9, 8
+	107 NotImplemented "Instruction CSEL not yet implemented."
+	108 NotImplemented "Instruction FCMP not yet implemented."
+	109 Or W9, W9, 4
+	110 NotImplemented "Instruction CSEL not yet implemented."
+	111 Or W10, W8, W9
+	112 NotImplemented "Instruction CMP not yet implemented."
+	113 NotImplemented "Instruction CSET not yet implemented."
+	114 And W31, W8, W9
+	115 Move S6, S17
+	116 Move S7, S16
+	117 Compare W10, 0
+	118 JumpIfNotEqual {33}
+	119 Return X0
+

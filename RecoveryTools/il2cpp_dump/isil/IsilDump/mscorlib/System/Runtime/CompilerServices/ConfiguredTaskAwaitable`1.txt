@@ -1,0 +1,66 @@
+Type: System.Runtime.CompilerServices.ConfiguredTaskAwaitable`1
+
+Method: System.Void .ctor(System.Threading.Tasks.Task`1<TResult> task, System.Boolean continueOnCapturedContext)
+
+Disassembly:
+	0x00FBA12C LDR X8, [X8 + 0x20]
+	0x00FBA130 LDR X8, [X8 + 0xC0]
+	0x00FBA134 LDR X3, [X8 + 0xB0]
+	0x00FBA138 SUB X2, X29, 0x48
+	0x00FBA13C MOV X0, X27
+	0x00FBA140 MOV X1, X22
+	0x00FBA144 BL 0xFC860C
+	0x00FBA148 TBZ X0, 0x0, 0xFBA184
+	0x00FBA14C LDUR X27, [X29 - 0x48]
+	0x00FBA150 CBZ X27, 0xFBA3D0
+	0x00FBA154 CBZ X26, 0xFBA448
+	0x00FBA158 LDR S8, [X27 + 0x10]
+	0x00FBA15C MOV X0, X26
+	0x00FBA160 MOV X1, X31
+	0x00FBA164 BL 0x18F93BC
+	0x00FBA168 FADD S0, S8, S0
+	0x00FBA16C LDUR X8, [X29 - 0x48]
+	0x00FBA170 STR S0, [X27 + 0x10]
+	0x00FBA174 CBZ X8, 0xFBA460
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X8, [X3+32]
+	006 Move W20, W2
+	007 Move X19, X1
+	008 Move X21, X0
+	009 Add X9, X8, 309
+	010 NotImplemented "Instruction LDRH not yet implemented."
+	011 Move TEMP, X9
+	012 And TEMP, TEMP, 1
+	013 Compare TEMP, 1
+	014 JumpIfEqual {17}
+	015 Move X0, X8
+	016 Call 0xD58BD8
+	017 And W8, W20, 1
+	018 Move [X21], X19
+	019 Move X20, [X31+16]
+	020 Move X19, [X31+24]
+	021 Move [X21+8], W8
+	022 Move [X21+9], W31
+	023 Move [X21+12], W31
+	024 Move X30, [X31+32]
+	025 Move X21, [X31+40]
+	026 Return 
+
+Method: System.Runtime.CompilerServices.ConfiguredTaskAwaitable`1+ConfiguredTaskAwaiter<TResult> GetAwaiter()
+
+Disassembly:
+	0x00FBA178 LDR S0, [X8 + 0x10]
+	0x00FBA17C FCMP S0, 0x0
+	0x00FBA180 CSEL W28, W31, W28, NE
+
+ISIL:
+	001 Move X8, [X0]
+	002 Move X1, [X0+8]
+	003 Move X0, X8
+	004 Return X0
+

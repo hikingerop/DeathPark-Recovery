@@ -1,0 +1,218 @@
+Type: System.Runtime.Remoting.DisposerReplySink
+
+Method: System.Void .ctor(System.Runtime.Remoting.Messaging.IMessageSink next, System.IDisposable disposable)
+
+Disassembly:
+	0x011A0D28 CBNZ W8, 0x11A0D30
+	0x011A0D2C BL 0xD1D6E8
+	0x011A0D30 MOV X0, X20
+	0x011A0D34 BL 0x119B2B4
+	0x011A0D38 MOV X1, X0
+	0x011A0D3C MOV X0, X19
+	0x011A0D40 BL 0x11A09AC
+	0x011A0D44 MOV X0, X21
+	0x011A0D48 LDP X20, X19, [X31 + 0x30]
+	0x011A0D4C LDP X22, X21, [X31 + 0x20]
+	0x011A0D50 LDP X24, X23, [X31 + 0x10]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X20, X1
+	006 Move X1, X31
+	007 Move X19, X2
+	008 Move X21, X0
+	009 Call Object..ctor, X0
+	010 Move [X21+16], X20
+	011 Move [X21+24], X19
+	012 Move X20, [X31+16]
+	013 Move X19, [X31+24]
+	014 Move X30, [X31+32]
+	015 Move X21, [X31+40]
+	016 Return 
+
+Method: System.Runtime.Remoting.Messaging.IMessage SyncProcessMessage(System.Runtime.Remoting.Messaging.IMessage msg)
+
+Disassembly:
+	0x011A0D54 LDR X30, [X31], #0x40
+	0x011A0D58 RET
+	0x011A0D5C MOV X0, X31
+	0x011A0D60 BL 0x13014A8
+	0x011A0D64 CBZ X0, 0x11A0DDC
+	0x011A0D68 BL 0x11A072C
+	0x011A0D6C CBZ X0, 0x11A0DDC
+	0x011A0D70 ADRP X10, 0xC8D000
+	0x011A0D74 LDR X8, [X0]
+	0x011A0D78 MOV X21, X0
+	0x011A0D7C LDR X10, [X10 + 0x3B0]
+	0x011A0D80 LDRH W9, [X8 + 0x12E]
+	0x011A0D84 LDR X1, [X10]
+	0x011A0D88 CBZ X9, 0x11A0DAC
+	0x011A0D8C LDR X10, [X8 + 0xB0]
+	0x011A0D90 ADD X10, X10, 0x8
+	0x011A0D94 LDUR X11, [X10 - 0x8]
+	0x011A0D98 CMP X11, X1
+	0x011A0D9C B.EQ 0x11A0DBC
+	0x011A0DA0 SUBS X9, X9, 0x1
+	0x011A0DA4 ADD X10, X10, 0x10
+	0x011A0DA8 B.NE 0x11A0D94
+	0x011A0DAC MOV X0, X21
+	0x011A0DB0 MOV W2, W31
+	0x011A0DB4 BL 0xD54F0C
+	0x011A0DB8 B 0x11A0DC8
+	0x011A0DBC LDRSW X9, [X10]
+	0x011A0DC0 ADD X8, X8, X9, 0x4, LSL
+	0x011A0DC4 ADD X0, X8, 0x138
+	0x011A0DC8 LDP X8, X2, [X0]
+	0x011A0DCC MOV X0, X21
+	0x011A0DD0 MOV X1, X20
+	0x011A0DD4 BLR X8
+	0x011A0DD8 B 0x11A0C5C
+	0x011A0DDC BL 0xD1D814
+	0x011A0DE0 MOV X0, X21
+	0x011A0DE4 MOV X1, X22
+	0x011A0DE8 BL 0xD1DB94
+	0x011A0DEC MOV X0, X21
+	0x011A0DF0 MOV X1, X24
+	0x011A0DF4 BL 0xD1DB94
+	0x011A0DF8 STR X30, [X31 - 0x20]!
+	0x011A0DFC STP X20, X19, [X31 + 0x10]
+	0x011A0E00 ADRP X20, 0xEB7000
+	0x011A0E04 MOV X19, X0
+	0x011A0E08 LDRB W8, [X20 + 0x764]
+	0x011A0E0C TBNZ X8, 0x0, 0x11A0E30
+	0x011A0E10 ADRP X0, 0xC8D000
+	0x011A0E14 LDR X0, [X0 + 0x348]
+	0x011A0E18 BL 0xD1D5B4
+	0x011A0E1C ADRP X0, 0xC8C000
+	0x011A0E20 LDR X0, [X0 + 0xDB0]
+	0x011A0E24 BL 0xD1D5B4
+	0x011A0E28 MOVZ W8, 0x1
+	0x011A0E2C STRB W8, [X20 + 0x764]
+	0x011A0E30 LDR X0, [X19 + 0x38]
+	0x011A0E34 CBZ X0, 0x11A0E6C
+	0x011A0E38 ADRP X8, 0xC8D000
+	0x011A0E3C LDR X8, [X8 + 0x348]
+	0x011A0E40 LDR X9, [X8]
+	0x011A0E44 LDR X8, [X0]
+	0x011A0E48 LDRB W11, [X8 + 0x130]
+	0x011A0E4C LDRB W10, [X9 + 0x130]
+	0x011A0E50 CMP W11, W10
+	0x011A0E54 B.CC 0x11A0E6C
+	0x011A0E58 LDR X11, [X8 + 0xC8]
+	0x011A0E5C ADD X10, X11, X10, 0x3, LSL
+	0x011A0E60 LDUR X10, [X10 - 0x8]
+	0x011A0E64 CMP X10, X9
+	0x011A0E68 B.EQ 0x11A0E90
+	0x011A0E6C MOV X0, X19
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X19, X1
+	006 Move X20, X0
+	007 Move W8, [0xEBB73B]
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {18}
+	012 Move X0, [0xC836D8]
+	013 Call 0xD215B4
+	014 Move X0, [0xC913B0]
+	015 Call 0xD215B4
+	016 Move W8, 1
+	017 Move [X21+1851], W8
+	018 Move X21, [X20+24]
+	019 Compare X21, 0
+	020 JumpIfEqual {73}
+	021 Move X8, [X21]
+	022 Move X10, [0xC836D8]
+	023 NotImplemented "Instruction LDRH not yet implemented."
+	024 Move X1, [X10]
+	025 Compare X9, 0
+	026 JumpIfEqual {33}
+	027 Move X10, [X8+176]
+	028 Add X10, X10, 8
+	029 NotImplemented "Instruction LDUR not yet implemented."
+	030 NotImplemented "Instruction CMP not yet implemented."
+	031 Subtract X9, X9, 1
+	032 Add X10, X10, 16
+	033 Move X0, X21
+	034 Move W2, W31
+	035 Call 0xD58F0C
+	036 NotImplemented "Instruction LDRSW not yet implemented."
+	037 Add X8, X8, X9
+	038 Add X0, X8, 312
+	039 Move X8, [X0]
+	040 Move X1, [X0+8]
+	041 Move X0, X21
+	042 NotImplemented "Instruction BLR not yet implemented."
+	043 Move X20, [X20+16]
+	044 Compare X20, 0
+	045 JumpIfEqual {73}
+	046 Move X8, [X20]
+	047 Move X10, [0xC913B0]
+	048 NotImplemented "Instruction LDRH not yet implemented."
+	049 Move X1, [X10]
+	050 Compare X9, 0
+	051 JumpIfEqual {58}
+	052 Move X10, [X8+176]
+	053 Add X10, X10, 8
+	054 NotImplemented "Instruction LDUR not yet implemented."
+	055 NotImplemented "Instruction CMP not yet implemented."
+	056 Subtract X9, X9, 1
+	057 Add X10, X10, 16
+	058 Move X0, X20
+	059 Move W2, W31
+	060 Call 0xD58F0C
+	061 NotImplemented "Instruction LDRSW not yet implemented."
+	062 Add X8, X8, X9
+	063 Add X0, X8, 312
+	064 Move X3, [X0]
+	065 Move X2, [X0+8]
+	066 Move X0, X20
+	067 Move X1, X19
+	068 Move X20, [X31+16]
+	069 Move X19, [X31+24]
+	070 Move X30, [X31+32]
+	071 Move X21, [X31+40]
+	072 CallNoReturn X3
+	073 Call 0xD21814
+
+Method: System.Runtime.Remoting.Messaging.IMessageCtrl AsyncProcessMessage(System.Runtime.Remoting.Messaging.IMessage msg, System.Runtime.Remoting.Messaging.IMessageSink replySink)
+
+Disassembly:
+	0x011A0E70 BL 0x1198200
+	0x011A0E74 CBZ X0, 0x11A0F2C
+	0x011A0E78 LDR X8, [X0]
+	0x011A0E7C LDR X1, [X8 + 0x2F0]
+	0x011A0E80 LDR X2, [X8 + 0x2E8]
+	0x011A0E84 LDP X20, X19, [X31 + 0x10]
+	0x011A0E88 LDR X30, [X31], #0x20
+	0x011A0E8C BR X2
+	0x011A0E90 LDP X9, X2, [X8 + 0x178]
+	0x011A0E94 MOV X1, X31
+	0x011A0E98 BLR X9
+	0x011A0E9C CBZ X0, 0x11A0F2C
+	0x011A0EA0 LDR X8, [X0]
+	0x011A0EA4 MOV X20, X0
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X0, [0xC819F0]
+	004 Call 0xD215C8
+	005 Call 0xD21804
+	006 Move X1, X31
+	007 Move X19, X0
+	008 Call NotSupportedException..ctor, X0
+	009 Move X0, [0xC913F0]
+	010 Call 0xD215C8
+	011 Move X1, X0
+	012 Move X0, X19
+	013 Call 0xD216D8
+

@@ -1,0 +1,158 @@
+Type: System.Xml.SafeAsciiDecoder
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0165CAE8 LDR W8, [X0 + 0xE4]
+	0x0165CAEC CBNZ W8, 0x165CAF4
+
+ISIL:
+	001 Move X1, X31
+	002 Call Decoder..ctor, X0
+	003 Return 
+
+Method: System.Int32 GetCharCount(System.Byte[] bytes, System.Int32 index, System.Int32 count)
+
+Disassembly:
+	0x0165CAF0 BL 0xD1D6E8
+	0x0165CAF4 MOV X0, X21
+
+ISIL:
+	001 Move W0, W3
+	002 Return X0
+
+Method: System.Int32 GetChars(System.Byte[] bytes, System.Int32 byteIndex, System.Int32 byteCount, System.Char[] chars, System.Int32 charIndex)
+
+Disassembly:
+	0x0165CAF8 MOV X1, X31
+	0x0165CAFC MOV X2, X31
+	0x0165CB00 BL 0x12AFA48
+	0x0165CB04 TBNZ X0, 0x0, 0x165CB78
+	0x0165CB08 ADRP X8, 0x7E7000
+	0x0165CB0C LDR X0, [X23 + 0xE0]
+	0x0165CB10 LDR X8, [X8 + 0x778]
+	0x0165CB14 LDR W9, [X0 + 0xE4]
+	0x0165CB18 LDR X22, [X8]
+	0x0165CB1C CBNZ W9, 0x165CB24
+	0x0165CB20 BL 0xD1D6E8
+	0x0165CB24 MOV X0, X22
+	0x0165CB28 MOV X1, X31
+	0x0165CB2C BL 0x12A6C78
+	0x0165CB30 MOV X1, X0
+	0x0165CB34 MOV X0, X21
+	0x0165CB38 MOV X2, X31
+	0x0165CB3C BL 0x12AFA48
+	0x0165CB40 TBNZ X0, 0x0, 0x165CB78
+	0x0165CB44 LDR X0, [X23 + 0xE0]
+	0x0165CB48 LDR X22, [X23 + 0x10]
+	0x0165CB4C LDR W8, [X0 + 0xE4]
+	0x0165CB50 CBNZ W8, 0x165CB58
+	0x0165CB54 BL 0xD1D6E8
+	0x0165CB58 ADD X0, X22, 0x20
+	0x0165CB5C MOV X1, X31
+	0x0165CB60 BL 0x12A6C78
+	0x0165CB64 MOV X1, X0
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Add W8, W3, W2
+	003 NotImplemented "Instruction CMP not yet implemented."
+	004 Compare X1, 0
+	005 JumpIfEqual {26}
+	006 Move X9, W8
+	007 Add X10, X1, W2
+	008 Move W8, [X1+24]
+	009 Subtract X9, X9, W2
+	010 Add X10, X10, 32
+	011 NotImplemented "Instruction CMP not yet implemented."
+	012 Compare X4, 0
+	013 JumpIfEqual {26}
+	014 Move W11, [X4+24]
+	015 NotImplemented "Instruction CMP not yet implemented."
+	016 Move W11, [X10+1]
+	017 Add X12, X4, W5
+	018 Subtract X9, X9, 1
+	019 Add W2, W2, 1
+	020 Add W5, W5, 1
+	021 NotImplemented "Instruction STRH not yet implemented."
+	022 Move W0, W3
+	023 Move X30, [X31+16]
+	024 Return X0
+	025 Call 0xD2181C
+	026 Call 0xD21814
+
+Method: System.Void Convert(System.Byte[] bytes, System.Int32 byteIndex, System.Int32 byteCount, System.Char[] chars, System.Int32 charIndex, System.Int32 charCount, System.Boolean flush, out System.Int32 bytesUsed, out System.Int32 charsUsed, out System.Boolean completed)
+
+Disassembly:
+	0x0165CB68 MOV X0, X21
+	0x0165CB6C MOV X2, X31
+	0x0165CB70 BL 0x12AFA48
+	0x0165CB74 TBZ X0, 0x0, 0x165CBA0
+	0x0165CB78 BL 0x165C9D0
+	0x0165CB7C CBZ X0, 0x165CB9C
+	0x0165CB80 LDP X3, X4, [X20 + 0x18]
+	0x0165CB84 MOV X1, X19
+	0x0165CB88 LDR X2, [X20 + 0x10]
+	0x0165CB8C LDP X20, X19, [X31 + 0x20]
+	0x0165CB90 LDP X22, X21, [X31 + 0x10]
+	0x0165CB94 LDP X30, X23, [X31], #0x30
+	0x0165CB98 B 0x1656EBC
+	0x0165CB9C BL 0xD1D814
+	0x0165CBA0 LDR X8, [X23 + 0x90]
+	0x0165CBA4 ADRP X0, 0x7E6000
+	0x0165CBA8 LDR X8, [X8 + 0xB8]
+	0x0165CBAC LDR X19, [X8]
+	0x0165CBB0 LDR X0, [X0 + 0xED8]
+	0x0165CBB4 BL 0xD1D5C8
+	0x0165CBB8 BL 0xD1D804
+	0x0165CBBC MOV X20, X0
+	0x0165CBC0 ADRP X0, 0x7EB000
+	0x0165CBC4 LDR X0, [X0 + 0x3A8]
+	0x0165CBC8 BL 0xD1D5C8
+	0x0165CBCC MOV X1, X0
+	0x0165CBD0 MOV X0, X20
+	0x0165CBD4 MOV X2, X19
+	0x0165CBD8 BL 0x164EFD0
+	0x0165CBDC ADRP X0, 0x7EB000
+	0x0165CBE0 LDR X0, [X0 + 0x3B0]
+	0x0165CBE4 BL 0xD1D5C8
+	0x0165CBE8 MOV X1, X0
+	0x0165CBEC MOV X0, X20
+	0x0165CBF0 BL 0xD1D6D8
+
+ISIL:
+	001 Move [X31-16], X30
+	002 NotImplemented "Instruction CMP not yet implemented."
+	003 Move X10, [X31+32]
+	004 NotImplemented "Instruction CSEL not yet implemented."
+	005 NotImplemented "Instruction CSET not yet implemented."
+	006 Add W9, W8, W2
+	007 Move [X10], W11
+	008 NotImplemented "Instruction CMP not yet implemented."
+	009 Compare X1, 0
+	010 JumpIfEqual {34}
+	011 Move X10, W9
+	012 Add X11, X1, W2
+	013 Move W9, [X1+24]
+	014 Subtract X10, X10, W2
+	015 Add X11, X11, 32
+	016 NotImplemented "Instruction CMP not yet implemented."
+	017 Compare X4, 0
+	018 JumpIfEqual {34}
+	019 Move W12, [X4+24]
+	020 NotImplemented "Instruction CMP not yet implemented."
+	021 Move W12, [X11+1]
+	022 Add X13, X4, W5
+	023 Subtract X10, X10, 1
+	024 Add W2, W2, 1
+	025 Add W5, W5, 1
+	026 NotImplemented "Instruction STRH not yet implemented."
+	027 Move X10, [X31+16]
+	028 Move X9, [X31+24]
+	029 Move [X9], W8
+	030 Move [X10], W8
+	031 Move X30, [X31+16]
+	032 Return 
+	033 Call 0xD2181C
+	034 Call 0xD21814
+

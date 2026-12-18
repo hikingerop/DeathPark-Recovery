@@ -1,0 +1,30 @@
+Type: System.Runtime.CompilerServices.AsyncStateMachineAttribute
+
+Method: System.Void .ctor(System.Type stateMachineType)
+
+Disassembly:
+	0x011DE31C LDR X3, [X8 + 0x310]
+	0x011DE320 MOV X0, X22
+	0x011DE324 MOV W2, W31
+	0x011DE328 BLR X9
+	0x011DE32C MOV X0, X19
+	0x011DE330 MOV X1, X20
+	0x011DE334 BL 0x11E00EC
+	0x011DE338 TBNZ X0, 0x0, 0x11DE350
+	0x011DE33C ADD W21, W21, 0x1
+	0x011DE340 B 0x11DE2DC
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Attribute..ctor, X0
+	008 Move [X20+16], X19
+	009 Move X20, [X31+16]
+	010 Move X19, [X31+24]
+	011 Move X30, [X31+32]
+	012 Return 
+

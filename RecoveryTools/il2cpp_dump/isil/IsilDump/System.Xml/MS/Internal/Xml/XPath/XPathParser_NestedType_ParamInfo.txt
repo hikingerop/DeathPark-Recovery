@@ -1,0 +1,89 @@
+Type: MS.Internal.Xml.XPath.XPathParser+ParamInfo
+
+Method: MS.Internal.Xml.XPath.Function+FunctionType get_FType()
+
+Disassembly:
+	0x01607FE0 STP X20, X19, [X31 + 0x10]
+	0x01607FE4 MOV X19, X1
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+
+Method: System.Int32 get_Minargs()
+
+Disassembly:
+	0x01607FE8 MOV X20, X0
+	0x01607FEC BL 0x1607844
+
+ISIL:
+	001 Move W0, [X0+20]
+	002 Return X0
+
+Method: System.Int32 get_Maxargs()
+
+Disassembly:
+	0x01607FF0 LDR X0, [X20 + 0x10]
+	0x01607FF4 CBZ X0, 0x1608014
+
+ISIL:
+	001 Move W0, [X0+24]
+	002 Return X0
+
+Method: System.Xml.XPath.XPathResultType[] get_ArgTypes()
+
+Disassembly:
+	0x01607FF8 LDR X8, [X0]
+	0x01607FFC MOV X1, X19
+
+ISIL:
+	001 Move X0, [X0+32]
+	002 Return X0
+
+Method: System.Void .ctor(MS.Internal.Xml.XPath.Function+FunctionType ftype, System.Int32 minargs, System.Int32 maxargs, System.Xml.XPath.XPathResultType[] argTypes)
+
+Disassembly:
+	0x01607A10 TBNZ X8, 0x0, 0x1607A28
+	0x01607A14 ADRP X0, 0x83F000
+	0x01607A18 LDR X0, [X0 + 0xE8]
+	0x01607A1C BL 0xD1D5B4
+	0x01607A20 MOVZ W8, 0x1
+	0x01607A24 STRB W8, [X22 + 0xDC1]
+	0x01607A28 LDR X1, [X21]
+	0x01607A2C MOV X0, X19
+	0x01607A30 AND W20, W20, 0x1
+	0x01607A34 BL 0x1610FDC
+	0x01607A38 STRB W20, [X19 + 0x10]
+	0x01607A3C LDP X20, X19, [X31 + 0x20]
+	0x01607A40 LDP X22, X21, [X31 + 0x10]
+	0x01607A44 LDR X30, [X31], #0x30
+	0x01607A48 RET
+	0x01607A4C STP X30, X19, [X31 - 0x10]!
+	0x01607A50 MOV X19, X0
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31-40], X23
+	003 Move [X31+16], X22
+	004 Move [X31+24], X21
+	005 Move [X31+32], X20
+	006 Move [X31+40], X19
+	007 Move W22, W1
+	008 Move X1, X31
+	009 Move X19, X4
+	010 Move W20, W3
+	011 Move W21, W2
+	012 Move X23, X0
+	013 Call Object..ctor, X0
+	014 Move [X23+16], W22
+	015 Move [X23+20], W21
+	016 Move X22, [X31+16]
+	017 Move X21, [X31+24]
+	018 Move [X23+24], W20
+	019 Move [X23+32], X19
+	020 Move X20, [X31+32]
+	021 Move X19, [X31+40]
+	022 Move X30, [X31+48]
+	023 Move X23, [X31+56]
+	024 Return 
+

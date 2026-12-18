@@ -1,0 +1,200 @@
+Type: System.Xml.Schema.XmlSchemaIdentityConstraint
+
+Method: System.String get_Name()
+
+Disassembly:
+	0x015BEB8C ADD X0, X8, 0x138
+	0x015BEB90 ADRP X28, 0x861000
+
+ISIL:
+	001 Move X0, [X0+80]
+	002 Return X0
+
+Method: System.Void set_Name(System.String value)
+
+Disassembly:
+	0x015BEB94 ADRP X21, 0x883000
+	0x015BEB98 LDR X28, [X28 + 0xF58]
+
+ISIL:
+	001 Move [X0+80], X1
+	002 Return 
+
+Method: System.Xml.Schema.XmlSchemaXPath get_Selector()
+
+Disassembly:
+	0x015BEB9C LDR X21, [X21 + 0x6A0]
+	0x015BEBA0 LDP X8, X1, [X0]
+
+ISIL:
+	001 Move X0, [X0+88]
+	002 Return X0
+
+Method: System.Void set_Selector(System.Xml.Schema.XmlSchemaXPath value)
+
+Disassembly:
+	0x015BEBA4 MOV X0, X25
+	0x015BEBA8 BLR X8
+
+ISIL:
+	001 Move [X0+88], X1
+	002 Return 
+
+Method: System.Xml.Schema.XmlSchemaObjectCollection get_Fields()
+
+Disassembly:
+	0x015BEBAC ADD X8, X31, 0x38
+	0x015BEBB0 STR X0, [X31 + 0x38]
+
+ISIL:
+	001 Move X0, [X0+96]
+	002 Return X0
+
+Method: System.Xml.XmlQualifiedName get_QualifiedName()
+
+Disassembly:
+	0x015BEBB4 STP X31, X8, [X31 + 0x18]
+	0x015BEBB8 ADD X8, X31, 0x30
+
+ISIL:
+	001 Move X0, [X0+104]
+	002 Return X0
+
+Method: System.Void SetQualifiedName(System.Xml.XmlQualifiedName value)
+
+Disassembly:
+	0x015BEBBC STR X8, [X31 + 0x28]
+	0x015BEBC0 LDR X25, [X31 + 0x38]
+
+ISIL:
+	001 Move [X0+104], X1
+	002 Return 
+
+Method: System.Xml.Schema.CompiledIdentityConstraint get_CompiledConstraint()
+
+Disassembly:
+	0x015BEBC4 CBZ X25, 0x15BFD14
+	0x015BEBC8 LDR X8, [X25]
+
+ISIL:
+	001 Move X0, [X0+112]
+	002 Return X0
+
+Method: System.Void set_CompiledConstraint(System.Xml.Schema.CompiledIdentityConstraint value)
+
+Disassembly:
+	0x015BEBCC LDR X1, [X28]
+	0x015BEBD0 LDRH W9, [X8 + 0x12E]
+
+ISIL:
+	001 Move [X0+112], X1
+	002 Return 
+
+Method: System.String get_NameAttribute()
+
+Disassembly:
+	0x015BEBD4 CBZ X9, 0x15BEBF8
+	0x015BEBD8 LDR X10, [X8 + 0xB0]
+
+ISIL:
+	001 Move X0, [X0+80]
+	002 Return X0
+
+Method: System.Void set_NameAttribute(System.String value)
+
+Disassembly:
+	0x015BEBDC ADD X10, X10, 0x8
+	0x015BEBE0 LDUR X11, [X10 - 0x8]
+
+ISIL:
+	001 Move [X0+80], X1
+	002 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x015BEBE4 CMP X11, X1
+	0x015BEBE8 B.EQ 0x15BEC08
+	0x015BEBEC SUBS X9, X9, 0x1
+	0x015BEBF0 ADD X10, X10, 0x10
+	0x015BEBF4 B.NE 0x15BEBE0
+	0x015BEBF8 MOV X0, X25
+	0x015BEBFC MOV W2, W31
+	0x015BEC00 BL 0xD54F0C
+	0x015BEC04 B 0x15BEC14
+	0x015BEC08 LDRSW X9, [X10]
+	0x015BEC0C ADD X8, X8, X9, 0x4, LSL
+	0x015BEC10 ADD X0, X8, 0x138
+	0x015BEC14 LDP X8, X1, [X0]
+	0x015BEC18 MOV X0, X25
+	0x015BEC1C BLR X8
+	0x015BEC20 TBZ X0, 0x0, 0x15BECDC
+	0x015BEC24 LDR X25, [X31 + 0x38]
+	0x015BEC28 CBZ X25, 0x15BFD18
+	0x015BEC2C LDR X8, [X25]
+	0x015BEC30 LDR X1, [X28]
+	0x015BEC34 LDRH W9, [X8 + 0x12E]
+	0x015BEC38 CBZ X9, 0x15BEC5C
+	0x015BEC3C LDR X10, [X8 + 0xB0]
+	0x015BEC40 ADD X10, X10, 0x8
+	0x015BEC44 LDUR X11, [X10 - 0x8]
+	0x015BEC48 CMP X11, X1
+	0x015BEC4C B.EQ 0x15BEC6C
+	0x015BEC50 SUBS X9, X9, 0x1
+	0x015BEC54 ADD X10, X10, 0x10
+	0x015BEC58 B.NE 0x15BEC44
+	0x015BEC5C MOV X0, X25
+	0x015BEC60 MOVZ W2, 0x1
+	0x015BEC64 BL 0xD54F0C
+	0x015BEC68 B 0x15BEC7C
+	0x015BEC6C LDR W9, [X10]
+	0x015BEC70 ADD W9, W9, 0x1
+	0x015BEC74 ADD X8, X8, W9, 0x4, SXTW
+	0x015BEC78 ADD X0, X8, 0x138
+	0x015BEC7C LDP X8, X1, [X0]
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move W8, [0xA9FB1D]
+	007 Move X22, [0x887770]
+	008 Move X21, [0x885098]
+	009 Move X19, X0
+	010 Move TEMP, X8
+	011 And TEMP, TEMP, 1
+	012 Compare TEMP, 1
+	013 JumpIfEqual {20}
+	014 Move X0, [0x885098]
+	015 Call 0xD215B4
+	016 Move X0, [0x887770]
+	017 Call 0xD215B4
+	018 Move W8, 1
+	019 Move [X20+2845], W8
+	020 Move X0, [X22]
+	021 Call 0xD21804
+	022 Move X1, X31
+	023 Move X20, X0
+	024 Call CollectionBase..ctor, X0
+	025 Move X0, [X21]
+	026 Move [X19+96], X20
+	027 Move W8, [X0+228]
+	028 Compare W8, 0
+	029 JumpIfNotEqual {32}
+	030 Call 0xD216E8
+	031 Move X0, [X21]
+	032 Move X8, [X0+184]
+	033 Move X0, X19
+	034 Move X1, X31
+	035 Move X22, [X31+16]
+	036 Move X21, [X31+24]
+	037 Move X8, [X8+8]
+	038 Move [X19+104], X8
+	039 Move X20, [X31+32]
+	040 Move X19, [X31+40]
+	041 Move X30, [X31+48]
+	042 Call Object..ctor, X0
+	043 Return 
+

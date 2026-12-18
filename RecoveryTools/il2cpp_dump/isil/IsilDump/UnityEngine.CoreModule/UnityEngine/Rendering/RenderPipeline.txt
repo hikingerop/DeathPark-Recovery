@@ -1,0 +1,450 @@
+Type: UnityEngine.Rendering.RenderPipeline
+
+Method: System.Void Render(UnityEngine.Rendering.ScriptableRenderContext context, UnityEngine.Camera[] cameras)
+
+Disassembly:
+	
+
+ISIL:
+No ISIL was generated
+Method: System.Void ProcessRenderRequests(UnityEngine.Rendering.ScriptableRenderContext context, UnityEngine.Camera camera, RequestData renderRequest)
+
+Disassembly:
+	0x00F52DD4 ADD X10, X31, 0x0
+
+ISIL:
+	001 Return 
+
+Method: System.Void Render(UnityEngine.Rendering.ScriptableRenderContext context, System.Collections.Generic.List`1<UnityEngine.Camera> cameras)
+
+Disassembly:
+	0x01A68810 STP X20, X19, [X31 + 0x30]
+	0x01A68814 SUB X31, X31, 0x220
+	0x01A68818 ADRP X22, 0x5F7000
+	0x01A6881C MOV X20, X1
+	0x01A68820 MOV X21, X0
+	0x01A68824 LDRB W9, [X22 + 0xF9]
+	0x01A68828 MOV X19, X8
+	0x01A6882C TBNZ X9, 0x0, 0x1A68844
+	0x01A68830 ADRP X0, 0x3F5000
+	0x01A68834 LDR X0, [X0 + 0x628]
+	0x01A68838 BL 0xD1D5B4
+	0x01A6883C MOVZ W8, 0x1
+	0x01A68840 STRB W8, [X22 + 0xF9]
+	0x01A68844 ADRP X23, 0x5F2000
+	0x01A68848 STR X31, [X31 + 0x210]
+	0x01A6884C ADRP X22, 0x3F5000
+	0x01A68850 LDRB W8, [X23 + 0xA3C]
+	0x01A68854 LDR X22, [X22 + 0x628]
+	0x01A68858 STR X31, [X31 + 0x208]
+	0x01A6885C STR X31, [X31 + 0x218]
+	0x01A68860 CBNZ W8, 0x1A68878
+	0x01A68864 ADRP X0, 0x3E7000
+	0x01A68868 LDR X0, [X0 + 0xC18]
+	0x01A6886C BL 0xD1D5B4
+	0x01A68870 MOVZ W8, 0x1
+	0x01A68874 STRB W8, [X23 + 0xA3C]
+	0x01A68878 ADRP X8, 0x3E7000
+	0x01A6887C LDR X8, [X8 + 0xC18]
+	0x01A68880 LDR X0, [X22]
+	0x01A68884 LDR X8, [X8]
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move X21, X2
+	007 Move X19, X1
+	008 Move W8, [0x5FB09B]
+	009 Move X20, X0
+	010 Move TEMP, X8
+	011 And TEMP, TEMP, 1
+	012 Compare TEMP, 1
+	013 JumpIfEqual {18}
+	014 Move X0, [0x3FEFD8]
+	015 Call 0xD215B4
+	016 Move W8, 1
+	017 Move [X22+155], W8
+	018 Compare X21, 0
+	019 JumpIfEqual {36}
+	020 Move X0, X21
+	021 Move X8, [0x3FEFD8]
+	022 Move X1, [X8]
+	023 Call 0x10191F4, X0
+	024 Move X8, [X20]
+	025 Move X2, X0
+	026 Move X0, X20
+	027 Move X1, X19
+	028 Move X20, [X31+32]
+	029 Move X19, [X31+40]
+	030 Move X4, [X8+376]
+	031 Move X3, [X8+384]
+	032 Move X22, [X31+16]
+	033 Move X21, [X31+24]
+	034 Move X30, [X31+48]
+	035 CallNoReturn X4
+	036 Call 0xD21814
+
+Method: System.Void InternalRender(UnityEngine.Rendering.ScriptableRenderContext context, System.Collections.Generic.List`1<UnityEngine.Camera> cameras)
+
+Disassembly:
+	0x01A68888 LDR W9, [X0 + 0xE4]
+	0x01A6888C LDR X8, [X8 + 0xB8]
+	0x01A68890 LDP V0, V1, [X8 + 0x40]
+	0x01A68894 STP V0, V1, [X31 + 0x1C0]
+	0x01A68898 LDP V2, V0, [X8 + 0x60]
+	0x01A6889C LDP V3, V1, [X8 + 0x40]
+	0x01A688A0 STP V2, V0, [X31 + 0x1E0]
+	0x01A688A4 LDP V4, V2, [X8 + 0x40]
+	0x01A688A8 LDP V0, V6, [X8 + 0x50]
+	0x01A688AC STP V3, V1, [X31 + 0x100]
+	0x01A688B0 STP V4, V2, [X31 + 0x180]
+	0x01A688B4 LDP V5, V2, [X8 + 0x60]
+	0x01A688B8 LDR V4, [X8 + 0x4]
+	0x01A688BC STP V4, V0, [X31 + 0x140]
+	0x01A688C0 STP V6, V2, [X31 + 0x1A0]
+	0x01A688C4 LDP V2, V0, [X8 + 0x60]
+	0x01A688C8 STP V2, V0, [X31 + 0x160]
+	0x01A688CC LDR V0, [X8 + 0x7]
+	0x01A688D0 STP V5, V0, [X31 + 0x120]
+	0x01A688D4 CBNZ W9, 0x1A688DC
+	0x01A688D8 BL 0xD1D6E8
+	0x01A688DC LDP V0, V1, [X31 + 0x1C0]
+	0x01A688E0 ADD X8, X31, 0x208
+	0x01A688E4 ADD X3, X31, 0xC0
+	0x01A688E8 ADD X4, X31, 0x80
+	0x01A688EC ADD X5, X31, 0x40
+	0x01A688F0 ADD X6, X31, 0x0
+	0x01A688F4 MOV X0, X21
+	0x01A688F8 MOV X1, X20
+	0x01A688FC STP V0, V1, [X31 + 0xC0]
+
+ISIL:
+	001 Move W8, [X0+16]
+	002 Compare W8, 0
+	003 JumpIfNotEqual {8}
+	004 Move X8, [X0]
+	005 Move X4, [X8+408]
+	006 Move X3, [X8+416]
+	007 CallNoReturn X4
+	008 Move [X31-32], X30
+	009 Move [X31+16], X20
+	010 Move [X31+24], X19
+	011 Move X19, X0
+	012 Move X8, [0x3C1AA0]
+	013 Move X0, X8
+	014 Call 0xD215C8
+	015 Move X1, X19
+	016 Move X2, X31
+	017 Call String.Format, X0, X1
+	018 Move X19, X0
+	019 Move X0, [0x3C1AA8]
+	020 Call 0xD215C8
+	021 Call 0xD21804
+	022 Move X1, X19
+	023 Move X2, X31
+	024 Move X20, X0
+	025 Call ObjectDisposedException..ctor, X0, X1
+	026 Move X0, [0x3FEFE0]
+	027 Call 0xD215C8
+	028 Move X1, X0
+	029 Move X0, X20
+	030 Call 0xD216D8
+
+Method: System.Void InternalProcessRenderRequests(UnityEngine.Rendering.ScriptableRenderContext context, UnityEngine.Camera camera, RequestData renderRequest)
+
+Disassembly:
+	0x00F52C74 BL 0xD1D5C8
+	0x00F52C78 BL 0xD1D804
+	0x00F52C7C MOV X20, X0
+	0x00F52C80 ADRP X0, 0xED2000
+	0x00F52C84 LDR X0, [X0 + 0xED0]
+	0x00F52C88 BL 0xD1D5C8
+	0x00F52C8C LDR X8, [X27 + 0x28]
+	0x00F52C90 LDUR X9, [X29 - 0x8]
+	0x00F52C94 CMP X8, X9
+	0x00F52C98 B.NE 0xF52CB8
+	0x00F52C9C MOV X1, X0
+	0x00F52CA0 MOV X0, X20
+	0x00F52CA4 MOV X2, X31
+	0x00F52CA8 BL 0x12260BC
+	0x00F52CAC MOV X0, X20
+	0x00F52CB0 MOV X1, X19
+	0x00F52CB4 BL 0xD1D6D8
+	0x00F52CB8 BL 0x1D18670
+	0x00F52CBC STP X30, X21, [X31 - 0x20]!
+	0x00F52CC0 STP X20, X19, [X31 + 0x10]
+	0x00F52CC4 LDR X8, [X2 + 0x38]
+	0x00F52CC8 MOV X20, X2
+	0x00F52CCC MOV X19, X1
+	0x00F52CD0 MOV X21, X0
+	0x00F52CD4 CBZ X8, 0xF52CE0
+	0x00F52CD8 CBNZ X21, 0xF52D04
+	0x00F52CDC B 0xF52CEC
+	0x00F52CE0 MOV X0, X20
+	0x00F52CE4 BL 0xD54C34
+	0x00F52CE8 CBNZ X21, 0xF52D04
+	0x00F52CEC ADRP X8, 0xECC000
+	0x00F52CF0 LDR X8, [X8 + 0x370]
+	0x00F52CF4 LDR X8, [X8 + 0x90]
+	0x00F52CF8 LDR X8, [X8 + 0xB8]
+	0x00F52CFC LDR X21, [X8]
+	0x00F52D00 CBZ X21, 0xF52D24
+	0x00F52D04 LDR X8, [X20 + 0x38]
+	0x00F52D08 MOV X2, X19
+	0x00F52D0C LDR W1, [X21 + 0x10]
+	0x00F52D10 LDP X20, X19, [X31 + 0x10]
+	0x00F52D14 ADD X0, X21, 0x14
+	0x00F52D18 LDR X3, [X8 + 0x8]
+	0x00F52D1C LDP X30, X21, [X31], #0x20
+	0x00F52D20 B 0xF52D28
+	0x00F52D24 BL 0xD1D814
+	0x00F52D28 STP X29, X30, [X31 - 0x60]!
+	0x00F52D2C STP X28, X27, [X31 + 0x10]
+	0x00F52D30 STP X26, X25, [X31 + 0x20]
+	0x00F52D34 STP X24, X23, [X31 + 0x30]
+	0x00F52D38 STP X22, X21, [X31 + 0x40]
+	0x00F52D3C STP X20, X19, [X31 + 0x50]
+	0x00F52D40 ADD X29, X31, 0x0
+	0x00F52D44 SUB X31, X31, 0x40
+	0x00F52D48 MRS X8, 0xC000
+	0x00F52D4C MOV X19, X3
+	0x00F52D50 MOV X28, X2
+	0x00F52D54 STUR X8, [X29 - 0x38]
+	0x00F52D58 MOV W20, W1
+	0x00F52D5C MOV X21, X0
+	0x00F52D60 LDR X8, [X8 + 0x28]
+	0x00F52D64 STUR X8, [X29 - 0x8]
+	0x00F52D68 LDR X8, [X3 + 0x38]
+	0x00F52D6C CBNZ X8, 0xF52D9C
+	0x00F52D70 ADRP X0, 0xECD000
+	0x00F52D74 LDR X0, [X0 + 0x6D8]
+	0x00F52D78 BL 0xD1D5B4
+	0x00F52D7C ADRP X0, 0xECD000
+	0x00F52D80 LDR X0, [X0 + 0xF58]
+	0x00F52D84 BL 0xD1D5B4
+	0x00F52D88 LDR X8, [X19 + 0x38]
+	0x00F52D8C CBNZ X8, 0xF52D9C
+	0x00F52D90 MOV X0, X19
+	0x00F52D94 BL 0xD54C34
+	0x00F52D98 LDR X8, [X19 + 0x38]
+	0x00F52D9C LDR X0, [X8 + 0x20]
+	0x00F52DA0 ADD X8, X0, 0x135
+	0x00F52DA4 LDR W22, [X0 + 0xFC]
+	0x00F52DA8 LDRH W8, [X8]
+	0x00F52DAC TBNZ X8, 0x0, 0xF52DCC
+	0x00F52DB0 BL 0xD54BD8
+	0x00F52DB4 LDR X8, [X19 + 0x38]
+	0x00F52DB8 LDR W9, [X0 + 0xFC]
+	0x00F52DBC LDR X0, [X8 + 0x20]
+	0x00F52DC0 ADD X8, X0, 0x135
+	0x00F52DC4 LDRH W8, [X8]
+	0x00F52DC8 B 0xF52DD0
+	0x00F52DCC MOV W9, W22
+	0x00F52DD0 ADD W9, W9, 0x10
+
+ISIL:
+	001 Move [X31-80], X29
+	002 Move [X31-72], X30
+	003 Move [X31+16], X26
+	004 Move [X31+24], X25
+	005 Move [X31+32], X24
+	006 Move [X31+40], X23
+	007 Move [X31+48], X22
+	008 Move [X31+56], X21
+	009 Move [X31+64], X20
+	010 Move [X31+72], X19
+	011 Add X29, X31, 0
+	012 Subtract X31, X31, 48
+	013 NotImplemented "Instruction MRS not yet implemented."
+	014 Move X20, X4
+	015 Move X24, X3
+	016 Move X8, [X25+40]
+	017 Move X21, X2
+	018 Move X22, X1
+	019 Move X19, X0
+	020 Move [X29-8], X8
+	021 Move X26, [X4+56]
+	022 Move [X29-48], X3
+	023 Compare X26, 0
+	024 JumpIfNotEqual {28}
+	025 Move X0, X20
+	026 Call 0xD58C34
+	027 Move X26, [X20+56]
+	028 Move X8, [X26]
+	029 Add X9, X31, 0
+	030 Move W2, [X8+252]
+	031 Add X10, X2, 15
+	032 And X10, X10, 0x1FFFFFFFF
+	033 Subtract X23, X9, X10
+	034 Add X31, X23, 0
+	035 Move W9, [X19+16]
+	036 Compare W9, 0
+	037 Invalid "Jump target not found in method."
+	038 Move W20, [X8+40]
+	039 Subtract X8, X29, 48
+	040 Move X0, X23
+	041 NotImplemented "Instruction CMP not yet implemented."
+	042 NotImplemented "Instruction CSEL not yet implemented."
+	043 Call 0x1D1C5E0
+	044 Move X1, [X26+8]
+	045 Move TEMP, X20
+	046 And TEMP, TEMP, -2147483648
+	047 Compare TEMP, -2147483648
+	048 JumpIfEqual {50}
+	049 Move X23, [X23]
+	050 NotImplemented "Instruction LDRH not yet implemented."
+	051 Move X9, [X19]
+	052 Move [X29-16], X22
+	053 Add X8, X9, X8
+	054 Move X0, [X8+320]
+	055 Call 0xD216E4
+	056 Move [X29-32], X21
+	057 Move [X29-24], X23
+	058 Move X1, X0
+	059 Subtract X8, X29, 16
+	060 Move X0, [X0+8]
+	061 Move X9, [X0+16]
+	062 Subtract X3, X29, 40
+	063 Move X2, X19
+	064 Move X4, X23
+	065 Move [X29-40], X8
+	066 NotImplemented "Instruction BLR not yet implemented."
+	067 Move X8, [X25+40]
+	068 NotImplemented "Instruction LDUR not yet implemented."
+	069 NotImplemented "Instruction CMP not yet implemented."
+	070 Add X31, X29, 0
+	071 Move X20, [X31+64]
+	072 Move X19, [X31+72]
+	073 Move X22, [X31+48]
+	074 Move X21, [X31+56]
+	075 Move X24, [X31+32]
+	076 Move X23, [X31+40]
+	077 Move X26, [X31+16]
+	078 Move X25, [X31+24]
+	079 Move X29, [X31+80]
+	080 Move X30, [X31+88]
+	081 Return 
+	082 Move X0, [0xED7AA0]
+	083 Call 0xD215C8
+	084 Move X1, X19
+	085 Move X2, X31
+	086 Call String.Format, X0, X1
+	087 Move X19, X0
+	088 Move X0, [0xED7AA8]
+	089 Call 0xD215C8
+	090 Call 0xD21804
+	091 Move X8, [X25+40]
+	092 NotImplemented "Instruction LDUR not yet implemented."
+	093 NotImplemented "Instruction CMP not yet implemented."
+	094 Move X1, X19
+	095 Move X2, X31
+	096 Move X21, X0
+	097 Call ObjectDisposedException..ctor, X0, X1
+	098 Move X0, X21
+	099 Move X1, X20
+	100 Call 0xD216D8
+	101 Call 0x1D1C670
+
+Method: System.Boolean get_disposed()
+
+Disassembly:
+	0x01A68900 LDP V0, V2, [X31 + 0x1E0]
+	0x01A68904 MOV W2, W31
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+
+Method: System.Void set_disposed(System.Boolean value)
+
+Disassembly:
+	0x01A68908 STP V0, V2, [X31 + 0xE0]
+	0x01A6890C LDP V1, V0, [X31 + 0x180]
+
+ISIL:
+	001 Move [X0+16], W1
+	002 Return 
+
+Method: System.Void Dispose()
+
+Disassembly:
+	0x01A68910 STP V1, V0, [X31 + 0x80]
+	0x01A68914 LDP V2, V0, [X31 + 0x1A0]
+	0x01A68918 STP V2, V0, [X31 + 0xA0]
+	0x01A6891C LDP V2, V1, [X31 + 0x160]
+	0x01A68920 STP V2, V1, [X31 + 0x60]
+	0x01A68924 LDP V1, V0, [X31 + 0x140]
+	0x01A68928 STP V1, V0, [X31 + 0x40]
+	0x01A6892C LDP V0, V2, [X31 + 0x120]
+	0x01A68930 STP V0, V2, [X31 + 0x20]
+	0x01A68934 LDP V0, V1, [X31 + 0x100]
+	0x01A68938 STP V0, V1, [X31]
+	0x01A6893C BL 0x1A67970
+	0x01A68940 ADD X8, X31, 0x109
+	0x01A68944 LDUR V0, [X8 + 0xFF]
+	0x01A68948 LDR X8, [X31 + 0x218]
+	0x01A6894C STR V0, [X19]
+	0x01A68950 STR X8, [X19 + 0x10]
+	0x01A68954 ADD X31, X31, 0x220
+	0x01A68958 LDP X20, X19, [X31 + 0x30]
+	0x01A6895C LDP X22, X21, [X31 + 0x20]
+	0x01A68960 LDP X30, X23, [X31 + 0x10]
+	0x01A68964 LDR X29, [X31], #0x40
+	0x01A68968 RET
+	0x01A6896C SUB X31, X31, 0x60
+	0x01A68970 STR X30, [X31 + 0x20]
+	0x01A68974 STP X24, X23, [X31 + 0x30]
+	0x01A68978 STP X22, X21, [X31 + 0x40]
+	0x01A6897C STP X20, X19, [X31 + 0x50]
+	0x01A68980 ADRP X24, 0x5F7000
+	0x01A68984 ADRP X23, 0x3F5000
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X19, X0
+	006 Move W8, [0x5FB09C]
+	007 Move X20, [0x3C0078]
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x3C0078]
+	013 Call 0xD215B4
+	014 Move W8, 1
+	015 Move [X21+156], W8
+	016 Move X8, [X19]
+	017 Move X0, X19
+	018 Move W1, 1
+	019 Move W21, 1
+	020 Move X9, [X8+424]
+	021 Move X2, [X8+432]
+	022 NotImplemented "Instruction BLR not yet implemented."
+	023 Move X0, [X20]
+	024 Move W8, [X0+228]
+	025 Compare W8, 0
+	026 JumpIfNotEqual {28}
+	027 Call 0xD216E8
+	028 Move X0, X19
+	029 Move X1, X31
+	030 Call GC.SuppressFinalize, X0
+	031 Move [X19+16], W21
+	032 Move X20, [X31+16]
+	033 Move X19, [X31+24]
+	034 Move X30, [X31+32]
+	035 Move X21, [X31+40]
+	036 Return 
+
+Method: System.Void Dispose(System.Boolean disposing)
+
+Disassembly:
+	0x01A68988 MOV W20, W2
+
+ISIL:
+	001 Return 
+

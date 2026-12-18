@@ -1,0 +1,30 @@
+Type: System.Linq.Expressions.Interpreter.InitializeLocalInstruction
+
+Method: System.Void .ctor(System.Int32 index)
+
+Disassembly:
+	0x014095D4 LDR X8, [X8 + 0x40]
+	0x014095D8 LDR X9, [X1 + 0x40]
+	0x014095DC CMP X8, X9
+	0x014095E0 B.NE 0x14096B8
+	0x014095E4 LDR X27, [X0]
+	0x014095E8 MOV X0, X20
+	0x014095EC BL 0xD1D6F4
+	0x014095F0 LDR X8, [X0]
+	0x00000000 INVALID
+	0x014095F8 CBNZ X8, 0x14096C0
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W19, W1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Instruction..ctor, X0
+	008 Move [X20+16], W19
+	009 Move X20, [X31+16]
+	010 Move X19, [X31+24]
+	011 Move X30, [X31+32]
+	012 Return 
+

@@ -1,0 +1,365 @@
+Type: Unity.Collections.Unicode
+
+Method: System.Boolean IsValidCodePoint(System.Int32 codepoint)
+
+Disassembly:
+	0x017ADBC4 MOVZ W8, 0x1
+	0x017ADBC8 LDR X0, [X21]
+	0x017ADBCC LDR X24, [X19 + 0x20]
+
+ISIL:
+	001 NotImplemented "Instruction CMP not yet implemented."
+	002 NotImplemented "Instruction CSET not yet implemented."
+	003 Return X0
+
+Method: System.Boolean NotTrailer(System.Byte b)
+
+Disassembly:
+	0x017ADBD0 MOVZ W1, 0x2
+	0x017ADBD4 MOV W23, W8
+	0x017ADBD8 BL 0xD1D658
+	0x017ADBDC CBZ X24, 0x17ADC4C
+
+ISIL:
+	001 And W8, W0, 192
+	002 NotImplemented "Instruction CMP not yet implemented."
+	003 NotImplemented "Instruction CSET not yet implemented."
+	004 Return X0
+
+Method: Unity.Collections.Unicode+Rune get_ReplacementCharacter()
+
+Disassembly:
+	0x017ADBE0 MOV X20, X0
+	0x017ADBE4 CBZ X0, 0x17ADBFC
+
+ISIL:
+	001 Move W0, 0xFFFD
+	002 Return X0
+
+Method: Unity.Collections.ConversionError Utf8ToUcs(out Unity.Collections.Unicode+Rune rune, System.Byte* buffer, ref System.Int32 index, System.Int32 capacity)
+
+Disassembly:
+	0x017ADBE8 LDR X8, [X24]
+	0x017ADBEC MOV X0, X20
+	0x017ADBF0 LDR X1, [X8 + 0x40]
+	0x017ADBF4 BL 0xD1D6EC
+	0x017ADBF8 CBZ X0, 0x17ADC54
+	0x017ADBFC LDR W8, [X24 + 0x18]
+	0x017ADC00 CMP X22, X8
+	0x017ADC04 B.CS 0x17ADC50
+	0x017ADC08 ADD X8, X24, X22, 0x3, LSL
+	0x017ADC0C STR X20, [X8 + 0x20]
+	0x017ADC10 LDR X9, [X19 + 0x28]
+	0x017ADC14 CBZ X9, 0x17ADC4C
+	0x017ADC18 LDR W8, [X9 + 0x18]
+	0x017ADC1C CMP X22, X8
+	0x017ADC20 B.CS 0x17ADC50
+	0x017ADC24 ADD X9, X9, X22, 0x2, LSL
+	0x017ADC28 MOV W8, W31
+	0x017ADC2C MOVZ W22, 0x1
+	0x017ADC30 STR W31, [X9 + 0x20]
+	0x017ADC34 TBNZ X23, 0x0, 0x17ADBC8
+	0x017ADC38 LDP X20, X19, [X31 + 0x30]
+	0x017ADC3C LDP X22, X21, [X31 + 0x20]
+	0x017ADC40 LDP X24, X23, [X31 + 0x10]
+	0x017ADC44 LDR X30, [X31], #0x40
+	0x017ADC48 RET
+	0x017ADC4C BL 0xD1D814
+	0x017ADC50 BL 0xD1D81C
+	0x017ADC54 BL 0xD1D838
+	0x017ADC58 MOV X1, X31
+	0x017ADC5C BL 0xD1D6D8
+	0x017ADC60 STP X30, X25, [X31 - 0x40]!
+	0x017ADC64 STP X24, X23, [X31 + 0x10]
+	0x017ADC68 STP X22, X21, [X31 + 0x20]
+	0x017ADC6C STP X20, X19, [X31 + 0x30]
+	0x017ADC70 ADRP X22, 0x8AD000
+	0x017ADC74 MOV W19, W2
+	0x017ADC78 MOV W20, W1
+	0x017ADC7C LDRB W8, [X22 + 0xAB4]
+	0x017ADC80 MOV X21, X0
+	0x017ADC84 TBNZ X8, 0x0, 0x17ADCA8
+	0x017ADC88 ADRP X0, 0x670000
+	0x017ADC8C LDR X0, [X0 + 0xA10]
+	0x017ADC90 BL 0xD1D5B4
+	0x017ADC94 ADRP X0, 0x6A3000
+	0x017ADC98 LDR X0, [X0 + 0x1D8]
+	0x017ADC9C BL 0xD1D5B4
+	0x017ADCA0 MOVZ W8, 0x1
+	0x017ADCA4 STRB W8, [X22 + 0xAB4]
+	0x017ADCA8 LDR X8, [X21 + 0x20]
+	0x017ADCAC CBZ X8, 0x17ADE40
+	0x017ADCB0 LDR W9, [X8 + 0x18]
+	0x017ADCB4 CMP W9, W20
+	0x017ADCB8 B.LS 0x17ADE44
+	0x017ADCBC SXTW X23, W20
+	0x017ADCC0 ADD X8, X8, X23, 0x3, LSL
+	0x017ADCC4 LDR X8, [X8 + 0x20]
+	0x017ADCC8 CBZ X8, 0x17ADE40
+	0x017ADCCC LDR W9, [X8 + 0x18]
+	0x017ADCD0 CMP W9, W19
+	0x017ADCD4 B.LS 0x17ADE44
+	0x017ADCD8 ADRP X9, 0x670000
+	0x017ADCDC SXTW X24, W19
+	0x017ADCE0 LDR X9, [X9 + 0xA10]
+	0x017ADCE4 ADD X8, X8, X24, 0x3, LSL
+	0x017ADCE8 LDR X0, [X9]
+	0x017ADCEC LDR X22, [X8 + 0x20]
+	0x017ADCF0 LDR W9, [X0 + 0xE4]
+	0x017ADCF4 CBNZ W9, 0x17ADCFC
+	0x017ADCF8 BL 0xD1D6E8
+	0x017ADCFC MOV X0, X22
+	0x017ADD00 MOV X1, X31
+	0x017ADD04 MOV X2, X31
+	0x017ADD08 BL 0x1A33320
+	0x017ADD0C TBNZ X0, 0x0, 0x17ADD68
+	0x017ADD10 LDR X8, [X21 + 0x20]
+	0x017ADD14 CBZ X8, 0x17ADE40
+	0x017ADD18 LDR W9, [X8 + 0x18]
+	0x017ADD1C CMP W9, W20
+	0x017ADD20 B.LS 0x17ADE44
+	0x017ADD24 ADD X8, X8, X23, 0x3, LSL
+	0x017ADD28 LDR X8, [X8 + 0x20]
+	0x017ADD2C CBZ X8, 0x17ADE40
+	0x017ADD30 LDR W9, [X8 + 0x18]
+	0x017ADD34 CMP W9, W19
+	0x017ADD38 B.LS 0x17ADE44
+	0x017ADD3C ADD X8, X8, X24, 0x3, LSL
+	0x017ADD40 LDR X0, [X8 + 0x20]
+	0x017ADD44 CBZ X0, 0x17ADE40
+	0x017ADD48 MOV X1, X31
+	0x017ADD4C BL 0x1A19748
+	0x017ADD50 TBZ X0, 0x0, 0x17ADD68
+	0x017ADD54 LDP X20, X19, [X31 + 0x30]
+	0x017ADD58 LDP X22, X21, [X31 + 0x20]
+	0x017ADD5C LDP X24, X23, [X31 + 0x10]
+	0x017ADD60 LDP X30, X25, [X31], #0x40
+	0x017ADD64 RET
+	0x017ADD68 LDR X8, [X21 + 0x20]
+
+ISIL:
+	001 Move W8, 0xFFFD
+	002 Move [X0], W8
+	003 NotImplemented "Instruction LDRSW not yet implemented."
+	004 Add W9, W11, 1
+	005 NotImplemented "Instruction CMP not yet implemented."
+	006 Move W8, 1
+	007 NotImplemented "Instruction INVALID not yet implemented."
+	008 And W10, W8, 255
+	009 Move TEMP, X8
+	010 And TEMP, TEMP, -2147483648
+	011 Compare TEMP, -2147483648
+	012 JumpIfEqual {22}
+	013 Move W8, 1
+	014 Move W11, W10
+	015 Move [X0], W11
+	016 Move W9, [X2]
+	017 Add W9, W9, W8
+	018 Move W8, W31
+	019 Move [X2], W9
+	020 Move W0, W8
+	021 Return X0
+	022 And W8, W10, 224
+	023 NotImplemented "Instruction CMP not yet implemented."
+	024 Add W8, W11, 2
+	025 NotImplemented "Instruction CMP not yet implemented."
+	026 Move W11, [X1]
+	027 And W8, W11, 192
+	028 NotImplemented "Instruction CMP not yet implemented."
+	029 Move W8, 2
+	030 And W11, W11, 63
+	031 NotImplemented "Instruction BFM not yet implemented."
+	032 NotImplemented "Instruction CMP not yet implemented."
+	033 And W8, W10, 240
+	034 NotImplemented "Instruction CMP not yet implemented."
+	035 Add W8, W11, 3
+	036 NotImplemented "Instruction CMP not yet implemented."
+	037 Add W8, W11, 2
+	038 Move W12, [X1]
+	039 And W8, W12, 192
+	040 NotImplemented "Instruction CMP not yet implemented."
+	041 Move W8, 2
+	042 Move W13, [X1]
+	043 And W11, W13, 192
+	044 NotImplemented "Instruction CMP not yet implemented."
+	045 And W10, W10, 15
+	046 Move W11, W10
+	047 ShiftRight W11, 20
+	048 And W11, W11, 0x7FFFF
+	049 NotImplemented "Instruction BFM not yet implemented."
+	050 NotImplemented "Instruction BFM not yet implemented."
+	051 NotImplemented "Instruction CMP not yet implemented."
+	052 Move W8, 3
+	053 And W8, W10, 248
+	054 NotImplemented "Instruction CMP not yet implemented."
+	055 Add W8, W11, 4
+	056 NotImplemented "Instruction CMP not yet implemented."
+	057 Move W8, 1
+	058 Move W8, 2
+	059 Add W8, W11, 3
+	060 Move W12, [X1]
+	061 And W8, W12, 192
+	062 NotImplemented "Instruction CMP not yet implemented."
+	063 Move W8, 2
+	064 Add W11, W11, 2
+	065 Move W11, [X1]
+	066 And W13, W11, 192
+	067 NotImplemented "Instruction CMP not yet implemented."
+	068 Move W13, [X1]
+	069 And W14, W13, 192
+	070 NotImplemented "Instruction CMP not yet implemented."
+	071 And W10, W10, 7
+	072 Move W10, W10
+	073 ShiftRight W10, 20
+	074 And W10, W10, 0x7FFFF
+	075 NotImplemented "Instruction BFM not yet implemented."
+	076 NotImplemented "Instruction BFM not yet implemented."
+	077 Move W10, W10
+	078 ShiftRight W10, 26
+	079 And W10, W10, 0x1FFFFFF
+	080 Subtract W11, W10, 0x110000
+	081 Add W31, W11, 0x100000
+	082 And W8, W12, 63
+	083 Or W11, W10, W8
+	084 Move W8, 4
+
+Method: Unity.Collections.ConversionError UcsToUtf16(System.Char* buffer, ref System.Int32 index, System.Int32 capacity, Unity.Collections.Unicode+Rune rune)
+
+Disassembly:
+	0x017ADD6C CBZ X8, 0x17ADE40
+	0x017ADD70 LDR W9, [X8 + 0x18]
+	0x017ADD74 CMP W9, W20
+	0x017ADD78 B.LS 0x17ADE44
+	0x017ADD7C ADRP X9, 0x6A3000
+	0x017ADD80 ADD X8, X8, X23, 0x3, LSL
+	0x017ADD84 LDR X9, [X9 + 0x1D8]
+	0x017ADD88 LDR X25, [X8 + 0x20]
+	0x017ADD8C LDR X0, [X9]
+	0x017ADD90 BL 0xD1D804
+	0x017ADD94 MOVZ W1, 0x1
+	0x017ADD98 MOVZ W2, 0x1
+	0x017ADD9C MOV W3, W31
+	0x017ADDA0 MOVZ W4, 0xE
+	0x017ADDA4 MOV X5, X31
+	0x017ADDA8 MOV X22, X0
+	0x017ADDAC BL 0x1A1A9BC
+	0x017ADDB0 CBZ X22, 0x17ADE40
+	0x017ADDB4 MOV X0, X22
+	0x017ADDB8 MOVZ W1, 0x1
+	0x017ADDBC MOV X2, X31
+	0x017ADDC0 BL 0x1A18DBC
+	0x017ADDC4 CBZ X25, 0x17ADE40
+	0x017ADDC8 LDR X8, [X25]
+	0x017ADDCC MOV X0, X22
+	0x017ADDD0 LDR X1, [X8 + 0x40]
+	0x017ADDD4 BL 0xD1D6EC
+	0x017ADDD8 CBZ X0, 0x17ADE48
+	0x017ADDDC LDR W8, [X25 + 0x18]
+	0x017ADDE0 CMP W8, W19
+	0x017ADDE4 B.LS 0x17ADE44
+
+ISIL:
+	001 Move X8, X3
+	002 ShiftRight X8, 16
+	003 And X8, X8, 0x7FFFFFFF
+	004 NotImplemented "Instruction CMP not yet implemented."
+	005 Move W8, [X1]
+	006 Add W9, W8, 1
+	007 NotImplemented "Instruction CMP not yet implemented."
+	008 Move W8, 1
+	009 Move W8, 3
+	010 NotImplemented "Instruction CMP not yet implemented."
+	011 Move [X1], W9
+	012 Move W9, W8
+	013 Move W11, W3
+	014 Add W10, W8, 2
+	015 NotImplemented "Instruction CMP not yet implemented."
+	016 Add W12, W3, 0xFF0000
+	017 Move W13, 0xD800
+	018 Move TEMP, 0x23FF
+	019 Not TEMP
+	020 Move W11, TEMP
+	021 Or W12, W13, W12
+	022 NotImplemented "Instruction BFM not yet implemented."
+	023 Move [X1], W10
+	024 NotImplemented "Instruction STRH not yet implemented."
+	025 Move W8, W31
+	026 NotImplemented "Instruction STRH not yet implemented."
+	027 Move W0, W8
+	028 Return X0
+
+Method: Unity.Collections.ConversionError Utf8ToUtf16(System.Byte* utf8Buffer, System.Int32 utf8Length, System.Char* utf16Buffer, out System.Int32 utf16Length, System.Int32 utf16Capacity)
+
+Disassembly:
+	0x017ADDE8 ADD X8, X25, X24, 0x3, LSL
+	0x017ADDEC STR X22, [X8 + 0x20]
+	0x017ADDF0 LDR X8, [X21 + 0x20]
+	0x017ADDF4 CBZ X8, 0x17ADE40
+	0x017ADDF8 LDR W9, [X8 + 0x18]
+	0x017ADDFC CMP W9, W20
+	0x017ADE00 B.LS 0x17ADE44
+	0x017ADE04 ADD X8, X8, X23, 0x3, LSL
+	0x017ADE08 LDR X8, [X8 + 0x20]
+	0x017ADE0C CBZ X8, 0x17ADE40
+	0x017ADE10 LDR W9, [X8 + 0x18]
+	0x017ADE14 CMP W9, W19
+	0x017ADE18 B.LS 0x17ADE44
+	0x017ADE1C ADD X8, X8, X24, 0x3, LSL
+	0x017ADE20 LDR X0, [X8 + 0x20]
+	0x017ADE24 CBZ X0, 0x17ADE40
+	0x017ADE28 LDP X20, X19, [X31 + 0x30]
+	0x017ADE2C MOV X1, X31
+	0x017ADE30 LDP X22, X21, [X31 + 0x20]
+	0x017ADE34 LDP X24, X23, [X31 + 0x10]
+	0x017ADE38 LDP X30, X25, [X31], #0x40
+	0x017ADE3C B 0x1A195E0
+	0x017ADE40 BL 0xD1D814
+	0x017ADE44 BL 0xD1D81C
+	0x017ADE48 BL 0xD1D838
+	0x017ADE4C MOV X1, X31
+	0x017ADE50 BL 0xD1D6D8
+	0x017ADE54 SUB X31, X31, 0x1F0
+	0x017ADE58 STR D12, [X31 + 0x160]
+	0x017ADE5C STP D11, D10, [X31 + 0x170]
+	0x017ADE60 STP D9, D8, [X31 + 0x180]
+	0x017ADE64 STP X29, X30, [X31 + 0x190]
+	0x017ADE68 STP X28, X27, [X31 + 0x1A0]
+
+ISIL:
+	001 Subtract X31, X31, 64
+	002 Move [X31+16], X30
+	003 Move [X31+24], X23
+	004 Move [X31+32], X22
+	005 Move [X31+40], X21
+	006 Move [X31+48], X20
+	007 Move [X31+56], X19
+	008 Move W19, W4
+	009 Move X20, X3
+	010 Move X21, X2
+	011 Move W22, W1
+	012 Move X23, X0
+	013 Move [X31+8], X31
+	014 Move [X3], W31
+	015 Move W8, [X31+12]
+	016 NotImplemented "Instruction CMP not yet implemented."
+	017 Add X0, X31, 8
+	018 Add X2, X31, 12
+	019 Move X1, X23
+	020 Move W3, W22
+	021 Call Unicode.Utf8ToUcs, X0, X1, X2, X3
+	022 Move W3, [X31+8]
+	023 Move X0, X21
+	024 Move X1, X20
+	025 Move W2, W19
+	026 Call Unicode.UcsToUtf16, X0, X1, X2, X3
+	027 NotImplemented "Instruction CMP not yet implemented."
+	028 Move W0, W31
+	029 Move X20, [X31+48]
+	030 Move X19, [X31+56]
+	031 Move X22, [X31+32]
+	032 Move X21, [X31+40]
+	033 Move X30, [X31+16]
+	034 Move X23, [X31+24]
+	035 Add X31, X31, 64
+	036 Return X0
+

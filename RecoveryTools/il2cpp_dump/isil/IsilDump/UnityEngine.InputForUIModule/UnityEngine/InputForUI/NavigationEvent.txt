@@ -1,0 +1,288 @@
+Type: UnityEngine.InputForUI.NavigationEvent
+
+Method: System.Void set_timestamp(Unity.IntegerTime.DiscreteTime value)
+
+Disassembly:
+	0x01A9ED44 LDRH W9, [X8 + 0x12E]
+	0x01A9ED48 CBZ X9, 0x1A9ED6C
+
+ISIL:
+	001 Move [X0+16], X1
+	002 Return 
+
+Method: UnityEngine.InputForUI.EventSource get_eventSource()
+
+Disassembly:
+	0x01A9ED4C LDR X10, [X8 + 0xB0]
+	0x01A9ED50 ADD X10, X10, 0x8
+
+ISIL:
+	001 Move W0, [X0+24]
+	002 Return X0
+
+Method: System.Void set_eventSource(UnityEngine.InputForUI.EventSource value)
+
+Disassembly:
+	0x01A9ED54 LDUR X11, [X10 - 0x8]
+	0x01A9ED58 CMP X11, X1
+
+ISIL:
+	001 Move [X0+24], W1
+	002 Return 
+
+Method: System.Void set_playerId(System.UInt32 value)
+
+Disassembly:
+	0x01A9ED5C B.EQ 0x1A9ED7C
+	0x01A9ED60 SUBS X9, X9, 0x1
+
+ISIL:
+	001 Move [X0+28], W1
+	002 Return 
+
+Method: UnityEngine.InputForUI.EventModifiers get_eventModifiers()
+
+Disassembly:
+	0x01A9ED64 ADD X10, X10, 0x10
+	0x01A9ED68 B.NE 0x1A9ED54
+
+ISIL:
+	001 Move W0, [X0+32]
+	002 Return X0
+
+Method: System.Void set_eventModifiers(UnityEngine.InputForUI.EventModifiers value)
+
+Disassembly:
+	0x01A9ED6C MOV X0, X21
+	0x01A9ED70 MOVZ W2, 0x8
+
+ISIL:
+	001 Move [X0+32], W1
+	002 Return 
+
+Method: System.String ToString()
+
+Disassembly:
+	0x01A9ED74 BL 0xD54F0C
+	0x01A9ED78 B 0x1A9ED8C
+	0x01A9ED7C LDR W9, [X10]
+	0x01A9ED80 ADD W9, W9, 0x8
+	0x01A9ED84 ADD X8, X8, W9, 0x4, SXTW
+	0x01A9ED88 ADD X0, X8, 0x138
+	0x01A9ED8C LDP X8, X1, [X0]
+	0x01A9ED90 MOV X0, X21
+	0x01A9ED94 BLR X8
+	0x01A9ED98 TBZ X0, 0x0, 0x1A9EDA8
+	0x01A9ED9C MOV X0, X19
+	0x01A9EDA0 MOV X1, X20
+	0x01A9EDA4 BL 0x1A9FED8
+	0x01A9EDA8 MOV X0, X19
+	0x01A9EDAC MOV X1, X20
+	0x01A9EDB0 BL 0x1AA01FC
+	0x01A9EDB4 MOV X0, X19
+	0x01A9EDB8 MOV X1, X20
+	0x01A9EDBC BL 0x1AA038C
+	0x01A9EDC0 MOV X0, X19
+	0x01A9EDC4 MOV X1, X20
+	0x01A9EDC8 BL 0x1AA0570
+	0x01A9EDCC MOV X0, X19
+	0x01A9EDD0 MOV X1, X20
+	0x01A9EDD4 BL 0x1AA0748
+	0x01A9EDD8 LDP X20, X19, [X31 + 0x80]
+	0x01A9EDDC LDP X22, X21, [X31 + 0x70]
+	0x01A9EDE0 LDP X30, X23, [X31 + 0x60]
+	0x01A9EDE4 ADD X31, X31, 0x90
+	0x01A9EDE8 RET
+	0x01A9EDEC BL 0xD1D814
+	0x01A9EDF0 SUB X31, X31, 0x50
+	0x01A9EDF4 STR X30, [X31 + 0x30]
+	0x01A9EDF8 STP X20, X19, [X31 + 0x40]
+	0x01A9EDFC ADRP X20, 0x5C1000
+	0x01A9EE00 MOV X19, X0
+	0x01A9EE04 LDRB W8, [X20 + 0xB52]
+	0x01A9EE08 TBNZ X8, 0x0, 0x1A9EE20
+	0x01A9EE0C ADRP X0, 0x3C6000
+	0x01A9EE10 LDR X0, [X0 + 0x410]
+	0x01A9EE14 BL 0xD1D5B4
+	0x01A9EE18 MOVZ W8, 0x1
+	0x01A9EE1C STRB W8, [X20 + 0xB52]
+	0x01A9EE20 LDRB W8, [X19 + 0x98]
+	0x01A9EE24 CBNZ W8, 0x1A9EED8
+	0x01A9EE28 LDR X20, [X19 + 0x58]
+	0x01A9EE2C CBZ X20, 0x1A9EEE8
+	0x01A9EE30 ADRP X10, 0x3C6000
+	0x01A9EE34 LDR X8, [X20]
+	0x01A9EE38 LDR X10, [X10 + 0x410]
+	0x01A9EE3C LDRH W9, [X8 + 0x12E]
+	0x01A9EE40 LDR X1, [X10]
+	0x01A9EE44 CBZ X9, 0x1A9EE68
+	0x01A9EE48 LDR X10, [X8 + 0xB0]
+	0x01A9EE4C ADD X10, X10, 0x8
+	0x01A9EE50 LDUR X11, [X10 - 0x8]
+	0x01A9EE54 CMP X11, X1
+	0x01A9EE58 B.EQ 0x1A9EE78
+	0x01A9EE5C SUBS X9, X9, 0x1
+	0x01A9EE60 ADD X10, X10, 0x10
+	0x01A9EE64 B.NE 0x1A9EE50
+	0x01A9EE68 MOV X0, X20
+	0x01A9EE6C MOVZ W2, 0x4
+	0x01A9EE70 BL 0xD54F0C
+	0x01A9EE74 B 0x1A9EE88
+	0x01A9EE78 LDR W9, [X10]
+	0x01A9EE7C ADD W9, W9, 0x4
+	0x01A9EE80 ADD X8, X8, W9, 0x4, SXTW
+	0x01A9EE84 ADD X0, X8, 0x138
+	0x01A9EE88 LDP X9, X1, [X0]
+	0x01A9EE8C ADD X8, X31, 0x8
+	0x01A9EE90 MOV X0, X20
+	0x01A9EE94 BLR X9
+	0x01A9EE98 LDRB W8, [X19 + 0x99]
+	0x01A9EE9C LDR D0, [X31 + 0x8]
+	0x01A9EEA0 CBZ W8, 0x1A9EECC
+	0x01A9EEA4 LDUR V1, [X19 + 0x9C]
+	0x01A9EEA8 ADRP X8, 0xFFFFFFFFFEB8A000
+	0x01A9EEAC FSUB V0.2S, V0.2S, V1.2S
+	0x01A9EEB0 LDR S1, [X8 + 0x1A4]
+	0x00000000 INVALID
+	0x01A9EEB8 FADDP S0, V0.2S
+	0x01A9EEBC FCMP S0, S1
+	0x01A9EEC0 CSET W8, GE
+	0x01A9EEC4 STRB W8, [X19 + 0x98]
+	0x01A9EEC8 B 0x1A9EED8
+	0x01A9EECC MOVZ W8, 0x1
+	0x01A9EED0 STUR D0, [X19 + 0x9C]
+	0x01A9EED4 STRB W8, [X19 + 0x99]
+	0x01A9EED8 LDP X20, X19, [X31 + 0x40]
+	0x01A9EEDC LDR X30, [X31 + 0x30]
+
+ISIL:
+	001 Subtract X31, X31, 64
+	002 Move [X31+16], X30
+	003 Move [X31+24], X23
+	004 Move [X31+32], X22
+	005 Move [X31+40], X21
+	006 Move [X31+48], X20
+	007 Move [X31+56], X19
+	008 Move W8, [0x5C5B39]
+	009 Move X21, [0x3CA198]
+	010 Move X20, [0x3CA1A0]
+	011 Move X19, X0
+	012 Move TEMP, X8
+	013 And TEMP, TEMP, 1
+	014 Compare TEMP, 1
+	015 Invalid "Jump target not found in method."
+	016 Move X0, [0x3CA1A8]
+	017 Call 0xD215B4
+	018 Move X0, [0x3CA0D8]
+	019 Call 0xD215B4
+	020 Move X0, [0x3CA198]
+	021 Call 0xD215B4
+	022 Move X0, [0x398880]
+	023 Call 0xD215B4
+	024 Move X0, [0x3CA1A0]
+	025 Call 0xD215B4
+	026 Move X0, [0x3856E8]
+	027 Call 0xD215B4
+	028 Move W8, 1
+	029 Move [X22+2873], W8
+	030 Add X1, X31, 12
+	031 Move X23, [0x3856E8]
+	032 Move W8, [X19]
+	033 Move X22, [0x398880]
+	034 Move X0, [X21]
+	035 Move [X31+12], W8
+	036 Call 0xD216F0
+	037 Move X8, [X20]
+	038 Move X1, X0
+	039 Move X2, X31
+	040 Move X0, X8
+	041 Call String.Format, X0, X1
+	042 Move W8, [X19]
+	043 Move X20, X0
+	044 NotImplemented "Instruction CMP not yet implemented."
+	045 Add X1, X31, 8
+	046 Move X8, [0x3CA1A8]
+	047 Move W9, [X19+4]
+	048 Move X0, [X8]
+	049 Move [X31+8], W9
+	050 Call 0xD216F0
+	051 Move X8, [X22]
+	052 Move X1, X0
+	053 Move X2, X31
+	054 Move X0, X8
+	055 Call String.Format, X0, X1
+	056 Move X21, X0
+	057 Move X21, [X23]
+	058 Move W8, [X19+24]
+	059 NotImplemented "Instruction CMP not yet implemented."
+	060 Move X2, [X23]
+	061 Add X1, X31, 4
+	062 Move X9, [0x3CA0D8]
+	063 Move [X31+4], W8
+	064 Move X0, [X9]
+	065 Call 0xD216F0
+	066 Move X8, [X22]
+	067 Move X1, X0
+	068 Move X2, X31
+	069 Move X0, X8
+	070 Call String.Format, X0, X1
+	071 Move X2, X0
+	072 Move X0, X20
+	073 Move X1, X21
+	074 Move X3, X31
+	075 Call String.Concat, X0, X1, X2
+	076 Move X20, [X31+48]
+	077 Move X19, [X31+56]
+	078 Move X22, [X31+32]
+	079 Move X21, [X31+40]
+	080 Move X30, [X31+16]
+	081 Move X23, [X31+24]
+	082 Add X31, X31, 64
+	083 Return X0
+
+Method: UnityEngine.InputForUI.NavigationEvent+Direction DetermineMoveDirection(UnityEngine.Vector2 vec, System.Single deadZone = 0.6)
+
+Disassembly:
+	0x01A9EEE0 ADD X31, X31, 0x50
+	0x01A9EEE4 RET
+	0x01A9EEE8 BL 0xD1D814
+	0x01A9EEEC SUB X31, X31, 0x1F0
+	0x01A9EEF0 STP D15, D14, [X31 + 0x150]
+	0x01A9EEF4 STP D13, D12, [X31 + 0x160]
+	0x01A9EEF8 STP D11, D10, [X31 + 0x170]
+	0x01A9EEFC STP D9, D8, [X31 + 0x180]
+	0x01A9EF00 STP X29, X30, [X31 + 0x190]
+	0x01A9EF04 STP X28, X27, [X31 + 0x1A0]
+	0x01A9EF08 STP X26, X25, [X31 + 0x1B0]
+	0x01A9EF0C STP X24, X23, [X31 + 0x1C0]
+	0x01A9EF10 STP X22, X21, [X31 + 0x1D0]
+	0x01A9EF14 STP X20, X19, [X31 + 0x1E0]
+	0x01A9EF18 STR X1, [X31 + 0x28]
+	0x01A9EF1C MRS X8, 0xC000
+	0x01A9EF20 ADRP X20, 0x5C1000
+	0x01A9EF24 STR X8, [X31 + 0x10]
+	0x01A9EF28 MOV X19, X0
+	0x01A9EF2C LDR X8, [X8 + 0x28]
+	0x01A9EF30 STR X8, [X31 + 0x148]
+
+ISIL:
+	001 Multiply S3, S0, S0
+	002 Multiply S4, S1, S1
+	003 Multiply S2, S2, S2
+	004 Add S3, S3, S4
+	005 NotImplemented "Instruction FCMP not yet implemented."
+	006 Move W0, W31
+	007 Return X0
+	008 NotImplemented "Instruction FABS not yet implemented."
+	009 NotImplemented "Instruction FABS not yet implemented."
+	010 NotImplemented "Instruction FCMP not yet implemented."
+	011 NotImplemented "Instruction FCMP not yet implemented."
+	012 Move W8, 3
+	013 NotImplemented "Instruction CSINC not yet implemented."
+	014 Return X0
+	015 NotImplemented "Instruction FCMP not yet implemented."
+	016 Move W8, 4
+	017 Move W9, 2
+	018 NotImplemented "Instruction CSEL not yet implemented."
+	019 Return X0
+

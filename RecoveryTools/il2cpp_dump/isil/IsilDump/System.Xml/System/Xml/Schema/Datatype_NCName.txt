@@ -1,0 +1,168 @@
+Type: System.Xml.Schema.Datatype_NCName
+
+Method: System.Xml.Schema.XmlTypeCode get_TypeCode()
+
+Disassembly:
+	0x016A8514 BL 0xD1D6E8
+	0x016A8518 MOV X0, X24
+
+ISIL:
+	001 Move W0, 36
+	002 Return X0
+
+Method: System.Exception TryParseValue(System.String s, System.Xml.XmlNameTable nameTable, System.Xml.IXmlNamespaceResolver nsmgr, out System.Object typedValue)
+
+Disassembly:
+	0x016A851C MOV X1, X22
+	0x016A8520 MOV X2, X25
+	0x016A8524 MOV X3, X26
+	0x016A8528 MOV X4, X31
+	0x016A852C BL 0x12F456C
+	0x016A8530 CMP W29, W21
+	0x016A8534 B.GT 0x16A857C
+	0x016A8538 TBNZ X0, 0x0, 0x16A857C
+	0x016A853C MOV X21, X31
+	0x016A8540 TBZ X20, 0x0, 0x16A85BC
+	0x016A8544 CMP W29, W19
+	0x016A8548 B.LE 0x16A85BC
+	0x016A854C ADRP X8, 0x776000
+	0x016A8550 ADRP X9, 0x79B000
+	0x016A8554 LDR X8, [X8 + 0x370]
+	0x016A8558 LDR X8, [X8 + 0x90]
+	0x016A855C LDR X8, [X8 + 0xB8]
+	0x016A8560 LDR X9, [X9 + 0x928]
+	0x016A8564 LDR X0, [X9]
+	0x016A8568 LDR X19, [X8]
+	0x016A856C BL 0xD1D804
+	0x016A8570 ADRP X8, 0x7A0000
+	0x016A8574 LDR X8, [X8 + 0x558]
+	0x016A8578 B 0x16A85A8
+	0x016A857C ADRP X8, 0x776000
+	0x016A8580 ADRP X9, 0x79B000
+	0x016A8584 LDR X8, [X8 + 0x370]
+	0x016A8588 LDR X8, [X8 + 0x90]
+	0x016A858C LDR X8, [X8 + 0xB8]
+	0x016A8590 LDR X9, [X9 + 0x928]
+	0x016A8594 LDR X0, [X9]
+	0x016A8598 LDR X19, [X8]
+	0x016A859C BL 0xD1D804
+	0x016A85A0 ADRP X8, 0x7A0000
+	0x016A85A4 LDR X8, [X8 + 0x550]
+	0x016A85A8 LDR X1, [X8]
+	0x016A85AC MOV X2, X19
+	0x016A85B0 MOV X3, X31
+	0x016A85B4 MOV X21, X0
+	0x016A85B8 BL 0x15B2278
+	0x016A85BC LDR X8, [X27 + 0x28]
+	0x016A85C0 LDR X9, [X31 + 0x18]
+	0x016A85C4 CMP X8, X9
+	0x016A85C8 B.NE 0x16A85F0
+	0x016A85CC MOV X0, X21
+	0x016A85D0 LDP X20, X19, [X31 + 0x70]
+	0x016A85D4 LDP X22, X21, [X31 + 0x60]
+	0x016A85D8 LDP X24, X23, [X31 + 0x50]
+	0x016A85DC LDP X26, X25, [X31 + 0x40]
+	0x016A85E0 LDP X28, X27, [X31 + 0x30]
+	0x016A85E4 LDP X29, X30, [X31 + 0x20]
+	0x016A85E8 ADD X31, X31, 0x80
+	0x016A85EC RET
+	0x016A85F0 BL 0x1D18670
+	0x016A85F4 SUB X31, X31, 0x70
+	0x016A85F8 STR X30, [X31 + 0x30]
+	0x016A85FC STP X24, X23, [X31 + 0x40]
+	0x016A8600 STP X22, X21, [X31 + 0x50]
+	0x016A8604 STP X20, X19, [X31 + 0x60]
+	0x016A8608 MRS X22, 0xC000
+	0x016A860C ADRP X24, 0x9B2000
+	0x016A8610 ADRP X23, 0x792000
+	0x016A8614 LDR X8, [X22 + 0x28]
+
+ISIL:
+	001 Subtract X31, X31, 64
+	002 Move [X31+16], X30
+	003 Move [X31+24], X23
+	004 Move [X31+32], X22
+	005 Move [X31+40], X21
+	006 Move [X31+48], X20
+	007 Move [X31+56], X19
+	008 Move X19, X4
+	009 Move W8, [0x9B622A]
+	010 Move X22, [0x79FD20]
+	011 Move X20, X2
+	012 Move X21, X0
+	013 Move [X31+8], X1
+	014 Move TEMP, X8
+	015 And TEMP, TEMP, 1
+	016 Compare TEMP, 1
+	017 JumpIfEqual {22}
+	018 Move X0, [0x79FD20]
+	019 Call 0xD215B4
+	020 Move W8, 1
+	021 Move [X23+554], W8
+	022 Move [X19], X31
+	023 Move X0, [X22]
+	024 Move W8, [X0+228]
+	025 Compare W8, 0
+	026 JumpIfNotEqual {29}
+	027 Call 0xD216E8
+	028 Move X0, [X22]
+	029 Move X8, [X0+184]
+	030 Move X0, [X8+88]
+	031 Compare X0, 0
+	032 JumpIfEqual {78}
+	033 Move X8, [X0]
+	034 Add X1, X31, 8
+	035 Move X2, X21
+	036 Move X9, [X8+376]
+	037 Move X3, [X8+384]
+	038 NotImplemented "Instruction BLR not yet implemented."
+	039 Compare X0, 0
+	040 JumpIfNotEqual {70}
+	041 Move X0, [X22]
+	042 Move W8, [X0+228]
+	043 Compare W8, 0
+	044 JumpIfNotEqual {47}
+	045 Call 0xD216E8
+	046 Move X0, [X22]
+	047 Move X8, [X0+184]
+	048 Move X0, [X8+88]
+	049 Compare X0, 0
+	050 JumpIfEqual {78}
+	051 Move X8, [X0]
+	052 Move X1, [X31+8]
+	053 Move X2, X21
+	054 Move X9, [X8+520]
+	055 Move X3, [X8+528]
+	056 NotImplemented "Instruction BLR not yet implemented."
+	057 Compare X0, 0
+	058 JumpIfNotEqual {70}
+	059 Compare X20, 0
+	060 JumpIfEqual {78}
+	061 Move X8, [X20]
+	062 Move X1, [X31+8]
+	063 Move X0, X20
+	064 Move X9, [X8+408]
+	065 Move X2, [X8+416]
+	066 NotImplemented "Instruction BLR not yet implemented."
+	067 Move X8, [X31+8]
+	068 Move X0, X31
+	069 Move [X19], X8
+	070 Move X20, [X31+48]
+	071 Move X19, [X31+56]
+	072 Move X22, [X31+32]
+	073 Move X21, [X31+40]
+	074 Move X30, [X31+16]
+	075 Move X23, [X31+24]
+	076 Add X31, X31, 64
+	077 Return X0
+	078 Call 0xD21814
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x016A0AE0 LDR X8, [X31 + 0x28]
+
+ISIL:
+	001 Call Datatype_string..ctor, X0
+	002 Return 
+

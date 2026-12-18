@@ -1,0 +1,51 @@
+Type: System.Text.UTF32Encoding+UTF32Decoder
+
+Method: System.Void .ctor(System.Text.UTF32Encoding encoding)
+
+Disassembly:
+	0x01157084 B 0x11574D0
+	0x01157088 CBZ X24, 0x11570A0
+
+ISIL:
+	001 Move X2, X31
+	002 Call DecoderNLS..ctor, X0, X1
+	003 Return 
+
+Method: System.Void Reset()
+
+Disassembly:
+	0x011577D0 LDR W8, [X0 + 0xE4]
+	0x011577D4 CBNZ W8, 0x11577DC
+	0x011577D8 BL 0xD1D6E8
+	0x011577DC SUB X8, X26, X23
+	0x011577E0 CMP W8, 0xD
+	0x011577E4 B.LE 0x1157954
+	0x011577E8 ADD X8, X23, W8, UXTW
+	0x011577EC MOV W28, W25
+
+ISIL:
+	001 Move X8, X0
+	002 Move X0, [X0+24]
+	003 Move [X8+48], X31
+	004 Compare X0, 0
+	005 JumpIfEqual {10}
+	006 Move X8, [X0]
+	007 Move X2, [X8+424]
+	008 Move X1, [X8+432]
+	009 CallNoReturn X2
+	010 Return 
+
+Method: System.Boolean get_HasState()
+
+Disassembly:
+	0x011577F0 SUB X24, X8, 0x7
+	0x011577F4 MOV X25, X23
+	0x011577F8 CMP X24, X25
+	0x011577FC B.LS 0x1157984
+
+ISIL:
+	001 Move W8, [X0+52]
+	002 NotImplemented "Instruction CMP not yet implemented."
+	003 NotImplemented "Instruction CSET not yet implemented."
+	004 Return X0
+

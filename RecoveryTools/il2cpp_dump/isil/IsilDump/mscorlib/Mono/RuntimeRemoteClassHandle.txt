@@ -1,0 +1,21 @@
+Type: Mono.RuntimeRemoteClassHandle
+
+Method: Mono.RuntimeClassHandle get_ProxyClass()
+
+Disassembly:
+	0x0112BC3C LDP X30, X21, [X31 + 0x10]
+	0x0112BC40 ADD X31, X31, 0x30
+	0x0112BC44 RET
+	0x0112BC48 BL 0xD1DB94
+	0x0112BC4C BL 0xD1D814
+	0x0112BC50 ADD W8, W1, 0x1
+
+ISIL:
+	001 Move X8, [X0]
+	002 Compare X8, 0
+	003 JumpIfEqual {6}
+	004 Move X0, [X8+16]
+	005 Return X0
+	006 Move [X31-16], X30
+	007 Call 0xD21814
+

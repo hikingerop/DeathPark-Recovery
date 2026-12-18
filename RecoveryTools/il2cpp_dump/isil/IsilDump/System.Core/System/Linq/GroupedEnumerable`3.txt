@@ -1,0 +1,143 @@
+Type: System.Linq.GroupedEnumerable`3
+
+Method: System.Void .ctor(System.Collections.Generic.IEnumerable`1<TSource> source, System.Func`2<TSource, TKey> keySelector, System.Func`2<TSource, TElement> elementSelector, System.Collections.Generic.IEqualityComparer`1<TKey> comparer)
+
+Disassembly:
+	0x00FF787C LDR W8, [X21 + 0x24]
+	0x00FF7880 MOV X23, X0
+	0x00FF7884 CMP W8, 0x1
+	0x00FF7888 B.LT 0xFF7964
+	0x00FF788C CBZ X22, 0xFF798C
+	0x00FF7890 MOV X25, X31
+	0x00FF7894 ADD X26, X22, 0x20
+	0x00FF7898 LDR W8, [X22 + 0x18]
+	0x00FF789C CMP X25, X8
+	0x00FF78A0 B.CS 0xFF7988
+	0x00FF78A4 LDR X8, [X22]
+	0x00FF78A8 LDR X9, [X24 + 0x20]
+	0x00FF78AC LDR W8, [X8 + 0x104]
+	0x00FF78B0 LDR X9, [X9 + 0xC0]
+	0x00FF78B4 NOP
+	0x00FF78B8 MADD X0, X25, X8, X26
+	0x00FF78BC LDR X8, [X9 + 0x90]
+	0x00FF78C0 LDR X1, [X8 + 0x80]
+	0x00FF78C4 BL 0xD1D5D8
+	0x00FF78C8 CBZ X23, 0xFF798C
+	0x00FF78CC LDR W8, [X0]
+	0x00FF78D0 LDR W10, [X31 + 0xC]
+	0x00FF78D4 SDIV W9, W8, W10
+	0x00FF78D8 MSUB W27, W9, W10, W8
+	0x00FF78DC LDR W8, [X23 + 0x18]
+	0x00FF78E0 CMP W27, W8
+	0x00FF78E4 B.CS 0xFF7988
+	0x00FF78E8 LDR W8, [X22 + 0x18]
+	0x00FF78EC CMP X25, X8
+	0x00FF78F0 B.CS 0xFF7988
+	0x00FF78F4 LDR X8, [X22]
+	0x00FF78F8 LDR X9, [X24 + 0x20]
+	0x00FF78FC MOV X19, X24
+	0x00FF7900 ADD X28, X23, W27, 0x2, SXTW
+	0x00FF7904 MOVZ W1, 0x4
+
+ISIL:
+	001 Move [X31-64], X30
+	002 Move [X31+16], X24
+	003 Move [X31+24], X23
+	004 Move [X31+32], X22
+	005 Move [X31+40], X21
+	006 Move [X31+48], X20
+	007 Move [X31+56], X19
+	008 Move X24, X1
+	009 Move X1, X31
+	010 Move X19, X5
+	011 Move X20, X4
+	012 Move X21, X3
+	013 Move X23, X2
+	014 Move X22, X0
+	015 Call Object..ctor, X0
+	016 Compare X24, 0
+	017 Invalid "Jump target not found in method."
+	018 Compare X23, 0
+	019 Invalid "Jump target not found in method."
+	020 Compare X21, 0
+	021 Invalid "Jump target not found in method."
+	022 Move [X22+16], X24
+	023 Move [X22+24], X23
+	024 Move X24, [X31+16]
+	025 Move X23, [X31+24]
+	026 Move [X22+32], X21
+	027 Move [X22+40], X20
+	028 Move X20, [X31+48]
+	029 Move X19, [X31+56]
+	030 Move X22, [X31+32]
+	031 Move X21, [X31+40]
+	032 Move X30, [X31+64]
+	033 Return 
+	034 Move X0, [0xE31D50]
+	035 Move X0, [0xE31D58]
+	036 Move X0, [0xE31D60]
+	037 Call 0xD215C8
+	038 Move X1, X31
+	039 Call Error.ArgumentNull, X0
+	040 Move X1, X19
+	041 Call 0xD216D8
+
+Method: System.Collections.Generic.IEnumerator`1<System.Linq.IGrouping`2<TKey, TElement>> GetEnumerator()
+
+Disassembly:
+	0x00FF7908 LDR W8, [X8 + 0x104]
+	0x00FF790C LDR X9, [X9 + 0xC0]
+	0x00FF7910 NOP
+	0x00FF7914 MADD X24, X25, X8, X26
+	0x00FF7918 LDR X8, [X9 + 0x90]
+	0x00FF791C LDUR W9, [X28 + 0x20]
+	0x00FF7920 LDR X29, [X8 + 0x80]
+	0x00FF7924 SUB W20, W9, 0x1
+	0x00FF7928 ADD X0, X29, 0x20
+	0x00FF792C BL 0xD1D5D4
+	0x00FF7930 ADD X1, X29, 0x20
+	0x00FF7934 MOV X0, X24
+	0x00FF7938 BL 0xD1D5D8
+	0x00FF793C LDR W8, [X23 + 0x18]
+	0x00FF7940 STR W20, [X0]
+	0x00FF7944 CMP W27, W8
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X8, [X1+32]
+	004 Move X19, X1
+	005 Move X2, [X0+32]
+	006 Move X3, [X0+40]
+	007 Move X9, [X8+192]
+	008 Move X8, [X0+16]
+	009 Move X1, [X0+24]
+	010 Move X4, [X9+40]
+	011 Move X0, X8
+	012 Call 0xEF10CC, X0, X1, X2, X3
+	013 Compare X0, 0
+	014 JumpIfEqual {22}
+	015 Move X8, [X19+32]
+	016 Move X8, [X8+192]
+	017 Move X1, [X8+64]
+	018 Move X30, [X31+16]
+	019 Move X19, [X31+24]
+	020 Call 0x101A17C, X0
+	021 Return X0
+	022 Call 0xD21814
+
+Method: System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator()
+
+Disassembly:
+	0x00FF7948 B.CS 0xFF7988
+	0x00FF794C ADD X25, X25, 0x1
+	0x00FF7950 MOV X24, X19
+	0x00FF7954 STUR W25, [X28 + 0x20]
+
+ISIL:
+	001 Move X8, [X1+32]
+	002 Move X8, [X8+192]
+	003 Move X1, [X8+80]
+	004 Call 0xFF7908, X0
+	005 Return X0
+

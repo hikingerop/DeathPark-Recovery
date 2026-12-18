@@ -1,0 +1,17 @@
+Type: Unity.Collections.LowLevel.Unsafe.UnsafeParallelHashMapDisposeJob
+
+Method: System.Void Execute()
+
+Disassembly:
+	0x017AE14C LDR X8, [X9 + 0x60]
+	0x017AE150 CBZ X8, 0x17AE4DC
+	0x017AE154 LDR X10, [X9 + 0x58]
+	0x017AE158 CBZ X10, 0x17AE4DC
+
+ISIL:
+	001 Move X8, [X0]
+	002 Move W1, [X0+8]
+	003 Move X0, X8
+	004 Call UnsafeParallelHashMapData.DeallocateHashMap, X0, X1
+	005 Return 
+

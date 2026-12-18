@@ -1,0 +1,37 @@
+Type: UnityEngine.Purchasing.AppleStoreImpl+<>c__DisplayClass91_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x018C1A1C CMP X11, X1
+	0x018C1A20 B.EQ 0x18C1A40
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <FindMostRecentReceipt>b__0(UnityEngine.Purchasing.Security.AppleInAppPurchaseReceipt r)
+
+Disassembly:
+	0x018C220C ADD X8, X8, W9, 0x4, SXTW
+	0x018C2210 ADD X0, X8, 0x138
+	0x018C2214 ADRP X21, 0x55B000
+	0x018C2218 MOV X1, X20
+	0x018C221C LDR X21, [X21 + 0xA20]
+	0x018C2220 LDR X0, [X0 + 0x8]
+	0x018C2224 BL 0xD1D6E4
+	0x018C2228 LDR X8, [X0 + 0x8]
+
+ISIL:
+	001 Compare X1, 0
+	002 JumpIfEqual {9}
+	003 Move X8, [X1+24]
+	004 Move X1, [X0+16]
+	005 Move X2, X31
+	006 Move X0, X8
+	007 Call String.op_Equality, X0, X1
+	008 Return X0
+	009 Move [X31-16], X30
+	010 Call 0xD21814
+

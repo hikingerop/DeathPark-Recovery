@@ -1,0 +1,102 @@
+Type: Mono.Math.Prime.Generator.PrimeGeneratorBase
+
+Method: Mono.Math.Prime.ConfidenceFactor get_Confidence()
+
+Disassembly:
+	0x01144918 ADRP X8, 0xCDA000
+	0x0114491C LDR X8, [X8 + 0x370]
+
+ISIL:
+	001 Move W0, 2
+	002 Return X0
+
+Method: Mono.Math.Prime.PrimalityTest get_PrimalityTest()
+
+Disassembly:
+	0x01144920 LDR X8, [X8 + 0x90]
+	0x01144924 LDR X8, [X8 + 0xB8]
+	0x01144928 LDR X20, [X8]
+	0x0114492C CBNZ X19, 0x11448F8
+	0x01144930 ADRP X8, 0xCDA000
+	0x01144934 LDR X8, [X8 + 0x370]
+	0x01144938 LDR X8, [X8 + 0x90]
+	0x0114493C LDR X8, [X8 + 0xB8]
+	0x01144940 LDR X19, [X8]
+	0x01144944 CBZ X0, 0x114499C
+	0x01144948 LDR X8, [X0]
+	0x0114494C LDP X9, X1, [X8 + 0x168]
+	0x01144950 BLR X9
+	0x01144954 CBZ X20, 0x114499C
+	0x01144958 LDR X8, [X20]
+	0x0114495C MOV X21, X0
+	0x01144960 MOV X0, X20
+	0x01144964 LDP X9, X1, [X8 + 0x168]
+	0x01144968 BLR X9
+	0x0114496C CBZ X19, 0x114499C
+	0x01144970 LDR X8, [X19]
+	0x01144974 MOV X20, X0
+	0x01144978 MOV X0, X19
+	0x0114497C LDP X9, X1, [X8 + 0x168]
+	0x01144980 BLR X9
+	0x01144984 MOV X1, X20
+	0x01144988 LDP X20, X19, [X31 + 0x10]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0xF1747D]
+	006 Move X21, [0xCEAFF0]
+	007 Move X19, [0xCEAFF8]
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {18}
+	012 Move X0, [0xCEAFF0]
+	013 Call 0xD215B4
+	014 Move X0, [0xCEAFF8]
+	015 Call 0xD215B4
+	016 Move W8, 1
+	017 Move [X20+1149], W8
+	018 Move X0, [X21]
+	019 Call 0xD21804
+	020 Move X2, [X19]
+	021 Move X1, X31
+	022 Move X19, X0
+	023 Call PrimalityTest..ctor, X0, X1, X2
+	024 Move X0, X19
+	025 Move X20, [X31+16]
+	026 Move X19, [X31+24]
+	027 Move X30, [X31+32]
+	028 Move X21, [X31+40]
+	029 Return X0
+
+Method: System.Int32 get_TrialDivisionBounds()
+
+Disassembly:
+	0x0114498C MOV X2, X0
+	0x01144990 MOV X0, X21
+
+ISIL:
+	001 Move W0, 4000
+	002 Return X0
+
+Method: Mono.Math.BigInteger GenerateNewPrime(System.Int32 bits)
+
+Disassembly:
+	
+
+ISIL:
+No ISIL was generated
+Method: System.Void .ctor()
+
+Disassembly:
+	0x01144994 LDP X30, X21, [X31], #0x20
+	0x01144998 B 0x11449A0
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

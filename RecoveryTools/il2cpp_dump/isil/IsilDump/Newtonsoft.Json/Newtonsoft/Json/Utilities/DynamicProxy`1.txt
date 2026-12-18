@@ -1,0 +1,239 @@
+Type: Newtonsoft.Json.Utilities.DynamicProxy`1
+
+Method: System.Collections.Generic.IEnumerable`1<System.String> GetDynamicMemberNames(T instance)
+
+Disassembly:
+	0x00FD70CC LDR X8, [X8 + 0xC0]
+	0x00FD70D0 LDR X22, [X8 + 0x28]
+	0x00FD70D4 LDR X8, [X22 + 0x20]
+	0x00FD70D8 ADD X9, X8, 0x135
+	0x00FD70DC LDRH W9, [X9]
+	0x00FD70E0 TBNZ X9, 0x0, 0xFD70FC
+	0x00FD70E4 MOV X0, X8
+	0x00FD70E8 BL 0xD54BD8
+	0x00FD70EC LDR X8, [X22 + 0x20]
+	0x00FD70F0 ADD X9, X8, 0x135
+	0x00FD70F4 LDRH W9, [X9]
+	0x00FD70F8 B 0xFD7100
+	0x00FD70FC MOV X0, X8
+	0x00FD7100 LDR X10, [X0 + 0xC0]
+	0x00FD7104 LDR X10, [X10 + 0x18]
+	0x00FD7108 LDR W22, [X10 + 0xFC]
+	0x00FD710C TBNZ X9, 0x0, 0xFD711C
+	0x00FD7110 MOV X0, X8
+	0x00FD7114 BL 0xD54BD8
+	0x00FD7118 MOV X8, X0
+	0x00FD711C LDR X8, [X8 + 0xC0]
+	0x00FD7120 MOV X0, X20
+	0x00FD7124 LDR X8, [X8 + 0x10]
+	0x00FD7128 LDR X8, [X8 + 0x80]
+	0x00FD712C ADD X1, X8, 0x40
+	0x00FD7130 BL 0xD1D5D8
+	0x00FD7134 MOV X1, X0
+	0x00FD7138 MOV X0, X21
+	0x00FD713C MOV X2, X22
+	0x00FD7140 BL 0x1D18660
+	0x00FD7144 LDR X0, [X19 + 0x20]
+	0x00FD7148 ADD X8, X0, 0x135
+	0x00FD714C LDRH W8, [X8]
+	0x00FD7150 TBNZ X8, 0x0, 0xFD7158
+	0x00FD7154 BL 0xD54BD8
+	0x00FD7158 LDR X8, [X0 + 0xC0]
+	0x00FD715C MOV X1, X21
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W8, [0x1083E40]
+	005 Move X20, [0xE53950]
+	006 Move TEMP, X8
+	007 And TEMP, TEMP, 1
+	008 Compare TEMP, 1
+	009 JumpIfEqual {14}
+	010 Move X0, [0xE53950]
+	011 Call 0xD215B4
+	012 Move W8, 1
+	013 Move [X19+3648], W8
+	014 Move X19, [X20]
+	015 Move X8, [X19+56]
+	016 Compare X8, 0
+	017 JumpIfNotEqual {21}
+	018 Move X0, X19
+	019 Call 0xD58C34
+	020 Move X8, [X19+56]
+	021 Move X0, [X8+16]
+	022 Add X8, X0, 309
+	023 NotImplemented "Instruction LDRH not yet implemented."
+	024 Move TEMP, X8
+	025 And TEMP, TEMP, 1
+	026 Compare TEMP, 1
+	027 JumpIfEqual {29}
+	028 Call 0xD58BD8
+	029 Move W8, [X0+228]
+	030 Compare W8, 0
+	031 JumpIfNotEqual {33}
+	032 Call 0xD216E8
+	033 Move X8, [X19+56]
+	034 Move X0, [X8+16]
+	035 Add X8, X0, 309
+	036 NotImplemented "Instruction LDRH not yet implemented."
+	037 Move TEMP, X8
+	038 And TEMP, TEMP, 1
+	039 Compare TEMP, 1
+	040 JumpIfEqual {42}
+	041 Call 0xD58BD8
+	042 Move X8, [X0+184]
+	043 Move X20, [X31+16]
+	044 Move X19, [X31+24]
+	045 Move X0, [X8]
+	046 Move X30, [X31+32]
+	047 Return X0
+
+Method: System.Boolean TryBinaryOperation(T instance, System.Dynamic.BinaryOperationBinder binder, System.Object arg, out System.Object result)
+
+Disassembly:
+	0x00FD7160 LDR X0, [X8 + 0x18]
+	0x00FD7164 BL 0xD1D6F0
+	0x00FD7168 LDR X8, [X23 + 0x28]
+
+ISIL:
+	001 Move W0, W31
+	002 Move [X4], X31
+	003 Return X0
+
+Method: System.Boolean TryConvert(T instance, System.Dynamic.ConvertBinder binder, out System.Object result)
+
+Disassembly:
+	0x00FD716C LDUR X9, [X29 - 0x8]
+	0x00FD7170 CMP X8, X9
+	0x00FD7174 B.NE 0xFD7190
+
+ISIL:
+	001 Move W0, W31
+	002 Move [X3], X31
+	003 Return X0
+
+Method: System.Boolean TryCreateInstance(T instance, System.Dynamic.CreateInstanceBinder binder, System.Object[] args, out System.Object result)
+
+Disassembly:
+	0x00FD7178 ADD X31, X29, 0x0
+	0x00FD717C LDP X20, X19, [X31 + 0x30]
+	0x00FD7180 LDR X23, [X31 + 0x10]
+
+ISIL:
+	001 Move W0, W31
+	002 Move [X4], X31
+	003 Return X0
+
+Method: System.Boolean TryDeleteIndex(T instance, System.Dynamic.DeleteIndexBinder binder, System.Object[] indexes)
+
+Disassembly:
+	0x00FD7184 LDP X22, X21, [X31 + 0x20]
+	0x00FD7188 LDP X29, X30, [X31], #0x40
+
+ISIL:
+	001 Move W0, W31
+	002 Return X0
+
+Method: System.Boolean TryDeleteMember(T instance, System.Dynamic.DeleteMemberBinder binder)
+
+Disassembly:
+	0x00FD718C RET
+	0x00FD7190 BL 0x1D18670
+
+ISIL:
+	001 Move W0, W31
+	002 Return X0
+
+Method: System.Boolean TryGetIndex(T instance, System.Dynamic.GetIndexBinder binder, System.Object[] indexes, out System.Object result)
+
+Disassembly:
+	0x00FD7194 STR X30, [X31 - 0x30]!
+	0x00FD7198 STP X22, X21, [X31 + 0x10]
+	0x00FD719C STP X20, X19, [X31 + 0x20]
+
+ISIL:
+	001 Move W0, W31
+	002 Move [X4], X31
+	003 Return X0
+
+Method: System.Boolean TryGetMember(T instance, System.Dynamic.GetMemberBinder binder, out System.Object result)
+
+Disassembly:
+	0x00FD71A0 LDR X8, [X3 + 0x20]
+	0x00FD71A4 MOV X21, X3
+	0x00FD71A8 MOV X19, X2
+
+ISIL:
+	001 Move W0, W31
+	002 Move [X3], X31
+	003 Return X0
+
+Method: System.Boolean TryInvoke(T instance, System.Dynamic.InvokeBinder binder, System.Object[] args, out System.Object result)
+
+Disassembly:
+	0x00FD71AC MOV X22, X1
+	0x00FD71B0 MOV X20, X0
+	0x00FD71B4 ADD X9, X8, 0x135
+
+ISIL:
+	001 Move W0, W31
+	002 Move [X4], X31
+	003 Return X0
+
+Method: System.Boolean TryInvokeMember(T instance, System.Dynamic.InvokeMemberBinder binder, System.Object[] args, out System.Object result)
+
+Disassembly:
+	0x00FD71B8 LDRH W9, [X9]
+	0x00FD71BC TBNZ X9, 0x0, 0xFD71CC
+	0x00FD71C0 MOV X0, X8
+
+ISIL:
+	001 Move W0, W31
+	002 Move [X4], X31
+	003 Return X0
+
+Method: System.Boolean TrySetIndex(T instance, System.Dynamic.SetIndexBinder binder, System.Object[] indexes, System.Object value)
+
+Disassembly:
+	0x00FD71C4 BL 0xD54BD8
+	0x00FD71C8 MOV X8, X0
+
+ISIL:
+	001 Move W0, W31
+	002 Return X0
+
+Method: System.Boolean TrySetMember(T instance, System.Dynamic.SetMemberBinder binder, System.Object value)
+
+Disassembly:
+	0x00FD71CC LDR X8, [X8 + 0xC0]
+	0x00FD71D0 LDR X0, [X8 + 0x10]
+
+ISIL:
+	001 Move W0, W31
+	002 Return X0
+
+Method: System.Boolean TryUnaryOperation(T instance, System.Dynamic.UnaryOperationBinder binder, out System.Object result)
+
+Disassembly:
+	0x00FD71D4 ADD X8, X0, 0x135
+	0x00FD71D8 LDRH W8, [X8]
+	0x00FD71DC TBNZ X8, 0x0, 0xFD71E4
+
+ISIL:
+	001 Move W0, W31
+	002 Move [X3], X31
+	003 Return X0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x00FD71E0 BL 0xD54BD8
+	0x00FD71E4 LDR W8, [X0 + 0xE4]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

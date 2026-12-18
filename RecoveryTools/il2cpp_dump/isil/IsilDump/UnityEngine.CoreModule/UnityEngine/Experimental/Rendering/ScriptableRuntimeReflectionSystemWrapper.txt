@@ -1,0 +1,138 @@
+Type: UnityEngine.Experimental.Rendering.ScriptableRuntimeReflectionSystemWrapper
+
+Method: UnityEngine.Experimental.Rendering.IScriptableRuntimeReflectionSystem get_implementation()
+
+Disassembly:
+	0x01A73CE8 ADRP X21, 0x5EC000
+	0x01A73CEC LDR X2, [X21 + 0x408]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Void set_implementation(UnityEngine.Experimental.Rendering.IScriptableRuntimeReflectionSystem value)
+
+Disassembly:
+	0x01A73CF0 CBNZ X2, 0x1A73D08
+	0x01A73CF4 ADRP X0, 0xFFFFFFFFFEBCE000
+
+ISIL:
+	001 Move [X0+16], X1
+	002 Return 
+
+Method: System.Void Internal_ScriptableRuntimeReflectionSystemWrapper_TickRealtimeProbes(out System.Boolean result)
+
+Disassembly:
+	0x01A73CF8 ADD X0, X0, 0x444
+	0x01A73CFC BL 0xD1D578
+	0x01A73D00 MOV X2, X0
+	0x01A73D04 STR X0, [X21 + 0x408]
+	0x01A73D08 MOV X0, X20
+	0x01A73D0C MOV X1, X19
+	0x01A73D10 LDP X20, X19, [X31 + 0x20]
+	0x01A73D14 LDP X22, X21, [X31 + 0x10]
+	0x01A73D18 LDR X30, [X31], #0x30
+	0x01A73D1C BR X2
+	0x01A73D20 BL 0xD1D814
+	0x01A73D24 STP X30, X21, [X31 - 0x20]!
+	0x01A73D28 STP X20, X19, [X31 + 0x10]
+	0x01A73D2C ADRP X21, 0x5EC000
+	0x01A73D30 MOV X19, X1
+	0x01A73D34 MOV X20, X0
+	0x01A73D38 LDR X2, [X21 + 0x408]
+	0x01A73D3C CBNZ X2, 0x1A73D54
+	0x01A73D40 ADRP X0, 0xFFFFFFFFFEBCE000
+	0x01A73D44 ADD X0, X0, 0x444
+	0x01A73D48 BL 0xD1D578
+	0x01A73D4C MOV X2, X0
+	0x01A73D50 STR X0, [X21 + 0x408]
+	0x01A73D54 MOV X0, X20
+	0x01A73D58 MOV X1, X19
+	0x01A73D5C LDP X20, X19, [X31 + 0x10]
+	0x01A73D60 LDP X30, X21, [X31], #0x20
+	0x01A73D64 BR X2
+	0x01A73D68 STR X30, [X31 - 0x30]!
+	0x01A73D6C STP X22, X21, [X31 + 0x10]
+	0x01A73D70 STP X20, X19, [X31 + 0x20]
+	0x01A73D74 ADRP X20, 0x5EC000
+	0x01A73D78 MOV X19, X1
+	0x01A73D7C MOV X21, X0
+	0x01A73D80 LDRB W8, [X20 + 0x3E6]
+	0x01A73D84 TBNZ X8, 0x0, 0x1A73D9C
+	0x01A73D88 ADRP X0, 0x3F0000
+	0x01A73D8C LDR X0, [X0 + 0x5E8]
+	0x01A73D90 BL 0xD1D5B4
+	0x01A73D94 MOVZ W8, 0x1
+	0x01A73D98 STRB W8, [X20 + 0x3E6]
+	0x01A73D9C CBZ X21, 0x1A73E04
+	0x01A73DA0 ADRP X22, 0x3F0000
+	0x01A73DA4 LDR X20, [X21 + 0x10]
+	0x01A73DA8 LDR X22, [X22 + 0x5E8]
+	0x01A73DAC CBNZ X20, 0x1A73DBC
+	0x01A73DB0 MOV X0, X21
+	0x01A73DB4 MOV X1, X31
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X20, X1
+	006 Move X19, X0
+	007 Move W8, [0x5F0231]
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x3F43D0]
+	013 Call 0xD215B4
+	014 Move W8, 1
+	015 Move [X21+561], W8
+	016 Move X19, [X19+16]
+	017 NotImplemented "Instruction CMP not yet implemented."
+	018 NotImplemented "Instruction CSEL not yet implemented."
+	019 Compare X19, 0
+	020 JumpIfEqual {36}
+	021 Move X8, [X19]
+	022 Move X10, [0x3F43D0]
+	023 NotImplemented "Instruction LDRH not yet implemented."
+	024 Move X1, [X10]
+	025 Compare X9, 0
+	026 JumpIfEqual {33}
+	027 Move X10, [X8+176]
+	028 Add X10, X10, 8
+	029 NotImplemented "Instruction LDUR not yet implemented."
+	030 NotImplemented "Instruction CMP not yet implemented."
+	031 Subtract X9, X9, 1
+	032 Add X10, X10, 16
+	033 Move X0, X19
+	034 Move W2, W31
+	035 Call 0xD58F0C
+	036 Move W8, W31
+	037 NotImplemented "Instruction LDRSW not yet implemented."
+	038 Add X8, X8, X9
+	039 Add X0, X8, 312
+	040 Move X8, [X0]
+	041 Move X1, [X0+8]
+	042 Move X0, X19
+	043 NotImplemented "Instruction BLR not yet implemented."
+	044 Move X20, X21
+	045 And W8, W0, 1
+	046 Move [X20], W8
+	047 Move X20, [X31+16]
+	048 Move X19, [X31+24]
+	049 Move X30, [X31+32]
+	050 Move X21, [X31+40]
+	051 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x01A73CE0 CBNZ W8, 0x1A73CE8
+	0x01A73CE4 BL 0xD1D6E8
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

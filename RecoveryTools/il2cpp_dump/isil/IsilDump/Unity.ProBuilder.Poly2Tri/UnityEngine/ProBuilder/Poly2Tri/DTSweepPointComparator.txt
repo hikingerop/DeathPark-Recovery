@@ -1,0 +1,59 @@
+Type: UnityEngine.ProBuilder.Poly2Tri.DTSweepPointComparator
+
+Method: System.Int32 Compare(UnityEngine.ProBuilder.Poly2Tri.TriangulationPoint p1, UnityEngine.ProBuilder.Poly2Tri.TriangulationPoint p2)
+
+Disassembly:
+	0x017F37DC B 0x17F37EC
+	0x017F37E0 LDRSW X9, [X10]
+	0x017F37E4 ADD X8, X8, X9, 0x4, LSL
+	0x017F37E8 ADD X0, X8, 0x138
+	0x017F37EC LDP X8, X2, [X0]
+	0x017F37F0 MOV X0, X19
+	0x017F37F4 MOV W1, W31
+	0x017F37F8 BLR X8
+	0x017F37FC LDR X8, [X20]
+	0x017F3800 LDR X1, [X25]
+	0x017F3804 MOV W22, W0
+	0x017F3808 LDRH W9, [X8 + 0x12E]
+	0x017F380C CBZ X9, 0x17F3830
+	0x017F3810 LDR X10, [X8 + 0xB0]
+	0x017F3814 ADD X10, X10, 0x8
+	0x017F3818 LDUR X11, [X10 - 0x8]
+	0x017F381C CMP X11, X1
+	0x017F3820 B.EQ 0x17F3840
+	0x017F3824 SUBS X9, X9, 0x1
+	0x017F3828 ADD X10, X10, 0x10
+	0x017F382C B.NE 0x17F3818
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X1, 0
+	003 JumpIfEqual {19}
+	004 Compare X2, 0
+	005 JumpIfEqual {19}
+	006 Move D0, [X1+32]
+	007 Move D1, [X2+32]
+	008 NotImplemented "Instruction FCMP not yet implemented."
+	009 Move TEMP, 0
+	010 Not TEMP
+	011 Move W0, TEMP
+	012 Move W0, 1
+	013 Move X30, [X31+16]
+	014 Return X0
+	015 Move D0, [X1+24]
+	016 Move D1, [X2+24]
+	017 NotImplemented "Instruction FCMP not yet implemented."
+	018 Move W0, W31
+	019 Call 0xD21814
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x017F2F98 CMP X11, X1
+	0x017F2F9C B.EQ 0x17F2FBC
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

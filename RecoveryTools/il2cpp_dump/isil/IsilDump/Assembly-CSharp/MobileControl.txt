@@ -1,0 +1,165 @@
+Type: MobileControl
+
+Method: System.Void Open()
+
+Disassembly:
+	0x00E57E0C MOV X19, X0
+	0x00E57E10 LDRB W8, [X21 + 0x314]
+	0x00E57E14 LDR X20, [X20 + 0xA78]
+	0x00E57E18 TBNZ X8, 0x0, 0xE57EE4
+	0x00E57E1C ADRP X0, 0xFC8000
+	0x00E57E20 LDR X0, [X0 + 0xF28]
+	0x00E57E24 BL 0xD1D5B4
+	0x00E57E28 ADRP X0, 0xFC8000
+	0x00E57E2C LDR X0, [X0 + 0xF30]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X1, X31
+	003 Call Component.get_gameObject, X0
+	004 Compare X0, 0
+	005 JumpIfEqual {11}
+	006 Move W1, 1
+	007 Move X2, X31
+	008 Move X30, [X31+16]
+	009 Call GameObject.SetActive, X0, X1
+	010 Return 
+	011 Call 0xD21814
+
+Method: System.Void Close()
+
+Disassembly:
+	0x00E57E30 BL 0xD1D5B4
+	0x00E57E34 ADRP X0, 0xFC8000
+	0x00E57E38 LDR X0, [X0 + 0xF38]
+	0x00E57E3C BL 0xD1D5B4
+	0x00E57E40 ADRP X0, 0xFC8000
+	0x00E57E44 LDR X0, [X0 + 0xF40]
+	0x00E57E48 BL 0xD1D5B4
+	0x00E57E4C ADRP X0, 0xFC7000
+	0x00E57E50 LDR X0, [X0 + 0x138]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X1, X31
+	003 Call Component.get_gameObject, X0
+	004 Compare X0, 0
+	005 JumpIfEqual {11}
+	006 Move W1, W31
+	007 Move X2, X31
+	008 Move X30, [X31+16]
+	009 Call GameObject.SetActive, X0, X1
+	010 Return 
+	011 Call 0xD21814
+
+Method: System.Void OnEnterShelter()
+
+Disassembly:
+	0x00E57E54 BL 0xD1D5B4
+	0x00E57E58 ADRP X0, 0xFC8000
+	0x00E57E5C LDR X0, [X0 + 0x6D8]
+	0x00E57E60 BL 0xD1D5B4
+	0x00E57E64 ADRP X0, 0xFC8000
+	0x00E57E68 LDR X0, [X0 + 0xF48]
+	0x00E57E6C BL 0xD1D5B4
+	0x00E57E70 ADRP X0, 0xFC8000
+	0x00E57E74 LDR X0, [X0 + 0xF50]
+	0x00E57E78 BL 0xD1D5B4
+	0x00E57E7C ADRP X0, 0xFC8000
+	0x00E57E80 LDR X0, [X0 + 0xF58]
+	0x00E57E84 BL 0xD1D5B4
+	0x00E57E88 ADRP X0, 0xFC6000
+	0x00E57E8C LDR X0, [X0 + 0xA10]
+	0x00E57E90 BL 0xD1D5B4
+	0x00E57E94 ADRP X0, 0xFC6000
+	0x00E57E98 LDR X0, [X0 + 0xA78]
+	0x00E57E9C BL 0xD1D5B4
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X0
+	004 Move X0, [X0+32]
+	005 Compare X0, 0
+	006 JumpIfEqual {25}
+	007 Move W1, W31
+	008 Move X2, X31
+	009 Call GameObject.SetActive, X0, X1
+	010 Move X0, [X19+40]
+	011 Compare X0, 0
+	012 JumpIfEqual {25}
+	013 Move W1, W31
+	014 Move X2, X31
+	015 Call GameObject.SetActive, X0, X1
+	016 Move X0, [X19+48]
+	017 Compare X0, 0
+	018 JumpIfEqual {25}
+	019 Move W1, W31
+	020 Move X2, X31
+	021 Move X30, [X31+16]
+	022 Move X19, [X31+24]
+	023 Call GameObject.SetActive, X0, X1
+	024 Return 
+	025 Call 0xD21814
+
+Method: System.Void OnExitShelter()
+
+Disassembly:
+	0x00E57EA0 ADRP X0, 0xFC6000
+	0x00E57EA4 LDR X0, [X0 + 0xA30]
+	0x00E57EA8 BL 0xD1D5B4
+	0x00E57EAC ADRP X0, 0xFC8000
+	0x00E57EB0 LDR X0, [X0 + 0xF60]
+	0x00E57EB4 BL 0xD1D5B4
+	0x00E57EB8 ADRP X0, 0xFC8000
+	0x00E57EBC LDR X0, [X0 + 0xF68]
+	0x00E57EC0 BL 0xD1D5B4
+	0x00E57EC4 ADRP X0, 0xFC8000
+	0x00E57EC8 LDR X0, [X0 + 0xF70]
+	0x00E57ECC BL 0xD1D5B4
+	0x00E57ED0 ADRP X0, 0xFC8000
+	0x00E57ED4 LDR X0, [X0 + 0xF78]
+	0x00E57ED8 BL 0xD1D5B4
+	0x00E57EDC MOVZ W8, 0x1
+	0x00E57EE0 STRB W8, [X21 + 0x314]
+	0x00E57EE4 MOV X0, X19
+	0x00E57EE8 MOV W1, W31
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X0
+	004 Move X0, [X0+32]
+	005 Compare X0, 0
+	006 JumpIfEqual {25}
+	007 Move W1, 1
+	008 Move X2, X31
+	009 Call GameObject.SetActive, X0, X1
+	010 Move X0, [X19+40]
+	011 Compare X0, 0
+	012 JumpIfEqual {25}
+	013 Move W1, 1
+	014 Move X2, X31
+	015 Call GameObject.SetActive, X0, X1
+	016 Move X0, [X19+48]
+	017 Compare X0, 0
+	018 JumpIfEqual {25}
+	019 Move W1, 1
+	020 Move X2, X31
+	021 Move X30, [X31+16]
+	022 Move X19, [X31+24]
+	023 Call GameObject.SetActive, X0, X1
+	024 Return 
+	025 Call 0xD21814
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x00E57EEC STR X31, [X31 + 0x10]
+	0x00E57EF0 BL 0xE58460
+
+ISIL:
+	001 Move X1, X31
+	002 Call MonoBehaviour..ctor, X0
+	003 Return 
+

@@ -1,0 +1,103 @@
+Type: System.Linq.Expressions.Interpreter.NullableMethodCallInstruction+GetValueOrDefault
+
+Method: System.Void .ctor(System.Reflection.MethodInfo mi)
+
+Disassembly:
+	0x01417458 LDR X22, [X22 + 0x348]
+	0x0141745C MOV X20, X0
+	0x01417460 TBNZ X8, 0x0, 0x1417478
+	0x01417464 ADRP X0, 0xA0F000
+	0x01417468 LDR X0, [X0 + 0x348]
+	0x0141746C BL 0xD1D5B4
+	0x01417470 MOVZ W8, 0x1
+	0x01417474 STRB W8, [X21 + 0xEB3]
+	0x01417478 LDR X1, [X22]
+	0x0141747C MOV X0, X19
+	0x01417480 MOV X2, X31
+	0x01417484 BL 0x141AE6C
+	0x01417488 CBZ X19, 0x14174A8
+	0x0141748C MOV X0, X19
+	0x01417490 MOV X1, X20
+	0x01417494 MOV X2, X31
+	0x01417498 LDP X20, X19, [X31 + 0x20]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X20, X1
+	005 Move X1, X31
+	006 Move X19, X0
+	007 Call Instruction..ctor, X0
+	008 Compare X20, 0
+	009 JumpIfEqual {20}
+	010 Move X8, [X20]
+	011 Move X0, X20
+	012 Move X9, [X8+984]
+	013 Move X1, [X8+992]
+	014 NotImplemented "Instruction BLR not yet implemented."
+	015 Move [X19+16], X0
+	016 Move X20, [X31+16]
+	017 Move X19, [X31+24]
+	018 Move X30, [X31+32]
+	019 Return 
+	020 Call 0xD21814
+
+Method: System.Int32 Run(System.Linq.Expressions.Interpreter.InterpretedFrame frame)
+
+Disassembly:
+	0x014175F0 MOV X0, X20
+	0x014175F4 MOV X1, X21
+	0x014175F8 MOV X2, X19
+	0x014175FC LDP X20, X19, [X31 + 0x20]
+	0x01417600 MOV X3, X31
+	0x01417604 LDP X22, X21, [X31 + 0x10]
+	0x01417608 LDP X30, X23, [X31], #0x30
+	0x0141760C B 0x141CEA0
+	0x01417610 BL 0xD1D814
+	0x01417614 STR X30, [X31 - 0x40]!
+	0x01417618 STP X24, X23, [X31 + 0x10]
+	0x0141761C STP X22, X21, [X31 + 0x20]
+	0x01417620 STP X20, X19, [X31 + 0x30]
+	0x01417624 ADRP X23, 0xC41000
+	0x01417628 ADRP X24, 0xA0F000
+	0x0141762C MOV X19, X3
+	0x01417630 LDRB W8, [X23 + 0xEB7]
+	0x01417634 LDR X24, [X24 + 0x348]
+	0x01417638 MOV X20, X2
+	0x0141763C MOV X21, X1
+	0x01417640 MOV X22, X0
+	0x01417644 TBNZ X8, 0x0, 0x141765C
+	0x01417648 ADRP X0, 0xA0F000
+	0x0141764C LDR X0, [X0 + 0x348]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Compare X1, 0
+	005 JumpIfEqual {28}
+	006 Move X19, X1
+	007 Move X20, X0
+	008 Move X0, X1
+	009 Move X1, X31
+	010 Call InterpretedFrame.Peek, X0
+	011 Compare X0, 0
+	012 JumpIfNotEqual {23}
+	013 Move X0, X19
+	014 Move X1, X31
+	015 Call InterpretedFrame.Pop, X0
+	016 Move X0, [X20+16]
+	017 Move X1, X31
+	018 Call Activator.CreateInstance, X0
+	019 Move X1, X0
+	020 Move X0, X19
+	021 Move X2, X31
+	022 Call InterpretedFrame.Push, X0, X1
+	023 Move X20, [X31+16]
+	024 Move X19, [X31+24]
+	025 Move W0, 1
+	026 Move X30, [X31+32]
+	027 Return X0
+	028 Call 0xD21814
+

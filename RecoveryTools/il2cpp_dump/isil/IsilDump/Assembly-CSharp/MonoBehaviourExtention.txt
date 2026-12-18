@@ -1,0 +1,100 @@
+Type: MonoBehaviourExtention
+
+Method: UnityEngine.Coroutine Invoke(UnityEngine.MonoBehaviour monoBehaviour, System.Action action, System.Single time = 0)
+
+Disassembly:
+	0x00E47B30 MOV X1, X21
+	0x00E47B34 MOV X2, X22
+	0x00E47B38 BL 0xF21FDC
+	0x00E47B3C LDRB W8, [X24 + 0xCB]
+	0x00E47B40 CBNZ W8, 0xE47B58
+	0x00E47B44 ADRP X0, 0xFD6000
+	0x00E47B48 LDR X0, [X0 + 0xA68]
+	0x00E47B4C BL 0xD1D5B4
+	0x00E47B50 MOVZ W8, 0x1
+	0x00E47B54 STRB W8, [X24 + 0xCB]
+	0x00E47B58 LDR X0, [X23]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X0
+	004 Move X0, X1
+	005 Call MonoBehaviourExtention.InvokeImpl, X0, V0
+	006 Compare X19, 0
+	007 JumpIfEqual {15}
+	008 Move X1, X0
+	009 Move X0, X19
+	010 Move X2, X31
+	011 Move X30, [X31+16]
+	012 Move X19, [X31+24]
+	013 Call MonoBehaviour.StartCoroutine, X0, X1
+	014 Return X0
+	015 Call 0xD21814
+
+Method: System.Collections.IEnumerator InvokeImpl(System.Action action, System.Single time)
+
+Disassembly:
+	0x00E47B5C LDR W8, [X0 + 0xE4]
+	0x00E47B60 CBNZ W8, 0xE47B6C
+	0x00E47B64 BL 0xD1D6E8
+	0x00E47B68 LDR X0, [X23]
+	0x00E47B6C LDR X8, [X25]
+	0x00E47B70 LDR X8, [X8 + 0xB8]
+	0x00E47B74 LDR X8, [X8 + 0x8]
+	0x00E47B78 CBZ X8, 0xE47E98
+	0x00E47B7C LDR X9, [X0 + 0xB8]
+	0x00E47B80 LDR X0, [X26]
+	0x00E47B84 LDR X21, [X8 + 0x50]
+	0x00E47B88 LDR X20, [X9]
+	0x00E47B8C BL 0xD1D804
+	0x00E47B90 ADRP X8, 0xFD8000
+	0x00E47B94 MOV X1, X19
+	0x00E47B98 MOV X3, X31
+	0x00E47B9C LDR X8, [X8 + 0x818]
+	0x00E47BA0 MOV X22, X0
+	0x00E47BA4 LDR X2, [X8]
+	0x00E47BA8 BL 0xF8389C
+	0x00E47BAC CBZ X20, 0xE47E98
+	0x00E47BB0 LDR X3, [X27]
+	0x00E47BB4 MOV X0, X20
+	0x00E47BB8 MOV X1, X21
+	0x00E47BBC MOV X2, X22
+	0x00E47BC0 BL 0xF21FDC
+	0x00E47BC4 LDRB W8, [X24 + 0xCB]
+	0x00E47BC8 CBNZ W8, 0xE47BE0
+
+ISIL:
+	001 Move [X31-48], D8
+	002 Move [X31+16], X30
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move S8, S0
+	007 Move W8, [0x1213270]
+	008 Move X21, [0xFDC628]
+	009 Move X19, X0
+	010 Move TEMP, X8
+	011 And TEMP, TEMP, 1
+	012 Compare TEMP, 1
+	013 JumpIfEqual {18}
+	014 Move X0, [0xFDC628]
+	015 Call 0xD215B4
+	016 Move W8, 1
+	017 Move [X20+624], W8
+	018 Move X0, [X21]
+	019 Call 0xD21804
+	020 Move X1, X31
+	021 Move X20, X0
+	022 Call Object..ctor, X0
+	023 Move [X20+16], W31
+	024 Move X0, X20
+	025 Move [X20+40], X19
+	026 Move X30, [X31+16]
+	027 Move X21, [X31+24]
+	028 Move [X20+32], S8
+	029 Move X20, [X31+32]
+	030 Move X19, [X31+40]
+	031 Move V8, [X31+48]
+	032 Return X0
+

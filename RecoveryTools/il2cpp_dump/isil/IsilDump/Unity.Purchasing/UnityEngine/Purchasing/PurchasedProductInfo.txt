@@ -1,0 +1,223 @@
+Type: UnityEngine.Purchasing.PurchasedProductInfo
+
+Method: System.Void .ctor(System.String productId, System.String receipt, UnityEngine.Purchasing.ProductType productType, UnityEngine.Purchasing.IAppleTransactionSubscriptionInfo subscriptionInfo)
+
+Disassembly:
+	0x01888A6C BL 0xD1D5B4
+	0x01888A70 MOVZ W8, 0x1
+	0x01888A74 STRB W8, [X21 + 0xF89]
+	0x01888A78 ADRP X24, 0x59B000
+	0x01888A7C LDR X24, [X24 + 0x660]
+	0x01888A80 LDR X21, [X20 + 0x70]!
+	0x01888A84 MOV X0, X21
+	0x01888A88 MOV X1, X19
+	0x01888A8C MOV X2, X31
+	0x01888A90 BL 0x12DB910
+	0x01888A94 CBZ X0, 0x1888AB4
+	0x01888A98 LDR X23, [X24]
+	0x01888A9C MOV X22, X0
+	0x01888AA0 MOV X1, X23
+	0x01888AA4 BL 0xD1D6EC
+	0x01888AA8 MOV X1, X0
+	0x01888AAC CBNZ X0, 0x1888AB8
+	0x01888AB0 B 0x1888AE4
+	0x01888AB4 MOV X1, X31
+	0x01888AB8 MOV X0, X20
+	0x01888ABC MOV X2, X21
+	0x01888AC0 BL 0xD547CC
+	0x01888AC4 CMP X0, X21
+	0x01888AC8 MOV X21, X0
+	0x01888ACC B.NE 0x1888A84
+	0x01888AD0 LDP X20, X19, [X31 + 0x30]
+	0x01888AD4 LDP X22, X21, [X31 + 0x20]
+	0x01888AD8 LDP X24, X23, [X31 + 0x10]
+	0x01888ADC LDR X30, [X31], #0x40
+	0x01888AE0 RET
+	0x01888AE4 MOV X0, X22
+	0x01888AE8 MOV X1, X23
+	0x01888AEC BL 0xD1DB94
+	0x01888AF0 STR X30, [X31 - 0x40]!
+	0x01888AF4 STP X24, X23, [X31 + 0x10]
+	0x01888AF8 STP X22, X21, [X31 + 0x20]
+	0x01888AFC STP X20, X19, [X31 + 0x30]
+	0x01888B00 ADRP X21, 0x7D2000
+	0x01888B04 MOV X19, X1
+	0x01888B08 MOV X20, X0
+	0x01888B0C LDRB W8, [X21 + 0xF8A]
+	0x01888B10 TBNZ X8, 0x0, 0x1888B28
+	0x01888B14 ADRP X0, 0x59B000
+	0x01888B18 LDR X0, [X0 + 0x670]
+
+ISIL:
+	001 Move [X31-64], X30
+	002 Move [X31+16], X24
+	003 Move [X31+24], X23
+	004 Move [X31+32], X22
+	005 Move [X31+40], X21
+	006 Move [X31+48], X20
+	007 Move [X31+56], X19
+	008 Move X19, X4
+	009 Move W23, W3
+	010 Move W8, [0x7D6F71]
+	011 Move X21, X2
+	012 Move X20, X1
+	013 Move X22, X0
+	014 Move TEMP, X8
+	015 And TEMP, TEMP, 1
+	016 Compare TEMP, 1
+	017 JumpIfEqual {22}
+	018 Move X0, [0x5D2E50]
+	019 Call 0xD215B4
+	020 Move W8, 1
+	021 Move [X24+3953], W8
+	022 Move X0, X22
+	023 Move X1, X31
+	024 Call Object..ctor, X0
+	025 NotImplemented "Instruction CMP not yet implemented."
+	026 Move [X22+16], X20
+	027 Move X8, [0x5D2E50]
+	028 Move X0, [X8]
+	029 Call 0xD21804
+	030 Move X1, X31
+	031 Move X23, X0
+	032 Call Object..ctor, X0
+	033 Move [X23+16], X21
+	034 Move [X23+24], X20
+	035 Move X0, X22
+	036 Move X1, X23
+	037 Move [X23+32], X31
+	038 Move [X23+40], X19
+	039 Move X20, [X31+48]
+	040 Move X19, [X31+56]
+	041 Move X22, [X31+32]
+	042 Move X21, [X31+40]
+	043 Move X24, [X31+16]
+	044 Move X23, [X31+24]
+	045 Move X30, [X31+64]
+	046 Call PurchasedProductInfo.TryInitSubscriptionInfo, X0, X1
+	047 Return 
+	048 Move X20, [X31+48]
+	049 Move X19, [X31+56]
+	050 Move X22, [X31+32]
+	051 Move X21, [X31+40]
+	052 Move X24, [X31+16]
+	053 Move X23, [X31+24]
+	054 Move X30, [X31+64]
+	055 Return 
+
+Method: System.Void TryInitSubscriptionInfo(UnityEngine.Purchasing.SubscriptionInfoHelper subscriptionInfoHelper)
+
+Disassembly:
+	0x01889748 ADRP X0, 0x5CE000
+	0x0188974C LDR X0, [X0 + 0xA8]
+	0x01889750 BL 0xD1D5B4
+	0x01889754 ADRP X0, 0x5CE000
+	0x01889758 LDR X0, [X0 + 0xB0]
+	0x0188975C BL 0xD1D5B4
+	0x01889760 ADRP X0, 0x5CE000
+	0x01889764 LDR X0, [X0 + 0x60]
+	0x01889768 BL 0xD1D5B4
+	0x0188976C ADRP X0, 0x5CE000
+	0x01889770 LDR X0, [X0 + 0xB8]
+	0x01889774 BL 0xD1D5B4
+	0x01889778 ADRP X0, 0x5CE000
+	0x0188977C LDR X0, [X0 + 0xC0]
+	0x01889780 BL 0xD1D5B4
+	0x01889784 ADRP X0, 0x5CE000
+	0x01889788 LDR X0, [X0 + 0xC8]
+	0x0188978C BL 0xD1D5B4
+	0x01889790 ADRP X0, 0x5CE000
+	0x01889794 LDR X0, [X0 + 0xD0]
+	0x01889798 BL 0xD1D5B4
+	0x0188979C ADRP X0, 0x5CE000
+	0x018897A0 LDR X0, [X0 + 0x68]
+	0x018897A4 BL 0xD1D5B4
+	0x018897A8 MOVZ W8, 0x1
+	0x018897AC STRB W8, [X22 + 0xF98]
+	0x018897B0 LDR X0, [X20]
+	0x018897B4 STP X31, X31, [X31 + 0x20]
+	0x018897B8 STR X31, [X31 + 0x30]
+	0x018897BC BL 0xD1D804
+	0x018897C0 MOV X1, X31
+	0x018897C4 MOV X20, X0
+	0x018897C8 BL 0x12D8828
+	0x018897CC CBZ X21, 0x1889A48
+	0x018897D0 CBZ X20, 0x1889A48
+	0x018897D4 LDR X8, [X21 + 0x10]
+	0x018897D8 STR X8, [X20 + 0x10]
+	0x018897DC LDR X21, [X19 + 0x30]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Compare X1, 0
+	004 JumpIfEqual {12}
+	005 Move X19, X0
+	006 Move X0, X1
+	007 Call SubscriptionInfoHelper.GetSubscriptionInfo, X0
+	008 Move [X19+24], X0
+	009 Move X30, [X31+16]
+	010 Move X19, [X31+24]
+	011 Return 
+	012 Call 0xD21814
+	013 Move X19, X0
+	014 NotImplemented "Instruction CMP not yet implemented."
+	015 Move X0, X19
+	016 Call 0x1D1C610
+	017 Move X19, X0
+	018 Move X0, [0x599578]
+	019 Call 0xD215C8
+	020 Move X8, [X19]
+	021 Move X1, [X8]
+	022 Call 0xD21C1C
+	023 Move TEMP, X0
+	024 And TEMP, TEMP, 1
+	025 Compare TEMP, 1
+	026 JumpIfNotEqual {31}
+	027 Move X30, [X31+16]
+	028 Move X19, [X31+24]
+	029 Call 0x1D1C620
+	030 Return 
+	031 Move W0, 8
+	032 Call 0x1D1C640
+	033 Move X8, [X19]
+	034 Move [X0], X8
+	035 Add X1, X1, 2632
+	036 Move X2, X31
+	037 Call 0x1D1C650
+	038 Move X19, X0
+	039 Call 0x1D1C620
+	040 Move X0, X19
+	041 Call 0xE0DEDC
+	042 Call 0xC48470
+
+Method: System.String get_productId()
+
+Disassembly:
+	0x01889A84 CBZ X19, 0x1889A2C
+	0x01889A88 MOV X0, X19
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: UnityEngine.Purchasing.SubscriptionInfo get_subscriptionInfo()
+
+Disassembly:
+	0x01889A8C BL 0xD1D80C
+	0x01889A90 MOV X19, X0
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Void set_subscriptionInfo(UnityEngine.Purchasing.SubscriptionInfo value)
+
+Disassembly:
+	0x01889A94 ADD X0, X31, 0x8
+	0x01889A98 BL 0xCF03D4
+
+ISIL:
+	001 Move [X0+24], X1
+	002 Return 
+

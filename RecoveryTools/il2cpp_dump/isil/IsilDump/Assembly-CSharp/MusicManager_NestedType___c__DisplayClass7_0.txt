@@ -1,0 +1,45 @@
+Type: MusicManager+<>c__DisplayClass7_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x00E6D780 LDR X8, [X8 + 0xCC0]
+	0x00E6D784 LDR X0, [X8]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <Play>b__0(Sound x)
+
+Disassembly:
+	0x00E6D788 BL 0xD1D804
+	0x00E6D78C MOV X1, X31
+	0x00E6D790 MOV X20, X0
+	0x00E6D794 BL 0x11C8510
+	0x00E6D798 ADRP X21, 0xFB3000
+	0x00E6D79C LDR X21, [X21 + 0xD78]
+	0x00E6D7A0 LDR X0, [X21]
+	0x00E6D7A4 LDR W8, [X0 + 0xE4]
+	0x00E6D7A8 CBNZ W8, 0xE6D7B0
+	0x00E6D7AC BL 0xD1D6E8
+	0x00E6D7B0 CBZ X20, 0xE6DB70
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Compare X1, 0
+	004 JumpIfEqual {15}
+	005 Move X19, X0
+	006 Move X0, X1
+	007 Move X1, X31
+	008 Call Object.get_name, X0
+	009 Move X1, [X19+16]
+	010 Move X2, X31
+	011 Move X30, [X31+16]
+	012 Move X19, [X31+24]
+	013 Call String.op_Equality, X0, X1
+	014 Return X0
+	015 Call 0xD21814
+

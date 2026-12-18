@@ -1,0 +1,130 @@
+Type: System.Xml.XmlEventCache+XmlEvent
+
+Method: System.Void InitEvent(System.Xml.XmlEventCache+XmlEventType eventType)
+
+Disassembly:
+	0x016127F4 CMP W24, W25
+	0x016127F8 MOV W21, W24
+
+ISIL:
+	001 Move [X0], W1
+	002 Return 
+
+Method: System.Void InitEvent(System.Xml.XmlEventCache+XmlEventType eventType, System.String s1)
+
+Disassembly:
+	0x016127B0 LDR X8, [X0]
+	0x016127B4 MOVZ W1, 0x27
+	0x016127B8 LDR X9, [X8 + 0x208]
+
+ISIL:
+	001 Move [X0], W1
+	002 Move [X0+8], X2
+	003 Return 
+
+Method: System.Void InitEvent(System.Xml.XmlEventCache+XmlEventType eventType, System.String s1, System.String s2)
+
+Disassembly:
+	0x016127BC LDR X2, [X8 + 0x210]
+	0x016127C0 BLR X9
+	0x016127C4 B 0x16127F0
+
+ISIL:
+	001 Move [X0], W1
+	002 Move [X0+8], X2
+	003 Move [X0+16], X3
+	004 Return 
+
+Method: System.Void InitEvent(System.Xml.XmlEventCache+XmlEventType eventType, System.String s1, System.String s2, System.String s3)
+
+Disassembly:
+	0x016127C8 LDRB W8, [X20 + 0x18]
+	0x016127CC CBZ W8, 0x1612804
+	0x016127D0 LDRH W8, [X20 + 0x1A]
+	0x016127D4 CMP W8, 0x22
+
+ISIL:
+	001 Move [X0], W1
+	002 Move [X0+8], X2
+	003 Move [X0+16], X3
+	004 Move [X0+24], X4
+	005 Return 
+
+Method: System.Void InitEvent(System.Xml.XmlEventCache+XmlEventType eventType, System.String s1, System.String s2, System.String s3, System.Object o)
+
+Disassembly:
+	0x016127D8 B.NE 0x1612804
+	0x016127DC ADRP X8, 0x818000
+	0x016127E0 LDR X8, [X8 + 0xA20]
+	0x016127E4 LDR X1, [X8]
+
+ISIL:
+	001 Move [X0], W1
+	002 Move [X0+8], X2
+	003 Move [X0+16], X3
+	004 Move [X0+24], X4
+	005 Move [X0+32], X5
+	006 Return 
+
+Method: System.Void InitEvent(System.Xml.XmlEventCache+XmlEventType eventType, System.Object o)
+
+Disassembly:
+	0x016127E8 MOV X0, X20
+	0x016127EC BL 0x16122D0
+	0x016127F0 ADD W24, W21, 0x1
+
+ISIL:
+	001 Move [X0], W1
+	002 Move [X0+32], X2
+	003 Return 
+
+Method: System.Xml.XmlEventCache+XmlEventType get_EventType()
+
+Disassembly:
+	0x016127FC B.GE 0x1612670
+	0x01612800 B 0x1612818
+
+ISIL:
+	001 Move W0, [X0]
+	002 Return X0
+
+Method: System.String get_String1()
+
+Disassembly:
+	0x01612804 LDR X0, [X20 + 0x10]
+	0x01612808 CBZ X0, 0x161287C
+
+ISIL:
+	001 Move X0, [X0+8]
+	002 Return X0
+
+Method: System.String get_String2()
+
+Disassembly:
+	0x0161280C LDR X8, [X0]
+	0x01612810 MOVZ W1, 0x22
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.String get_String3()
+
+Disassembly:
+	0x01612814 B 0x16127B8
+	0x01612818 MOV W21, W24
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Object get_Object()
+
+Disassembly:
+	0x0161281C LDR X23, [X20 + 0x30]
+	0x01612820 MOV X0, X19
+
+ISIL:
+	001 Move X0, [X0+32]
+	002 Return X0
+

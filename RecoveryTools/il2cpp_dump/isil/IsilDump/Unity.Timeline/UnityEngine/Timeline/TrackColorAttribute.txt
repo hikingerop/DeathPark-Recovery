@@ -1,0 +1,61 @@
+Type: UnityEngine.Timeline.TrackColorAttribute
+
+Method: UnityEngine.Color get_color()
+
+Disassembly:
+	0x019BB46C LDP X8, X1, [X0]
+	0x019BB470 MOV X0, X20
+	0x019BB474 BLR X8
+
+ISIL:
+	001 Move S0, [X0+16]
+	002 Move S1, [X0+20]
+	003 Move S2, [X0+24]
+	004 Move S3, [X0+28]
+	005 Return X0
+
+Method: System.Void .ctor(System.Single r, System.Single g, System.Single b)
+
+Disassembly:
+	0x019BB478 ADD X8, X31, 0x18
+	0x019BB47C STR X0, [X31 + 0x18]
+	0x019BB480 STP X31, X8, [X31 + 0x8]
+	0x019BB484 LDR X20, [X31 + 0x18]
+	0x019BB488 CBZ X20, 0x19BB6FC
+	0x019BB48C LDR X8, [X20]
+	0x019BB490 LDR X1, [X25]
+	0x019BB494 LDRH W9, [X8 + 0x12E]
+	0x019BB498 CBZ X9, 0x19BB4BC
+	0x019BB49C LDR X10, [X8 + 0xB0]
+	0x019BB4A0 ADD X10, X10, 0x8
+	0x019BB4A4 LDUR X11, [X10 - 0x8]
+	0x019BB4A8 CMP X11, X1
+	0x019BB4AC B.EQ 0x19BB4CC
+	0x019BB4B0 SUBS X9, X9, 0x1
+	0x019BB4B4 ADD X10, X10, 0x10
+	0x019BB4B8 B.NE 0x19BB4A4
+
+ISIL:
+	001 Move [X31-48], D10
+	002 Move [X31+16], D9
+	003 Move [X31+24], D8
+	004 Move [X31+32], X30
+	005 Move [X31+40], X19
+	006 Move X1, X31
+	007 Move S8, S2
+	008 Move S9, S1
+	009 Move S10, S0
+	010 Move X19, X0
+	011 Call Attribute..ctor, X0
+	012 Move W8, 0x3F800000
+	013 Move [X19+16], S10
+	014 Move [X19+24], S9
+	015 Move [X19+24], S8
+	016 Move D9, [X31+16]
+	017 Move D8, [X31+24]
+	018 Move [X19+28], W8
+	019 Move X30, [X31+32]
+	020 Move X19, [X31+40]
+	021 Move V10, [X31+48]
+	022 Return 
+

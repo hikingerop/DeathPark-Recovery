@@ -1,0 +1,51 @@
+Type: Unity.Burst.SharedStatic
+
+Method: System.Void* GetOrCreateSharedStaticInternal(System.Int64 getHashCode64, System.Int64 getSubHashCode64, System.UInt32 sizeOf, System.UInt32 alignment)
+
+Disassembly:
+	0x017AC730 LDP X22, X21, [X31 + 0x10]
+	0x017AC734 STR D0, [X19 + 0x10]
+	0x017AC738 LDP X20, X19, [X31 + 0x20]
+	0x017AC73C LDP X30, X23, [X31], #0x30
+	0x017AC740 RET
+	0x017AC744 MOV X1, X31
+	0x017AC748 B 0x12D8828
+	0x017AC74C STR X30, [X31 - 0x20]!
+	0x017AC750 STP X20, X19, [X31 + 0x10]
+	0x017AC754 MOV X19, X1
+	0x017AC758 MOV X1, X31
+	0x017AC75C MOV X20, X0
+	0x017AC760 BL 0x12BF880
+	0x017AC764 STR X19, [X20 + 0x10]
+	0x017AC768 LDP X20, X19, [X31 + 0x10]
+	0x017AC76C LDR X30, [X31], #0x20
+	0x017AC770 RET
+	0x017AC774 STR D8, [X31 - 0x20]!
+	0x017AC778 STP X30, X19, [X31 + 0x10]
+	0x017AC77C MOV X1, X31
+
+ISIL:
+	001 Subtract X31, X31, 48
+	002 Move [X31+8], X31
+	003 Move [X31+16], X30
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move W19, W3
+	007 Move W20, W2
+	008 Move X2, X1
+	009 Move X1, X0
+	010 Add X0, X31, 0
+	011 Move X3, X31
+	012 Move [X31], X31
+	013 Call Hash128..ctor, X0, X1, X2
+	014 Add X0, X31, 0
+	015 Move W1, W20
+	016 Move W2, W19
+	017 Move X3, X31
+	018 Call BurstCompilerService.GetOrCreateSharedMemory, X0, X1, X2
+	019 Move X20, [X31+32]
+	020 Move X19, [X31+40]
+	021 Move X30, [X31+16]
+	022 Add X31, X31, 48
+	023 Return X0
+

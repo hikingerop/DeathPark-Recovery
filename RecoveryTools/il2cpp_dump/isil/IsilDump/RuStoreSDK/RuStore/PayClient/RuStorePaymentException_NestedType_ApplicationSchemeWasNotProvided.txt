@@ -1,0 +1,43 @@
+Type: RuStore.PayClient.RuStorePaymentException+ApplicationSchemeWasNotProvided
+
+Method: System.Void .ctor(System.String name, System.String description, RuStore.RuStoreError cause)
+
+Disassembly:
+	0x013A45B0 B.NE 0x13A459C
+	0x013A45B4 MOV X0, X22
+	0x013A45B8 MOV W2, W31
+	0x013A45BC BL 0xD54F0C
+	0x013A45C0 B 0x13A45D0
+	0x013A45C4 LDRSW X9, [X10]
+	0x013A45C8 ADD X8, X8, X9, 0x4, LSL
+	0x013A45CC ADD X0, X8, 0x138
+	0x013A45D0 LDP X8, X1, [X0]
+	0x013A45D4 MOV X0, X22
+	0x013A45D8 BLR X8
+	0x013A45DC CBNZ X21, 0x13A4760
+	0x013A45E0 ADRP X8, 0xA96000
+	0x013A45E4 ADRP X22, 0xA96000
+	0x013A45E8 LDR X8, [X8 + 0xBC0]
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move X21, X1
+	007 Move X1, X31
+	008 Move X19, X3
+	009 Move X20, X2
+	010 Move X22, X0
+	011 Call Object..ctor, X0
+	012 Move [X22+16], X21
+	013 Move [X22+24], X20
+	014 Move [X22+32], X19
+	015 Move X20, [X31+32]
+	016 Move X19, [X31+40]
+	017 Move X22, [X31+16]
+	018 Move X21, [X31+24]
+	019 Move X30, [X31+48]
+	020 Return 
+

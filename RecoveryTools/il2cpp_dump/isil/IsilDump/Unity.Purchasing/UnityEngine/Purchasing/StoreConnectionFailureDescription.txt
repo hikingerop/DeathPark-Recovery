@@ -1,0 +1,46 @@
+Type: UnityEngine.Purchasing.StoreConnectionFailureDescription
+
+Method: System.Boolean get_IsRetryable()
+
+Disassembly:
+	0x01893A54 BL 0xD1D5C8
+	0x01893A58 MOV X1, X0
+
+ISIL:
+	001 Move W0, [X0+24]
+	002 Return X0
+
+Method: System.Void .ctor(System.String message, System.Boolean isRetryable = False)
+
+Disassembly:
+	0x01893A5C MOV X0, X20
+	0x01893A60 BL 0xD1D6D8
+	0x01893A64 STR X30, [X31 - 0x40]!
+	0x01893A68 STP X24, X23, [X31 + 0x10]
+	0x01893A6C STP X22, X21, [X31 + 0x20]
+	0x01893A70 STP X20, X19, [X31 + 0x30]
+	0x01893A74 ADRP X20, 0x7C8000
+	0x01893A78 ADRP X22, 0x5C4000
+	0x01893A7C MOV X19, X1
+	0x01893A80 LDRB W8, [X20 + 0x36]
+	0x01893A84 LDR X22, [X22 + 0x5B0]
+	0x01893A88 TBNZ X8, 0x0, 0x1893AD0
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X20, X1
+	006 Move X1, X31
+	007 Move W19, W2
+	008 Move X21, X0
+	009 Call Object..ctor, X0
+	010 Move [X21+16], X20
+	011 Move [X21+24], W19
+	012 Move X20, [X31+16]
+	013 Move X19, [X31+24]
+	014 Move X30, [X31+32]
+	015 Move X21, [X31+40]
+	016 Return 
+

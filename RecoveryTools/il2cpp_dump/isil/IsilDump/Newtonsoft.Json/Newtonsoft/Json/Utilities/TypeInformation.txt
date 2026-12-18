@@ -1,0 +1,56 @@
+Type: Newtonsoft.Json.Utilities.TypeInformation
+
+Method: System.Type get_Type()
+
+Disassembly:
+	0x013394A8 B.LS 0x133981C
+	0x013394AC STR X20, [X19 + 0x70]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: Newtonsoft.Json.Utilities.PrimitiveTypeCode get_TypeCode()
+
+Disassembly:
+	0x013394B0 MOV X1, X31
+	0x013394B4 LDR X8, [X23 + 0x68]
+
+ISIL:
+	001 Move W0, [X0+24]
+	002 Return X0
+
+Method: System.Void .ctor(System.Type type, Newtonsoft.Json.Utilities.PrimitiveTypeCode typeCode)
+
+Disassembly:
+	0x013394B8 ADD X0, X8, 0x20
+	0x013394BC BL 0x12A6C78
+	0x013394C0 LDR X8, [X24]
+	0x013394C4 MOV X21, X0
+	0x013394C8 MOV X0, X8
+	0x013394CC BL 0xD1D804
+	0x013394D0 MOV X1, X31
+	0x013394D4 MOV X20, X0
+	0x013394D8 BL 0x12D8828
+	0x013394DC MOVZ W8, 0x12
+	0x013394E0 STR X21, [X20 + 0x10]
+	0x013394E4 MOV X0, X20
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X20, X1
+	006 Move X1, X31
+	007 Move W19, W2
+	008 Move X21, X0
+	009 Call Object..ctor, X0
+	010 Move [X21+16], X20
+	011 Move [X21+24], W19
+	012 Move X20, [X31+16]
+	013 Move X19, [X31+24]
+	014 Move X30, [X31+32]
+	015 Move X21, [X31+40]
+	016 Return 
+

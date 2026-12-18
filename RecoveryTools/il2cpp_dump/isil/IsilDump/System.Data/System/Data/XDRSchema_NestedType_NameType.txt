@@ -1,0 +1,71 @@
+Type: System.Data.XDRSchema+NameType
+
+Method: System.Void .ctor(System.String n, System.Type t)
+
+Disassembly:
+	0x014AB6AC LDR X0, [X0 + 0x710]
+	0x014AB6B0 BL 0xD1D5B4
+	0x014AB6B4 ADRP X0, 0x996000
+	0x014AB6B8 LDR X0, [X0 + 0x718]
+	0x014AB6BC BL 0xD1D5B4
+	0x014AB6C0 ADRP X0, 0x994000
+	0x014AB6C4 LDR X0, [X0 + 0x4C8]
+	0x014AB6C8 BL 0xD1D5B4
+	0x014AB6CC ADRP X0, 0x996000
+	0x014AB6D0 LDR X0, [X0 + 0x720]
+	0x014AB6D4 BL 0xD1D5B4
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X20, X1
+	006 Move X1, X31
+	007 Move X19, X2
+	008 Move X21, X0
+	009 Call Object..ctor, X0
+	010 Move [X21+16], X20
+	011 Move [X21+24], X19
+	012 Move X20, [X31+16]
+	013 Move X19, [X31+24]
+	014 Move X30, [X31+32]
+	015 Move X21, [X31+40]
+	016 Return 
+
+Method: System.Int32 CompareTo(System.Object obj)
+
+Disassembly:
+	0x014AB6D8 ADRP X0, 0x996000
+	0x014AB6DC LDR X0, [X0 + 0x728]
+	0x014AB6E0 BL 0xD1D5B4
+	0x014AB6E4 ADRP X0, 0x980000
+	0x014AB6E8 LDR X0, [X0 + 0xBD8]
+	0x014AB6EC BL 0xD1D5B4
+	0x014AB6F0 ADRP X0, 0x996000
+	0x014AB6F4 LDR X0, [X0 + 0x730]
+	0x014AB6F8 BL 0xD1D5B4
+	0x014AB6FC ADRP X0, 0x973000
+	0x014AB700 LDR X0, [X0 + 0x958]
+	0x014AB704 BL 0xD1D5B4
+	0x014AB708 MOVZ W8, 0x1
+	0x014AB70C STRB W8, [X19 + 0x389]
+	0x014AB710 LDR X8, [X20 + 0x20]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X1, 0
+	003 JumpIfEqual {8}
+	004 Move X8, [0x977370]
+	005 Move X9, [X1]
+	006 Move X8, [X8+144]
+	007 NotImplemented "Instruction CMP not yet implemented."
+	008 Move W2, 4
+	009 Move X3, X31
+	010 Call String.Compare, X0, X1, X2
+	011 Return X0
+	012 Move [X31-16], X30
+	013 Move X0, X1
+	014 Move X1, X8
+	015 Call 0xD21B94
+

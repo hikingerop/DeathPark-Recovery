@@ -1,0 +1,55 @@
+Type: MS.Internal.Xml.XPath.Variable
+
+Method: System.Void .ctor(System.String name, System.String prefix)
+
+Disassembly:
+	0x01604C74 LDR X30, [X31], #0x20
+	0x01604C78 B 0x1142EA4
+	0x01604C7C LDP X20, X19, [X31 + 0x10]
+	0x01604C80 MOV W0, W31
+	0x01604C84 LDR X30, [X31], #0x20
+	0x01604C88 RET
+	0x01604C8C BL 0xD1D814
+	0x01604C90 LDR X8, [X0]
+	0x01604C94 CBZ X8, 0x1604CA8
+	0x01604C98 LDRH W0, [X0 + 0x8]
+	0x01604C9C LDR X8, [X8 + 0x30]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X20, X1
+	006 Move X1, X31
+	007 Move X19, X2
+	008 Move X21, X0
+	009 Call Object..ctor, X0
+	010 Move [X21+16], X20
+	011 Move [X21+24], X19
+	012 Move X20, [X31+16]
+	013 Move X19, [X31+24]
+	014 Move X30, [X31+32]
+	015 Move X21, [X31+40]
+	016 Return 
+
+Method: MS.Internal.Xml.XPath.AstNode+AstType get_Type()
+
+Disassembly:
+	0x01604CA0 STR X8, [X1]
+	0x01604CA4 RET
+
+ISIL:
+	001 Move W0, 7
+	002 Return X0
+
+Method: System.Xml.XPath.XPathResultType get_ReturnType()
+
+Disassembly:
+	0x01604CA8 STR X30, [X31 - 0x10]!
+	0x01604CAC BL 0xD1D814
+
+ISIL:
+	001 Move W0, 5
+	002 Return X0
+

@@ -1,0 +1,33 @@
+Type: System.Xml.IncrementalReadDummyDecoder
+
+Method: System.Boolean get_IsFull()
+
+Disassembly:
+	0x0160998C LDR X8, [X0 + 0x20]
+	0x01609990 LDR X0, [X19 + 0x40]
+
+ISIL:
+	001 Move W0, W31
+	002 Return X0
+
+Method: System.Int32 Decode(System.Char[] chars, System.Int32 startPos, System.Int32 len)
+
+Disassembly:
+	0x01609994 STR X8, [X19 + 0x28]
+	0x01609998 CBZ X0, 0x16099EC
+
+ISIL:
+	001 Move W0, W3
+	002 Return X0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0160999C LDR W8, [X0 + 0x70]
+	0x016099A0 CBNZ W8, 0x16099B4
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

@@ -1,0 +1,69 @@
+Type: UnityEngine.UIElements.DataBindingManager+BindingRequest
+
+Method: System.Void .ctor(in UnityEngine.UIElements.BindingId bindingId, UnityEngine.UIElements.Binding binding, System.Boolean shouldProcess = True)
+
+Disassembly:
+	0x01B37F58 B.NE 0x1B38088
+	0x01B37F5C MOV X0, X23
+	0x01B37F60 BL 0x1D18610
+	0x01B37F64 LDR X22, [X0]
+	0x01B37F68 STR X22, [X31 + 0x8]
+	0x01B37F6C BL 0x1D18620
+	0x01B37F70 LDR X0, [X31 + 0x10]
+	0x01B37F74 MOV W23, W31
+	0x01B37F78 B 0x1B37EE4
+	0x01B37F7C MOVZ W23, 0xE
+	0x01B37F80 LDR X8, [X31 + 0x28]
+	0x01B37F84 LDR X0, [X8]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X20, X2
+	006 Move W2, 152
+	007 Move W19, W3
+	008 Move X21, X0
+	009 Call 0x1D1C660
+	010 Move [X21+152], X20
+	011 Move [X21+160], W19
+	012 Move X20, [X31+16]
+	013 Move X19, [X31+24]
+	014 Move X30, [X31+32]
+	015 Move X21, [X31+40]
+	016 Return 
+
+Method: UnityEngine.UIElements.DataBindingManager+BindingRequest CancelRequest()
+
+Disassembly:
+	0x01B37F28 MOV X0, X21
+	0x01B37F2C BL 0x1025B38
+	0x01B37F30 LDR X8, [X19 + 0x60]
+	0x01B37F34 CBNZ X8, 0x1B37CE0
+	0x01B37F38 B 0x1B38080
+	0x01B37F3C BL 0xD1D814
+	0x01B37F40 B 0x1B380A8
+	0x01B37F44 B 0x1B37F50
+	0x01B37F48 B 0x1B37F50
+	0x01B37F4C B 0x1B37F50
+	0x01B37F50 MOV X23, X0
+	0x01B37F54 CMP W1, 0x1
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X1, X0
+	005 Move X20, [X0+152]
+	006 Move X0, X8
+	007 Move W2, 152
+	008 Move X19, X8
+	009 Call 0x1D1C5E0
+	010 Move [X19+152], X20
+	011 Move [X19+160], X31
+	012 Move X20, [X31+16]
+	013 Move X19, [X31+24]
+	014 Move X30, [X31+32]
+	015 Return X0
+

@@ -1,0 +1,155 @@
+Type: TriggerOnEnterFive+<ShowGraffityOne>d__40
+
+Method: System.Void .ctor(System.Int32 <>1__state)
+
+Disassembly:
+	0x00E40888 LDR X9, [X9 + 0x40]
+	0x00E4088C LDR X1, [X8 + 0x40]
+	0x00E40890 STRB W31, [X31 + 0x8]
+	0x00E40894 LDR X3, [X9]
+	0x00E40898 BL 0xF21B98
+	0x00E4089C LDP X20, X19, [X31 + 0x60]
+	0x00E408A0 LDP X22, X21, [X31 + 0x50]
+	0x00E408A4 LDP X30, X23, [X31 + 0x40]
+	0x00E408A8 LDP D9, D8, [X31 + 0x30]
+	0x00E408AC LDP D11, D10, [X31 + 0x20]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W19, W1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Object..ctor, X0
+	008 Move [X20+16], W19
+	009 Move X20, [X31+16]
+	010 Move X19, [X31+24]
+	011 Move X30, [X31+32]
+	012 Return 
+
+Method: System.Void System.IDisposable.Dispose()
+
+Disassembly:
+	0x00E413AC LDR W10, [X8 + 0xE4]
+
+ISIL:
+	001 Return 
+
+Method: System.Boolean MoveNext()
+
+Disassembly:
+	0x00E413B0 CBNZ W10, 0xE413C0
+	0x00E413B4 MOV X0, X8
+	0x00E413B8 BL 0xD1D6E8
+	0x00E413BC LDR X8, [X22]
+	0x00E413C0 LDR X8, [X8 + 0xB8]
+	0x00E413C4 LDR X8, [X8 + 0x8]
+	0x00E413C8 CBZ X8, 0xE41434
+	0x00E413CC CBZ X20, 0xE41434
+	0x00E413D0 ADRP X9, 0xFDD000
+	0x00E413D4 MOVZ W22, 0x1
+	0x00E413D8 ADD X2, X31, 0x8
+	0x00E413DC LDR X9, [X9 + 0x40]
+	0x00E413E0 LDR X1, [X8 + 0x50]
+	0x00E413E4 MOV X0, X20
+	0x00E413E8 STRB W22, [X31 + 0x8]
+	0x00E413EC LDR X3, [X9]
+	0x00E413F0 BL 0xF21B98
+	0x00E413F4 ADRP X8, 0xFDC000
+	0x00E413F8 LDR X8, [X8 + 0xBA0]
+	0x00E413FC LDR X0, [X8]
+	0x00E41400 BL 0xD1D804
+	0x00E41404 FMOV S0, 0.5
+	0x00E41408 MOV X1, X31
+	0x00E4140C MOV X20, X0
+	0x00E41410 BL 0x1A39AE0
+	0x00E41414 STR X20, [X19 + 0x18]
+	0x00E41418 STR W22, [X19 + 0x10]
+	0x00E4141C CMP W21, 0x0
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move W8, [X0+16]
+	004 NotImplemented "Instruction CMP not yet implemented."
+	005 Move X19, [X0+32]
+	006 Move TEMP, 0
+	007 Not TEMP
+	008 Move W8, TEMP
+	009 Move [X0+16], W8
+	010 Compare X19, 0
+	011 JumpIfEqual {30}
+	012 Move W8, [X19+172]
+	013 NotImplemented "Instruction CMP not yet implemented."
+	014 Move W8, 1
+	015 Move [X0+24], X31
+	016 Move [X0+16], W8
+	017 Move X8, [X19+64]
+	018 Move X0, X19
+	019 Move [X19+96], X8
+	020 Call TriggerOnEnterFive.StartShowCurrentGraffity, X0
+	021 Move X1, X0
+	022 Move X0, X19
+	023 Move X2, X31
+	024 Call MonoBehaviour.StartCoroutine, X0, X1
+	025 Move W8, W31
+	026 Move W0, W8
+	027 Move X30, [X31+16]
+	028 Move X19, [X31+24]
+	029 Return X0
+	030 Call 0xD21814
+
+Method: System.Object System.Collections.Generic.IEnumerator<System.Object>.get_Current()
+
+Disassembly:
+	0x00E41420 LDP X20, X19, [X31 + 0x20]
+	0x00E41424 LDP X22, X21, [X31 + 0x10]
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Void System.Collections.IEnumerator.Reset()
+
+Disassembly:
+	0x00E41428 CSET W0, EQ
+	0x00E4142C LDR X30, [X31], #0x30
+	0x00E41430 RET
+	0x00E41434 BL 0xD1D814
+	0x00E41438 LDR X0, [X0 + 0x18]
+	0x00E4143C RET
+	0x00E41440 STP X30, X19, [X31 - 0x10]!
+	0x00E41444 ADRP X0, 0xFDC000
+	0x00E41448 LDR X0, [X0 + 0x9F0]
+	0x00E4144C BL 0xD1D5C8
+	0x00E41450 BL 0xD1D804
+	0x00E41454 MOV X1, X31
+	0x00E41458 MOV X19, X0
+	0x00E4145C BL 0x1299E38
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X0, [0xFE09F0]
+	004 Call 0xD215C8
+	005 Call 0xD21804
+	006 Move X1, X31
+	007 Move X19, X0
+	008 Call NotSupportedException..ctor, X0
+	009 Move X0, [0xFE2398]
+	010 Call 0xD215C8
+	011 Move X1, X0
+	012 Move X0, X19
+	013 Call 0xD216D8
+
+Method: System.Object System.Collections.IEnumerator.get_Current()
+
+Disassembly:
+	0x00E41460 ADRP X0, 0xFDE000
+	0x00E41464 LDR X0, [X0 + 0x518]
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+

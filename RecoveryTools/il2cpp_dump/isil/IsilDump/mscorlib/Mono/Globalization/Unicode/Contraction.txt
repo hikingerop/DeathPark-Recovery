@@ -1,0 +1,49 @@
+Type: Mono.Globalization.Unicode.Contraction
+
+Method: System.Void .ctor(System.Int32 index, System.Char[] source, System.String replacement, System.Byte[] sortkey)
+
+Disassembly:
+	0x0112E8D8 LDP X20, X19, [X31 + 0x50]
+	0x0112E8DC UBFM W9, W8, 0x1, 0xF
+	0x0112E8E0 LDP X22, X21, [X31 + 0x40]
+	0x0112E8E4 LDP X24, X23, [X31 + 0x30]
+	0x0112E8E8 MUL W9, W9, W10
+	0x0112E8EC MOVZ W10, 0xFE
+	0x0112E8F0 LDP X26, X25, [X31 + 0x20]
+	0x0112E8F4 LDP X30, X27, [X31 + 0x10]
+	0x0112E8F8 UBFM W9, W9, 0x16, 0x1F
+	0x0112E8FC MSUB W8, W9, W10, W8
+	0x0112E900 ADD W1, W9, 0x10
+	0x0112E904 ADD W2, W8, 0x2
+	0x0112E908 ADD X31, X31, 0x60
+	0x0112E90C B 0x112EC80
+	0x0112E910 MOV W1, W21
+	0x0112E914 MOV X2, X19
+	0x0112E918 LDP X20, X19, [X31 + 0x50]
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31-40], X23
+	003 Move [X31+16], X22
+	004 Move [X31+24], X21
+	005 Move [X31+32], X20
+	006 Move [X31+40], X19
+	007 Move W22, W1
+	008 Move X1, X31
+	009 Move X19, X4
+	010 Move X20, X3
+	011 Move X21, X2
+	012 Move X23, X0
+	013 Call Object..ctor, X0
+	014 Move [X23+16], W22
+	015 Move [X23+24], X21
+	016 Move [X23+32], X20
+	017 Move X22, [X31+16]
+	018 Move X21, [X31+24]
+	019 Move [X23+40], X19
+	020 Move X20, [X31+32]
+	021 Move X19, [X31+40]
+	022 Move X30, [X31+48]
+	023 Move X23, [X31+56]
+	024 Return 
+

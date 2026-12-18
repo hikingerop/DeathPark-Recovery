@@ -1,0 +1,441 @@
+Type: System.Runtime.CompilerServices.CallSiteOps
+
+Method: System.Runtime.CompilerServices.CallSite`1<T> CreateMatchmaker(System.Runtime.CompilerServices.CallSite`1<T> site)
+
+Disassembly:
+	0x00F0818C ADD X31, X29, 0x0
+	0x00F08190 LDP X20, X19, [X31 + 0x40]
+	0x00F08194 LDR X25, [X31 + 0x10]
+	0x00F08198 LDP X22, X21, [X31 + 0x30]
+	0x00F0819C LDP X24, X23, [X31 + 0x20]
+	0x00F081A0 LDP X29, X30, [X31], #0x50
+	0x00F081A4 RET
+	0x00F081A8 LDR X8, [X25 + 0x28]
+	0x00F081AC LDUR X9, [X29 - 0x8]
+	0x00F081B0 CMP X8, X9
+	0x00F081B4 B.NE 0xF08248
+	0x00F081B8 BL 0xD1D814
+	0x00F081BC MOV X0, X24
+	0x00F081C0 BL 0xC44BE4
+	0x00F081C4 LDR X8, [X24]
+	0x00F081C8 MOV X0, X24
+	0x00F081CC LDP X9, X1, [X8 + 0x1B8]
+	0x00F081D0 BLR X9
+	0x00F081D4 MOV X20, X0
+	0x00F081D8 ADRP X0, 0xF1D000
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X8, [X1+56]
+	005 Move X20, X1
+	006 Move X19, X0
+	007 Compare X8, 0
+	008 JumpIfNotEqual {11}
+	009 Move X0, X20
+	010 Call 0xD58C34
+	011 Compare X19, 0
+	012 JumpIfEqual {25}
+	013 Move X8, [X20+56]
+	014 Move X0, X19
+	015 Move X1, [X8+8]
+	016 Call 0xFA5E24, X0
+	017 Compare X0, 0
+	018 JumpIfEqual {25}
+	019 Move X20, [X31+16]
+	020 Move X19, [X31+24]
+	021 Move W8, 1
+	022 Move [X0+24], W8
+	023 Move X30, [X31+32]
+	024 Return X0
+	025 Call 0xD21814
+
+Method: System.Boolean SetNotMatched(System.Runtime.CompilerServices.CallSite site)
+
+Disassembly:
+	0x01419C84 MOV X20, X1
+	0x01419C88 MOV X19, X0
+	0x01419C8C B 0x1419CDC
+	0x01419C90 B 0x1419CA0
+	0x01419C94 B 0x1419CA0
+	0x01419C98 B 0x1419CA0
+	0x01419C9C B 0x1419CA0
+
+ISIL:
+	001 Compare X0, 0
+	002 JumpIfEqual {7}
+	003 Move X8, X0
+	004 Move W0, [X0+24]
+	005 Move [X8+24], W31
+	006 Return X0
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Boolean GetMatch(System.Runtime.CompilerServices.CallSite site)
+
+Disassembly:
+	0x01419CA0 MOV X20, X1
+	0x01419CA4 MOV X19, X0
+	0x01419CA8 CMP W20, 0x1
+	0x01419CAC B.NE 0x1419CD4
+	0x01419CB0 MOV X0, X19
+
+ISIL:
+	001 Compare X0, 0
+	002 JumpIfEqual {5}
+	003 Move W0, [X0+24]
+	004 Return X0
+	005 Move [X31-16], X30
+	006 Call 0xD21814
+
+Method: System.Void ClearMatch(System.Runtime.CompilerServices.CallSite site)
+
+Disassembly:
+	0x01419CB4 BL 0x1D18610
+	0x01419CB8 LDR X19, [X0]
+	0x01419CBC STR X19, [X31]
+	0x01419CC0 BL 0x1D18620
+	0x01419CC4 LDR X8, [X31 + 0x8]
+	0x01419CC8 B 0x1419BBC
+
+ISIL:
+	001 Compare X0, 0
+	002 JumpIfEqual {6}
+	003 Move W8, 1
+	004 Move [X0+24], W8
+	005 Return 
+	006 Move [X31-16], X30
+	007 Call 0xD21814
+
+Method: System.Void AddRule(System.Runtime.CompilerServices.CallSite`1<T> site, T rule)
+
+Disassembly:
+	0x00F080EC LDR X8, [X8 + 0x140]
+	0x00F080F0 STUR W0, [X29 - 0xC]
+	0x00F080F4 MOV X0, X23
+	0x00F080F8 LDR X3, [X8]
+	0x00F080FC BL 0xFC860C
+	0x00F08100 TBZ X0, 0x0, 0xF081BC
+	0x00F08104 LDUR X23, [X29 - 0x18]
+	0x00F08108 CBZ X23, 0xF08140
+	0x00F0810C ADRP X8, 0xF1D000
+	0x00F08110 LDR X8, [X8 + 0x148]
+	0x00F08114 LDR X9, [X23]
+	0x00F08118 LDR X8, [X8]
+	0x00F0811C LDRB W11, [X9 + 0x130]
+	0x00F08120 LDRB W10, [X8 + 0x130]
+	0x00F08124 CMP W11, W10
+	0x00F08128 B.CC 0xF08140
+	0x00F0812C LDR X9, [X9 + 0xC8]
+	0x00F08130 ADD X9, X9, X10, 0x3, LSL
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X8, [X2+56]
+	006 Move X20, X2
+	007 Move X19, X1
+	008 Move X21, X0
+	009 Compare X8, 0
+	010 JumpIfNotEqual {13}
+	011 Move X0, X20
+	012 Call 0xD58C34
+	013 Compare X21, 0
+	014 JumpIfEqual {25}
+	015 Move X8, [X20+56]
+	016 Move X1, X19
+	017 Move X0, X21
+	018 Move X20, [X31+16]
+	019 Move X19, [X31+24]
+	020 Move X2, [X8+16]
+	021 Move X30, [X31+32]
+	022 Move X21, [X31+40]
+	023 Call 0xFA608C, X0, X1
+	024 Return 
+	025 Call 0xD21814
+
+Method: System.Void UpdateRules(System.Runtime.CompilerServices.CallSite`1<T> this, System.Int32 matched)
+
+Disassembly:
+	0x00F082D0 MOV X0, X8
+	0x00F082D4 LDR W10, [X0 + 0xFC]
+	0x00F082D8 ADD X11, X31, 0x0
+	0x00F082DC ADD W10, W10, 0x10
+	0x00F082E0 ADD X10, X10, 0xF
+	0x00F082E4 AND X10, X10, 0x1FFFFFFFF
+	0x00F082E8 SUB X25, X11, X10
+	0x00F082EC ADD X31, X25, 0x0
+	0x00F082F0 LDR W22, [X8 + 0xFC]
+	0x00F082F4 ADD X8, X31, 0x0
+	0x00F082F8 ADD X10, X22, 0xF
+	0x00F082FC AND X10, X10, 0x1FFFFFFFF
+	0x00F08300 SUB X23, X8, X10
+	0x00F08304 ADD X31, X23, 0x0
+	0x00F08308 ADRP X8, 0xF16000
+	0x00F0830C LDR X8, [X8 + 0x370]
+	0x00F08310 LDR X24, [X9]
+	0x00F08314 LDR X0, [X8 + 0xE0]
+	0x00F08318 LDR W8, [X0 + 0xE4]
+	0x00F0831C CBNZ W8, 0xF08324
+	0x00F08320 BL 0xD1D6E8
+	0x00F08324 MOV X0, X24
+	0x00F08328 MOV X1, X31
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X8, [X2+56]
+	006 Move X20, X2
+	007 Move W19, W1
+	008 Move X21, X0
+	009 Compare X8, 0
+	010 JumpIfNotEqual {13}
+	011 Move X0, X20
+	012 Call 0xD58C34
+	013 NotImplemented "Instruction CMP not yet implemented."
+	014 Move X20, [X31+16]
+	015 Move X19, [X31+24]
+	016 Move X30, [X31+32]
+	017 Move X21, [X31+40]
+	018 Return 
+	019 Compare X21, 0
+	020 JumpIfEqual {31}
+	021 Move X8, [X20+56]
+	022 Move W1, W19
+	023 Move X0, X21
+	024 Move X20, [X31+16]
+	025 Move X19, [X31+24]
+	026 Move X2, [X8+8]
+	027 Move X30, [X31+32]
+	028 Move X21, [X31+40]
+	029 Call 0xFA6184, X0, X1
+	030 Return 
+	031 Call 0xD21814
+
+Method: T[] GetRules(System.Runtime.CompilerServices.CallSite`1<T> site)
+
+Disassembly:
+	0x00F0824C STP X29, X30, [X31 - 0x50]!
+	0x00F08250 STP X26, X25, [X31 + 0x10]
+	0x00F08254 STP X24, X23, [X31 + 0x20]
+	0x00F08258 STP X22, X21, [X31 + 0x30]
+	0x00F0825C STP X20, X19, [X31 + 0x40]
+
+ISIL:
+	001 Compare X0, 0
+	002 JumpIfEqual {5}
+	003 Move X0, [X0+40]
+	004 Return X0
+	005 Move [X31-16], X30
+	006 Call 0xD21814
+
+Method: System.Runtime.CompilerServices.RuleCache`1<T> GetRuleCache(System.Runtime.CompilerServices.CallSite`1<T> site)
+
+Disassembly:
+	0x00F08208 MOV X21, X0
+	0x00F0820C ADRP X0, 0xF1D000
+	0x00F08210 LDR X0, [X0 + 0x160]
+	0x00F08214 BL 0xD1D5C8
+	0x00F08218 BL 0xD1D804
+	0x00F0821C MOV X1, X21
+	0x00F08220 MOV X2, X31
+	0x00F08224 MOV X20, X0
+	0x00F08228 BL 0x1254C2C
+	0x00F0822C LDR X8, [X25 + 0x28]
+	0x00F08230 LDUR X9, [X29 - 0x8]
+	0x00F08234 CMP X8, X9
+	0x00F08238 B.NE 0xF08248
+	0x00F0823C MOV X0, X20
+	0x00F08240 MOV X1, X19
+	0x00F08244 BL 0xD1D6D8
+	0x00F08248 BL 0x1D18670
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X8, [X1+56]
+	005 Move X19, X1
+	006 Move X20, X0
+	007 Compare X8, 0
+	008 JumpIfNotEqual {11}
+	009 Move X0, X19
+	010 Call 0xD58C34
+	011 Compare X20, 0
+	012 JumpIfEqual {23}
+	013 Move X0, [X20+16]
+	014 Compare X0, 0
+	015 JumpIfEqual {23}
+	016 Move X8, [X19+56]
+	017 Move X20, [X31+16]
+	018 Move X19, [X31+24]
+	019 Move X1, [X8+8]
+	020 Move X30, [X31+32]
+	021 Call 0xF07B54, X0
+	022 Return X0
+	023 Call 0xD21814
+
+Method: System.Void MoveRule(System.Runtime.CompilerServices.RuleCache`1<T> cache, T rule, System.Int32 i)
+
+Disassembly:
+	0x00F08260 ADD X29, X31, 0x0
+	0x00F08264 SUB X31, X31, 0x20
+	0x00F08268 MRS X26, 0xC000
+	0x00F0826C MOV X19, X2
+	0x00F08270 MOV X21, X1
+	0x00F08274 LDR X8, [X26 + 0x28]
+	0x00F08278 MOV X20, X0
+	0x00F0827C STUR X8, [X29 - 0x8]
+	0x00F08280 LDR X9, [X2 + 0x38]
+	0x00F08284 STUR X1, [X29 - 0x18]
+	0x00F08288 CBNZ X9, 0xF082AC
+	0x00F0828C ADRP X0, 0xF1D000
+	0x00F08290 LDR X0, [X0 + 0x168]
+	0x00F08294 BL 0xD1D5B4
+	0x00F08298 LDR X9, [X19 + 0x38]
+	0x00F0829C CBNZ X9, 0xF082AC
+	0x00F082A0 MOV X0, X19
+	0x00F082A4 BL 0xD54C34
+	0x00F082A8 LDR X9, [X19 + 0x38]
+	0x00F082AC LDR X8, [X9 + 0x8]
+	0x00F082B0 ADD X10, X8, 0x135
+	0x00F082B4 LDRH W10, [X10]
+	0x00F082B8 TBNZ X10, 0x0, 0xF082D0
+	0x00F082BC MOV X0, X8
+	0x00F082C0 BL 0xD54BD8
+	0x00F082C4 LDR X9, [X19 + 0x38]
+	0x00F082C8 LDR X8, [X9 + 0x8]
+	0x00F082CC B 0xF082D4
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move X8, [X3+56]
+	007 Move X21, X3
+	008 Move W19, W2
+	009 Move X20, X1
+	010 Move X22, X0
+	011 Compare X8, 0
+	012 JumpIfNotEqual {15}
+	013 Move X0, X21
+	014 Call 0xD58C34
+	015 NotImplemented "Instruction CMP not yet implemented."
+	016 Move X20, [X31+32]
+	017 Move X19, [X31+40]
+	018 Move X22, [X31+16]
+	019 Move X21, [X31+24]
+	020 Move X30, [X31+48]
+	021 Return 
+	022 Compare X22, 0
+	023 JumpIfEqual {36}
+	024 Move X8, [X21+56]
+	025 Move X0, X22
+	026 Move X1, X20
+	027 Move W2, W19
+	028 Move X20, [X31+32]
+	029 Move X19, [X31+40]
+	030 Move X22, [X31+16]
+	031 Move X21, [X31+24]
+	032 Move X3, [X8+16]
+	033 Move X30, [X31+48]
+	034 Call 0x104C2B0, X0, X1, X2
+	035 Return 
+	036 Call 0xD21814
+
+Method: T[] GetCachedRules(System.Runtime.CompilerServices.RuleCache`1<T> cache)
+
+Disassembly:
+	0x00F081DC LDR X0, [X0 + 0x150]
+	0x00F081E0 BL 0xD1D5C8
+	0x00F081E4 MOV X21, X0
+	0x00F081E8 ADRP X0, 0xF1D000
+	0x00F081EC LDR X0, [X0 + 0x158]
+	0x00F081F0 BL 0xD1D5C8
+	0x00F081F4 MOV X2, X0
+	0x00F081F8 MOV X0, X21
+	0x00F081FC MOV X1, X20
+	0x00F08200 MOV X3, X31
+	0x00F08204 BL 0x11449A0
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X8, [X1+56]
+	004 Move X19, X0
+	005 Compare X8, 0
+	006 JumpIfNotEqual {9}
+	007 Move X0, X1
+	008 Call 0xD58C34
+	009 Compare X19, 0
+	010 JumpIfEqual {15}
+	011 Move X0, [X19+16]
+	012 Move X30, [X31+16]
+	013 Move X19, [X31+24]
+	014 Return X0
+	015 Call 0xD21814
+
+Method: T Bind(System.Runtime.CompilerServices.CallSiteBinder binder, System.Runtime.CompilerServices.CallSite`1<T> site, System.Object[] args)
+
+Disassembly:
+	0x00F08134 LDUR X9, [X9 - 0x8]
+	0x00F08138 CMP X9, X8
+	0x00F0813C B.EQ 0xF081BC
+	0x00F08140 LDR X8, [X19 + 0x38]
+	0x00F08144 LDR X1, [X8 + 0x8]
+	0x00F08148 ADD X8, X1, 0x135
+	0x00F0814C LDRH W8, [X8]
+	0x00F08150 TBNZ X8, 0x0, 0xF08160
+	0x00F08154 MOV X0, X1
+	0x00F08158 BL 0xD54BD8
+	0x00F0815C MOV X1, X0
+	0x00F08160 MOV X0, X23
+	0x00F08164 MOV X2, X22
+	0x00F08168 BL 0xD1D6FC
+	0x00F0816C MOV X1, X0
+	0x00F08170 MOV X0, X20
+	0x00F08174 MOV X2, X21
+	0x00F08178 BL 0x1D185E0
+	0x00F0817C LDR X8, [X25 + 0x28]
+	0x00F08180 LDUR X9, [X29 - 0x8]
+	0x00F08184 CMP X8, X9
+	0x00F08188 B.NE 0xF08248
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move X8, [X3+56]
+	007 Move X21, X3
+	008 Move X19, X2
+	009 Move X20, X1
+	010 Move X22, X0
+	011 Compare X8, 0
+	012 JumpIfNotEqual {15}
+	013 Move X0, X21
+	014 Call 0xD58C34
+	015 Compare X22, 0
+	016 JumpIfEqual {29}
+	017 Move X8, [X21+56]
+	018 Move X0, X22
+	019 Move X1, X20
+	020 Move X2, X19
+	021 Move X20, [X31+32]
+	022 Move X19, [X31+40]
+	023 Move X22, [X31+16]
+	024 Move X21, [X31+24]
+	025 Move X3, [X8+8]
+	026 Move X30, [X31+48]
+	027 Call 0xF079CC, X0, X1, X2
+	028 Return X0
+	029 Call 0xD21814
+

@@ -1,0 +1,63 @@
+Type: System.Runtime.Serialization.DataMemberAttribute
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x01537424 CBZ X19, 0x1537768
+	0x01537428 LDR X26, [X19 + 0x18]
+	0x0153742C STR X26, [X20 + 0x60]
+	0x01537430 CBZ X26, 0x1537440
+	0x01537434 MOVZ W8, 0x1
+	0x01537438 STRB W8, [X20 + 0x68]
+
+ISIL:
+	001 Move TEMP, 0
+	002 Not TEMP
+	003 Move W8, TEMP
+	004 Move X1, X31
+	005 Move [X0+24], W8
+	006 Move W8, 1
+	007 Move [X0+29], W8
+	008 Call Attribute..ctor, X0
+	009 Return 
+
+Method: System.String get_Name()
+
+Disassembly:
+	0x0153743C B 0x1537468
+	0x01537440 ADRP X8, 0x903000
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Int32 get_Order()
+
+Disassembly:
+	0x01537444 LDR X8, [X8 + 0x440]
+	0x01537448 LDR X0, [X8]
+
+ISIL:
+	001 Move W0, [X0+24]
+	002 Return X0
+
+Method: System.Boolean get_IsRequired()
+
+Disassembly:
+	0x0153744C BL 0xD1D804
+	0x01537450 MOV X1, X31
+
+ISIL:
+	001 Move W0, [X0+28]
+	002 Return X0
+
+Method: System.Boolean get_EmitDefaultValue()
+
+Disassembly:
+	0x01537454 MOV X26, X0
+	0x01537458 BL 0x1643EA0
+
+ISIL:
+	001 Move W0, [X0+29]
+	002 Return X0
+

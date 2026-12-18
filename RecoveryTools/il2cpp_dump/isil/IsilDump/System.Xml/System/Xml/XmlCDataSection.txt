@@ -1,0 +1,287 @@
+Type: System.Xml.XmlCDataSection
+
+Method: System.Void .ctor(System.String data, System.Xml.XmlDocument doc)
+
+Disassembly:
+	0x01632C44 MOV X0, X19
+	0x01632C48 MOVZ W1, 0x2
+	0x01632C4C MOV X2, X31
+	0x01632C50 BL 0x1613694
+	0x01632C54 LDRB W8, [X20 + 0x128]
+	0x01632C58 CBZ W8, 0x1632C6C
+	0x01632C5C LDR X1, [X20 + 0x120]
+	0x01632C60 MOV X0, X19
+	0x01632C64 MOV X2, X31
+	0x01632C68 BL 0x16136AC
+	0x01632C6C MOV X0, X19
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X1
+	005 Move X1, X2
+	006 Move X2, X31
+	007 Move X20, X0
+	008 Call XmlNode..ctor, X0, X1
+	009 Move [X20+24], X31
+	010 Move [X20+32], X19
+	011 Move X20, [X31+16]
+	012 Move X19, [X31+24]
+	013 Move X30, [X31+32]
+	014 Return 
+
+Method: System.String get_Name()
+
+Disassembly:
+	0x01632C9C ADRP X0, 0x814000
+	0x01632CA0 LDR X0, [X0 + 0xA10]
+	0x01632CA4 BL 0xD1D5B4
+	0x01632CA8 MOVZ W8, 0x1
+	0x01632CAC STRB W8, [X21 + 0xEAA]
+	0x01632CB0 LDR X8, [X19]
+	0x01632CB4 MOVZ W21, 0x1
+	0x01632CB8 STRB W21, [X19 + 0x93]
+	0x01632CBC LDR X1, [X8 + 0x410]
+	0x01632CC0 LDR X9, [X8 + 0x408]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X8, [X0]
+	003 Move X9, [X8+552]
+	004 Move X1, [X8+560]
+	005 NotImplemented "Instruction BLR not yet implemented."
+	006 Compare X0, 0
+	007 JumpIfEqual {11}
+	008 Move X0, [X0+184]
+	009 Move X30, [X31+16]
+	010 Return X0
+	011 Call 0xD21814
+
+Method: System.String get_LocalName()
+
+Disassembly:
+	0x01632CC4 STRB W21, [X19 + 0x59]
+	0x01632CC8 MOV X0, X19
+	0x01632CCC BLR X9
+	0x01632CD0 ADRP X8, 0x814000
+	0x01632CD4 LDR X8, [X8 + 0xA10]
+	0x01632CD8 STRH W31, [X19 + 0x90]
+	0x01632CDC STRB W21, [X19 + 0x58]
+	0x01632CE0 LDR X0, [X8]
+	0x01632CE4 BL 0xD1D804
+	0x01632CE8 MOV X1, X31
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X8, [X0]
+	003 Move X9, [X8+552]
+	004 Move X1, [X8+560]
+	005 NotImplemented "Instruction BLR not yet implemented."
+	006 Compare X0, 0
+	007 JumpIfEqual {11}
+	008 Move X0, [X0+184]
+	009 Move X30, [X31+16]
+	010 Return X0
+	011 Call 0xD21814
+
+Method: System.Xml.XmlNodeType get_NodeType()
+
+Disassembly:
+	0x01632CEC MOV X21, X0
+	0x01632CF0 BL 0x12D8828
+
+ISIL:
+	001 Move W0, 4
+	002 Return X0
+
+Method: System.Xml.XmlNode get_ParentNode()
+
+Disassembly:
+	0x01632CF4 CBZ X21, 0x1632D24
+	0x01632CF8 LDRB W3, [X19 + 0x92]
+	0x01632CFC MOV X0, X21
+	0x01632D00 MOV X1, X19
+	0x01632D04 MOV X2, X20
+	0x01632D08 BL 0x1632D8C
+	0x01632D0C MOVZ W8, 0x1
+	0x01632D10 STRB W31, [X19 + 0x93]
+	0x01632D14 STRH W8, [X19 + 0x58]
+	0x01632D18 LDP X20, X19, [X31 + 0x10]
+	0x01632D1C LDP X30, X21, [X31], #0x20
+	0x01632D20 RET
+	0x01632D24 BL 0xD1D814
+	0x01632D28 B 0x1632D30
+	0x01632D2C B 0x1632D30
+	0x01632D30 CMP W1, 0x1
+	0x01632D34 B.NE 0x1632D5C
+	0x01632D38 BL 0x1D18610
+	0x01632D3C LDR X20, [X0]
+	0x01632D40 BL 0x1D18620
+	0x01632D44 MOVZ W8, 0x1
+	0x01632D48 STRB W31, [X19 + 0x93]
+	0x01632D4C STRH W8, [X19 + 0x58]
+	0x01632D50 CBZ X20, 0x1632D18
+	0x01632D54 MOV X0, X20
+	0x01632D58 BL 0xD1D80C
+	0x01632D5C MOVZ W8, 0x1
+	0x01632D60 STRB W31, [X19 + 0x93]
+	0x01632D64 STRH W8, [X19 + 0x58]
+	0x01632D68 BL 0xE09EDC
+	0x01632D6C MOVZ W8, 0x1
+	0x01632D70 STRB W31, [X19 + 0x93]
+	0x01632D74 STRH W8, [X19 + 0x58]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X0
+	004 Move X0, [X0+16]
+	005 Compare X0, 0
+	006 JumpIfEqual {37}
+	007 Move X8, [X0]
+	008 Move X9, [X8+456]
+	009 Move X1, [X8+464]
+	010 NotImplemented "Instruction BLR not yet implemented."
+	011 Subtract W8, W0, 5
+	012 Add W31, W8, 3
+	013 NotImplemented "Instruction CMP not yet implemented."
+	014 Move X19, X31
+	015 Subtract W8, W0, 15
+	016 Add W31, W8, 2
+	017 Move X19, [X19+16]
+	018 Move X19, [X19+16]
+	019 Compare X19, 0
+	020 JumpIfEqual {37}
+	021 Move X19, [X19+16]
+	022 Compare X19, 0
+	023 JumpIfEqual {37}
+	024 Move X8, [X19]
+	025 Move X0, X19
+	026 Move X9, [X8+1192]
+	027 Move X1, [X8+1200]
+	028 NotImplemented "Instruction BLR not yet implemented."
+	029 Move TEMP, X0
+	030 And TEMP, TEMP, 1
+	031 Compare TEMP, 1
+	032 JumpIfEqual {21}
+	033 Move X0, X19
+	034 Move X30, [X31+16]
+	035 Move X19, [X31+24]
+	036 Return X0
+	037 Call 0xD21814
+
+Method: System.Xml.XmlNode CloneNode(System.Boolean deep)
+
+Disassembly:
+	0x01632D78 CBNZ X20, 0x1632D80
+	0x01632D7C BL 0xE09EDC
+	0x01632D80 MOV X0, X20
+	0x01632D84 BL 0xD1D80C
+	0x01632D88 BL 0xC44470
+	0x01632D8C STR X30, [X31 - 0x40]!
+	0x01632D90 STP X24, X23, [X31 + 0x10]
+	0x01632D94 STP X22, X21, [X31 + 0x20]
+	0x01632D98 STP X20, X19, [X31 + 0x30]
+	0x01632D9C ADRP X23, 0xA27000
+	0x01632DA0 MOV W22, W3
+	0x01632DA4 MOV X21, X2
+	0x01632DA8 LDRB W8, [X23 + 0xEC9]
+	0x01632DAC MOV X19, X1
+	0x01632DB0 MOV X20, X0
+	0x01632DB4 TBNZ X8, 0x0, 0x1632DD8
+	0x01632DB8 ADRP X0, 0x814000
+	0x01632DBC LDR X0, [X0 + 0xBB0]
+	0x01632DC0 BL 0xD1D5B4
+	0x01632DC4 ADRP X0, 0x80C000
+	0x01632DC8 LDR X0, [X0 + 0xED0]
+	0x01632DCC BL 0xD1D5B4
+	0x01632DD0 MOVZ W8, 0x1
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X8, [X0]
+	005 Move X20, X0
+	006 Move X9, [X8+552]
+	007 Move X1, [X8+560]
+	008 NotImplemented "Instruction BLR not yet implemented."
+	009 Move X8, [X20]
+	010 Move X19, X0
+	011 Move X0, X20
+	012 Move X9, [X8+1208]
+	013 Move X1, [X8+1216]
+	014 NotImplemented "Instruction BLR not yet implemented."
+	015 Compare X19, 0
+	016 JumpIfEqual {26}
+	017 Move X8, [X19]
+	018 Move X1, X0
+	019 Move X0, X19
+	020 Move X20, [X31+16]
+	021 Move X19, [X31+24]
+	022 Move X2, [X8+1264]
+	023 Move X3, [X8+1256]
+	024 Move X30, [X31+32]
+	025 CallNoReturn X3
+	026 Call 0xD21814
+
+Method: System.Void WriteTo(System.Xml.XmlWriter w)
+
+Disassembly:
+	0x01632DD4 STRB W8, [X23 + 0xEC9]
+	0x01632DD8 STR X19, [X20 + 0x10]
+	0x01632DDC CBZ X21, 0x1632F5C
+	0x01632DE0 ADRP X23, 0x814000
+	0x01632DE4 MOV X0, X21
+	0x01632DE8 MOV X1, X31
+	0x01632DEC LDR X23, [X23 + 0xBB0]
+	0x01632DF0 BL 0x12D8F7C
+	0x01632DF4 ADRP X8, 0x7EC000
+	0x01632DF8 LDR X8, [X8 + 0x370]
+	0x01632DFC LDR X24, [X23]
+	0x01632E00 MOV X23, X0
+	0x01632E04 LDR X8, [X8 + 0xE0]
+	0x01632E08 LDR W9, [X8 + 0xE4]
+	0x01632E0C CBNZ W9, 0x1632E18
+	0x01632E10 MOV X0, X8
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X8, [X0]
+	004 Move X19, X1
+	005 Move X9, [X8+1208]
+	006 Move X8, [X8+1216]
+	007 Move X1, X8
+	008 NotImplemented "Instruction BLR not yet implemented."
+	009 Compare X19, 0
+	010 JumpIfEqual {19}
+	011 Move X8, [X19]
+	012 Move X1, X0
+	013 Move X0, X19
+	014 Move X2, [X8+544]
+	015 Move X3, [X8+536]
+	016 Move X30, [X31+16]
+	017 Move X19, [X31+24]
+	018 CallNoReturn X3
+	019 Call 0xD21814
+
+Method: System.Void WriteContentTo(System.Xml.XmlWriter w)
+
+Disassembly:
+	0x01632E14 BL 0xD1D6E8
+
+ISIL:
+	001 Return 
+
+Method: System.Boolean get_IsText()
+
+Disassembly:
+	0x01632E18 MOV X0, X24
+	0x01632E1C MOV X1, X31
+
+ISIL:
+	001 Move W0, 1
+	002 Return X0
+

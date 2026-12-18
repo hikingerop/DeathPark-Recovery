@@ -1,0 +1,33 @@
+Type: TentLightAttackEnemyState+<>c__DisplayClass8_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x00E25464 LDR X0, [X19]
+	0x00E25468 LDR W8, [X0 + 0xE4]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Void <Attack>b__0()
+
+Disassembly:
+	0x00E2598C LDR X0, [X0 + 0xA70]
+	0x00E25990 BL 0xD1D5B4
+	0x00E25994 ADRP X0, 0xFF8000
+	0x00E25998 LDR X0, [X0 + 0xA28]
+	0x00E2599C BL 0xD1D5B4
+	0x00E259A0 ADRP X0, 0xFF8000
+
+ISIL:
+	001 Move X8, [X0+16]
+	002 Compare X8, 0
+	003 JumpIfEqual {7}
+	004 Move X1, [X0+24]
+	005 Call TentLightAttackEnemyState.AfterAttack, X0, X1
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+

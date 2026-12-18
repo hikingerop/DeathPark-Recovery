@@ -1,0 +1,88 @@
+Type: CopyTransform
+
+Method: System.Void Update()
+
+Disassembly:
+	0x00E15264 LDR X9, [X9 + 0x40]
+	0x00E15268 LDR X1, [X8 + 0x90]
+	0x00E1526C STRB W31, [X31 + 0xC]
+	0x00E15270 LDR X3, [X9]
+	0x00E15274 BL 0xF21B98
+	0x00E15278 LDP X20, X19, [X31 + 0x10]
+	0x00E1527C LDR X30, [X31], #0x20
+	0x00E15280 RET
+	0x00E15284 BL 0xD1D814
+	0x00E15288 STP X30, X21, [X31 - 0x20]!
+	0x00E1528C STP X20, X19, [X31 + 0x10]
+	0x00E15290 ADRP X21, 0x1241000
+	0x00E15294 ADRP X20, 0x1008000
+	0x00E15298 MOV X19, X0
+	0x00E1529C LDRB W8, [X21 + 0x15]
+	0x00E152A0 LDR X20, [X20 + 0xA68]
+	0x00E152A4 TBNZ X8, 0x0, 0xE152D4
+	0x00E152A8 ADRP X0, 0x1008000
+	0x00E152AC LDR X0, [X0 + 0xA68]
+	0x00E152B0 BL 0xD1D5B4
+	0x00E152B4 ADRP X0, 0x1008000
+	0x00E152B8 LDR X0, [X0 + 0xA70]
+	0x00E152BC BL 0xD1D5B4
+	0x00E152C0 ADRP X0, 0x1008000
+	0x00E152C4 LDR X0, [X0 + 0xA30]
+	0x00E152C8 BL 0xD1D5B4
+	0x00E152CC MOVZ W8, 0x1
+	0x00E152D0 STRB W8, [X21 + 0x15]
+	0x00E152D4 LDR X0, [X20]
+	0x00E152D8 LDR W8, [X0 + 0xE4]
+	0x00E152DC CBNZ W8, 0xE152E4
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X1, X31
+	005 Move X19, X0
+	006 Call Component.get_transform, X0
+	007 Move X8, [X19+32]
+	008 Compare X8, 0
+	009 JumpIfEqual {38}
+	010 Move X20, X0
+	011 Move X0, X8
+	012 Move X1, X31
+	013 Call Transform.get_localEulerAngles, X0
+	014 Compare X20, 0
+	015 JumpIfEqual {38}
+	016 Move X0, X20
+	017 Move X1, X31
+	018 Call Transform.set_localEulerAngles, X0, X1
+	019 Move X0, X19
+	020 Move X1, X31
+	021 Call Component.get_transform, X0
+	022 Move X8, [X19+32]
+	023 Compare X8, 0
+	024 JumpIfEqual {38}
+	025 Move X19, X0
+	026 Move X0, X8
+	027 Move X1, X31
+	028 Call Transform.get_localPosition, X0
+	029 Compare X19, 0
+	030 JumpIfEqual {38}
+	031 Move X0, X19
+	032 Move X20, [X31+16]
+	033 Move X19, [X31+24]
+	034 Move X1, X31
+	035 Move X30, [X31+32]
+	036 Call Transform.set_localPosition, X0, X1
+	037 Return 
+	038 Call 0xD21814
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x00E152E0 BL 0xD1D6E8
+	0x00E152E4 ADRP X21, 0x1241000
+
+ISIL:
+	001 Move X1, X31
+	002 Call MonoBehaviour..ctor, X0
+	003 Return 
+

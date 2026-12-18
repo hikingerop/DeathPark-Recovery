@@ -1,0 +1,79 @@
+Type: Tayx.Graphy.GraphyDebugger+<>c
+
+Method: System.Void .cctor()
+
+Disassembly:
+	0x01799720 STP X31, X21, [X31 + 0x8]
+	0x01799724 LDR X1, [X23]
+	0x01799728 ADD X0, X31, 0x18
+	0x0179972C BL 0xFD90CC
+	0x01799730 TBZ X0, 0x0, 0x17997B8
+	0x01799734 LDR X21, [X24]
+	0x01799738 LDR X0, [X21 + 0x20]
+	0x0179973C ADD X8, X0, 0x135
+	0x01799740 LDRH W9, [X8]
+	0x01799744 TBNZ X9, 0x0, 0x1799760
+	0x01799748 BL 0xD54BD8
+	0x0179974C MOV X8, X0
+	0x01799750 LDR X0, [X21 + 0x20]
+	0x01799754 ADD X9, X0, 0x135
+	0x01799758 LDRH W9, [X9]
+	0x0179975C B 0x1799764
+	0x01799760 MOV X8, X0
+	0x01799764 LDR X8, [X8 + 0xC0]
+	0x01799768 LDR X8, [X8 + 0x10]
+	0x0179976C LDR W21, [X8 + 0xFC]
+	0x01799770 TBNZ X9, 0x0, 0x1799778
+	0x01799774 BL 0xD54BD8
+	0x01799778 LDR X8, [X0 + 0xC0]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W8, [0x8C59C9]
+	005 Move X20, [0x6BA8C8]
+	006 Move TEMP, X8
+	007 And TEMP, TEMP, 1
+	008 Compare TEMP, 1
+	009 JumpIfEqual {14}
+	010 Move X0, [0x6BA8C8]
+	011 Call 0xD215B4
+	012 Move W8, 1
+	013 Move [X19+2505], W8
+	014 Move X0, [X20]
+	015 Call 0xD21804
+	016 Move X1, X31
+	017 Move X19, X0
+	018 Call Object..ctor, X0
+	019 Move X8, [X20]
+	020 Move X8, [X8+184]
+	021 Move [X8], X19
+	022 Move X20, [X31+16]
+	023 Move X19, [X31+24]
+	024 Move X30, [X31+32]
+	025 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0179977C LDR X8, [X8 + 0x8]
+	0x01799780 LDR X8, [X8 + 0x80]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <CheckDebugPackets>b__24_0(Tayx.Graphy.GraphyDebugger+DebugPacket packet)
+
+Disassembly:
+	0x01799784 ADD X0, X31, 0x18
+	0x01799788 ADD X1, X8, 0x60
+	0x0179978C BL 0xD1D5D8
+
+ISIL:
+	001 NotImplemented "Instruction CMP not yet implemented."
+	002 NotImplemented "Instruction CSET not yet implemented."
+	003 Return X0
+

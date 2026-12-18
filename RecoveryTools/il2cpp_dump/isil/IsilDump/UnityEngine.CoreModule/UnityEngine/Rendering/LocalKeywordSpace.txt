@@ -1,0 +1,108 @@
+Type: UnityEngine.Rendering.LocalKeywordSpace
+
+Method: System.Boolean Equals(System.Object o)
+
+Disassembly:
+	0x01A70C2C STP X22, X21, [X31 + 0x20]
+	0x01A70C30 STP X20, X19, [X31 + 0x30]
+	0x01A70C34 ADRP X20, 0x5EF000
+	0x01A70C38 ADRP X23, 0x3F3000
+	0x01A70C3C MOV X19, X0
+	0x01A70C40 LDRB W8, [X20 + 0x332]
+	0x01A70C44 LDR X23, [X23 + 0x418]
+	0x01A70C48 TBNZ X8, 0x0, 0x1A70C6C
+	0x01A70C4C ADRP X0, 0x3F3000
+	0x01A70C50 LDR X0, [X0 + 0x420]
+	0x01A70C54 BL 0xD1D5B4
+	0x01A70C58 ADRP X0, 0x3F3000
+	0x01A70C5C LDR X0, [X0 + 0x418]
+	0x01A70C60 BL 0xD1D5B4
+	0x01A70C64 MOVZ W8, 0x1
+	0x01A70C68 STRB W8, [X20 + 0x332]
+	0x01A70C6C LDR X8, [X23]
+	0x01A70C70 ADRP X24, 0x3F3000
+	0x01A70C74 LDR X8, [X8 + 0xB8]
+	0x01A70C78 LDR X24, [X24 + 0x420]
+	0x01A70C7C LDR X20, [X8 + 0x8]
+	0x01A70C80 MOV X0, X20
+	0x01A70C84 MOV X1, X19
+	0x01A70C88 MOV X2, X31
+	0x01A70C8C BL 0x12DB910
+	0x01A70C90 CBZ X0, 0x1A70CB0
+	0x01A70C94 LDR X22, [X24]
+	0x01A70C98 MOV X21, X0
+	0x01A70C9C MOV X1, X22
+	0x01A70CA0 BL 0xD1D6EC
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X20, X1
+	006 Move X19, X0
+	007 Move W8, [0x5F31C8]
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x3F72D8]
+	013 Call 0xD215B4
+	014 Move W8, 1
+	015 Move [X21+456], W8
+	016 Compare X20, 0
+	017 JumpIfEqual {22}
+	018 Move X8, [0x3F72D8]
+	019 Move X9, [X20]
+	020 Move X8, [X8]
+	021 NotImplemented "Instruction CMP not yet implemented."
+	022 Move W0, W31
+	023 Move X0, X20
+	024 Call 0xD216F4
+	025 Move X8, [X19]
+	026 Move X9, [X0]
+	027 NotImplemented "Instruction CMP not yet implemented."
+	028 NotImplemented "Instruction CSET not yet implemented."
+	029 Move X20, [X31+16]
+	030 Move X19, [X31+24]
+	031 Move X30, [X31+32]
+	032 Move X21, [X31+40]
+	033 Return X0
+
+Method: System.Boolean Equals(UnityEngine.Rendering.LocalKeywordSpace rhs)
+
+Disassembly:
+	0x01A70CA4 MOV X1, X0
+	0x01A70CA8 CBNZ X0, 0x1A70CB4
+	0x01A70CAC B 0x1A70CE8
+	0x01A70CB0 MOV X1, X31
+
+ISIL:
+	001 Move X8, [X0]
+	002 NotImplemented "Instruction CMP not yet implemented."
+	003 NotImplemented "Instruction CSET not yet implemented."
+	004 Return X0
+
+Method: System.Boolean op_Equality(UnityEngine.Rendering.LocalKeywordSpace lhs, UnityEngine.Rendering.LocalKeywordSpace rhs)
+
+Disassembly:
+	0x01A70BE0 MOV X1, X31
+	0x01A70BE4 LDR X8, [X23]
+	0x01A70BE8 MOV X2, X20
+
+ISIL:
+	001 NotImplemented "Instruction CMP not yet implemented."
+	002 NotImplemented "Instruction CSET not yet implemented."
+	003 Return X0
+
+Method: System.Int32 GetHashCode()
+
+Disassembly:
+	0x01A70C24 STR X30, [X31 - 0x40]!
+	0x01A70C28 STP X24, X23, [X31 + 0x10]
+
+ISIL:
+	001 Move X1, X31
+	002 Call IntPtr.GetHashCode, X0
+	003 Return X0
+

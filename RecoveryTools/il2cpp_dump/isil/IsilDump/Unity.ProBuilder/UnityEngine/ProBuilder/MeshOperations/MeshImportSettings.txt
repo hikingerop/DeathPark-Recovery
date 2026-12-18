@@ -1,0 +1,184 @@
+Type: UnityEngine.ProBuilder.MeshOperations.MeshImportSettings
+
+Method: System.Boolean get_quads()
+
+Disassembly:
+	0x01871114 BL 0x1871320
+	0x01871118 LDR X0, [X31 + 0x20]
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+
+Method: System.Void set_quads(System.Boolean value)
+
+Disassembly:
+	0x0187111C BL 0x18714EC
+	0x01871120 LDR X0, [X31 + 0x48]
+
+ISIL:
+	001 Move [X0+16], W1
+	002 Return 
+
+Method: System.Boolean get_smoothing()
+
+Disassembly:
+	0x01871124 BL 0x1871320
+	0x01871128 LDR X0, [X31 + 0x18]
+
+ISIL:
+	001 Move W0, [X0+17]
+	002 Return X0
+
+Method: System.Void set_smoothing(System.Boolean value)
+
+Disassembly:
+	0x0187112C BL 0x1871160
+	0x01871130 LDR X0, [X31 + 0x10]
+
+ISIL:
+	001 Move [X0+17], W1
+	002 Return 
+
+Method: System.Single get_smoothingAngle()
+
+Disassembly:
+	0x01871134 BL 0x18714EC
+	0x01871138 LDR X0, [X31 + 0x8]
+
+ISIL:
+	001 Move S0, [X0+20]
+	002 Return V0
+
+Method: System.Void set_smoothingAngle(System.Single value)
+
+Disassembly:
+	0x0187113C BL 0x18714EC
+	0x01871140 LDP X20, X19, [X31 + 0x80]
+
+ISIL:
+	001 Move [X0+20], S0
+	002 Return 
+
+Method: System.String ToString()
+
+Disassembly:
+	0x01871144 LDR D8, [X31 + 0x40]
+	0x01871148 LDP X22, X21, [X31 + 0x70]
+	0x0187114C LDP X24, X23, [X31 + 0x60]
+	0x01871150 LDP X30, X25, [X31 + 0x50]
+	0x01871154 ADD X31, X31, 0x90
+	0x01871158 RET
+	0x0187115C BL 0xD1D814
+	0x01871160 STP D9, D8, [X31 - 0x40]!
+	0x01871164 STR X30, [X31 + 0x10]
+	0x01871168 STP X22, X21, [X31 + 0x20]
+	0x0187116C STP X20, X19, [X31 + 0x30]
+	0x01871170 ADRP X20, 0x7E9000
+	0x01871174 MOV X19, X0
+	0x01871178 LDRB W8, [X20 + 0xEE0]
+	0x0187117C TBNZ X8, 0x0, 0x18711A0
+	0x01871180 ADRP X0, 0x5E2000
+	0x01871184 LDR X0, [X0 + 0xB78]
+	0x01871188 BL 0xD1D5B4
+	0x0187118C ADRP X0, 0x5E2000
+	0x01871190 LDR X0, [X0 + 0xB80]
+	0x01871194 BL 0xD1D5B4
+	0x01871198 MOVZ W8, 0x1
+	0x0187119C STRB W8, [X20 + 0xEE0]
+	0x018711A0 CBZ X19, 0x1871308
+	0x018711A4 ADRP X10, 0x5E2000
+	0x018711A8 LDR X8, [X19]
+	0x018711AC LDR X10, [X10 + 0xB78]
+	0x018711B0 LDRH W9, [X8 + 0x12E]
+	0x018711B4 LDR X1, [X10]
+	0x018711B8 CBZ X9, 0x18711DC
+	0x018711BC LDR X10, [X8 + 0xB0]
+	0x018711C0 ADD X10, X10, 0x8
+	0x018711C4 LDUR X11, [X10 - 0x8]
+	0x018711C8 CMP X11, X1
+	0x018711CC B.EQ 0x18711EC
+	0x018711D0 SUBS X9, X9, 0x1
+	0x018711D4 ADD X10, X10, 0x10
+	0x018711D8 B.NE 0x18711C4
+	0x018711DC MOV X0, X19
+	0x018711E0 MOV W2, W31
+	0x018711E4 BL 0xD54F0C
+	0x018711E8 B 0x18711F8
+	0x018711EC LDRSW X9, [X10]
+	0x018711F0 ADD X8, X8, X9, 0x4, LSL
+	0x018711F4 ADD X0, X8, 0x138
+	0x018711F8 LDP X8, X1, [X0]
+
+ISIL:
+	001 Subtract X31, X31, 64
+	002 Move [X31+16], X30
+	003 Move [X31+24], X23
+	004 Move [X31+32], X22
+	005 Move [X31+40], X21
+	006 Move [X31+48], X20
+	007 Move [X31+56], X19
+	008 Move X19, X0
+	009 Move W8, [0x7EDECB]
+	010 Move X22, [0x5E91B0]
+	011 Move TEMP, X8
+	012 And TEMP, TEMP, 1
+	013 Compare TEMP, 1
+	014 Invalid "Jump target not found in method."
+	015 Move X0, [0x5E91B0]
+	016 Call 0xD215B4
+	017 Move W8, 1
+	018 Move [X20+3787], W8
+	019 Add X1, X31, 12
+	020 Move X23, [0x5B1370]
+	021 Move W8, [X19+16]
+	022 Move X0, [X23+40]
+	023 Move [X31+12], W8
+	024 Call 0xD216F0
+	025 Move X20, X0
+	026 Move W8, [X19+17]
+	027 Move X0, [X23+40]
+	028 Add X1, X31, 8
+	029 Move [X31+8], W8
+	030 Call 0xD216F0
+	031 Move X21, X0
+	032 Move S0, [X19+20]
+	033 Move X0, [X23+120]
+	034 Add X1, X31, 4
+	035 Move [X31+4], S0
+	036 Call 0xD216F0
+	037 Move X8, [X22]
+	038 Move X3, X0
+	039 Move X1, X20
+	040 Move X2, X21
+	041 Move X4, X31
+	042 Move X0, X8
+	043 Call String.Format, X0, X1, X2, X3
+	044 Move X20, [X31+48]
+	045 Move X19, [X31+56]
+	046 Move X22, [X31+32]
+	047 Move X21, [X31+40]
+	048 Move X30, [X31+16]
+	049 Move X23, [X31+24]
+	050 Add X31, X31, 64
+	051 Return X0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x018711FC MOV X0, X19
+	0x01871200 BLR X8
+	0x01871204 CMP W0, 0x1
+	0x01871208 B.LT 0x1871308
+	0x0187120C CBZ X19, 0x187131C
+	0x01871210 ADRP X22, 0x5E2000
+
+ISIL:
+	001 Move W8, 257
+	002 Move X1, X31
+	003 NotImplemented "Instruction STRH not yet implemented."
+	004 Move W8, 0x3F800000
+	005 Move [X0+20], W8
+	006 Call Object..ctor, X0
+	007 Return 
+

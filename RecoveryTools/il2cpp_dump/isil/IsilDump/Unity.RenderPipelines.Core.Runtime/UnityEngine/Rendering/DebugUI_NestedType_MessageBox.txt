@@ -1,0 +1,46 @@
+Type: UnityEngine.Rendering.DebugUI+MessageBox
+
+Method: System.String get_message()
+
+Disassembly:
+	0x018FB5D8 CBNZ W9, 0x18FB5E4
+	0x018FB5DC MOV X0, X8
+	0x018FB5E0 BL 0xD1D6E8
+	0x018FB5E4 MOV X0, X21
+	0x018FB5E8 MOV X1, X31
+	0x018FB5EC BL 0x19F8A24
+	0x018FB5F0 MOV X0, X20
+	0x018FB5F4 MOV X1, X19
+	0x018FB5F8 BL 0x18FB624
+	0x018FB5FC LDP X20, X19, [X31 + 0x30]
+	0x018FB600 LDP X22, X21, [X31 + 0x20]
+	0x018FB604 LDP X24, X23, [X31 + 0x10]
+	0x018FB608 LDR X30, [X31], #0x40
+
+ISIL:
+	001 Move X8, [X0+80]
+	002 Compare X8, 0
+	003 JumpIfEqual {13}
+	004 Move [X31-16], X30
+	005 Move X9, [X8+24]
+	006 Move X0, [X8+64]
+	007 Add X1, X31, 8
+	008 Move X2, [X8+40]
+	009 NotImplemented "Instruction BLR not yet implemented."
+	010 Move X0, [X31+8]
+	011 Move X30, [X31+16]
+	012 Return X0
+	013 Move X0, [X0+40]
+	014 Return X0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x018FB60C RET
+	0x018FB610 BL 0xD1D814
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

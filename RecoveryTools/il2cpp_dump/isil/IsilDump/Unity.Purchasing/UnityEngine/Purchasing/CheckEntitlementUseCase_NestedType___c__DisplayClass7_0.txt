@@ -1,0 +1,55 @@
+Type: UnityEngine.Purchasing.CheckEntitlementUseCase+<>c__DisplayClass7_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x018906A0 ADD W9, W9, 0x1
+	0x018906A4 ADD X8, X8, W9, 0x4, SXTW
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <GetMatchingRequest>b__0(UnityEngine.Purchasing.CheckEntitlementRequest request)
+
+Disassembly:
+	0x018906A8 ADD X0, X8, 0x138
+	0x018906AC LDP X8, X1, [X0]
+	0x018906B0 MOV X0, X19
+	0x018906B4 BLR X8
+	0x018906B8 CBZ X20, 0x18906D0
+	0x018906BC MOV X1, X0
+	0x018906C0 MOV X0, X20
+	0x018906C4 LDP X20, X19, [X31 + 0x10]
+	0x018906C8 LDR X30, [X31], #0x20
+	0x018906CC B 0x18901F0
+	0x018906D0 BL 0xD1D814
+	0x018906D4 STR X30, [X31 - 0x30]!
+	0x018906D8 STP X22, X21, [X31 + 0x10]
+	0x018906DC STP X20, X19, [X31 + 0x20]
+	0x018906E0 ADRP X19, 0x7CA000
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X1, 0
+	003 JumpIfEqual {21}
+	004 Move X8, [X1+16]
+	005 Compare X8, 0
+	006 JumpIfEqual {21}
+	007 Move X9, [X8+16]
+	008 Compare X9, 0
+	009 JumpIfEqual {21}
+	010 Move X8, [X0+16]
+	011 Compare X8, 0
+	012 JumpIfEqual {21}
+	013 Move X0, [X9+24]
+	014 Compare X0, 0
+	015 JumpIfEqual {21}
+	016 Move X1, [X8+24]
+	017 Move X2, X31
+	018 Move X30, [X31+16]
+	019 Call String.Equals, X0, X1
+	020 Return X0
+	021 Call 0xD21814
+

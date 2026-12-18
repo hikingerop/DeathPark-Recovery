@@ -1,0 +1,69 @@
+Type: UnityEngine.Purchasing.AsyncDelayer
+
+Method: System.Threading.Tasks.Task Delay(System.Int32 delayMilliseconds)
+
+Disassembly:
+	0x01891BCC B 0x1891BE0
+	0x01891BD0 LDR W9, [X10]
+	0x01891BD4 ADD W9, W9, 0x3
+	0x01891BD8 ADD X8, X8, W9, 0x4, SXTW
+	0x01891BDC ADD X0, X8, 0x138
+	0x01891BE0 LDP X3, X2, [X0]
+	0x01891BE4 MOV X0, X20
+	0x01891BE8 MOV X1, X19
+	0x01891BEC LDP X20, X19, [X31 + 0x10]
+	0x01891BF0 LDP X30, X21, [X31], #0x20
+	0x01891BF4 BR X3
+	0x01891BF8 BL 0xD1D814
+	0x01891BFC STP X30, X21, [X31 - 0x20]!
+	0x01891C00 STP X20, X19, [X31 + 0x10]
+	0x01891C04 ADRP X21, 0x7CA000
+	0x01891C08 MOV X19, X1
+	0x01891C0C MOV X20, X0
+	0x01891C10 LDRB W8, [X21 + 0xF]
+	0x01891C14 TBNZ X8, 0x0, 0x1891C2C
+	0x01891C18 ADRP X0, 0x5C6000
+	0x01891C1C LDR X0, [X0 + 0x4B8]
+	0x01891C20 BL 0xD1D5B4
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W19, W1
+	006 Move W8, [0x7CDFD0]
+	007 Move X21, [0x593310]
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x593310]
+	013 Call 0xD215B4
+	014 Move W8, 1
+	015 Move [X20+4048], W8
+	016 Move X0, [X21]
+	017 Move W8, [X0+228]
+	018 Compare W8, 0
+	019 JumpIfNotEqual {21}
+	020 Call 0xD216E8
+	021 Move W0, W19
+	022 Move X20, [X31+16]
+	023 Move X19, [X31+24]
+	024 Move X1, X31
+	025 Move X30, [X31+32]
+	026 Move X21, [X31+40]
+	027 Call Task.Delay, X0
+	028 Return X0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x01891C24 MOVZ W8, 0x1
+	0x01891C28 STRB W8, [X21 + 0xF]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

@@ -1,0 +1,178 @@
+Type: UnityEngine.Timeline.RuntimeClipBase
+
+Method: System.Double get_start()
+
+Disassembly:
+	
+
+ISIL:
+No ISIL was generated
+Method: System.Double get_duration()
+
+Disassembly:
+	
+
+ISIL:
+No ISIL was generated
+Method: System.Int64 get_intervalStart()
+
+Disassembly:
+	0x019C1954 CBZ X0, 0x19C19E8
+	0x019C1958 MOVI D0, 0x0
+	0x019C195C MOV W1, W31
+	0x019C1960 MOVZ W2, 0x1
+	0x019C1964 MOV W3, W31
+	0x019C1968 MOV X4, X31
+	0x019C196C BL 0x1AA51EC
+	0x019C1970 FCMP S9, S8
+	0x019C1974 B.PL 0x19C19A4
+	0x019C1978 LDR X0, [X19 + 0x20]
+	0x019C197C CBZ X0, 0x19C19E8
+	0x019C1980 FMOV S0, S9
+	0x019C1984 MOV W1, W31
+	0x019C1988 MOV W2, W31
+	0x019C198C MOV W3, W31
+	0x019C1990 MOV X4, X31
+	0x019C1994 BL 0x1AA51EC
+	0x019C1998 FSUB S8, S8, S9
+	0x019C199C FCMP S8, S9
+	0x019C19A0 B.GT 0x19C1978
+	0x019C19A4 FCMP S8, 0x0
+	0x019C19A8 B.LE 0x19C19D8
+	0x019C19AC LDR X0, [X19 + 0x20]
+	0x019C19B0 CBZ X0, 0x19C19E8
+	0x019C19B4 LDP X20, X19, [X31 + 0x20]
+	0x019C19B8 FMOV S0, S8
+	0x019C19BC LDR X30, [X31 + 0x10]
+	0x019C19C0 MOV W1, W31
+
+ISIL:
+	001 Move [X31-48], D8
+	002 Move [X31+16], X30
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move X19, X0
+	007 Move W8, [0x69EB83]
+	008 Move X20, [0x4A2A78]
+	009 Move TEMP, X8
+	010 And TEMP, TEMP, 1
+	011 Compare TEMP, 1
+	012 JumpIfEqual {17}
+	013 Move X0, [0x4A2A78]
+	014 Call 0xD215B4
+	015 Move W8, 1
+	016 Move [X21+2947], W8
+	017 Move X8, [X19]
+	018 Move X0, X19
+	019 Move X9, [X8+488]
+	020 Move X1, [X8+496]
+	021 NotImplemented "Instruction BLR not yet implemented."
+	022 Move X0, [X20]
+	023 Move D8, D0
+	024 Move W8, [X0+228]
+	025 Compare W8, 0
+	026 JumpIfNotEqual {28}
+	027 Call 0xD216E8
+	028 Move X20, [X31+32]
+	029 Move X19, [X31+40]
+	030 Move D0, D8
+	031 Move X30, [X31+16]
+	032 Move X21, [X31+24]
+	033 Move V8, [X31+48]
+	034 Call DiscreteTime.GetNearestTick, V0
+	035 Return X0
+
+Method: System.Int64 get_intervalEnd()
+
+Disassembly:
+	0x019C19C4 MOV W2, W31
+	0x019C19C8 MOV W3, W31
+	0x019C19CC MOV X4, X31
+	0x019C19D0 LDP D9, D8, [X31], #0x30
+	0x019C19D4 B 0x1AA51EC
+	0x019C19D8 LDP X20, X19, [X31 + 0x20]
+	0x019C19DC LDR X30, [X31 + 0x10]
+	0x019C19E0 LDP D9, D8, [X31], #0x30
+	0x019C19E4 RET
+	0x019C19E8 BL 0xD1D814
+	0x019C19EC MOVN W8, 0x80800000
+	0x019C19F0 STR W8, [X0 + 0x10]
+	0x019C19F4 RET
+	0x019C19F8 MOVN W8, 0x80800000
+	0x019C19FC STR W8, [X0 + 0x10]
+	0x019C1A00 RET
+	0x019C1A04 MOVN W8, 0x80800000
+	0x019C1A08 MOV X1, X31
+	0x019C1A0C UNIMPLEMENTED
+	0x019C1A10 MOVZ W8, 0x1
+	0x019C1A14 STR W8, [X0 + 0x18]
+	0x019C1A18 STR D0, [X0 + 0x10]
+	0x019C1A1C B 0x1A49AA0
+	0x019C1A20 SUB X31, X31, 0x50
+	0x019C1A24 STR X30, [X31 + 0x10]
+	0x019C1A28 STP X24, X23, [X31 + 0x20]
+	0x019C1A2C STP X22, X21, [X31 + 0x30]
+	0x019C1A30 STP X20, X19, [X31 + 0x40]
+	0x019C1A34 ADRP X24, 0x69A000
+	0x019C1A38 ADRP X23, 0x45C000
+	0x019C1A3C MOV X19, X3
+	0x019C1A40 LDRB W8, [X24 + 0xBD8]
+	0x019C1A44 LDR X23, [X23 + 0xA10]
+
+ISIL:
+	001 Move [X31-48], D9
+	002 Move [X31-40], D8
+	003 Move [X31+16], X30
+	004 Move [X31+24], X21
+	005 Move [X31+32], X20
+	006 Move [X31+40], X19
+	007 Move X19, X0
+	008 Move W8, [0x69EB84]
+	009 Move X20, [0x4A2A78]
+	010 Move TEMP, X8
+	011 And TEMP, TEMP, 1
+	012 Compare TEMP, 1
+	013 JumpIfEqual {18}
+	014 Move X0, [0x4A2A78]
+	015 Call 0xD215B4
+	016 Move W8, 1
+	017 Move [X21+2948], W8
+	018 Move X8, [X19]
+	019 Move X0, X19
+	020 Move X9, [X8+488]
+	021 Move X1, [X8+496]
+	022 NotImplemented "Instruction BLR not yet implemented."
+	023 Move X8, [X19]
+	024 Move X0, X19
+	025 Move D8, D0
+	026 Move X9, [X8+504]
+	027 Move X1, [X8+512]
+	028 NotImplemented "Instruction BLR not yet implemented."
+	029 Move X0, [X20]
+	030 Move D9, D0
+	031 Move W8, [X0+228]
+	032 Compare W8, 0
+	033 JumpIfNotEqual {35}
+	034 Call 0xD216E8
+	035 Move X20, [X31+32]
+	036 Move X19, [X31+40]
+	037 Add D0, D8, D9
+	038 Move X30, [X31+16]
+	039 Move X21, [X31+24]
+	040 Move D9, [X31+48]
+	041 Move D8, [X31+56]
+	042 Call DiscreteTime.GetNearestTick, V0
+	043 Return X0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x019C1304 CBZ X21, 0x19C137C
+	0x019C1308 MOV X0, X21
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

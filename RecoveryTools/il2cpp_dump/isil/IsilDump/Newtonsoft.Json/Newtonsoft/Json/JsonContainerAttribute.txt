@@ -1,0 +1,62 @@
+Type: Newtonsoft.Json.JsonContainerAttribute
+
+Method: System.Type get_ItemConverterType()
+
+Disassembly:
+	0x0131FD9C ADRP X8, 0xB01000
+	0x0131FDA0 LDR X8, [X8 + 0xE80]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Object[] get_ItemConverterParameters()
+
+Disassembly:
+	0x0131FDA4 LDR X0, [X8]
+	0x0131FDA8 LDR W8, [X0 + 0xE4]
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Type get_NamingStrategyType()
+
+Disassembly:
+	0x0131FDAC CBNZ W8, 0x131FDB4
+	0x0131FDB0 BL 0xD1D6E8
+
+ISIL:
+	001 Move X0, [X0+64]
+	002 Return X0
+
+Method: System.Object[] get_NamingStrategyParameters()
+
+Disassembly:
+	0x0131FDB4 MOV X0, X31
+	0x0131FDB8 BL 0x123B8A0
+
+ISIL:
+	001 Move X0, [X0+72]
+	002 Return X0
+
+Method: Newtonsoft.Json.Serialization.NamingStrategy get_NamingStrategyInstance()
+
+Disassembly:
+	0x0131FDBC ADRP X8, 0xB01000
+	0x0131FDC0 MOV X22, X0
+
+ISIL:
+	001 Move X0, [X0+32]
+	002 Return X0
+
+Method: System.Void set_NamingStrategyInstance(Newtonsoft.Json.Serialization.NamingStrategy value)
+
+Disassembly:
+	0x0131FDC4 LDR X8, [X8 + 0xCA8]
+	0x0131FDC8 LDR X0, [X8]
+
+ISIL:
+	001 Move [X0+32], X1
+	002 Return 
+

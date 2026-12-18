@@ -1,0 +1,29 @@
+Type: UnityEngine.ScriptingRuntime
+
+Method: System.String[] GetAllUserAssemblies()
+
+Disassembly:
+	0x01A38F28 LDP X22, X21, [X31 + 0x60]
+	0x01A38F2C ADD X31, X31, 0x80
+	0x01A38F30 RET
+	0x01A38F34 MOV X0, X19
+	0x01A38F38 BL 0xD1D80C
+	0x01A38F3C BL 0xD1D814
+	0x01A38F40 B 0x1A38F44
+	0x01A38F44 MOV X19, X0
+	0x01A38F48 CMP W1, 0x1
+	0x01A38F4C B.NE 0x1A38F70
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X0, [0x62A130]
+	004 Compare X0, 0
+	005 JumpIfNotEqual {9}
+	006 Add X0, X0, 3345
+	007 Call 0xD21578
+	008 Move [X19+304], X0
+	009 Move X30, [X31+16]
+	010 Move X19, [X31+24]
+	011 CallNoReturn X0
+

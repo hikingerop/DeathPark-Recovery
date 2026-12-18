@@ -1,0 +1,175 @@
+Type: UnityEngine.Rendering.ShaderTagId
+
+Method: System.Void .ctor(System.String name)
+
+Disassembly:
+	0x01A6CCB0 RET
+	0x01A6CCB4 MOV X1, X31
+	0x01A6CCB8 MOV X2, X31
+	0x01A6CCBC B 0x1A2C8F4
+	0x01A6CCC0 SUB X31, X31, 0x30
+	0x01A6CCC4 STP X30, X21, [X31 + 0x10]
+	0x01A6CCC8 STP X20, X19, [X31 + 0x20]
+	0x01A6CCCC ADRP X20, 0x5F3000
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X0
+	004 Move X0, X1
+	005 Move X1, X31
+	006 Call Shader.TagToID, X0
+	007 Move [X19], W0
+	008 Move X30, [X31+16]
+	009 Move X19, [X31+24]
+	010 Return 
+
+Method: System.Int32 get_id()
+
+Disassembly:
+	0x01A678B0 LDR X0, [X22]
+	0x01A678B4 STP X31, X31, [X31 + 0x8]
+
+ISIL:
+	001 Move W0, [X0]
+	002 Return X0
+
+Method: System.Void set_id(System.Int32 value)
+
+Disassembly:
+	0x01A67A64 MOV X6, X19
+	0x01A67A68 BLR X8
+
+ISIL:
+	001 Move [X0], W1
+	002 Return 
+
+Method: System.Boolean Equals(System.Object obj)
+
+Disassembly:
+	0x01A6CCD0 ADRP X19, 0x3B2000
+	0x01A6CCD4 LDRB W8, [X20 + 0x1C9]
+	0x01A6CCD8 LDR X19, [X19 + 0x20]
+	0x01A6CCDC TBNZ X8, 0x0, 0x1A6CD00
+	0x01A6CCE0 ADRP X0, 0x3B2000
+	0x01A6CCE4 LDR X0, [X0 + 0x20]
+	0x01A6CCE8 BL 0xD1D5B4
+	0x01A6CCEC ADRP X0, 0x3F7000
+	0x01A6CCF0 LDR X0, [X0 + 0x2E0]
+	0x01A6CCF4 BL 0xD1D5B4
+	0x01A6CCF8 MOVZ W8, 0x1
+	0x01A6CCFC STRB W8, [X20 + 0x1C9]
+	0x01A6CD00 LDR X0, [X19]
+	0x01A6CD04 ADRP X20, 0x3F7000
+	0x01A6CD08 LDR W8, [X0 + 0xE4]
+	0x01A6CD0C LDR X20, [X20 + 0x2E0]
+	0x01A6CD10 CBNZ W8, 0x1A6CD18
+	0x01A6CD14 BL 0xD1D6E8
+	0x01A6CD18 MOV X0, X31
+	0x01A6CD1C BL 0x19F3C84
+	0x01A6CD20 ADRP X21, 0x3B2000
+	0x01A6CD24 ADD X1, X31, 0xC
+	0x01A6CD28 LDR X21, [X21 + 0x370]
+	0x01A6CD2C STR W0, [X31 + 0xC]
+	0x01A6CD30 LDR X8, [X21 + 0x48]
+	0x01A6CD34 MOV X0, X8
+	0x01A6CD38 BL 0xD1D6F0
+	0x01A6CD3C MOV X19, X0
+	0x01A6CD40 MOV X0, X31
+	0x01A6CD44 BL 0x19F3CAC
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X20, X1
+	006 Move X19, X0
+	007 Move W8, [0x5F7150]
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x3FB170]
+	013 Call 0xD215B4
+	014 Move W8, 1
+	015 Move [X21+336], W8
+	016 Compare X20, 0
+	017 JumpIfEqual {22}
+	018 Move X8, [0x3FB170]
+	019 Move X9, [X20]
+	020 Move X8, [X8]
+	021 NotImplemented "Instruction CMP not yet implemented."
+	022 Move W0, W31
+	023 Move X0, X20
+	024 Call 0xD216F4
+	025 Move W8, [X19]
+	026 Move W9, [X0]
+	027 NotImplemented "Instruction CMP not yet implemented."
+	028 NotImplemented "Instruction CSET not yet implemented."
+	029 Move X20, [X31+16]
+	030 Move X19, [X31+24]
+	031 Move X30, [X31+32]
+	032 Move X21, [X31+40]
+	033 Return X0
+
+Method: System.Boolean Equals(UnityEngine.Rendering.ShaderTagId other)
+
+Disassembly:
+	0x01A67CF0 LDR X0, [X0 + 0x628]
+	0x01A67CF4 BL 0xD1D5B4
+	0x01A67CF8 ADRP X0, 0x3FB000
+	0x01A67CFC LDR X0, [X0 + 0xD78]
+
+ISIL:
+	001 Move W8, [X0]
+	002 NotImplemented "Instruction CMP not yet implemented."
+	003 NotImplemented "Instruction CSET not yet implemented."
+	004 Return X0
+
+Method: System.Int32 GetHashCode()
+
+Disassembly:
+	0x01A6B364 BR X6
+	0x01A6B368 CBZ X0, 0x1A6B380
+	0x01A6B36C LDR X8, [X0 + 0x40]
+	0x01A6B370 LDR X3, [X0 + 0x28]
+	0x01A6B374 LDR X4, [X0 + 0x18]
+	0x01A6B378 MOV X0, X8
+	0x01A6B37C BR X4
+	0x01A6B380 STR X30, [X31 - 0x10]!
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X1, X31
+	003 Call Int32.GetHashCode, X0
+	004 Move W8, 0x6916
+	005 NotImplemented "Instruction MOVK not yet implemented."
+	006 Add W0, W0, W8
+	007 Move X30, [X31+16]
+	008 Return X0
+
+Method: System.Boolean op_Equality(UnityEngine.Rendering.ShaderTagId tag1, UnityEngine.Rendering.ShaderTagId tag2)
+
+Disassembly:
+	0x01A6B138 LDR X8, [X0 + 0x40]
+	0x01A6B13C LDR X2, [X0 + 0x28]
+	0x01A6B140 LDR X3, [X0 + 0x18]
+
+ISIL:
+	001 NotImplemented "Instruction CMP not yet implemented."
+	002 NotImplemented "Instruction CSET not yet implemented."
+	003 Return X0
+
+Method: System.Boolean op_Inequality(UnityEngine.Rendering.ShaderTagId tag1, UnityEngine.Rendering.ShaderTagId tag2)
+
+Disassembly:
+	0x01A6CD48 LDR X8, [X21 + 0x48]
+	0x01A6CD4C STR W0, [X31 + 0x8]
+	0x01A6CD50 ADD X1, X31, 0x8
+
+ISIL:
+	001 NotImplemented "Instruction CMP not yet implemented."
+	002 NotImplemented "Instruction CSET not yet implemented."
+	003 Return X0
+

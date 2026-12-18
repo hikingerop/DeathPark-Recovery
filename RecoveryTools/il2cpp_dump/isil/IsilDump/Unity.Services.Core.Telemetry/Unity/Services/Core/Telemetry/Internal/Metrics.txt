@@ -1,0 +1,97 @@
+Type: Unity.Services.Core.Telemetry.Internal.Metrics
+
+Method: System.Void Unity.Services.Core.Telemetry.Internal.IMetrics.SendGaugeMetric(System.String name, System.Double value, System.Collections.Generic.IDictionary`2<System.String, System.String> tags)
+
+Disassembly:
+	0x019A8680 STRB W8, [X19 + 0xAA2]
+
+ISIL:
+	001 Return 
+
+Method: System.Void Unity.Services.Core.Telemetry.Internal.IMetrics.SendHistogramMetric(System.String name, System.Double time, System.Collections.Generic.IDictionary`2<System.String, System.String> tags)
+
+Disassembly:
+	0x019A8684 LDR X0, [X20]
+
+ISIL:
+	001 Return 
+
+Method: System.Void Unity.Services.Core.Telemetry.Internal.IMetrics.SendSumMetric(System.String name, System.Double value, System.Collections.Generic.IDictionary`2<System.String, System.String> tags)
+
+Disassembly:
+	0x019A8688 LDR W8, [X0 + 0xE4]
+
+ISIL:
+	001 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x019A868C CBNZ W8, 0x19A8694
+	0x019A8690 BL 0xD1D6E8
+	0x019A8694 LDP X20, X19, [X31 + 0x10]
+	0x019A8698 MOV X0, X31
+	0x019A869C LDR X30, [X31], #0x20
+	0x019A86A0 B 0x1A494C0
+	0x019A86A4 SUB X31, X31, 0xE0
+	0x019A86A8 STP D9, D8, [X31 + 0x70]
+	0x019A86AC STP X29, X30, [X31 + 0x80]
+	0x019A86B0 STP X28, X27, [X31 + 0x90]
+	0x019A86B4 STP X26, X25, [X31 + 0xA0]
+	0x019A86B8 STP X24, X23, [X31 + 0xB0]
+	0x019A86BC STP X22, X21, [X31 + 0xC0]
+	0x019A86C0 STP X20, X19, [X31 + 0xD0]
+	0x019A86C4 ADRP X20, 0x6B3000
+	0x019A86C8 MOV X19, X3
+	0x019A86CC MOV X21, X0
+	0x019A86D0 LDRB W8, [X20 + 0xAA3]
+	0x019A86D4 STR X4, [X31 + 0x10]
+	0x019A86D8 STP X1, X2, [X31 + 0x40]
+	0x019A86DC TBNZ X8, 0x0, 0x19A87B4
+	0x019A86E0 ADRP X0, 0x4B7000
+	0x019A86E4 LDR X0, [X0 + 0x980]
+	0x019A86E8 BL 0xD1D5B4
+	0x019A86EC ADRP X0, 0x4B7000
+	0x019A86F0 LDR X0, [X0 + 0x988]
+	0x019A86F4 BL 0xD1D5B4
+	0x019A86F8 ADRP X0, 0x4B7000
+	0x019A86FC LDR X0, [X0 + 0x990]
+	0x019A8700 BL 0xD1D5B4
+	0x019A8704 ADRP X0, 0x477000
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move W8, [0x6B7A79]
+	007 Move X22, [0x47FB78]
+	008 Move X20, [0x47FB68]
+	009 Move X19, X0
+	010 Move TEMP, X8
+	011 And TEMP, TEMP, 1
+	012 Compare TEMP, 1
+	013 JumpIfEqual {20}
+	014 Move X0, [0x47FB68]
+	015 Call 0xD215B4
+	016 Move X0, [0x47FB78]
+	017 Call 0xD215B4
+	018 Move W8, 1
+	019 Move [X21+2681], W8
+	020 Move X0, [X22]
+	021 Call 0xD21804
+	022 Move X1, [X20]
+	023 Move X20, X0
+	024 Call 0xFC7118, X0
+	025 Move X0, X19
+	026 Move [X19+16], X20
+	027 Move X1, X31
+	028 Move X20, [X31+32]
+	029 Move X19, [X31+40]
+	030 Move X22, [X31+16]
+	031 Move X21, [X31+24]
+	032 Move X30, [X31+48]
+	033 Call Object..ctor, X0
+	034 Return 
+

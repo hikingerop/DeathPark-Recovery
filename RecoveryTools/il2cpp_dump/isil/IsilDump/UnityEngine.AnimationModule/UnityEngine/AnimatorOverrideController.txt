@@ -1,0 +1,30 @@
+Type: UnityEngine.AnimatorOverrideController
+
+Method: System.Void OnInvalidateOverrideController(UnityEngine.AnimatorOverrideController controller)
+
+Disassembly:
+	0x019E9804 TBNZ X8, 0x0, 0x19E981C
+	0x019E9808 ADRP X0, 0x478000
+	0x019E980C LDR X0, [X0 + 0x1B8]
+	0x019E9810 BL 0xD1D5B4
+	0x019E9814 MOVZ W8, 0x1
+	0x019E9818 STRB W8, [X19 + 0x692]
+	0x019E981C LDR X8, [X20]
+	0x019E9820 LDP X20, X19, [X31 + 0x10]
+	0x019E9824 LDR X8, [X8 + 0xB8]
+	0x019E9828 LDRB W0, [X8 + 0x1]
+
+ISIL:
+	001 Compare X0, 0
+	002 JumpIfEqual {11}
+	003 Move X8, [X0+24]
+	004 Compare X8, 0
+	005 JumpIfEqual {10}
+	006 Move X0, [X8+64]
+	007 Move X1, [X8+40]
+	008 Move X2, [X8+24]
+	009 CallNoReturn X2
+	010 Return 
+	011 Move [X31-16], X30
+	012 Call 0xD21814
+

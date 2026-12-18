@@ -1,0 +1,74 @@
+Type: UnityEngine.Purchasing.ProductFetchFailureDescription
+
+Method: UnityEngine.Purchasing.ProductFetchFailureReason get_Reason()
+
+Disassembly:
+	0x01883028 MOV X2, X31
+	0x0188302C BL 0x1D18650
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+
+Method: System.String get_Message()
+
+Disassembly:
+	0x01883030 BL 0xD1D814
+	0x01883034 MOV X21, X0
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Boolean get_IsRetryable()
+
+Disassembly:
+	0x01883038 BL 0x1D18620
+	0x0188303C MOV X0, X21
+
+ISIL:
+	001 Move W0, [X0+32]
+	002 Return X0
+
+Method: System.Void .ctor(UnityEngine.Purchasing.ProductFetchFailureReason reason, System.String message, System.Boolean isRetryable = False)
+
+Disassembly:
+	0x01883040 BL 0xE09EDC
+	0x01883044 BL 0xC44470
+	0x01883048 MOV X1, X31
+	0x0188304C B 0x12D8828
+	0x01883050 STR X30, [X31 - 0x10]!
+	0x01883054 CBZ X1, 0x1883080
+	0x01883058 LDR X8, [X1 + 0x18]
+	0x0188305C CBZ X8, 0x1883080
+	0x01883060 LDR X8, [X8 + 0x10]
+	0x01883064 CBZ X8, 0x1883080
+	0x01883068 LDR X8, [X8 + 0x18]
+	0x0188306C LDR X1, [X0 + 0x10]
+	0x01883070 MOV X2, X31
+	0x01883074 MOV X0, X8
+	0x01883078 LDR X30, [X31], #0x10
+	0x0188307C B 0x1142EA4
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move W21, W1
+	007 Move X1, X31
+	008 Move W19, W3
+	009 Move X20, X2
+	010 Move X22, X0
+	011 Call Object..ctor, X0
+	012 Move [X22+16], W21
+	013 Move [X22+24], X20
+	014 Move [X22+32], W19
+	015 Move X20, [X31+32]
+	016 Move X19, [X31+40]
+	017 Move X22, [X31+16]
+	018 Move X21, [X31+24]
+	019 Move X30, [X31+48]
+	020 Return 
+

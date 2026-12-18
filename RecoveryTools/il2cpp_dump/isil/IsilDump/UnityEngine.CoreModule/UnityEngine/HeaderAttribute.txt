@@ -1,0 +1,34 @@
+Type: UnityEngine.HeaderAttribute
+
+Method: System.Void .ctor(System.String header)
+
+Disassembly:
+	0x01A2E348 LDR X8, [X8 + 0xB8]
+	0x01A2E34C STP X9, X31, [X8]
+	0x01A2E350 LDR X30, [X31], #0x20
+	0x01A2E354 RET
+	0x01A2E358 STR X30, [X31 - 0x20]!
+	0x01A2E35C STP X20, X19, [X31 + 0x10]
+	0x01A2E360 ADRP X19, 0x62F000
+	0x01A2E364 ADRP X20, 0x434000
+	0x01A2E368 LDRB W8, [X19 + 0xF1F]
+	0x01A2E36C LDR X20, [X20 + 0x78]
+	0x01A2E370 TBNZ X8, 0x0, 0x1A2E388
+	0x01A2E374 ADRP X0, 0x434000
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Attribute..ctor, X0
+	008 Move W8, 1
+	009 Move [X20+24], X19
+	010 Move [X20+16], W8
+	011 Move X20, [X31+16]
+	012 Move X19, [X31+24]
+	013 Move X30, [X31+32]
+	014 Return 
+

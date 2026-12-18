@@ -1,0 +1,78 @@
+Type: UnityEngine.Purchasing.PurchaseService+<>c__DisplayClass63_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0188F54C LDR X9, [X8 + 0x18]
+	0x0188F550 BLR X9
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Void <RestoreTransactions>b__1(System.Boolean success, System.String error)
+
+Disassembly:
+	0x0188F9D0 MOV X2, X31
+	0x0188F9D4 LDP X20, X19, [X31 + 0x20]
+	0x0188F9D8 LDP X22, X21, [X31 + 0x10]
+	0x0188F9DC LDR X30, [X31], #0x30
+	0x0188F9E0 B 0x12CE348
+	0x0188F9E4 STP X30, X23, [X31 - 0x30]!
+	0x0188F9E8 STP X22, X21, [X31 + 0x10]
+	0x0188F9EC STP X20, X19, [X31 + 0x20]
+	0x0188F9F0 ADRP X22, 0x7CB000
+	0x0188F9F4 ADRP X23, 0x58F000
+	0x0188F9F8 MOV X19, X2
+	0x0188F9FC LDRB W8, [X22 + 0xFE6]
+	0x0188FA00 LDR X23, [X23 + 0x578]
+	0x0188FA04 MOV X20, X1
+	0x0188FA08 MOV X21, X0
+	0x0188FA0C TBNZ X8, 0x0, 0x188FA24
+	0x0188FA10 ADRP X0, 0x58F000
+	0x0188FA14 LDR X0, [X0 + 0x578]
+	0x0188FA18 BL 0xD1D5B4
+	0x0188FA1C MOVZ W8, 0x1
+	0x0188FA20 STRB W8, [X22 + 0xFE6]
+	0x0188FA24 LDR X0, [X23]
+	0x0188FA28 LDR W8, [X0 + 0xE4]
+	0x0188FA2C CBNZ W8, 0x188FA34
+	0x0188FA30 BL 0xD1D6E8
+
+ISIL:
+	001 Subtract X31, X31, 48
+	002 Move [X31+16], X30
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move X19, X2
+	007 Move W20, W1
+	008 Move X21, X0
+	009 Move TEMP, X1
+	010 And TEMP, TEMP, 1
+	011 Compare TEMP, 1
+	012 JumpIfNotEqual {17}
+	013 Move X0, [X21+16]
+	014 Compare X0, 0
+	015 JumpIfEqual {34}
+	016 Call PurchaseService.FetchPurchases, X0
+	017 Move X8, [X21+24]
+	018 Compare X8, 0
+	019 JumpIfEqual {28}
+	020 Move X10, [X8+24]
+	021 Move X0, [X8+64]
+	022 And W9, W20, 1
+	023 Move X3, [X8+40]
+	024 Add X1, X31, 12
+	025 Move X2, X19
+	026 Move [X31+12], W9
+	027 NotImplemented "Instruction BLR not yet implemented."
+	028 Move X20, [X31+32]
+	029 Move X19, [X31+40]
+	030 Move X30, [X31+16]
+	031 Move X21, [X31+24]
+	032 Add X31, X31, 48
+	033 Return 
+	034 Call 0xD21814
+

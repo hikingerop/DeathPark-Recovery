@@ -1,0 +1,66 @@
+Type: UnityEngine.UIElements.ProjectionUtils
+
+Method: UnityEngine.Matrix4x4 Ortho(System.Single left, System.Single right, System.Single bottom, System.Single top, System.Single near, System.Single far)
+
+Disassembly:
+	0x01CC4818 ADRP X10, 0x1A7000
+	0x01CC481C LDR X8, [X20]
+	0x01CC4820 LDR X10, [X10 + 0xAA0]
+	0x01CC4824 LDRH W9, [X8 + 0x12E]
+	0x01CC4828 LDR X1, [X10]
+	0x01CC482C CBZ X9, 0x1CC4850
+	0x01CC4830 LDR X10, [X8 + 0xB0]
+	0x01CC4834 ADD X10, X10, 0x8
+	0x01CC4838 LDUR X11, [X10 - 0x8]
+	0x01CC483C CMP X11, X1
+	0x01CC4840 B.EQ 0x1CC4860
+	0x01CC4844 SUBS X9, X9, 0x1
+	0x01CC4848 ADD X10, X10, 0x10
+	0x01CC484C B.NE 0x1CC4838
+	0x01CC4850 MOV X0, X20
+	0x01CC4854 MOV W2, W31
+	0x01CC4858 BL 0xD54F0C
+	0x01CC485C B 0x1CC486C
+	0x01CC4860 LDRSW X9, [X10]
+	0x01CC4864 ADD X8, X8, X9, 0x4, LSL
+	0x01CC4868 ADD X0, X8, 0x138
+	0x01CC486C LDP X3, X2, [X0]
+	0x01CC4870 MOV X0, X20
+	0x01CC4874 MOV X1, X19
+	0x01CC4878 LDP X20, X19, [X31 + 0x20]
+	0x01CC487C LDP X22, X21, [X31 + 0x10]
+	0x01CC4880 LDR X30, [X31], #0x30
+	0x01CC4884 BR X3
+
+ISIL:
+	001 Subtract S6, S1, S0
+	002 Subtract S17, S3, S2
+	003 Move W9, 0x3F800000
+	004 Add S0, S0, S1
+	005 Add S1, S2, S3
+	006 Move [X8+12], X31
+	007 Add S2, S4, S5
+	008 Subtract S19, S5, S4
+	009 Move [X8+4], X31
+	010 Move S7, 2
+	011 Move [X8+24], X31
+	012 Move [X8+32], X31
+	013 Move [X8+44], W31
+	014 NotImplemented "Instruction FNEG not yet implemented."
+	015 NotImplemented "Instruction FNEG not yet implemented."
+	016 Move [X8+60], W9
+	017 NotImplemented "Instruction FNEG not yet implemented."
+	018 NotImplemented "Instruction FDIV not yet implemented."
+	019 NotImplemented "Instruction FDIV not yet implemented."
+	020 Move [X8], S16
+	021 NotImplemented "Instruction FDIV not yet implemented."
+	022 Move [X8+20], S18
+	023 NotImplemented "Instruction FDIV not yet implemented."
+	024 Move [X8+40], S7
+	025 NotImplemented "Instruction FDIV not yet implemented."
+	026 NotImplemented "Instruction FDIV not yet implemented."
+	027 Move [X8+48], S0
+	028 Move [X8+56], S1
+	029 Move [X8+56], S2
+	030 Return X0
+

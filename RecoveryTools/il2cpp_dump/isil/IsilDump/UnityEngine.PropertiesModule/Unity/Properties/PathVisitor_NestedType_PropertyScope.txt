@@ -1,0 +1,46 @@
+Type: Unity.Properties.PathVisitor+PropertyScope
+
+Method: System.Void .ctor(Unity.Properties.PathVisitor visitor, Unity.Properties.IProperty property)
+
+Disassembly:
+	0x01AB4910 BL 0x1AB09F0
+	0x01AB4914 LDR X0, [X24]
+	0x01AB4918 LDR W8, [X0 + 0xE4]
+	0x01AB491C CBNZ W8, 0x1AB4924
+	0x01AB4920 BL 0xD1D6E8
+	0x01AB4924 LDR X0, [X27 + 0xE0]
+	0x01AB4928 LDR X19, [X27 + 0x18]
+	0x01AB492C LDR W8, [X0 + 0xE4]
+
+ISIL:
+	001 Move [X0], X1
+	002 Compare X1, 0
+	003 JumpIfEqual {8}
+	004 Move X8, [X1+168]
+	005 Move [X1+168], X2
+	006 Move [X0+8], X8
+	007 Return 
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+
+Method: System.Void Dispose()
+
+Disassembly:
+	0x01AB4930 CBNZ W8, 0x1AB4938
+	0x01AB4934 BL 0xD1D6E8
+	0x01AB4938 ADD X0, X19, 0x20
+	0x01AB493C MOV X1, X31
+	0x01AB4940 BL 0x12A6C78
+	0x01AB4944 LDR X8, [X27 + 0x68]
+	0x01AB4948 MOV X19, X0
+
+ISIL:
+	001 Move X8, [X0]
+	002 Compare X8, 0
+	003 JumpIfEqual {7}
+	004 Move X9, [X0+8]
+	005 Move [X8+168], X9
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+

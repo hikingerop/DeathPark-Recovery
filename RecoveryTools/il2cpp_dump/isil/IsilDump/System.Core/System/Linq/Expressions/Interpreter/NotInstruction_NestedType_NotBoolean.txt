@@ -1,0 +1,84 @@
+Type: System.Linq.Expressions.Interpreter.NotInstruction+NotBoolean
+
+Method: System.Int32 Run(System.Linq.Expressions.Interpreter.InterpretedFrame frame)
+
+Disassembly:
+	0x01410954 RET
+	0x01410958 BL 0xD1D814
+	0x0141095C BL 0xD1D81C
+	0x01410960 BL 0xD1D838
+	0x01410964 MOV X1, X31
+	0x01410968 BL 0xD1D6D8
+	0x0141096C STR X30, [X31 - 0x30]!
+	0x01410970 STP X22, X21, [X31 + 0x10]
+	0x01410974 STP X20, X19, [X31 + 0x20]
+	0x01410978 ADRP X22, 0xC48000
+	0x0141097C ADRP X20, 0xA2D000
+	0x01410980 ADRP X21, 0xA12000
+	0x01410984 LDRB W8, [X22 + 0xE63]
+	0x01410988 LDR X20, [X20 + 0x860]
+	0x0141098C LDR X21, [X21 + 0xBA8]
+	0x01410990 MOV X19, X0
+	0x01410994 TBNZ X8, 0x0, 0x14109C4
+	0x01410998 ADRP X0, 0xA2D000
+	0x0141099C LDR X0, [X0 + 0x860]
+	0x014109A0 BL 0xD1D5B4
+	0x014109A4 ADRP X0, 0xA12000
+	0x014109A8 LDR X0, [X0 + 0xBA8]
+	0x014109AC BL 0xD1D5B4
+	0x014109B0 ADRP X0, 0xA14000
+	0x014109B4 LDR X0, [X0 + 0x770]
+	0x014109B8 BL 0xD1D5B4
+	0x014109BC MOVZ W8, 0x1
+	0x014109C0 STRB W8, [X22 + 0xE63]
+	0x014109C4 LDR X8, [X19 + 0x10]
+	0x014109C8 LDR X9, [X21]
+	0x014109CC ADRP X21, 0xA14000
+	0x014109D0 LDR X21, [X21 + 0x770]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Compare X1, 0
+	004 JumpIfEqual {32}
+	005 Move X19, X1
+	006 Move X0, X1
+	007 Move X1, X31
+	008 Call InterpretedFrame.Pop, X0
+	009 Compare X0, 0
+	010 JumpIfEqual {24}
+	011 Move X8, [0xA12370]
+	012 Move X1, [X8+40]
+	013 Move X8, [X0]
+	014 Move X8, [X8+64]
+	015 Move X9, [X1+64]
+	016 NotImplemented "Instruction CMP not yet implemented."
+	017 Call 0xD216F4
+	018 Move W8, [X0]
+	019 Move X0, X19
+	020 Move X2, X31
+	021 NotImplemented "Instruction CMP not yet implemented."
+	022 NotImplemented "Instruction CSET not yet implemented."
+	023 Call InterpretedFrame.Push, X0, X1
+	024 Move X0, X19
+	025 Move X1, X31
+	026 Move X2, X31
+	027 Call InterpretedFrame.Push, X0, X1
+	028 Move W0, 1
+	029 Move X30, [X31+16]
+	030 Move X19, [X31+24]
+	031 Return X0
+	032 Call 0xD21814
+	033 Call 0xD21B94
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0141090C ADD W8, W20, 0x1
+	0x01410910 STR W8, [X1 + 0x48]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Instruction..ctor, X0
+	003 Return 
+

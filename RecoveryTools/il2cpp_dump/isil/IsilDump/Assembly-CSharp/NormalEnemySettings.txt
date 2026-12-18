@@ -1,0 +1,151 @@
+Type: NormalEnemySettings
+
+Method: System.Void .ctor(EnemySettings settings)
+
+Disassembly:
+	0x00E87C10 MOV W4, W31
+	0x00E87C14 SBFM W1, W8, 0x2, 0x1F
+	0x00E87C18 MOV W5, W22
+	0x00E87C1C MOV X6, X31
+	0x00E87C20 MOV X20, X0
+	0x00E87C24 BL 0x1A14490
+	0x00E87C28 STR X20, [X19 + 0x10]
+	0x00E87C2C CBZ X20, 0xE87CC4
+	0x00E87C30 MOV X0, X20
+	0x00E87C34 MOV W1, W31
+	0x00E87C38 MOV X2, X31
+	0x00E87C3C BL 0x1A11D2C
+	0x00E87C40 LDR X0, [X19 + 0x10]
+	0x00E87C44 CBZ X0, 0xE87CC4
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Compare X1, 0
+	006 JumpIfEqual {19}
+	007 Move X19, X1
+	008 Move W21, [X1+16]
+	009 Move X1, X31
+	010 Move X20, X0
+	011 Call Object..ctor, X0
+	012 Move [X20+16], W21
+	013 Move [X20+24], X19
+	014 Move X20, [X31+16]
+	015 Move X19, [X31+24]
+	016 Move X30, [X31+32]
+	017 Move X21, [X31+40]
+	018 Return 
+	019 Call 0xD21814
+
+Method: System.Single get_LookDistance()
+
+Disassembly:
+	0x00E88474 LDR X9, [X8 + 0x348]
+	0x00E88478 LDR X1, [X8 + 0x350]
+	0x00E8847C BLR X9
+	0x00E88480 LDR X8, [X19]
+	0x00E88484 MOV X0, X19
+	0x00E88488 LDR X9, [X8 + 0x2C8]
+	0x00E8848C LDR X1, [X8 + 0x2D0]
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Compare X0, 0
+	003 JumpIfEqual {8}
+	004 Move X8, [X0]
+	005 Move X2, [X8+376]
+	006 Move X1, [X8+384]
+	007 CallNoReturn X2
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+
+Method: System.Single get_LookAngle()
+
+Disassembly:
+	0x00E88490 BLR X9
+	0x00E88494 LDR X8, [X19]
+	0x00E88498 MOV X0, X19
+	0x00E8849C LDR X9, [X8 + 0x338]
+	0x00E884A0 LDR X1, [X8 + 0x340]
+	0x00E884A4 BLR X9
+	0x00E884A8 CBZ X0, 0xE884D0
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Compare X0, 0
+	003 JumpIfEqual {8}
+	004 Move X8, [X0]
+	005 Move X2, [X8+392]
+	006 Move X1, [X8+400]
+	007 CallNoReturn X2
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+
+Method: System.Single get_StepsDistance()
+
+Disassembly:
+	0x00E884AC LDR X8, [X19]
+	0x00E884B0 MOV X0, X19
+	0x00E884B4 LDR X9, [X8 + 0x338]
+	0x00E884B8 LDR X1, [X8 + 0x340]
+	0x00E884BC BLR X9
+	0x00E884C0 CBZ X0, 0xE884D8
+	0x00E884C4 MOV X1, X19
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Compare X0, 0
+	003 JumpIfEqual {8}
+	004 Move X8, [X0]
+	005 Move X2, [X8+408]
+	006 Move X1, [X8+416]
+	007 CallNoReturn X2
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+
+Method: System.Single get_SpeedPatrol()
+
+Disassembly:
+	0x00E884C8 LDP X30, X19, [X31], #0x10
+	0x00E884CC B 0xE87CC8
+	0x00E884D0 LDP X30, X19, [X31], #0x10
+	0x00E884D4 RET
+	0x00E884D8 BL 0xD1D814
+	0x00E884DC LDR X8, [X0]
+	0x00E884E0 LDR X1, [X8 + 0x2D0]
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Compare X0, 0
+	003 JumpIfEqual {8}
+	004 Move X8, [X0]
+	005 Move X2, [X8+424]
+	006 Move X1, [X8+432]
+	007 CallNoReturn X2
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+
+Method: System.Single get_SpeedHunting()
+
+Disassembly:
+	0x00E884E4 LDR X2, [X8 + 0x2C8]
+	0x00E884E8 BR X2
+	0x00E884EC LDR X8, [X0]
+	0x00E884F0 LDR X1, [X8 + 0x360]
+	0x00E884F4 LDR X2, [X8 + 0x358]
+	0x00E884F8 BR X2
+	0x00E884FC STP X30, X21, [X31 - 0x20]!
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Compare X0, 0
+	003 JumpIfEqual {8}
+	004 Move X8, [X0]
+	005 Move X2, [X8+440]
+	006 Move X1, [X8+448]
+	007 CallNoReturn X2
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+

@@ -1,0 +1,56 @@
+Type: LevelManager+<>c__DisplayClass39_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x00E6B348 MOV X1, X19
+	0x00E6B34C MOV X3, X31
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <UnloadCurrentLevel>b__0(UnityEngine.SceneManagement.Scene x)
+
+Disassembly:
+	0x00E6BD34 LDR X0, [X20]
+	0x00E6BD38 ADRP X21, 0xFB2000
+	0x00E6BD3C LDR X21, [X21 + 0xA70]
+	0x00E6BD40 LDR X9, [X0 + 0xB8]
+	0x00E6BD44 LDR X8, [X21]
+	0x00E6BD48 LDR X20, [X9]
+	0x00E6BD4C LDR W10, [X8 + 0xE4]
+	0x00E6BD50 CBNZ W10, 0xE6BD60
+	0x00E6BD54 MOV X0, X8
+	0x00E6BD58 BL 0xD1D6E8
+	0x00E6BD5C LDR X8, [X21]
+	0x00E6BD60 LDR X8, [X8 + 0xB8]
+	0x00E6BD64 LDR X8, [X8 + 0x10]
+	0x00E6BD68 CBZ X8, 0xE6C094
+	0x00E6BD6C CBZ X20, 0xE6C094
+	0x00E6BD70 LDR X1, [X8 + 0x78]
+	0x00E6BD74 MOV X0, X20
+
+ISIL:
+	001 Subtract X31, X31, 32
+	002 Move [X31+16], X30
+	003 Move [X31+24], X19
+	004 Move X19, X0
+	005 Move [X31+12], W1
+	006 Add X0, X31, 12
+	007 Move X1, X31
+	008 Call Scene.get_name, X0
+	009 Move X8, [X19+16]
+	010 Compare X8, 0
+	011 JumpIfEqual {20}
+	012 Move X1, [X8+16]
+	013 Move X2, X31
+	014 Call String.op_Equality, X0, X1
+	015 Move X30, [X31+16]
+	016 Move X19, [X31+24]
+	017 And W0, W0, 1
+	018 Add X31, X31, 32
+	019 Return X0
+	020 Call 0xD21814
+

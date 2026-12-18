@@ -1,0 +1,35 @@
+Type: PlayerLevel
+
+Method: System.Void .ctor(LevelInfo level, PlayerStartPoint startPoint)
+
+Disassembly:
+	0x00E3BC44 STP X22, X21, [X31 + 0x40]
+	0x00E3BC48 STP X20, X19, [X31 + 0x50]
+	0x00E3BC4C ADRP X19, 0x121B000
+	0x00E3BC50 MOV X20, X2
+	0x00E3BC54 MOV X22, X1
+	0x00E3BC58 LDRB W8, [X19 + 0x27B]
+	0x00E3BC5C MOV X21, X0
+	0x00E3BC60 TBNZ X8, 0x0, 0xE3BC84
+	0x00E3BC64 ADRP X0, 0xFE4000
+	0x00E3BC68 LDR X0, [X0 + 0x298]
+	0x00E3BC6C BL 0xD1D5B4
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W20, W1
+	006 Move X1, X31
+	007 Move W19, W2
+	008 Move X21, X0
+	009 Call Object..ctor, X0
+	010 Move [X21+16], W20
+	011 Move [X21+20], W19
+	012 Move X20, [X31+16]
+	013 Move X19, [X31+24]
+	014 Move X30, [X31+32]
+	015 Move X21, [X31+40]
+	016 Return 
+

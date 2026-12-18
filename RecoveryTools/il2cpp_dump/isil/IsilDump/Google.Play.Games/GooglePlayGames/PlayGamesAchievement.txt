@@ -1,0 +1,610 @@
+Type: GooglePlayGames.PlayGamesAchievement
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x010D013C ADD X8, X8, W9, 0x4, SXTW
+	0x010D0140 ADD X0, X8, 0x138
+	0x010D0144 LDP X3, X2, [X0]
+	0x010D0148 MOV X0, X19
+	0x010D014C MOV X1, X20
+	0x010D0150 LDP X20, X19, [X31 + 0x20]
+	0x010D0154 LDP X22, X21, [X31 + 0x10]
+	0x010D0158 LDR X30, [X31], #0x30
+	0x010D015C BR X3
+	0x010D0160 BL 0xD1D814
+	0x010D0164 MOV X1, X31
+	0x010D0168 B 0x12D8828
+	0x010D016C STR X30, [X31 - 0x20]!
+	0x010D0170 STP X20, X19, [X31 + 0x10]
+	0x010D0174 ADRP X19, 0xF87000
+	0x010D0178 ADRP X20, 0xD57000
+	0x010D017C LDRB W8, [X19 + 0xBB]
+	0x010D0180 LDR X20, [X20 + 0xDB0]
+	0x010D0184 TBNZ X8, 0x0, 0x10D019C
+	0x010D0188 ADRP X0, 0xD57000
+	0x010D018C LDR X0, [X0 + 0xDB0]
+	0x010D0190 BL 0xD1D5B4
+	0x010D0194 MOVZ W8, 0x1
+	0x010D0198 STRB W8, [X19 + 0xBB]
+	0x010D019C LDR X0, [X20]
+	0x010D01A0 BL 0xD1D804
+	0x010D01A4 MOV X19, X0
+	0x010D01A8 BL 0x10CC13C
+	0x010D01AC MOV X0, X19
+	0x010D01B0 LDP X20, X19, [X31 + 0x10]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X19, X0
+	006 Move W8, [0xF8B090]
+	007 Move X20, [0xD5BAD0]
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0xD5BAD0]
+	013 Call 0xD215B4
+	014 Move W8, 1
+	015 Move [X21+144], W8
+	016 Call PlayGamesPlatform.get_Instance
+	017 Move X8, [X20]
+	018 Move X20, X0
+	019 Move X0, X8
+	020 Call 0xD21804
+	021 Compare X20, 0
+	022 JumpIfEqual {36}
+	023 Move X8, [X20]
+	024 Move X1, X20
+	025 Move X21, X0
+	026 Move X2, [X8+464]
+	027 Call ReportProgress..ctor, X0, X1, X2
+	028 Move X0, X19
+	029 Move X20, [X31+16]
+	030 Move X19, [X31+24]
+	031 Move X1, X21
+	032 Move X30, [X31+32]
+	033 Move X21, [X31+40]
+	034 Call PlayGamesAchievement..ctor, X0, X1
+	035 Return 
+	036 Call 0xD21814
+
+Method: System.Void .ctor(GooglePlayGames.ReportProgress progressCallback)
+
+Disassembly:
+	0x010D0288 MOV X0, X8
+	0x010D028C BL 0xD1D6E8
+	0x010D0290 MOV X0, X22
+	0x010D0294 BL 0x10CCFA0
+	0x010D0298 MOV X0, X20
+	0x010D029C MOV X1, X21
+	0x010D02A0 BL 0x10CF648
+	0x010D02A4 LDR X21, [X20 + 0x18]
+	0x010D02A8 CBZ X21, 0x10D037C
+	0x010D02AC ADRP X10, 0xD57000
+	0x010D02B0 LDR X8, [X21]
+	0x010D02B4 MOV X20, X0
+	0x010D02B8 LDR X10, [X10 + 0xB20]
+	0x010D02BC LDR X22, [X31 + 0x8]
+	0x010D02C0 LDRH W9, [X8 + 0x12E]
+	0x010D02C4 LDR X1, [X10]
+	0x010D02C8 CBZ X9, 0x10D02EC
+	0x010D02CC LDR X10, [X8 + 0xB0]
+	0x010D02D0 ADD X10, X10, 0x8
+	0x010D02D4 LDUR X11, [X10 - 0x8]
+	0x010D02D8 CMP X11, X1
+	0x010D02DC B.EQ 0x10D033C
+	0x010D02E0 SUBS X9, X9, 0x1
+	0x010D02E4 ADD X10, X10, 0x10
+	0x010D02E8 B.NE 0x10D02D4
+	0x010D02EC MOV X0, X21
+	0x010D02F0 MOVZ W2, 0x1B
+	0x010D02F4 BL 0xD54F0C
+	0x010D02F8 B 0x10D034C
+	0x010D02FC LDR X0, [X22]
+	0x010D0300 ADRP X20, 0xD57000
+	0x010D0304 LDR W8, [X0 + 0xE4]
+	0x010D0308 LDR X20, [X20 + 0xDC0]
+	0x010D030C CBNZ W8, 0x10D0314
+	0x010D0310 BL 0xD1D6E8
+	0x010D0314 LDR X0, [X20]
+
+ISIL:
+	001 Subtract X31, X31, 48
+	002 Move [X31+16], X30
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move X19, X1
+	007 Move X20, X0
+	008 Move X21, [0xD52370]
+	009 Move W1, 1970
+	010 Move W2, 1
+	011 Move W3, 1
+	012 Move W4, W31
+	013 Move W5, W31
+	014 Move X8, [X21+144]
+	015 Move W6, W31
+	016 Move W7, W31
+	017 Move X8, [X8+184]
+	018 Move X8, [X8]
+	019 Move [X0+24], X8
+	020 Add X0, X31, 8
+	021 Move [X31], X31
+	022 Move [X31+8], X31
+	023 Call DateTime..ctor, X0, X1, X2, X3, X4, X5, X6, X7
+	024 Move X8, [X21+144]
+	025 Move X9, [X31+8]
+	026 Move X0, X20
+	027 Move X1, X31
+	028 Move X8, [X8+184]
+	029 Move X8, [X8]
+	030 Move [X20+64], X9
+	031 Move [X20+72], X8
+	032 Move [X20+80], X8
+	033 Move [X20+88], X8
+	034 Move [X20+112], X8
+	035 Call Object..ctor, X0
+	036 Move [X20+16], X19
+	037 Move X20, [X31+32]
+	038 Move X19, [X31+40]
+	039 Move X30, [X31+16]
+	040 Move X21, [X31+24]
+	041 Add X31, X31, 48
+	042 Return 
+
+Method: System.Void .ctor(GooglePlayGames.BasicApi.Achievement ach)
+
+Disassembly:
+	0x010D0318 BL 0x10CEFB0
+	0x010D031C CBZ X19, 0x10D0364
+	0x010D0320 LDR X8, [X19 + 0x18]
+	0x010D0324 LDR X0, [X19 + 0x40]
+	0x010D0328 ADD X1, X31, 0x1C
+	0x010D032C LDR X2, [X19 + 0x28]
+	0x010D0330 STRB W31, [X31 + 0x1C]
+	0x010D0334 BLR X8
+	0x010D0338 B 0x10D0364
+	0x010D033C LDR W9, [X10]
+	0x010D0340 ADD W9, W9, 0x1B
+	0x010D0344 ADD X8, X8, W9, 0x4, SXTW
+	0x010D0348 ADD X0, X8, 0x138
+	0x010D034C LDP X8, X4, [X0]
+	0x010D0350 MOV X0, X21
+	0x010D0354 MOV X1, X20
+	0x010D0358 MOV X2, X22
+	0x010D035C MOV X3, X19
+	0x010D0360 BLR X8
+	0x010D0364 LDP X20, X19, [X31 + 0x40]
+	0x010D0368 LDR X30, [X31 + 0x10]
+	0x010D036C LDP X22, X21, [X31 + 0x30]
+	0x010D0370 LDP X24, X23, [X31 + 0x20]
+	0x010D0374 ADD X31, X31, 0x50
+	0x010D0378 RET
+	0x010D037C BL 0xD1D814
+	0x010D0380 SUB X31, X31, 0x50
+	0x010D0384 STP X1, X30, [X31 + 0x8]
+	0x010D0388 STP X24, X23, [X31 + 0x20]
+	0x010D038C STP X22, X21, [X31 + 0x30]
+	0x010D0390 STP X20, X19, [X31 + 0x40]
+	0x010D0394 ADRP X23, 0xF87000
+	0x010D0398 MOV X19, X4
+	0x010D039C MOV X20, X3
+	0x010D03A0 LDRB W8, [X23 + 0xBD]
+	0x010D03A4 MOV X22, X2
+	0x010D03A8 MOV X21, X0
+	0x010D03AC TBNZ X8, 0x0, 0x10D040C
+	0x010D03B0 ADRP X0, 0xD57000
+	0x010D03B4 LDR X0, [X0 + 0xB20]
+	0x010D03B8 BL 0xD1D5B4
+	0x010D03BC ADRP X0, 0xD57000
+	0x010D03C0 LDR X0, [X0 + 0xAE0]
+	0x010D03C4 BL 0xD1D5B4
+	0x010D03C8 ADRP X0, 0xD4F000
+	0x010D03CC LDR X0, [X0 + 0xDC8]
+	0x010D03D0 BL 0xD1D5B4
+	0x010D03D4 ADRP X0, 0xD57000
+	0x010D03D8 LDR X0, [X0 + 0xDB8]
+	0x010D03DC BL 0xD1D5B4
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X20, X1
+	005 Move X19, X0
+	006 Call PlayGamesAchievement..ctor, X0
+	007 Compare X20, 0
+	008 JumpIfEqual {54}
+	009 Move X8, [X20+16]
+	010 Move W10, [X20+24]
+	011 Move [X19+24], X8
+	012 Move W8, [X20+28]
+	013 Move W9, [X20+32]
+	014 Move [X19+32], W10
+	015 Move [X19+36], W8
+	016 Move [X19+40], W9
+	017 Compare W10, 0
+	018 JumpIfEqual {26}
+	019 NotImplemented "Instruction CMP not yet implemented."
+	020 NotImplemented "Instruction SCVTF not yet implemented."
+	021 NotImplemented "Instruction SCVTF not yet implemented."
+	022 Move X8, 0x40590000
+	023 NotImplemented "Instruction FDIV not yet implemented."
+	024 Move D1, X8
+	025 Multiply D0, D0, D1
+	026 NotImplemented "Instruction MOVI not yet implemented."
+	027 Move X9, 0x40590000
+	028 Move W8, [X20+26]
+	029 Move D1, X9
+	030 NotImplemented "Instruction CMP not yet implemented."
+	031 NotImplemented "Instruction FCSEL not yet implemented."
+	032 NotImplemented "Instruction MOVI not yet implemented."
+	033 Move W8, [X20+26]
+	034 Move W9, [X20+25]
+	035 Move X0, X20
+	036 Move [X19+48], D0
+	037 Move [X19+56], W8
+	038 Xor W8, W9, 1
+	039 Move [X19+57], W8
+	040 Call Achievement.get_LastModifiedTime, X0
+	041 Move [X19+64], X0
+	042 Move X9, [X20+40]
+	043 Move X8, [X20+48]
+	044 Move [X19+72], X8
+	045 Move X8, [X20+64]
+	046 Move [X19+112], X9
+	047 NotImplemented "Instruction LDUR not yet implemented."
+	048 Move [X19+120], X8
+	049 Move [X19+5], V0
+	050 Move X20, [X31+16]
+	051 Move X19, [X31+24]
+	052 Move X30, [X31+32]
+	053 Return 
+	054 Call 0xD21814
+
+Method: System.Void ReportProgress(System.Action`1<System.Boolean> callback)
+
+Disassembly:
+	0x010D0468 B.LS 0x10D05CC
+	0x010D046C CMP W8, 0x2
+	0x010D0470 STR X0, [X23 + 0x28]
+	0x010D0474 B.EQ 0x10D05CC
+	0x010D0478 ADRP X9, 0xD57000
+	0x010D047C CMP W8, 0x3
+	0x010D0480 LDR X9, [X9 + 0xDB8]
+	0x010D0484 LDR X9, [X9]
+	0x010D0488 STR X9, [X23 + 0x30]
+	0x010D048C B.LS 0x10D05CC
+	0x010D0490 CMP W8, 0x4
+	0x010D0494 STR X22, [X23 + 0x38]
+
+ISIL:
+	001 Move X9, [X0+16]
+	002 Compare X9, 0
+	003 JumpIfEqual {12}
+	004 Move X8, [X9+64]
+	005 Move X2, X1
+	006 Move X1, [X0+24]
+	007 Move D0, [X0+48]
+	008 Move X3, [X9+40]
+	009 Move X4, [X9+24]
+	010 Move X0, X8
+	011 CallNoReturn X4
+	012 Move [X31-16], X30
+	013 Call 0xD21814
+
+Method: UnityEngine.Texture2D LoadImage()
+
+Disassembly:
+	0x010D0498 B.EQ 0x10D05CC
+	0x010D049C ADRP X9, 0xD57000
+	0x010D04A0 CMP W8, 0x5
+	0x010D04A4 LDR X9, [X9 + 0xDD0]
+	0x010D04A8 LDR X9, [X9]
+	0x010D04AC STR X9, [X23 + 0x40]
+	0x010D04B0 B.LS 0x10D05CC
+	0x010D04B4 MOV X0, X23
+	0x010D04B8 MOV X1, X31
+	0x010D04BC STR X20, [X23 + 0x48]
+	0x010D04C0 BL 0x114500C
+	0x010D04C4 LDR X8, [X24]
+	0x010D04C8 MOV X23, X0
+	0x010D04CC LDR W9, [X8 + 0xE4]
+	0x010D04D0 CBNZ W9, 0x10D04DC
+	0x010D04D4 MOV X0, X8
+	0x010D04D8 BL 0xD1D6E8
+	0x010D04DC MOV X0, X23
+	0x010D04E0 BL 0x10CCFA0
+	0x010D04E4 MOV X0, X21
+	0x010D04E8 MOV X1, X22
+	0x010D04EC BL 0x10CF648
+	0x010D04F0 LDR X22, [X21 + 0x18]
+	0x010D04F4 CBZ X22, 0x10D05D0
+	0x010D04F8 ADRP X10, 0xD57000
+	0x010D04FC LDR X8, [X22]
+	0x010D0500 MOV X21, X0
+	0x010D0504 LDR X10, [X10 + 0xB20]
+	0x010D0508 LDR X23, [X31 + 0x8]
+	0x010D050C LDRH W9, [X8 + 0x12E]
+	0x010D0510 LDR X1, [X10]
+	0x010D0514 CBZ X9, 0x10D0538
+	0x010D0518 LDR X10, [X8 + 0xB0]
+	0x010D051C ADD X10, X10, 0x8
+	0x010D0520 LDUR X11, [X10 - 0x8]
+	0x010D0524 CMP X11, X1
+	0x010D0528 B.EQ 0x10D0588
+	0x010D052C SUBS X9, X9, 0x1
+	0x010D0530 ADD X10, X10, 0x10
+	0x010D0534 B.NE 0x10D0520
+	0x010D0538 MOV X0, X22
+	0x010D053C MOVZ W2, 0x1C
+	0x010D0540 BL 0xD54F0C
+	0x010D0544 B 0x10D0598
+	0x010D0548 LDR X0, [X24]
+	0x010D054C ADRP X20, 0xD57000
+	0x010D0550 LDR W8, [X0 + 0xE4]
+	0x010D0554 LDR X20, [X20 + 0xDC0]
+	0x010D0558 CBNZ W8, 0x10D0560
+	0x010D055C BL 0xD1D6E8
+	0x010D0560 LDR X0, [X20]
+	0x010D0564 BL 0x10CEFB0
+	0x010D0568 CBZ X19, 0x10D05B4
+	0x010D056C LDR X8, [X19 + 0x18]
+	0x010D0570 LDR X0, [X19 + 0x40]
+	0x010D0574 ADD X1, X31, 0x1C
+	0x010D0578 LDR X2, [X19 + 0x28]
+	0x010D057C STRB W31, [X31 + 0x1C]
+	0x010D0580 BLR X8
+	0x010D0584 B 0x10D05B4
+	0x010D0588 LDR W9, [X10]
+	0x010D058C ADD W9, W9, 0x1C
+	0x010D0590 ADD X8, X8, W9, 0x4, SXTW
+	0x010D0594 ADD X0, X8, 0x138
+	0x010D0598 LDP X8, X5, [X0]
+	0x010D059C MOV X0, X22
+	0x010D05A0 MOV X1, X21
+	0x010D05A4 MOV X2, X23
+	0x010D05A8 MOV X3, X20
+	0x010D05AC MOV X4, X19
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X0
+	005 Move W8, [0xF8B091]
+	006 Move TEMP, X8
+	007 And TEMP, TEMP, 1
+	008 Compare TEMP, 1
+	009 JumpIfEqual {14}
+	010 Move X0, [0xD51A10]
+	011 Call 0xD215B4
+	012 Move W8, 1
+	013 Move [X20+145], W8
+	014 Move W8, [X19+57]
+	015 Compare W8, 0
+	016 JumpIfEqual {18}
+	017 Move X0, X31
+	018 Move W8, [X19+56]
+	019 Move W9, 80
+	020 Move X1, X31
+	021 NotImplemented "Instruction CMP not yet implemented."
+	022 Move W8, 88
+	023 NotImplemented "Instruction CSEL not yet implemented."
+	024 Move X20, [X19]
+	025 Move X0, X20
+	026 Call String.IsNullOrEmpty, X0
+	027 Move W8, W0
+	028 Move X0, X31
+	029 Move TEMP, X8
+	030 And TEMP, TEMP, 1
+	031 Compare TEMP, 1
+	032 JumpIfEqual {82}
+	033 Move X0, [X19+96]
+	034 Compare X0, 0
+	035 JumpIfEqual {45}
+	036 Move X1, X31
+	037 Call UnityWebRequest.get_url, X0
+	038 Move X1, X20
+	039 Move X2, X31
+	040 Call String.op_Inequality, X0, X1
+	041 Move TEMP, X0
+	042 And TEMP, TEMP, 1
+	043 Compare TEMP, 1
+	044 JumpIfNotEqual {51}
+	045 Move X0, X20
+	046 Move X1, X31
+	047 Call UnityWebRequestTexture.GetTexture, X0
+	048 Move X20, X31
+	049 Move [X19+96], X0
+	050 Move [X19+104], X31
+	051 Move X20, [X19+104]
+	052 Move X8, [0xD51A10]
+	053 Move X0, [X8]
+	054 Move W8, [X0+228]
+	055 Compare W8, 0
+	056 JumpIfNotEqual {58}
+	057 Call 0xD216E8
+	058 Move X0, X20
+	059 Move X1, X31
+	060 Move X2, X31
+	061 Call Object.op_Inequality, X0, X1
+	062 Move TEMP, X0
+	063 And TEMP, TEMP, 1
+	064 Compare TEMP, 1
+	065 JumpIfNotEqual {67}
+	066 Move X0, [X19+104]
+	067 Move X0, [X19+96]
+	068 Compare X0, 0
+	069 JumpIfEqual {86}
+	070 Move X1, X31
+	071 Call UnityWebRequest.get_isDone, X0
+	072 Move W8, W0
+	073 Move X0, X31
+	074 Move TEMP, X8
+	075 And TEMP, TEMP, 1
+	076 Compare TEMP, 1
+	077 JumpIfNotEqual {82}
+	078 Move X0, [X19+96]
+	079 Move X1, X31
+	080 Call DownloadHandlerTexture.GetContent, X0
+	081 Move [X19+104], X0
+	082 Move X20, [X31+16]
+	083 Move X19, [X31+24]
+	084 Move X30, [X31+32]
+	085 Return X0
+	086 Call 0xD21814
+
+Method: System.String get_id()
+
+Disassembly:
+	0x010D05B0 BLR X8
+	0x010D05B4 LDP X20, X19, [X31 + 0x40]
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Void set_id(System.String value)
+
+Disassembly:
+	0x010D05B8 LDR X30, [X31 + 0x10]
+	0x010D05BC LDP X22, X21, [X31 + 0x30]
+
+ISIL:
+	001 Move [X0+24], X1
+	002 Return 
+
+Method: System.Boolean get_isIncremental()
+
+Disassembly:
+	0x010D05C0 LDP X24, X23, [X31 + 0x20]
+	0x010D05C4 ADD X31, X31, 0x50
+
+ISIL:
+	001 Move W0, [X0+32]
+	002 Return X0
+
+Method: System.Int32 get_currentSteps()
+
+Disassembly:
+	0x010D05C8 RET
+	0x010D05CC BL 0xD1D81C
+
+ISIL:
+	001 Move W0, [X0+36]
+	002 Return X0
+
+Method: System.Int32 get_totalSteps()
+
+Disassembly:
+	0x010D05D0 BL 0xD1D814
+	0x010D05D4 STR X30, [X31 - 0x40]!
+
+ISIL:
+	001 Move W0, [X0+40]
+	002 Return X0
+
+Method: System.Double get_percentCompleted()
+
+Disassembly:
+	0x010D05D8 STP X24, X23, [X31 + 0x10]
+	0x010D05DC STP X22, X21, [X31 + 0x20]
+
+ISIL:
+	001 Move D0, [X0+48]
+	002 Return V0
+
+Method: System.Void set_percentCompleted(System.Double value)
+
+Disassembly:
+	0x010D05E0 STP X20, X19, [X31 + 0x30]
+	0x010D05E4 ADRP X21, 0xF87000
+
+ISIL:
+	001 Move [X0+48], D0
+	002 Return 
+
+Method: System.Boolean get_completed()
+
+Disassembly:
+	0x010D05E8 ADRP X22, 0xD57000
+	0x010D05EC MOV X23, X2
+
+ISIL:
+	001 Move W0, [X0+56]
+	002 Return X0
+
+Method: System.Boolean get_hidden()
+
+Disassembly:
+	0x010D05F0 LDRB W8, [X21 + 0xBE]
+	0x010D05F4 LDR X22, [X22 + 0xDD8]
+
+ISIL:
+	001 Move W0, [X0+57]
+	002 Return X0
+
+Method: System.DateTime get_lastReportedDate()
+
+Disassembly:
+	0x010D05F8 MOV X19, X1
+	0x010D05FC MOV X20, X0
+
+ISIL:
+	001 Move X0, [X0+64]
+	002 Return X0
+
+Method: System.String get_title()
+
+Disassembly:
+	0x010D0600 TBNZ X8, 0x0, 0x10D063C
+	0x010D0604 ADRP X0, 0xD57000
+
+ISIL:
+	001 Move X0, [X0+72]
+	002 Return X0
+
+Method: UnityEngine.Texture2D get_image()
+
+Disassembly:
+	0x010D0608 LDR X0, [X0 + 0xB10]
+
+ISIL:
+	001 Call PlayGamesAchievement.LoadImage, X0
+	002 Return X0
+
+Method: System.String get_achievedDescription()
+
+Disassembly:
+	0x010D060C BL 0xD1D5B4
+	0x010D0610 ADRP X0, 0xD57000
+
+ISIL:
+	001 Move X0, [X0+112]
+	002 Return X0
+
+Method: System.String get_unachievedDescription()
+
+Disassembly:
+	0x010D0614 LDR X0, [X0 + 0xB20]
+	0x010D0618 BL 0xD1D5B4
+
+ISIL:
+	001 Move X0, [X0+112]
+	002 Return X0
+
+Method: System.Int32 get_points()
+
+Disassembly:
+	0x010D061C ADRP X0, 0xD57000
+	0x010D0620 LDR X0, [X0 + 0xDE0]
+
+ISIL:
+	001 Move W0, [X0+120]
+	002 Return X0
+

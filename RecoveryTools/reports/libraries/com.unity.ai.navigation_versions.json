@@ -1,0 +1,5595 @@
+[
+ {
+  "package": "com.unity.ai.navigation",
+  "version": "1.1.1",
+  "assembly": "Unity.AI.Navigation",
+  "asmdef": "Runtime/Unity.AI.Navigation.asmdef",
+  "sources": 5,
+  "version_defines": [
+   {
+    "define": "NMC_CAN_ACCESS_TERRAIN",
+    "resource": "com.unity.modules.terrain",
+    "expression": "1.0.0",
+    "resolved_version": "1.0.0",
+    "defined": true
+   }
+  ],
+  "compile_errors": [],
+  "api_summary": {
+   "types_apk": 7,
+   "types_cand": 7,
+   "types_matched": 7,
+   "fields_apk": 74,
+   "fields_cand": 60,
+   "fields_matched": 50,
+   "methods_apk": 145,
+   "methods_cand": 118,
+   "props_apk": 44,
+   "props_cand": 37,
+   "events_apk": 0,
+   "events_cand": 0,
+   "methods_matched": 110,
+   "props_matched": 36,
+   "mismatch_total": 76,
+   "mismatch_kinds": {
+    "field.const": 4,
+    "field.attrs": 3,
+    "type.custom_attrs": 4,
+    "field.apk_only": 18,
+    "field.type": 1,
+    "field.custom_attrs": 1,
+    "method.apk_only": 35,
+    "property.apk_only": 7,
+    "property.type": 1,
+    "property.get": 1,
+    "property.set": 1
+   },
+   "absent_in_apk": {
+    "method_absent_in_apk": 8,
+    "field_absent_in_apk": 4
+   }
+  },
+  "api_mismatches": [
+   {
+    "kind": "field.const",
+    "where": "Unity.AI.Navigation.HelpUrls::Version",
+    "apk": "\"2.0\"",
+    "cand": "\"1.0\""
+   },
+   {
+    "kind": "field.const",
+    "where": "Unity.AI.Navigation.HelpUrls::BaseUrl",
+    "apk": "\"https://docs.unity3d.com/Packages/com.unity.ai.navigation@2.0\"",
+    "cand": "\"https://docs.unity3d.com/Packages/com.unity.ai.navigation@1.0\""
+   },
+   {
+    "kind": "field.attrs",
+    "where": "Unity.AI.Navigation.HelpUrls::Manual",
+    "apk": "Assembly, Static, Literal, HasDefault",
+    "cand": "Public, Static, Literal, HasDefault"
+   },
+   {
+    "kind": "field.const",
+    "where": "Unity.AI.Navigation.HelpUrls::Manual",
+    "apk": "\"https://docs.unity3d.com/Packages/com.unity.ai.navigation@2.0/manual/\"",
+    "cand": "\"https://docs.unity3d.com/Packages/com.unity.ai.navigation@1.0/manual/\""
+   },
+   {
+    "kind": "field.attrs",
+    "where": "Unity.AI.Navigation.HelpUrls::Api",
+    "apk": "Assembly, Static, Literal, HasDefault",
+    "cand": "Public, Static, Literal, HasDefault"
+   },
+   {
+    "kind": "field.const",
+    "where": "Unity.AI.Navigation.HelpUrls::Api",
+    "apk": "\"https://docs.unity3d.com/Packages/com.unity.ai.navigation@2.0/api/\"",
+    "cand": "\"https://docs.unity3d.com/Packages/com.unity.ai.navigation@1.0/api/\""
+   },
+   {
+    "kind": "type.custom_attrs",
+    "where": "Unity.AI.Navigation.NavMeshLink",
+    "apk": [
+     "{\"args\": [\"Navigation/NavMesh Link\", \"33\"], \"type\": \"UnityEngine.AddComponentMenu\"}",
+     "{\"args\": [\"https://docs.unity3d.com/Packages/com.unity.ai.navigation@2.0/manual/NavMeshLink.html\"], \"type\": \"UnityEngine.HelpURLAttribute\"}",
+     "{\"type\": \"UnityEngine.ExecuteAlways\"}"
+    ],
+    "cand": [
+     "{\"args\": [\"Navigation/NavMeshLink\", \"33\"], \"type\": \"UnityEngine.AddComponentMenu\"}",
+     "{\"args\": [\"https://docs.unity3d.com/Packages/com.unity.ai.navigation@1.0/manual/NavMeshModifier.html\"], \"type\": \"UnityEngine.HelpURLAttribute\"}",
+     "{\"type\": \"UnityEngine.ExecuteInEditMode\"}"
+    ]
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::m_SerializedVersion",
+    "apk": "System.Byte",
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::m_StartTransform",
+    "apk": "UnityEngine.Transform",
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::m_EndTransform",
+    "apk": "UnityEngine.Transform",
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::m_Activated",
+    "apk": "System.Boolean",
+    "cand": null
+   },
+   {
+    "kind": "field.type",
+    "where": "Unity.AI.Navigation.NavMeshLink::m_CostModifier",
+    "apk": "System.Single",
+    "cand": "System.Int32"
+   },
+   {
+    "kind": "field.custom_attrs",
+    "where": "Unity.AI.Navigation.NavMeshLink::m_CostModifier",
+    "apk": [
+     "{\"args\": [\"0\"], \"type\": \"UnityEngine.MinAttribute\"}"
+    ],
+    "cand": []
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::m_IsOverridingCost",
+    "apk": "System.Boolean",
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::m_StartTransformWasEmpty",
+    "apk": "System.Boolean",
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::m_EndTransformWasEmpty",
+    "apk": "System.Boolean",
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::m_LastStartWorldPosition",
+    "apk": "UnityEngine.Vector3",
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::m_LastEndWorldPosition",
+    "apk": "UnityEngine.Vector3",
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::get_startTransform():UnityEngine.Transform",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::set_startTransform(UnityEngine.Transform):System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::get_endTransform():UnityEngine.Transform",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::set_endTransform(UnityEngine.Transform):System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::get_costModifier():System.Single",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::set_costModifier(System.Single):System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::get_activated():System.Boolean",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::set_activated(System.Boolean):System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::get_occupied():System.Boolean",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::ClearTrackedList():System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::UpgradeSerializedVersion():System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::Awake():System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::GetWorldPositions(UnityEngine.Vector3&,UnityEngine.Vector3&):System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::GetLocalPositions(UnityEngine.Vector3&,UnityEngine.Vector3&):System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::RecordEndpointTransforms():System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::HaveTransformsChanged():System.Boolean",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::LocalToWorldUnscaled():UnityEngine.Matrix4x4",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::get_autoUpdatePositions():System.Boolean",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::set_autoUpdatePositions(System.Boolean):System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::get_biDirectional():System.Boolean",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::set_biDirectional(System.Boolean):System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::get_costOverride():System.Single",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::set_costOverride(System.Single):System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::UpdatePositions():System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "property.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::startTransform",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "property.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::endTransform",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "property.type",
+    "where": "Unity.AI.Navigation.NavMeshLink::costModifier",
+    "apk": "System.Single",
+    "cand": "System.Int32"
+   },
+   {
+    "kind": "property.get",
+    "where": "Unity.AI.Navigation.NavMeshLink::costModifier",
+    "apk": "get_costModifier():System.Single",
+    "cand": "get_costModifier():System.Int32"
+   },
+   {
+    "kind": "property.set",
+    "where": "Unity.AI.Navigation.NavMeshLink::costModifier",
+    "apk": "set_costModifier(System.Single):System.Void",
+    "cand": "set_costModifier(System.Int32):System.Void"
+   },
+   {
+    "kind": "property.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::activated",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "property.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::occupied",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "property.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::autoUpdatePositions",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "property.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::biDirectional",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "property.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::costOverride",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "type.custom_attrs",
+    "where": "Unity.AI.Navigation.NavMeshModifier",
+    "apk": [
+     "{\"args\": [\"-103\"], \"type\": \"UnityEngine.DefaultExecutionOrder\"}",
+     "{\"args\": [\"Navigation/NavMesh Modifier\", \"32\"], \"type\": \"UnityEngine.AddComponentMenu\"}",
+     "{\"args\": [\"https://docs.unity3d.com/Packages/com.unity.ai.navigation@2.0/manual/NavMeshModifier.html\"], \"type\": \"UnityEngine.HelpURLAttribute\"}",
+     "{\"type\": \"UnityEngine.ExecuteAlways\"}"
+    ],
+    "cand": [
+     "{\"args\": [\"Navigation/NavMeshModifier\", \"32\"], \"type\": \"UnityEngine.AddComponentMenu\"}",
+     "{\"args\": [\"https://docs.unity3d.com/Packages/com.unity.ai.navigation@1.0/manual/NavMeshModifier.html\"], \"type\": \"UnityEngine.HelpURLAttribute\"}",
+     "{\"type\": \"UnityEngine.ExecuteInEditMode\"}"
+    ]
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshModifier::m_SerializedVersion",
+    "apk": "System.Byte",
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshModifier::s_RebuildNavMeshModifiers",
+    "apk": "System.Boolean",
+    "cand": null
+   },
+   {
+    "kind": "field.attrs",
+    "where": "Unity.AI.Navigation.NavMeshModifier::s_NavMeshModifiers",
+    "apk": "Private, Static",
+    "cand": "Private, Static, InitOnly"
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshModifier::s_NavMeshModifiersSet",
+    "apk": "System.Collections.Generic.HashSet`1<Unity.AI.Navigation.NavMeshModifier>",
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshModifier::ClearNavMeshModifiers():System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshModifier::RegisterModifier():System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshModifier::UnregisterModifier():System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "type.custom_attrs",
+    "where": "Unity.AI.Navigation.NavMeshModifierVolume",
+    "apk": [
+     "{\"args\": [\"Navigation/NavMesh Modifier Volume\", \"31\"], \"type\": \"UnityEngine.AddComponentMenu\"}",
+     "{\"args\": [\"https://docs.unity3d.com/Packages/com.unity.ai.navigation@2.0/manual/NavMeshModifierVolume.html\"], \"type\": \"UnityEngine.HelpURLAttribute\"}",
+     "{\"type\": \"UnityEngine.ExecuteAlways\"}"
+    ],
+    "cand": [
+     "{\"args\": [\"Navigation/NavMeshModifierVolume\", \"31\"], \"type\": \"UnityEngine.AddComponentMenu\"}",
+     "{\"args\": [\"https://docs.unity3d.com/Packages/com.unity.ai.navigation@1.0/manual/NavMeshModifierVolume.html\"], \"type\": \"UnityEngine.HelpURLAttribute\"}",
+     "{\"type\": \"UnityEngine.ExecuteInEditMode\"}"
+    ]
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshModifierVolume::m_SerializedVersion",
+    "apk": "System.Byte",
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshModifierVolume::ClearNavMeshModifiers():System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "type.custom_attrs",
+    "where": "Unity.AI.Navigation.NavMeshSurface",
+    "apk": [
+     "{\"args\": [\"Navigation/NavMesh Surface\", \"30\"], \"type\": \"UnityEngine.AddComponentMenu\"}",
+     "{\"args\": [\"https://docs.unity3d.com/Packages/com.unity.ai.navigation@2.0/manual/NavMeshSurface.html\"], \"type\": \"UnityEngine.HelpURLAttribute\"}"
+    ],
+    "cand": [
+     "{\"args\": [\"Navigation/NavMeshSurface\", \"30\"], \"type\": \"UnityEngine.AddComponentMenu\"}",
+     "{\"args\": [\"https://docs.unity3d.com/Packages/com.unity.ai.navigation@1.0/manual/NavMeshSurface.html\"], \"type\": \"UnityEngine.HelpURLAttribute\"}"
+    ]
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshSurface::m_SerializedVersion",
+    "apk": "System.Byte",
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshSurface::ClearNavMeshSurfaces():System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshSurface::CollectSourcesInVolume(UnityEngine.Bounds,System.Int32,UnityEngine.AI.NavMeshCollectGeometry,System.Int32,System.Boolean,System.Collections.Generic.List`1<UnityEngine.AI.NavMeshBuildMarkup>,System.Boolean,System.Collections.Generic.List`1<UnityEngine.AI.NavMeshBuildSource>):System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshSurface::CollectSourcesInHierarchy(UnityEngine.Transform,System.Int32,UnityEngine.AI.NavMeshCollectGeometry,System.Int32,System.Boolean,System.Collections.Generic.List`1<UnityEngine.AI.NavMeshBuildMarkup>,System.Boolean,System.Collections.Generic.List`1<UnityEngine.AI.NavMeshBuildSource>):System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<>9__86_0",
+    "apk": "System.Predicate`1<Unity.AI.Navigation.NavMeshModifierVolume>",
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<>9__87_0",
+    "apk": "System.Predicate`1<Unity.AI.Navigation.NavMeshModifier>",
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<>9__87_1",
+    "apk": "System.Predicate`1<UnityEngine.AI.NavMeshBuildSource>",
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<>9__87_2",
+    "apk": "System.Predicate`1<UnityEngine.AI.NavMeshBuildSource>",
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<AppendModifierVolumes>b__86_0(Unity.AI.Navigation.NavMeshModifierVolume):System.Boolean",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<CollectSources>b__87_0(Unity.AI.Navigation.NavMeshModifier):System.Boolean",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<CollectSources>b__87_1(UnityEngine.AI.NavMeshBuildSource):System.Boolean",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<CollectSources>b__87_2(UnityEngine.AI.NavMeshBuildSource):System.Boolean",
+    "apk": null,
+    "cand": null
+   }
+  ],
+  "present_in_candidate_absent_in_apk": [
+   {
+    "kind": "method_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshLink::get_costModifier():System.Int32"
+   },
+   {
+    "kind": "method_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshLink::set_costModifier(System.Int32):System.Void"
+   },
+   {
+    "kind": "method_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshLink::SetAutoUpdate(System.Boolean):System.Void"
+   },
+   {
+    "kind": "method_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshLink::HasTransformChanged():System.Boolean"
+   },
+   {
+    "kind": "field_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<>9__84_0",
+    "cand": "System.Predicate`1<Unity.AI.Navigation.NavMeshModifierVolume>",
+    "cand_attrs": "Public, Static"
+   },
+   {
+    "kind": "field_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<>9__85_0",
+    "cand": "System.Predicate`1<Unity.AI.Navigation.NavMeshModifier>",
+    "cand_attrs": "Public, Static"
+   },
+   {
+    "kind": "field_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<>9__85_1",
+    "cand": "System.Predicate`1<UnityEngine.AI.NavMeshBuildSource>",
+    "cand_attrs": "Public, Static"
+   },
+   {
+    "kind": "field_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<>9__85_2",
+    "cand": "System.Predicate`1<UnityEngine.AI.NavMeshBuildSource>",
+    "cand_attrs": "Public, Static"
+   },
+   {
+    "kind": "method_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<AppendModifierVolumes>b__84_0(Unity.AI.Navigation.NavMeshModifierVolume):System.Boolean"
+   },
+   {
+    "kind": "method_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<CollectSources>b__85_0(Unity.AI.Navigation.NavMeshModifier):System.Boolean"
+   },
+   {
+    "kind": "method_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<CollectSources>b__85_1(UnityEngine.AI.NavMeshBuildSource):System.Boolean"
+   },
+   {
+    "kind": "method_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<CollectSources>b__85_2(UnityEngine.AI.NavMeshBuildSource):System.Boolean"
+   }
+  ],
+  "string_literal_check": {
+   "methods_checked": 110,
+   "equal": 110,
+   "native_extra_explained_by_inlining": 0,
+   "mismatch": 0,
+   "no_code": 0,
+   "union_native": 1,
+   "union_il_of_present_methods": 1,
+   "union_native_minus_il": [],
+   "union_il_minus_native": []
+  },
+  "string_literal_mismatches": [],
+  "string_literal_inlined_extras": [],
+  "monoscript_table": {
+   "apk_files": 6,
+   "cand_files": 5,
+   "apk_only": [
+    "Runtime\\NavMeshLink.deprecated.cs"
+   ],
+   "cand_only": [],
+   "type_list_diffs": {},
+   "exact": false
+  }
+ },
+ {
+  "package": "com.unity.ai.navigation",
+  "version": "1.1.3",
+  "assembly": "Unity.AI.Navigation",
+  "asmdef": "Runtime/Unity.AI.Navigation.asmdef",
+  "sources": 5,
+  "version_defines": [
+   {
+    "define": "NMC_CAN_ACCESS_TERRAIN",
+    "resource": "com.unity.modules.terrain",
+    "expression": "1.0.0",
+    "resolved_version": "1.0.0",
+    "defined": true
+   }
+  ],
+  "compile_errors": [],
+  "api_summary": {
+   "types_apk": 7,
+   "types_cand": 7,
+   "types_matched": 7,
+   "fields_apk": 74,
+   "fields_cand": 60,
+   "fields_matched": 50,
+   "methods_apk": 145,
+   "methods_cand": 118,
+   "props_apk": 44,
+   "props_cand": 37,
+   "events_apk": 0,
+   "events_cand": 0,
+   "methods_matched": 110,
+   "props_matched": 36,
+   "mismatch_total": 76,
+   "mismatch_kinds": {
+    "field.const": 4,
+    "field.attrs": 3,
+    "type.custom_attrs": 4,
+    "field.apk_only": 18,
+    "field.type": 1,
+    "field.custom_attrs": 1,
+    "method.apk_only": 35,
+    "property.apk_only": 7,
+    "property.type": 1,
+    "property.get": 1,
+    "property.set": 1
+   },
+   "absent_in_apk": {
+    "method_absent_in_apk": 8,
+    "field_absent_in_apk": 4
+   }
+  },
+  "api_mismatches": [
+   {
+    "kind": "field.const",
+    "where": "Unity.AI.Navigation.HelpUrls::Version",
+    "apk": "\"2.0\"",
+    "cand": "\"1.1\""
+   },
+   {
+    "kind": "field.const",
+    "where": "Unity.AI.Navigation.HelpUrls::BaseUrl",
+    "apk": "\"https://docs.unity3d.com/Packages/com.unity.ai.navigation@2.0\"",
+    "cand": "\"https://docs.unity3d.com/Packages/com.unity.ai.navigation@1.1\""
+   },
+   {
+    "kind": "field.attrs",
+    "where": "Unity.AI.Navigation.HelpUrls::Manual",
+    "apk": "Assembly, Static, Literal, HasDefault",
+    "cand": "Public, Static, Literal, HasDefault"
+   },
+   {
+    "kind": "field.const",
+    "where": "Unity.AI.Navigation.HelpUrls::Manual",
+    "apk": "\"https://docs.unity3d.com/Packages/com.unity.ai.navigation@2.0/manual/\"",
+    "cand": "\"https://docs.unity3d.com/Packages/com.unity.ai.navigation@1.1/manual/\""
+   },
+   {
+    "kind": "field.attrs",
+    "where": "Unity.AI.Navigation.HelpUrls::Api",
+    "apk": "Assembly, Static, Literal, HasDefault",
+    "cand": "Public, Static, Literal, HasDefault"
+   },
+   {
+    "kind": "field.const",
+    "where": "Unity.AI.Navigation.HelpUrls::Api",
+    "apk": "\"https://docs.unity3d.com/Packages/com.unity.ai.navigation@2.0/api/\"",
+    "cand": "\"https://docs.unity3d.com/Packages/com.unity.ai.navigation@1.1/api/\""
+   },
+   {
+    "kind": "type.custom_attrs",
+    "where": "Unity.AI.Navigation.NavMeshLink",
+    "apk": [
+     "{\"args\": [\"Navigation/NavMesh Link\", \"33\"], \"type\": \"UnityEngine.AddComponentMenu\"}",
+     "{\"args\": [\"https://docs.unity3d.com/Packages/com.unity.ai.navigation@2.0/manual/NavMeshLink.html\"], \"type\": \"UnityEngine.HelpURLAttribute\"}",
+     "{\"type\": \"UnityEngine.ExecuteAlways\"}"
+    ],
+    "cand": [
+     "{\"args\": [\"Navigation/NavMeshLink\", \"33\"], \"type\": \"UnityEngine.AddComponentMenu\"}",
+     "{\"args\": [\"https://docs.unity3d.com/Packages/com.unity.ai.navigation@1.1/manual/NavMeshLink.html\"], \"type\": \"UnityEngine.HelpURLAttribute\"}",
+     "{\"type\": \"UnityEngine.ExecuteInEditMode\"}"
+    ]
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::m_SerializedVersion",
+    "apk": "System.Byte",
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::m_StartTransform",
+    "apk": "UnityEngine.Transform",
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::m_EndTransform",
+    "apk": "UnityEngine.Transform",
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::m_Activated",
+    "apk": "System.Boolean",
+    "cand": null
+   },
+   {
+    "kind": "field.type",
+    "where": "Unity.AI.Navigation.NavMeshLink::m_CostModifier",
+    "apk": "System.Single",
+    "cand": "System.Int32"
+   },
+   {
+    "kind": "field.custom_attrs",
+    "where": "Unity.AI.Navigation.NavMeshLink::m_CostModifier",
+    "apk": [
+     "{\"args\": [\"0\"], \"type\": \"UnityEngine.MinAttribute\"}"
+    ],
+    "cand": []
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::m_IsOverridingCost",
+    "apk": "System.Boolean",
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::m_StartTransformWasEmpty",
+    "apk": "System.Boolean",
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::m_EndTransformWasEmpty",
+    "apk": "System.Boolean",
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::m_LastStartWorldPosition",
+    "apk": "UnityEngine.Vector3",
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::m_LastEndWorldPosition",
+    "apk": "UnityEngine.Vector3",
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::get_startTransform():UnityEngine.Transform",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::set_startTransform(UnityEngine.Transform):System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::get_endTransform():UnityEngine.Transform",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::set_endTransform(UnityEngine.Transform):System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::get_costModifier():System.Single",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::set_costModifier(System.Single):System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::get_activated():System.Boolean",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::set_activated(System.Boolean):System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::get_occupied():System.Boolean",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::ClearTrackedList():System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::UpgradeSerializedVersion():System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::Awake():System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::GetWorldPositions(UnityEngine.Vector3&,UnityEngine.Vector3&):System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::GetLocalPositions(UnityEngine.Vector3&,UnityEngine.Vector3&):System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::RecordEndpointTransforms():System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::HaveTransformsChanged():System.Boolean",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::LocalToWorldUnscaled():UnityEngine.Matrix4x4",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::get_autoUpdatePositions():System.Boolean",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::set_autoUpdatePositions(System.Boolean):System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::get_biDirectional():System.Boolean",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::set_biDirectional(System.Boolean):System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::get_costOverride():System.Single",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::set_costOverride(System.Single):System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::UpdatePositions():System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "property.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::startTransform",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "property.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::endTransform",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "property.type",
+    "where": "Unity.AI.Navigation.NavMeshLink::costModifier",
+    "apk": "System.Single",
+    "cand": "System.Int32"
+   },
+   {
+    "kind": "property.get",
+    "where": "Unity.AI.Navigation.NavMeshLink::costModifier",
+    "apk": "get_costModifier():System.Single",
+    "cand": "get_costModifier():System.Int32"
+   },
+   {
+    "kind": "property.set",
+    "where": "Unity.AI.Navigation.NavMeshLink::costModifier",
+    "apk": "set_costModifier(System.Single):System.Void",
+    "cand": "set_costModifier(System.Int32):System.Void"
+   },
+   {
+    "kind": "property.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::activated",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "property.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::occupied",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "property.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::autoUpdatePositions",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "property.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::biDirectional",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "property.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::costOverride",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "type.custom_attrs",
+    "where": "Unity.AI.Navigation.NavMeshModifier",
+    "apk": [
+     "{\"args\": [\"-103\"], \"type\": \"UnityEngine.DefaultExecutionOrder\"}",
+     "{\"args\": [\"Navigation/NavMesh Modifier\", \"32\"], \"type\": \"UnityEngine.AddComponentMenu\"}",
+     "{\"args\": [\"https://docs.unity3d.com/Packages/com.unity.ai.navigation@2.0/manual/NavMeshModifier.html\"], \"type\": \"UnityEngine.HelpURLAttribute\"}",
+     "{\"type\": \"UnityEngine.ExecuteAlways\"}"
+    ],
+    "cand": [
+     "{\"args\": [\"Navigation/NavMeshModifier\", \"32\"], \"type\": \"UnityEngine.AddComponentMenu\"}",
+     "{\"args\": [\"https://docs.unity3d.com/Packages/com.unity.ai.navigation@1.1/manual/NavMeshModifier.html\"], \"type\": \"UnityEngine.HelpURLAttribute\"}",
+     "{\"type\": \"UnityEngine.ExecuteInEditMode\"}"
+    ]
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshModifier::m_SerializedVersion",
+    "apk": "System.Byte",
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshModifier::s_RebuildNavMeshModifiers",
+    "apk": "System.Boolean",
+    "cand": null
+   },
+   {
+    "kind": "field.attrs",
+    "where": "Unity.AI.Navigation.NavMeshModifier::s_NavMeshModifiers",
+    "apk": "Private, Static",
+    "cand": "Private, Static, InitOnly"
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshModifier::s_NavMeshModifiersSet",
+    "apk": "System.Collections.Generic.HashSet`1<Unity.AI.Navigation.NavMeshModifier>",
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshModifier::ClearNavMeshModifiers():System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshModifier::RegisterModifier():System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshModifier::UnregisterModifier():System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "type.custom_attrs",
+    "where": "Unity.AI.Navigation.NavMeshModifierVolume",
+    "apk": [
+     "{\"args\": [\"Navigation/NavMesh Modifier Volume\", \"31\"], \"type\": \"UnityEngine.AddComponentMenu\"}",
+     "{\"args\": [\"https://docs.unity3d.com/Packages/com.unity.ai.navigation@2.0/manual/NavMeshModifierVolume.html\"], \"type\": \"UnityEngine.HelpURLAttribute\"}",
+     "{\"type\": \"UnityEngine.ExecuteAlways\"}"
+    ],
+    "cand": [
+     "{\"args\": [\"Navigation/NavMeshModifierVolume\", \"31\"], \"type\": \"UnityEngine.AddComponentMenu\"}",
+     "{\"args\": [\"https://docs.unity3d.com/Packages/com.unity.ai.navigation@1.1/manual/NavMeshModifierVolume.html\"], \"type\": \"UnityEngine.HelpURLAttribute\"}",
+     "{\"type\": \"UnityEngine.ExecuteInEditMode\"}"
+    ]
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshModifierVolume::m_SerializedVersion",
+    "apk": "System.Byte",
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshModifierVolume::ClearNavMeshModifiers():System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "type.custom_attrs",
+    "where": "Unity.AI.Navigation.NavMeshSurface",
+    "apk": [
+     "{\"args\": [\"Navigation/NavMesh Surface\", \"30\"], \"type\": \"UnityEngine.AddComponentMenu\"}",
+     "{\"args\": [\"https://docs.unity3d.com/Packages/com.unity.ai.navigation@2.0/manual/NavMeshSurface.html\"], \"type\": \"UnityEngine.HelpURLAttribute\"}"
+    ],
+    "cand": [
+     "{\"args\": [\"Navigation/NavMeshSurface\", \"30\"], \"type\": \"UnityEngine.AddComponentMenu\"}",
+     "{\"args\": [\"https://docs.unity3d.com/Packages/com.unity.ai.navigation@1.1/manual/NavMeshSurface.html\"], \"type\": \"UnityEngine.HelpURLAttribute\"}"
+    ]
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshSurface::m_SerializedVersion",
+    "apk": "System.Byte",
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshSurface::ClearNavMeshSurfaces():System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshSurface::CollectSourcesInVolume(UnityEngine.Bounds,System.Int32,UnityEngine.AI.NavMeshCollectGeometry,System.Int32,System.Boolean,System.Collections.Generic.List`1<UnityEngine.AI.NavMeshBuildMarkup>,System.Boolean,System.Collections.Generic.List`1<UnityEngine.AI.NavMeshBuildSource>):System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshSurface::CollectSourcesInHierarchy(UnityEngine.Transform,System.Int32,UnityEngine.AI.NavMeshCollectGeometry,System.Int32,System.Boolean,System.Collections.Generic.List`1<UnityEngine.AI.NavMeshBuildMarkup>,System.Boolean,System.Collections.Generic.List`1<UnityEngine.AI.NavMeshBuildSource>):System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<>9__86_0",
+    "apk": "System.Predicate`1<Unity.AI.Navigation.NavMeshModifierVolume>",
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<>9__87_0",
+    "apk": "System.Predicate`1<Unity.AI.Navigation.NavMeshModifier>",
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<>9__87_1",
+    "apk": "System.Predicate`1<UnityEngine.AI.NavMeshBuildSource>",
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<>9__87_2",
+    "apk": "System.Predicate`1<UnityEngine.AI.NavMeshBuildSource>",
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<AppendModifierVolumes>b__86_0(Unity.AI.Navigation.NavMeshModifierVolume):System.Boolean",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<CollectSources>b__87_0(Unity.AI.Navigation.NavMeshModifier):System.Boolean",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<CollectSources>b__87_1(UnityEngine.AI.NavMeshBuildSource):System.Boolean",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<CollectSources>b__87_2(UnityEngine.AI.NavMeshBuildSource):System.Boolean",
+    "apk": null,
+    "cand": null
+   }
+  ],
+  "present_in_candidate_absent_in_apk": [
+   {
+    "kind": "method_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshLink::get_costModifier():System.Int32"
+   },
+   {
+    "kind": "method_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshLink::set_costModifier(System.Int32):System.Void"
+   },
+   {
+    "kind": "method_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshLink::SetAutoUpdate(System.Boolean):System.Void"
+   },
+   {
+    "kind": "method_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshLink::HasTransformChanged():System.Boolean"
+   },
+   {
+    "kind": "field_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<>9__84_0",
+    "cand": "System.Predicate`1<Unity.AI.Navigation.NavMeshModifierVolume>",
+    "cand_attrs": "Public, Static"
+   },
+   {
+    "kind": "field_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<>9__85_0",
+    "cand": "System.Predicate`1<Unity.AI.Navigation.NavMeshModifier>",
+    "cand_attrs": "Public, Static"
+   },
+   {
+    "kind": "field_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<>9__85_1",
+    "cand": "System.Predicate`1<UnityEngine.AI.NavMeshBuildSource>",
+    "cand_attrs": "Public, Static"
+   },
+   {
+    "kind": "field_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<>9__85_2",
+    "cand": "System.Predicate`1<UnityEngine.AI.NavMeshBuildSource>",
+    "cand_attrs": "Public, Static"
+   },
+   {
+    "kind": "method_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<AppendModifierVolumes>b__84_0(Unity.AI.Navigation.NavMeshModifierVolume):System.Boolean"
+   },
+   {
+    "kind": "method_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<CollectSources>b__85_0(Unity.AI.Navigation.NavMeshModifier):System.Boolean"
+   },
+   {
+    "kind": "method_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<CollectSources>b__85_1(UnityEngine.AI.NavMeshBuildSource):System.Boolean"
+   },
+   {
+    "kind": "method_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<CollectSources>b__85_2(UnityEngine.AI.NavMeshBuildSource):System.Boolean"
+   }
+  ],
+  "string_literal_check": {
+   "methods_checked": 110,
+   "equal": 110,
+   "native_extra_explained_by_inlining": 0,
+   "mismatch": 0,
+   "no_code": 0,
+   "union_native": 1,
+   "union_il_of_present_methods": 1,
+   "union_native_minus_il": [],
+   "union_il_minus_native": []
+  },
+  "string_literal_mismatches": [],
+  "string_literal_inlined_extras": [],
+  "monoscript_table": {
+   "apk_files": 6,
+   "cand_files": 5,
+   "apk_only": [
+    "Runtime\\NavMeshLink.deprecated.cs"
+   ],
+   "cand_only": [],
+   "type_list_diffs": {},
+   "exact": false
+  }
+ },
+ {
+  "package": "com.unity.ai.navigation",
+  "version": "1.1.4",
+  "assembly": "Unity.AI.Navigation",
+  "asmdef": "Runtime/Unity.AI.Navigation.asmdef",
+  "sources": 5,
+  "version_defines": [
+   {
+    "define": "NMC_CAN_ACCESS_TERRAIN",
+    "resource": "com.unity.modules.terrain",
+    "expression": "1.0.0",
+    "resolved_version": "1.0.0",
+    "defined": true
+   }
+  ],
+  "compile_errors": [],
+  "api_summary": {
+   "types_apk": 7,
+   "types_cand": 7,
+   "types_matched": 7,
+   "fields_apk": 74,
+   "fields_cand": 60,
+   "fields_matched": 50,
+   "methods_apk": 145,
+   "methods_cand": 118,
+   "props_apk": 44,
+   "props_cand": 37,
+   "events_apk": 0,
+   "events_cand": 0,
+   "methods_matched": 110,
+   "props_matched": 36,
+   "mismatch_total": 74,
+   "mismatch_kinds": {
+    "field.const": 4,
+    "type.custom_attrs": 4,
+    "field.apk_only": 18,
+    "field.type": 1,
+    "field.custom_attrs": 1,
+    "method.apk_only": 35,
+    "property.apk_only": 7,
+    "property.type": 1,
+    "property.get": 1,
+    "property.set": 1,
+    "field.attrs": 1
+   },
+   "absent_in_apk": {
+    "method_absent_in_apk": 8,
+    "field_absent_in_apk": 4
+   }
+  },
+  "api_mismatches": [
+   {
+    "kind": "field.const",
+    "where": "Unity.AI.Navigation.HelpUrls::Version",
+    "apk": "\"2.0\"",
+    "cand": "\"1.1\""
+   },
+   {
+    "kind": "field.const",
+    "where": "Unity.AI.Navigation.HelpUrls::BaseUrl",
+    "apk": "\"https://docs.unity3d.com/Packages/com.unity.ai.navigation@2.0\"",
+    "cand": "\"https://docs.unity3d.com/Packages/com.unity.ai.navigation@1.1\""
+   },
+   {
+    "kind": "field.const",
+    "where": "Unity.AI.Navigation.HelpUrls::Manual",
+    "apk": "\"https://docs.unity3d.com/Packages/com.unity.ai.navigation@2.0/manual/\"",
+    "cand": "\"https://docs.unity3d.com/Packages/com.unity.ai.navigation@1.1/manual/\""
+   },
+   {
+    "kind": "field.const",
+    "where": "Unity.AI.Navigation.HelpUrls::Api",
+    "apk": "\"https://docs.unity3d.com/Packages/com.unity.ai.navigation@2.0/api/\"",
+    "cand": "\"https://docs.unity3d.com/Packages/com.unity.ai.navigation@1.1/api/\""
+   },
+   {
+    "kind": "type.custom_attrs",
+    "where": "Unity.AI.Navigation.NavMeshLink",
+    "apk": [
+     "{\"args\": [\"Navigation/NavMesh Link\", \"33\"], \"type\": \"UnityEngine.AddComponentMenu\"}",
+     "{\"args\": [\"https://docs.unity3d.com/Packages/com.unity.ai.navigation@2.0/manual/NavMeshLink.html\"], \"type\": \"UnityEngine.HelpURLAttribute\"}",
+     "{\"type\": \"UnityEngine.ExecuteAlways\"}"
+    ],
+    "cand": [
+     "{\"args\": [\"Navigation/NavMeshLink\", \"33\"], \"type\": \"UnityEngine.AddComponentMenu\"}",
+     "{\"args\": [\"https://docs.unity3d.com/Packages/com.unity.ai.navigation@1.1/manual/NavMeshLink.html\"], \"type\": \"UnityEngine.HelpURLAttribute\"}",
+     "{\"type\": \"UnityEngine.ExecuteInEditMode\"}"
+    ]
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::m_SerializedVersion",
+    "apk": "System.Byte",
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::m_StartTransform",
+    "apk": "UnityEngine.Transform",
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::m_EndTransform",
+    "apk": "UnityEngine.Transform",
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::m_Activated",
+    "apk": "System.Boolean",
+    "cand": null
+   },
+   {
+    "kind": "field.type",
+    "where": "Unity.AI.Navigation.NavMeshLink::m_CostModifier",
+    "apk": "System.Single",
+    "cand": "System.Int32"
+   },
+   {
+    "kind": "field.custom_attrs",
+    "where": "Unity.AI.Navigation.NavMeshLink::m_CostModifier",
+    "apk": [
+     "{\"args\": [\"0\"], \"type\": \"UnityEngine.MinAttribute\"}"
+    ],
+    "cand": []
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::m_IsOverridingCost",
+    "apk": "System.Boolean",
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::m_StartTransformWasEmpty",
+    "apk": "System.Boolean",
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::m_EndTransformWasEmpty",
+    "apk": "System.Boolean",
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::m_LastStartWorldPosition",
+    "apk": "UnityEngine.Vector3",
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::m_LastEndWorldPosition",
+    "apk": "UnityEngine.Vector3",
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::get_startTransform():UnityEngine.Transform",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::set_startTransform(UnityEngine.Transform):System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::get_endTransform():UnityEngine.Transform",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::set_endTransform(UnityEngine.Transform):System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::get_costModifier():System.Single",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::set_costModifier(System.Single):System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::get_activated():System.Boolean",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::set_activated(System.Boolean):System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::get_occupied():System.Boolean",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::ClearTrackedList():System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::UpgradeSerializedVersion():System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::Awake():System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::GetWorldPositions(UnityEngine.Vector3&,UnityEngine.Vector3&):System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::GetLocalPositions(UnityEngine.Vector3&,UnityEngine.Vector3&):System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::RecordEndpointTransforms():System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::HaveTransformsChanged():System.Boolean",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::LocalToWorldUnscaled():UnityEngine.Matrix4x4",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::get_autoUpdatePositions():System.Boolean",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::set_autoUpdatePositions(System.Boolean):System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::get_biDirectional():System.Boolean",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::set_biDirectional(System.Boolean):System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::get_costOverride():System.Single",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::set_costOverride(System.Single):System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::UpdatePositions():System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "property.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::startTransform",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "property.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::endTransform",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "property.type",
+    "where": "Unity.AI.Navigation.NavMeshLink::costModifier",
+    "apk": "System.Single",
+    "cand": "System.Int32"
+   },
+   {
+    "kind": "property.get",
+    "where": "Unity.AI.Navigation.NavMeshLink::costModifier",
+    "apk": "get_costModifier():System.Single",
+    "cand": "get_costModifier():System.Int32"
+   },
+   {
+    "kind": "property.set",
+    "where": "Unity.AI.Navigation.NavMeshLink::costModifier",
+    "apk": "set_costModifier(System.Single):System.Void",
+    "cand": "set_costModifier(System.Int32):System.Void"
+   },
+   {
+    "kind": "property.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::activated",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "property.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::occupied",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "property.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::autoUpdatePositions",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "property.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::biDirectional",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "property.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::costOverride",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "type.custom_attrs",
+    "where": "Unity.AI.Navigation.NavMeshModifier",
+    "apk": [
+     "{\"args\": [\"-103\"], \"type\": \"UnityEngine.DefaultExecutionOrder\"}",
+     "{\"args\": [\"Navigation/NavMesh Modifier\", \"32\"], \"type\": \"UnityEngine.AddComponentMenu\"}",
+     "{\"args\": [\"https://docs.unity3d.com/Packages/com.unity.ai.navigation@2.0/manual/NavMeshModifier.html\"], \"type\": \"UnityEngine.HelpURLAttribute\"}",
+     "{\"type\": \"UnityEngine.ExecuteAlways\"}"
+    ],
+    "cand": [
+     "{\"args\": [\"Navigation/NavMeshModifier\", \"32\"], \"type\": \"UnityEngine.AddComponentMenu\"}",
+     "{\"args\": [\"https://docs.unity3d.com/Packages/com.unity.ai.navigation@1.1/manual/NavMeshModifier.html\"], \"type\": \"UnityEngine.HelpURLAttribute\"}",
+     "{\"type\": \"UnityEngine.ExecuteInEditMode\"}"
+    ]
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshModifier::m_SerializedVersion",
+    "apk": "System.Byte",
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshModifier::s_RebuildNavMeshModifiers",
+    "apk": "System.Boolean",
+    "cand": null
+   },
+   {
+    "kind": "field.attrs",
+    "where": "Unity.AI.Navigation.NavMeshModifier::s_NavMeshModifiers",
+    "apk": "Private, Static",
+    "cand": "Private, Static, InitOnly"
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshModifier::s_NavMeshModifiersSet",
+    "apk": "System.Collections.Generic.HashSet`1<Unity.AI.Navigation.NavMeshModifier>",
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshModifier::ClearNavMeshModifiers():System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshModifier::RegisterModifier():System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshModifier::UnregisterModifier():System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "type.custom_attrs",
+    "where": "Unity.AI.Navigation.NavMeshModifierVolume",
+    "apk": [
+     "{\"args\": [\"Navigation/NavMesh Modifier Volume\", \"31\"], \"type\": \"UnityEngine.AddComponentMenu\"}",
+     "{\"args\": [\"https://docs.unity3d.com/Packages/com.unity.ai.navigation@2.0/manual/NavMeshModifierVolume.html\"], \"type\": \"UnityEngine.HelpURLAttribute\"}",
+     "{\"type\": \"UnityEngine.ExecuteAlways\"}"
+    ],
+    "cand": [
+     "{\"args\": [\"Navigation/NavMeshModifierVolume\", \"31\"], \"type\": \"UnityEngine.AddComponentMenu\"}",
+     "{\"args\": [\"https://docs.unity3d.com/Packages/com.unity.ai.navigation@1.1/manual/NavMeshModifierVolume.html\"], \"type\": \"UnityEngine.HelpURLAttribute\"}",
+     "{\"type\": \"UnityEngine.ExecuteInEditMode\"}"
+    ]
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshModifierVolume::m_SerializedVersion",
+    "apk": "System.Byte",
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshModifierVolume::ClearNavMeshModifiers():System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "type.custom_attrs",
+    "where": "Unity.AI.Navigation.NavMeshSurface",
+    "apk": [
+     "{\"args\": [\"Navigation/NavMesh Surface\", \"30\"], \"type\": \"UnityEngine.AddComponentMenu\"}",
+     "{\"args\": [\"https://docs.unity3d.com/Packages/com.unity.ai.navigation@2.0/manual/NavMeshSurface.html\"], \"type\": \"UnityEngine.HelpURLAttribute\"}"
+    ],
+    "cand": [
+     "{\"args\": [\"Navigation/NavMeshSurface\", \"30\"], \"type\": \"UnityEngine.AddComponentMenu\"}",
+     "{\"args\": [\"https://docs.unity3d.com/Packages/com.unity.ai.navigation@1.1/manual/NavMeshSurface.html\"], \"type\": \"UnityEngine.HelpURLAttribute\"}"
+    ]
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshSurface::m_SerializedVersion",
+    "apk": "System.Byte",
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshSurface::ClearNavMeshSurfaces():System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshSurface::CollectSourcesInVolume(UnityEngine.Bounds,System.Int32,UnityEngine.AI.NavMeshCollectGeometry,System.Int32,System.Boolean,System.Collections.Generic.List`1<UnityEngine.AI.NavMeshBuildMarkup>,System.Boolean,System.Collections.Generic.List`1<UnityEngine.AI.NavMeshBuildSource>):System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshSurface::CollectSourcesInHierarchy(UnityEngine.Transform,System.Int32,UnityEngine.AI.NavMeshCollectGeometry,System.Int32,System.Boolean,System.Collections.Generic.List`1<UnityEngine.AI.NavMeshBuildMarkup>,System.Boolean,System.Collections.Generic.List`1<UnityEngine.AI.NavMeshBuildSource>):System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<>9__86_0",
+    "apk": "System.Predicate`1<Unity.AI.Navigation.NavMeshModifierVolume>",
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<>9__87_0",
+    "apk": "System.Predicate`1<Unity.AI.Navigation.NavMeshModifier>",
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<>9__87_1",
+    "apk": "System.Predicate`1<UnityEngine.AI.NavMeshBuildSource>",
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<>9__87_2",
+    "apk": "System.Predicate`1<UnityEngine.AI.NavMeshBuildSource>",
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<AppendModifierVolumes>b__86_0(Unity.AI.Navigation.NavMeshModifierVolume):System.Boolean",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<CollectSources>b__87_0(Unity.AI.Navigation.NavMeshModifier):System.Boolean",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<CollectSources>b__87_1(UnityEngine.AI.NavMeshBuildSource):System.Boolean",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<CollectSources>b__87_2(UnityEngine.AI.NavMeshBuildSource):System.Boolean",
+    "apk": null,
+    "cand": null
+   }
+  ],
+  "present_in_candidate_absent_in_apk": [
+   {
+    "kind": "method_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshLink::get_costModifier():System.Int32"
+   },
+   {
+    "kind": "method_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshLink::set_costModifier(System.Int32):System.Void"
+   },
+   {
+    "kind": "method_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshLink::SetAutoUpdate(System.Boolean):System.Void"
+   },
+   {
+    "kind": "method_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshLink::HasTransformChanged():System.Boolean"
+   },
+   {
+    "kind": "field_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<>9__84_0",
+    "cand": "System.Predicate`1<Unity.AI.Navigation.NavMeshModifierVolume>",
+    "cand_attrs": "Public, Static"
+   },
+   {
+    "kind": "field_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<>9__85_0",
+    "cand": "System.Predicate`1<Unity.AI.Navigation.NavMeshModifier>",
+    "cand_attrs": "Public, Static"
+   },
+   {
+    "kind": "field_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<>9__85_1",
+    "cand": "System.Predicate`1<UnityEngine.AI.NavMeshBuildSource>",
+    "cand_attrs": "Public, Static"
+   },
+   {
+    "kind": "field_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<>9__85_2",
+    "cand": "System.Predicate`1<UnityEngine.AI.NavMeshBuildSource>",
+    "cand_attrs": "Public, Static"
+   },
+   {
+    "kind": "method_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<AppendModifierVolumes>b__84_0(Unity.AI.Navigation.NavMeshModifierVolume):System.Boolean"
+   },
+   {
+    "kind": "method_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<CollectSources>b__85_0(Unity.AI.Navigation.NavMeshModifier):System.Boolean"
+   },
+   {
+    "kind": "method_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<CollectSources>b__85_1(UnityEngine.AI.NavMeshBuildSource):System.Boolean"
+   },
+   {
+    "kind": "method_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<CollectSources>b__85_2(UnityEngine.AI.NavMeshBuildSource):System.Boolean"
+   }
+  ],
+  "string_literal_check": {
+   "methods_checked": 110,
+   "equal": 110,
+   "native_extra_explained_by_inlining": 0,
+   "mismatch": 0,
+   "no_code": 0,
+   "union_native": 1,
+   "union_il_of_present_methods": 1,
+   "union_native_minus_il": [],
+   "union_il_minus_native": []
+  },
+  "string_literal_mismatches": [],
+  "string_literal_inlined_extras": [],
+  "monoscript_table": {
+   "apk_files": 6,
+   "cand_files": 5,
+   "apk_only": [
+    "Runtime\\NavMeshLink.deprecated.cs"
+   ],
+   "cand_only": [],
+   "type_list_diffs": {},
+   "exact": false
+  }
+ },
+ {
+  "package": "com.unity.ai.navigation",
+  "version": "1.1.5",
+  "assembly": "Unity.AI.Navigation",
+  "asmdef": "Runtime/Unity.AI.Navigation.asmdef",
+  "sources": 5,
+  "version_defines": [
+   {
+    "define": "NMC_CAN_ACCESS_TERRAIN",
+    "resource": "com.unity.modules.terrain",
+    "expression": "1.0.0",
+    "resolved_version": "1.0.0",
+    "defined": true
+   }
+  ],
+  "compile_errors": [],
+  "api_summary": {
+   "types_apk": 7,
+   "types_cand": 7,
+   "types_matched": 7,
+   "fields_apk": 74,
+   "fields_cand": 60,
+   "fields_matched": 50,
+   "methods_apk": 145,
+   "methods_cand": 118,
+   "props_apk": 44,
+   "props_cand": 37,
+   "events_apk": 0,
+   "events_cand": 0,
+   "methods_matched": 110,
+   "props_matched": 36,
+   "mismatch_total": 74,
+   "mismatch_kinds": {
+    "field.const": 4,
+    "type.custom_attrs": 4,
+    "field.apk_only": 18,
+    "field.type": 1,
+    "field.custom_attrs": 1,
+    "method.apk_only": 35,
+    "property.apk_only": 7,
+    "property.type": 1,
+    "property.get": 1,
+    "property.set": 1,
+    "field.attrs": 1
+   },
+   "absent_in_apk": {
+    "method_absent_in_apk": 8,
+    "field_absent_in_apk": 4
+   }
+  },
+  "api_mismatches": [
+   {
+    "kind": "field.const",
+    "where": "Unity.AI.Navigation.HelpUrls::Version",
+    "apk": "\"2.0\"",
+    "cand": "\"1.1\""
+   },
+   {
+    "kind": "field.const",
+    "where": "Unity.AI.Navigation.HelpUrls::BaseUrl",
+    "apk": "\"https://docs.unity3d.com/Packages/com.unity.ai.navigation@2.0\"",
+    "cand": "\"https://docs.unity3d.com/Packages/com.unity.ai.navigation@1.1\""
+   },
+   {
+    "kind": "field.const",
+    "where": "Unity.AI.Navigation.HelpUrls::Manual",
+    "apk": "\"https://docs.unity3d.com/Packages/com.unity.ai.navigation@2.0/manual/\"",
+    "cand": "\"https://docs.unity3d.com/Packages/com.unity.ai.navigation@1.1/manual/\""
+   },
+   {
+    "kind": "field.const",
+    "where": "Unity.AI.Navigation.HelpUrls::Api",
+    "apk": "\"https://docs.unity3d.com/Packages/com.unity.ai.navigation@2.0/api/\"",
+    "cand": "\"https://docs.unity3d.com/Packages/com.unity.ai.navigation@1.1/api/\""
+   },
+   {
+    "kind": "type.custom_attrs",
+    "where": "Unity.AI.Navigation.NavMeshLink",
+    "apk": [
+     "{\"args\": [\"Navigation/NavMesh Link\", \"33\"], \"type\": \"UnityEngine.AddComponentMenu\"}",
+     "{\"args\": [\"https://docs.unity3d.com/Packages/com.unity.ai.navigation@2.0/manual/NavMeshLink.html\"], \"type\": \"UnityEngine.HelpURLAttribute\"}"
+    ],
+    "cand": [
+     "{\"args\": [\"Navigation/NavMeshLink\", \"33\"], \"type\": \"UnityEngine.AddComponentMenu\"}",
+     "{\"args\": [\"https://docs.unity3d.com/Packages/com.unity.ai.navigation@1.1/manual/NavMeshLink.html\"], \"type\": \"UnityEngine.HelpURLAttribute\"}"
+    ]
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::m_SerializedVersion",
+    "apk": "System.Byte",
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::m_StartTransform",
+    "apk": "UnityEngine.Transform",
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::m_EndTransform",
+    "apk": "UnityEngine.Transform",
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::m_Activated",
+    "apk": "System.Boolean",
+    "cand": null
+   },
+   {
+    "kind": "field.type",
+    "where": "Unity.AI.Navigation.NavMeshLink::m_CostModifier",
+    "apk": "System.Single",
+    "cand": "System.Int32"
+   },
+   {
+    "kind": "field.custom_attrs",
+    "where": "Unity.AI.Navigation.NavMeshLink::m_CostModifier",
+    "apk": [
+     "{\"args\": [\"0\"], \"type\": \"UnityEngine.MinAttribute\"}"
+    ],
+    "cand": []
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::m_IsOverridingCost",
+    "apk": "System.Boolean",
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::m_StartTransformWasEmpty",
+    "apk": "System.Boolean",
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::m_EndTransformWasEmpty",
+    "apk": "System.Boolean",
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::m_LastStartWorldPosition",
+    "apk": "UnityEngine.Vector3",
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::m_LastEndWorldPosition",
+    "apk": "UnityEngine.Vector3",
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::get_startTransform():UnityEngine.Transform",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::set_startTransform(UnityEngine.Transform):System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::get_endTransform():UnityEngine.Transform",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::set_endTransform(UnityEngine.Transform):System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::get_costModifier():System.Single",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::set_costModifier(System.Single):System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::get_activated():System.Boolean",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::set_activated(System.Boolean):System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::get_occupied():System.Boolean",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::ClearTrackedList():System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::UpgradeSerializedVersion():System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::Awake():System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::GetWorldPositions(UnityEngine.Vector3&,UnityEngine.Vector3&):System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::GetLocalPositions(UnityEngine.Vector3&,UnityEngine.Vector3&):System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::RecordEndpointTransforms():System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::HaveTransformsChanged():System.Boolean",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::LocalToWorldUnscaled():UnityEngine.Matrix4x4",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::get_autoUpdatePositions():System.Boolean",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::set_autoUpdatePositions(System.Boolean):System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::get_biDirectional():System.Boolean",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::set_biDirectional(System.Boolean):System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::get_costOverride():System.Single",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::set_costOverride(System.Single):System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::UpdatePositions():System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "property.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::startTransform",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "property.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::endTransform",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "property.type",
+    "where": "Unity.AI.Navigation.NavMeshLink::costModifier",
+    "apk": "System.Single",
+    "cand": "System.Int32"
+   },
+   {
+    "kind": "property.get",
+    "where": "Unity.AI.Navigation.NavMeshLink::costModifier",
+    "apk": "get_costModifier():System.Single",
+    "cand": "get_costModifier():System.Int32"
+   },
+   {
+    "kind": "property.set",
+    "where": "Unity.AI.Navigation.NavMeshLink::costModifier",
+    "apk": "set_costModifier(System.Single):System.Void",
+    "cand": "set_costModifier(System.Int32):System.Void"
+   },
+   {
+    "kind": "property.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::activated",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "property.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::occupied",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "property.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::autoUpdatePositions",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "property.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::biDirectional",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "property.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::costOverride",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "type.custom_attrs",
+    "where": "Unity.AI.Navigation.NavMeshModifier",
+    "apk": [
+     "{\"args\": [\"-103\"], \"type\": \"UnityEngine.DefaultExecutionOrder\"}",
+     "{\"args\": [\"Navigation/NavMesh Modifier\", \"32\"], \"type\": \"UnityEngine.AddComponentMenu\"}",
+     "{\"args\": [\"https://docs.unity3d.com/Packages/com.unity.ai.navigation@2.0/manual/NavMeshModifier.html\"], \"type\": \"UnityEngine.HelpURLAttribute\"}"
+    ],
+    "cand": [
+     "{\"args\": [\"Navigation/NavMeshModifier\", \"32\"], \"type\": \"UnityEngine.AddComponentMenu\"}",
+     "{\"args\": [\"https://docs.unity3d.com/Packages/com.unity.ai.navigation@1.1/manual/NavMeshModifier.html\"], \"type\": \"UnityEngine.HelpURLAttribute\"}"
+    ]
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshModifier::m_SerializedVersion",
+    "apk": "System.Byte",
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshModifier::s_RebuildNavMeshModifiers",
+    "apk": "System.Boolean",
+    "cand": null
+   },
+   {
+    "kind": "field.attrs",
+    "where": "Unity.AI.Navigation.NavMeshModifier::s_NavMeshModifiers",
+    "apk": "Private, Static",
+    "cand": "Private, Static, InitOnly"
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshModifier::s_NavMeshModifiersSet",
+    "apk": "System.Collections.Generic.HashSet`1<Unity.AI.Navigation.NavMeshModifier>",
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshModifier::ClearNavMeshModifiers():System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshModifier::RegisterModifier():System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshModifier::UnregisterModifier():System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "type.custom_attrs",
+    "where": "Unity.AI.Navigation.NavMeshModifierVolume",
+    "apk": [
+     "{\"args\": [\"Navigation/NavMesh Modifier Volume\", \"31\"], \"type\": \"UnityEngine.AddComponentMenu\"}",
+     "{\"args\": [\"https://docs.unity3d.com/Packages/com.unity.ai.navigation@2.0/manual/NavMeshModifierVolume.html\"], \"type\": \"UnityEngine.HelpURLAttribute\"}"
+    ],
+    "cand": [
+     "{\"args\": [\"Navigation/NavMeshModifierVolume\", \"31\"], \"type\": \"UnityEngine.AddComponentMenu\"}",
+     "{\"args\": [\"https://docs.unity3d.com/Packages/com.unity.ai.navigation@1.1/manual/NavMeshModifierVolume.html\"], \"type\": \"UnityEngine.HelpURLAttribute\"}"
+    ]
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshModifierVolume::m_SerializedVersion",
+    "apk": "System.Byte",
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshModifierVolume::ClearNavMeshModifiers():System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "type.custom_attrs",
+    "where": "Unity.AI.Navigation.NavMeshSurface",
+    "apk": [
+     "{\"args\": [\"Navigation/NavMesh Surface\", \"30\"], \"type\": \"UnityEngine.AddComponentMenu\"}",
+     "{\"args\": [\"https://docs.unity3d.com/Packages/com.unity.ai.navigation@2.0/manual/NavMeshSurface.html\"], \"type\": \"UnityEngine.HelpURLAttribute\"}"
+    ],
+    "cand": [
+     "{\"args\": [\"Navigation/NavMeshSurface\", \"30\"], \"type\": \"UnityEngine.AddComponentMenu\"}",
+     "{\"args\": [\"https://docs.unity3d.com/Packages/com.unity.ai.navigation@1.1/manual/NavMeshSurface.html\"], \"type\": \"UnityEngine.HelpURLAttribute\"}"
+    ]
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshSurface::m_SerializedVersion",
+    "apk": "System.Byte",
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshSurface::ClearNavMeshSurfaces():System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshSurface::CollectSourcesInVolume(UnityEngine.Bounds,System.Int32,UnityEngine.AI.NavMeshCollectGeometry,System.Int32,System.Boolean,System.Collections.Generic.List`1<UnityEngine.AI.NavMeshBuildMarkup>,System.Boolean,System.Collections.Generic.List`1<UnityEngine.AI.NavMeshBuildSource>):System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshSurface::CollectSourcesInHierarchy(UnityEngine.Transform,System.Int32,UnityEngine.AI.NavMeshCollectGeometry,System.Int32,System.Boolean,System.Collections.Generic.List`1<UnityEngine.AI.NavMeshBuildMarkup>,System.Boolean,System.Collections.Generic.List`1<UnityEngine.AI.NavMeshBuildSource>):System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<>9__86_0",
+    "apk": "System.Predicate`1<Unity.AI.Navigation.NavMeshModifierVolume>",
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<>9__87_0",
+    "apk": "System.Predicate`1<Unity.AI.Navigation.NavMeshModifier>",
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<>9__87_1",
+    "apk": "System.Predicate`1<UnityEngine.AI.NavMeshBuildSource>",
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<>9__87_2",
+    "apk": "System.Predicate`1<UnityEngine.AI.NavMeshBuildSource>",
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<AppendModifierVolumes>b__86_0(Unity.AI.Navigation.NavMeshModifierVolume):System.Boolean",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<CollectSources>b__87_0(Unity.AI.Navigation.NavMeshModifier):System.Boolean",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<CollectSources>b__87_1(UnityEngine.AI.NavMeshBuildSource):System.Boolean",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<CollectSources>b__87_2(UnityEngine.AI.NavMeshBuildSource):System.Boolean",
+    "apk": null,
+    "cand": null
+   }
+  ],
+  "present_in_candidate_absent_in_apk": [
+   {
+    "kind": "method_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshLink::get_costModifier():System.Int32"
+   },
+   {
+    "kind": "method_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshLink::set_costModifier(System.Int32):System.Void"
+   },
+   {
+    "kind": "method_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshLink::SetAutoUpdate(System.Boolean):System.Void"
+   },
+   {
+    "kind": "method_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshLink::HasTransformChanged():System.Boolean"
+   },
+   {
+    "kind": "field_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<>9__84_0",
+    "cand": "System.Predicate`1<Unity.AI.Navigation.NavMeshModifierVolume>",
+    "cand_attrs": "Public, Static"
+   },
+   {
+    "kind": "field_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<>9__85_0",
+    "cand": "System.Predicate`1<Unity.AI.Navigation.NavMeshModifier>",
+    "cand_attrs": "Public, Static"
+   },
+   {
+    "kind": "field_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<>9__85_1",
+    "cand": "System.Predicate`1<UnityEngine.AI.NavMeshBuildSource>",
+    "cand_attrs": "Public, Static"
+   },
+   {
+    "kind": "field_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<>9__85_2",
+    "cand": "System.Predicate`1<UnityEngine.AI.NavMeshBuildSource>",
+    "cand_attrs": "Public, Static"
+   },
+   {
+    "kind": "method_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<AppendModifierVolumes>b__84_0(Unity.AI.Navigation.NavMeshModifierVolume):System.Boolean"
+   },
+   {
+    "kind": "method_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<CollectSources>b__85_0(Unity.AI.Navigation.NavMeshModifier):System.Boolean"
+   },
+   {
+    "kind": "method_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<CollectSources>b__85_1(UnityEngine.AI.NavMeshBuildSource):System.Boolean"
+   },
+   {
+    "kind": "method_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<CollectSources>b__85_2(UnityEngine.AI.NavMeshBuildSource):System.Boolean"
+   }
+  ],
+  "string_literal_check": {
+   "methods_checked": 110,
+   "equal": 110,
+   "native_extra_explained_by_inlining": 0,
+   "mismatch": 0,
+   "no_code": 0,
+   "union_native": 1,
+   "union_il_of_present_methods": 1,
+   "union_native_minus_il": [],
+   "union_il_minus_native": []
+  },
+  "string_literal_mismatches": [],
+  "string_literal_inlined_extras": [],
+  "monoscript_table": {
+   "apk_files": 6,
+   "cand_files": 5,
+   "apk_only": [
+    "Runtime\\NavMeshLink.deprecated.cs"
+   ],
+   "cand_only": [],
+   "type_list_diffs": {},
+   "exact": false
+  }
+ },
+ {
+  "package": "com.unity.ai.navigation",
+  "version": "1.1.6",
+  "assembly": "Unity.AI.Navigation",
+  "asmdef": "Runtime/Unity.AI.Navigation.asmdef",
+  "sources": 5,
+  "version_defines": [
+   {
+    "define": "NMC_CAN_ACCESS_TERRAIN",
+    "resource": "com.unity.modules.terrain",
+    "expression": "1.0.0",
+    "resolved_version": "1.0.0",
+    "defined": true
+   }
+  ],
+  "compile_errors": [],
+  "api_summary": {
+   "types_apk": 7,
+   "types_cand": 7,
+   "types_matched": 7,
+   "fields_apk": 74,
+   "fields_cand": 60,
+   "fields_matched": 50,
+   "methods_apk": 145,
+   "methods_cand": 118,
+   "props_apk": 44,
+   "props_cand": 37,
+   "events_apk": 0,
+   "events_cand": 0,
+   "methods_matched": 110,
+   "props_matched": 36,
+   "mismatch_total": 74,
+   "mismatch_kinds": {
+    "field.const": 4,
+    "type.custom_attrs": 4,
+    "field.apk_only": 18,
+    "field.type": 1,
+    "field.custom_attrs": 1,
+    "method.apk_only": 35,
+    "property.apk_only": 7,
+    "property.type": 1,
+    "property.get": 1,
+    "property.set": 1,
+    "field.attrs": 1
+   },
+   "absent_in_apk": {
+    "method_absent_in_apk": 8,
+    "field_absent_in_apk": 4
+   }
+  },
+  "api_mismatches": [
+   {
+    "kind": "field.const",
+    "where": "Unity.AI.Navigation.HelpUrls::Version",
+    "apk": "\"2.0\"",
+    "cand": "\"1.1\""
+   },
+   {
+    "kind": "field.const",
+    "where": "Unity.AI.Navigation.HelpUrls::BaseUrl",
+    "apk": "\"https://docs.unity3d.com/Packages/com.unity.ai.navigation@2.0\"",
+    "cand": "\"https://docs.unity3d.com/Packages/com.unity.ai.navigation@1.1\""
+   },
+   {
+    "kind": "field.const",
+    "where": "Unity.AI.Navigation.HelpUrls::Manual",
+    "apk": "\"https://docs.unity3d.com/Packages/com.unity.ai.navigation@2.0/manual/\"",
+    "cand": "\"https://docs.unity3d.com/Packages/com.unity.ai.navigation@1.1/manual/\""
+   },
+   {
+    "kind": "field.const",
+    "where": "Unity.AI.Navigation.HelpUrls::Api",
+    "apk": "\"https://docs.unity3d.com/Packages/com.unity.ai.navigation@2.0/api/\"",
+    "cand": "\"https://docs.unity3d.com/Packages/com.unity.ai.navigation@1.1/api/\""
+   },
+   {
+    "kind": "type.custom_attrs",
+    "where": "Unity.AI.Navigation.NavMeshLink",
+    "apk": [
+     "{\"args\": [\"Navigation/NavMesh Link\", \"33\"], \"type\": \"UnityEngine.AddComponentMenu\"}",
+     "{\"args\": [\"https://docs.unity3d.com/Packages/com.unity.ai.navigation@2.0/manual/NavMeshLink.html\"], \"type\": \"UnityEngine.HelpURLAttribute\"}"
+    ],
+    "cand": [
+     "{\"args\": [\"Navigation/NavMeshLink\", \"33\"], \"type\": \"UnityEngine.AddComponentMenu\"}",
+     "{\"args\": [\"https://docs.unity3d.com/Packages/com.unity.ai.navigation@1.1/manual/NavMeshLink.html\"], \"type\": \"UnityEngine.HelpURLAttribute\"}"
+    ]
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::m_SerializedVersion",
+    "apk": "System.Byte",
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::m_StartTransform",
+    "apk": "UnityEngine.Transform",
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::m_EndTransform",
+    "apk": "UnityEngine.Transform",
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::m_Activated",
+    "apk": "System.Boolean",
+    "cand": null
+   },
+   {
+    "kind": "field.type",
+    "where": "Unity.AI.Navigation.NavMeshLink::m_CostModifier",
+    "apk": "System.Single",
+    "cand": "System.Int32"
+   },
+   {
+    "kind": "field.custom_attrs",
+    "where": "Unity.AI.Navigation.NavMeshLink::m_CostModifier",
+    "apk": [
+     "{\"args\": [\"0\"], \"type\": \"UnityEngine.MinAttribute\"}"
+    ],
+    "cand": []
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::m_IsOverridingCost",
+    "apk": "System.Boolean",
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::m_StartTransformWasEmpty",
+    "apk": "System.Boolean",
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::m_EndTransformWasEmpty",
+    "apk": "System.Boolean",
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::m_LastStartWorldPosition",
+    "apk": "UnityEngine.Vector3",
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::m_LastEndWorldPosition",
+    "apk": "UnityEngine.Vector3",
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::get_startTransform():UnityEngine.Transform",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::set_startTransform(UnityEngine.Transform):System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::get_endTransform():UnityEngine.Transform",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::set_endTransform(UnityEngine.Transform):System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::get_costModifier():System.Single",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::set_costModifier(System.Single):System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::get_activated():System.Boolean",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::set_activated(System.Boolean):System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::get_occupied():System.Boolean",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::ClearTrackedList():System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::UpgradeSerializedVersion():System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::Awake():System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::GetWorldPositions(UnityEngine.Vector3&,UnityEngine.Vector3&):System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::GetLocalPositions(UnityEngine.Vector3&,UnityEngine.Vector3&):System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::RecordEndpointTransforms():System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::HaveTransformsChanged():System.Boolean",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::LocalToWorldUnscaled():UnityEngine.Matrix4x4",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::get_autoUpdatePositions():System.Boolean",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::set_autoUpdatePositions(System.Boolean):System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::get_biDirectional():System.Boolean",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::set_biDirectional(System.Boolean):System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::get_costOverride():System.Single",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::set_costOverride(System.Single):System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::UpdatePositions():System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "property.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::startTransform",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "property.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::endTransform",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "property.type",
+    "where": "Unity.AI.Navigation.NavMeshLink::costModifier",
+    "apk": "System.Single",
+    "cand": "System.Int32"
+   },
+   {
+    "kind": "property.get",
+    "where": "Unity.AI.Navigation.NavMeshLink::costModifier",
+    "apk": "get_costModifier():System.Single",
+    "cand": "get_costModifier():System.Int32"
+   },
+   {
+    "kind": "property.set",
+    "where": "Unity.AI.Navigation.NavMeshLink::costModifier",
+    "apk": "set_costModifier(System.Single):System.Void",
+    "cand": "set_costModifier(System.Int32):System.Void"
+   },
+   {
+    "kind": "property.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::activated",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "property.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::occupied",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "property.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::autoUpdatePositions",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "property.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::biDirectional",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "property.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::costOverride",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "type.custom_attrs",
+    "where": "Unity.AI.Navigation.NavMeshModifier",
+    "apk": [
+     "{\"args\": [\"-103\"], \"type\": \"UnityEngine.DefaultExecutionOrder\"}",
+     "{\"args\": [\"Navigation/NavMesh Modifier\", \"32\"], \"type\": \"UnityEngine.AddComponentMenu\"}",
+     "{\"args\": [\"https://docs.unity3d.com/Packages/com.unity.ai.navigation@2.0/manual/NavMeshModifier.html\"], \"type\": \"UnityEngine.HelpURLAttribute\"}"
+    ],
+    "cand": [
+     "{\"args\": [\"Navigation/NavMeshModifier\", \"32\"], \"type\": \"UnityEngine.AddComponentMenu\"}",
+     "{\"args\": [\"https://docs.unity3d.com/Packages/com.unity.ai.navigation@1.1/manual/NavMeshModifier.html\"], \"type\": \"UnityEngine.HelpURLAttribute\"}"
+    ]
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshModifier::m_SerializedVersion",
+    "apk": "System.Byte",
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshModifier::s_RebuildNavMeshModifiers",
+    "apk": "System.Boolean",
+    "cand": null
+   },
+   {
+    "kind": "field.attrs",
+    "where": "Unity.AI.Navigation.NavMeshModifier::s_NavMeshModifiers",
+    "apk": "Private, Static",
+    "cand": "Private, Static, InitOnly"
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshModifier::s_NavMeshModifiersSet",
+    "apk": "System.Collections.Generic.HashSet`1<Unity.AI.Navigation.NavMeshModifier>",
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshModifier::ClearNavMeshModifiers():System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshModifier::RegisterModifier():System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshModifier::UnregisterModifier():System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "type.custom_attrs",
+    "where": "Unity.AI.Navigation.NavMeshModifierVolume",
+    "apk": [
+     "{\"args\": [\"Navigation/NavMesh Modifier Volume\", \"31\"], \"type\": \"UnityEngine.AddComponentMenu\"}",
+     "{\"args\": [\"https://docs.unity3d.com/Packages/com.unity.ai.navigation@2.0/manual/NavMeshModifierVolume.html\"], \"type\": \"UnityEngine.HelpURLAttribute\"}"
+    ],
+    "cand": [
+     "{\"args\": [\"Navigation/NavMeshModifierVolume\", \"31\"], \"type\": \"UnityEngine.AddComponentMenu\"}",
+     "{\"args\": [\"https://docs.unity3d.com/Packages/com.unity.ai.navigation@1.1/manual/NavMeshModifierVolume.html\"], \"type\": \"UnityEngine.HelpURLAttribute\"}"
+    ]
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshModifierVolume::m_SerializedVersion",
+    "apk": "System.Byte",
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshModifierVolume::ClearNavMeshModifiers():System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "type.custom_attrs",
+    "where": "Unity.AI.Navigation.NavMeshSurface",
+    "apk": [
+     "{\"args\": [\"Navigation/NavMesh Surface\", \"30\"], \"type\": \"UnityEngine.AddComponentMenu\"}",
+     "{\"args\": [\"https://docs.unity3d.com/Packages/com.unity.ai.navigation@2.0/manual/NavMeshSurface.html\"], \"type\": \"UnityEngine.HelpURLAttribute\"}"
+    ],
+    "cand": [
+     "{\"args\": [\"Navigation/NavMeshSurface\", \"30\"], \"type\": \"UnityEngine.AddComponentMenu\"}",
+     "{\"args\": [\"https://docs.unity3d.com/Packages/com.unity.ai.navigation@1.1/manual/NavMeshSurface.html\"], \"type\": \"UnityEngine.HelpURLAttribute\"}"
+    ]
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshSurface::m_SerializedVersion",
+    "apk": "System.Byte",
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshSurface::ClearNavMeshSurfaces():System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshSurface::CollectSourcesInVolume(UnityEngine.Bounds,System.Int32,UnityEngine.AI.NavMeshCollectGeometry,System.Int32,System.Boolean,System.Collections.Generic.List`1<UnityEngine.AI.NavMeshBuildMarkup>,System.Boolean,System.Collections.Generic.List`1<UnityEngine.AI.NavMeshBuildSource>):System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshSurface::CollectSourcesInHierarchy(UnityEngine.Transform,System.Int32,UnityEngine.AI.NavMeshCollectGeometry,System.Int32,System.Boolean,System.Collections.Generic.List`1<UnityEngine.AI.NavMeshBuildMarkup>,System.Boolean,System.Collections.Generic.List`1<UnityEngine.AI.NavMeshBuildSource>):System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<>9__86_0",
+    "apk": "System.Predicate`1<Unity.AI.Navigation.NavMeshModifierVolume>",
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<>9__87_0",
+    "apk": "System.Predicate`1<Unity.AI.Navigation.NavMeshModifier>",
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<>9__87_1",
+    "apk": "System.Predicate`1<UnityEngine.AI.NavMeshBuildSource>",
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<>9__87_2",
+    "apk": "System.Predicate`1<UnityEngine.AI.NavMeshBuildSource>",
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<AppendModifierVolumes>b__86_0(Unity.AI.Navigation.NavMeshModifierVolume):System.Boolean",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<CollectSources>b__87_0(Unity.AI.Navigation.NavMeshModifier):System.Boolean",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<CollectSources>b__87_1(UnityEngine.AI.NavMeshBuildSource):System.Boolean",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<CollectSources>b__87_2(UnityEngine.AI.NavMeshBuildSource):System.Boolean",
+    "apk": null,
+    "cand": null
+   }
+  ],
+  "present_in_candidate_absent_in_apk": [
+   {
+    "kind": "method_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshLink::get_costModifier():System.Int32"
+   },
+   {
+    "kind": "method_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshLink::set_costModifier(System.Int32):System.Void"
+   },
+   {
+    "kind": "method_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshLink::SetAutoUpdate(System.Boolean):System.Void"
+   },
+   {
+    "kind": "method_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshLink::HasTransformChanged():System.Boolean"
+   },
+   {
+    "kind": "field_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<>9__84_0",
+    "cand": "System.Predicate`1<Unity.AI.Navigation.NavMeshModifierVolume>",
+    "cand_attrs": "Public, Static"
+   },
+   {
+    "kind": "field_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<>9__85_0",
+    "cand": "System.Predicate`1<Unity.AI.Navigation.NavMeshModifier>",
+    "cand_attrs": "Public, Static"
+   },
+   {
+    "kind": "field_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<>9__85_1",
+    "cand": "System.Predicate`1<UnityEngine.AI.NavMeshBuildSource>",
+    "cand_attrs": "Public, Static"
+   },
+   {
+    "kind": "field_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<>9__85_2",
+    "cand": "System.Predicate`1<UnityEngine.AI.NavMeshBuildSource>",
+    "cand_attrs": "Public, Static"
+   },
+   {
+    "kind": "method_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<AppendModifierVolumes>b__84_0(Unity.AI.Navigation.NavMeshModifierVolume):System.Boolean"
+   },
+   {
+    "kind": "method_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<CollectSources>b__85_0(Unity.AI.Navigation.NavMeshModifier):System.Boolean"
+   },
+   {
+    "kind": "method_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<CollectSources>b__85_1(UnityEngine.AI.NavMeshBuildSource):System.Boolean"
+   },
+   {
+    "kind": "method_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<CollectSources>b__85_2(UnityEngine.AI.NavMeshBuildSource):System.Boolean"
+   }
+  ],
+  "string_literal_check": {
+   "methods_checked": 110,
+   "equal": 110,
+   "native_extra_explained_by_inlining": 0,
+   "mismatch": 0,
+   "no_code": 0,
+   "union_native": 1,
+   "union_il_of_present_methods": 1,
+   "union_native_minus_il": [],
+   "union_il_minus_native": []
+  },
+  "string_literal_mismatches": [],
+  "string_literal_inlined_extras": [],
+  "monoscript_table": {
+   "apk_files": 6,
+   "cand_files": 5,
+   "apk_only": [
+    "Runtime\\NavMeshLink.deprecated.cs"
+   ],
+   "cand_only": [],
+   "type_list_diffs": {},
+   "exact": false
+  }
+ },
+ {
+  "package": "com.unity.ai.navigation",
+  "version": "1.1.7",
+  "assembly": "Unity.AI.Navigation",
+  "asmdef": "Runtime/Unity.AI.Navigation.asmdef",
+  "sources": 5,
+  "version_defines": [
+   {
+    "define": "NMC_CAN_ACCESS_TERRAIN",
+    "resource": "com.unity.modules.terrain",
+    "expression": "1.0.0",
+    "resolved_version": "1.0.0",
+    "defined": true
+   }
+  ],
+  "compile_errors": [],
+  "api_summary": {
+   "types_apk": 7,
+   "types_cand": 7,
+   "types_matched": 7,
+   "fields_apk": 74,
+   "fields_cand": 60,
+   "fields_matched": 50,
+   "methods_apk": 145,
+   "methods_cand": 118,
+   "props_apk": 44,
+   "props_cand": 37,
+   "events_apk": 0,
+   "events_cand": 0,
+   "methods_matched": 110,
+   "props_matched": 36,
+   "mismatch_total": 74,
+   "mismatch_kinds": {
+    "field.const": 4,
+    "type.custom_attrs": 4,
+    "field.apk_only": 18,
+    "field.type": 1,
+    "field.custom_attrs": 1,
+    "method.apk_only": 35,
+    "property.apk_only": 7,
+    "property.type": 1,
+    "property.get": 1,
+    "property.set": 1,
+    "field.attrs": 1
+   },
+   "absent_in_apk": {
+    "method_absent_in_apk": 8,
+    "field_absent_in_apk": 4
+   }
+  },
+  "api_mismatches": [
+   {
+    "kind": "field.const",
+    "where": "Unity.AI.Navigation.HelpUrls::Version",
+    "apk": "\"2.0\"",
+    "cand": "\"1.1\""
+   },
+   {
+    "kind": "field.const",
+    "where": "Unity.AI.Navigation.HelpUrls::BaseUrl",
+    "apk": "\"https://docs.unity3d.com/Packages/com.unity.ai.navigation@2.0\"",
+    "cand": "\"https://docs.unity3d.com/Packages/com.unity.ai.navigation@1.1\""
+   },
+   {
+    "kind": "field.const",
+    "where": "Unity.AI.Navigation.HelpUrls::Manual",
+    "apk": "\"https://docs.unity3d.com/Packages/com.unity.ai.navigation@2.0/manual/\"",
+    "cand": "\"https://docs.unity3d.com/Packages/com.unity.ai.navigation@1.1/manual/\""
+   },
+   {
+    "kind": "field.const",
+    "where": "Unity.AI.Navigation.HelpUrls::Api",
+    "apk": "\"https://docs.unity3d.com/Packages/com.unity.ai.navigation@2.0/api/\"",
+    "cand": "\"https://docs.unity3d.com/Packages/com.unity.ai.navigation@1.1/api/\""
+   },
+   {
+    "kind": "type.custom_attrs",
+    "where": "Unity.AI.Navigation.NavMeshLink",
+    "apk": [
+     "{\"args\": [\"Navigation/NavMesh Link\", \"33\"], \"type\": \"UnityEngine.AddComponentMenu\"}",
+     "{\"args\": [\"https://docs.unity3d.com/Packages/com.unity.ai.navigation@2.0/manual/NavMeshLink.html\"], \"type\": \"UnityEngine.HelpURLAttribute\"}"
+    ],
+    "cand": [
+     "{\"args\": [\"Navigation/NavMeshLink\", \"33\"], \"type\": \"UnityEngine.AddComponentMenu\"}",
+     "{\"args\": [\"https://docs.unity3d.com/Packages/com.unity.ai.navigation@1.1/manual/NavMeshLink.html\"], \"type\": \"UnityEngine.HelpURLAttribute\"}"
+    ]
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::m_SerializedVersion",
+    "apk": "System.Byte",
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::m_StartTransform",
+    "apk": "UnityEngine.Transform",
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::m_EndTransform",
+    "apk": "UnityEngine.Transform",
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::m_Activated",
+    "apk": "System.Boolean",
+    "cand": null
+   },
+   {
+    "kind": "field.type",
+    "where": "Unity.AI.Navigation.NavMeshLink::m_CostModifier",
+    "apk": "System.Single",
+    "cand": "System.Int32"
+   },
+   {
+    "kind": "field.custom_attrs",
+    "where": "Unity.AI.Navigation.NavMeshLink::m_CostModifier",
+    "apk": [
+     "{\"args\": [\"0\"], \"type\": \"UnityEngine.MinAttribute\"}"
+    ],
+    "cand": []
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::m_IsOverridingCost",
+    "apk": "System.Boolean",
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::m_StartTransformWasEmpty",
+    "apk": "System.Boolean",
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::m_EndTransformWasEmpty",
+    "apk": "System.Boolean",
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::m_LastStartWorldPosition",
+    "apk": "UnityEngine.Vector3",
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::m_LastEndWorldPosition",
+    "apk": "UnityEngine.Vector3",
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::get_startTransform():UnityEngine.Transform",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::set_startTransform(UnityEngine.Transform):System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::get_endTransform():UnityEngine.Transform",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::set_endTransform(UnityEngine.Transform):System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::get_costModifier():System.Single",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::set_costModifier(System.Single):System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::get_activated():System.Boolean",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::set_activated(System.Boolean):System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::get_occupied():System.Boolean",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::ClearTrackedList():System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::UpgradeSerializedVersion():System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::Awake():System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::GetWorldPositions(UnityEngine.Vector3&,UnityEngine.Vector3&):System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::GetLocalPositions(UnityEngine.Vector3&,UnityEngine.Vector3&):System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::RecordEndpointTransforms():System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::HaveTransformsChanged():System.Boolean",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::LocalToWorldUnscaled():UnityEngine.Matrix4x4",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::get_autoUpdatePositions():System.Boolean",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::set_autoUpdatePositions(System.Boolean):System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::get_biDirectional():System.Boolean",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::set_biDirectional(System.Boolean):System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::get_costOverride():System.Single",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::set_costOverride(System.Single):System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::UpdatePositions():System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "property.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::startTransform",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "property.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::endTransform",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "property.type",
+    "where": "Unity.AI.Navigation.NavMeshLink::costModifier",
+    "apk": "System.Single",
+    "cand": "System.Int32"
+   },
+   {
+    "kind": "property.get",
+    "where": "Unity.AI.Navigation.NavMeshLink::costModifier",
+    "apk": "get_costModifier():System.Single",
+    "cand": "get_costModifier():System.Int32"
+   },
+   {
+    "kind": "property.set",
+    "where": "Unity.AI.Navigation.NavMeshLink::costModifier",
+    "apk": "set_costModifier(System.Single):System.Void",
+    "cand": "set_costModifier(System.Int32):System.Void"
+   },
+   {
+    "kind": "property.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::activated",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "property.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::occupied",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "property.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::autoUpdatePositions",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "property.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::biDirectional",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "property.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::costOverride",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "type.custom_attrs",
+    "where": "Unity.AI.Navigation.NavMeshModifier",
+    "apk": [
+     "{\"args\": [\"Navigation/NavMesh Modifier\", \"32\"], \"type\": \"UnityEngine.AddComponentMenu\"}",
+     "{\"args\": [\"https://docs.unity3d.com/Packages/com.unity.ai.navigation@2.0/manual/NavMeshModifier.html\"], \"type\": \"UnityEngine.HelpURLAttribute\"}"
+    ],
+    "cand": [
+     "{\"args\": [\"Navigation/NavMeshModifier\", \"32\"], \"type\": \"UnityEngine.AddComponentMenu\"}",
+     "{\"args\": [\"https://docs.unity3d.com/Packages/com.unity.ai.navigation@1.1/manual/NavMeshModifier.html\"], \"type\": \"UnityEngine.HelpURLAttribute\"}"
+    ]
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshModifier::m_SerializedVersion",
+    "apk": "System.Byte",
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshModifier::s_RebuildNavMeshModifiers",
+    "apk": "System.Boolean",
+    "cand": null
+   },
+   {
+    "kind": "field.attrs",
+    "where": "Unity.AI.Navigation.NavMeshModifier::s_NavMeshModifiers",
+    "apk": "Private, Static",
+    "cand": "Private, Static, InitOnly"
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshModifier::s_NavMeshModifiersSet",
+    "apk": "System.Collections.Generic.HashSet`1<Unity.AI.Navigation.NavMeshModifier>",
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshModifier::ClearNavMeshModifiers():System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshModifier::RegisterModifier():System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshModifier::UnregisterModifier():System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "type.custom_attrs",
+    "where": "Unity.AI.Navigation.NavMeshModifierVolume",
+    "apk": [
+     "{\"args\": [\"Navigation/NavMesh Modifier Volume\", \"31\"], \"type\": \"UnityEngine.AddComponentMenu\"}",
+     "{\"args\": [\"https://docs.unity3d.com/Packages/com.unity.ai.navigation@2.0/manual/NavMeshModifierVolume.html\"], \"type\": \"UnityEngine.HelpURLAttribute\"}"
+    ],
+    "cand": [
+     "{\"args\": [\"Navigation/NavMeshModifierVolume\", \"31\"], \"type\": \"UnityEngine.AddComponentMenu\"}",
+     "{\"args\": [\"https://docs.unity3d.com/Packages/com.unity.ai.navigation@1.1/manual/NavMeshModifierVolume.html\"], \"type\": \"UnityEngine.HelpURLAttribute\"}"
+    ]
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshModifierVolume::m_SerializedVersion",
+    "apk": "System.Byte",
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshModifierVolume::ClearNavMeshModifiers():System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "type.custom_attrs",
+    "where": "Unity.AI.Navigation.NavMeshSurface",
+    "apk": [
+     "{\"args\": [\"Navigation/NavMesh Surface\", \"30\"], \"type\": \"UnityEngine.AddComponentMenu\"}",
+     "{\"args\": [\"https://docs.unity3d.com/Packages/com.unity.ai.navigation@2.0/manual/NavMeshSurface.html\"], \"type\": \"UnityEngine.HelpURLAttribute\"}"
+    ],
+    "cand": [
+     "{\"args\": [\"Navigation/NavMeshSurface\", \"30\"], \"type\": \"UnityEngine.AddComponentMenu\"}",
+     "{\"args\": [\"https://docs.unity3d.com/Packages/com.unity.ai.navigation@1.1/manual/NavMeshSurface.html\"], \"type\": \"UnityEngine.HelpURLAttribute\"}"
+    ]
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshSurface::m_SerializedVersion",
+    "apk": "System.Byte",
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshSurface::ClearNavMeshSurfaces():System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshSurface::CollectSourcesInVolume(UnityEngine.Bounds,System.Int32,UnityEngine.AI.NavMeshCollectGeometry,System.Int32,System.Boolean,System.Collections.Generic.List`1<UnityEngine.AI.NavMeshBuildMarkup>,System.Boolean,System.Collections.Generic.List`1<UnityEngine.AI.NavMeshBuildSource>):System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshSurface::CollectSourcesInHierarchy(UnityEngine.Transform,System.Int32,UnityEngine.AI.NavMeshCollectGeometry,System.Int32,System.Boolean,System.Collections.Generic.List`1<UnityEngine.AI.NavMeshBuildMarkup>,System.Boolean,System.Collections.Generic.List`1<UnityEngine.AI.NavMeshBuildSource>):System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<>9__86_0",
+    "apk": "System.Predicate`1<Unity.AI.Navigation.NavMeshModifierVolume>",
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<>9__87_0",
+    "apk": "System.Predicate`1<Unity.AI.Navigation.NavMeshModifier>",
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<>9__87_1",
+    "apk": "System.Predicate`1<UnityEngine.AI.NavMeshBuildSource>",
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<>9__87_2",
+    "apk": "System.Predicate`1<UnityEngine.AI.NavMeshBuildSource>",
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<AppendModifierVolumes>b__86_0(Unity.AI.Navigation.NavMeshModifierVolume):System.Boolean",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<CollectSources>b__87_0(Unity.AI.Navigation.NavMeshModifier):System.Boolean",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<CollectSources>b__87_1(UnityEngine.AI.NavMeshBuildSource):System.Boolean",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<CollectSources>b__87_2(UnityEngine.AI.NavMeshBuildSource):System.Boolean",
+    "apk": null,
+    "cand": null
+   }
+  ],
+  "present_in_candidate_absent_in_apk": [
+   {
+    "kind": "method_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshLink::get_costModifier():System.Int32"
+   },
+   {
+    "kind": "method_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshLink::set_costModifier(System.Int32):System.Void"
+   },
+   {
+    "kind": "method_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshLink::SetAutoUpdate(System.Boolean):System.Void"
+   },
+   {
+    "kind": "method_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshLink::HasTransformChanged():System.Boolean"
+   },
+   {
+    "kind": "field_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<>9__84_0",
+    "cand": "System.Predicate`1<Unity.AI.Navigation.NavMeshModifierVolume>",
+    "cand_attrs": "Public, Static"
+   },
+   {
+    "kind": "field_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<>9__85_0",
+    "cand": "System.Predicate`1<Unity.AI.Navigation.NavMeshModifier>",
+    "cand_attrs": "Public, Static"
+   },
+   {
+    "kind": "field_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<>9__85_1",
+    "cand": "System.Predicate`1<UnityEngine.AI.NavMeshBuildSource>",
+    "cand_attrs": "Public, Static"
+   },
+   {
+    "kind": "field_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<>9__85_2",
+    "cand": "System.Predicate`1<UnityEngine.AI.NavMeshBuildSource>",
+    "cand_attrs": "Public, Static"
+   },
+   {
+    "kind": "method_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<AppendModifierVolumes>b__84_0(Unity.AI.Navigation.NavMeshModifierVolume):System.Boolean"
+   },
+   {
+    "kind": "method_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<CollectSources>b__85_0(Unity.AI.Navigation.NavMeshModifier):System.Boolean"
+   },
+   {
+    "kind": "method_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<CollectSources>b__85_1(UnityEngine.AI.NavMeshBuildSource):System.Boolean"
+   },
+   {
+    "kind": "method_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<CollectSources>b__85_2(UnityEngine.AI.NavMeshBuildSource):System.Boolean"
+   }
+  ],
+  "string_literal_check": {
+   "methods_checked": 110,
+   "equal": 110,
+   "native_extra_explained_by_inlining": 0,
+   "mismatch": 0,
+   "no_code": 0,
+   "union_native": 1,
+   "union_il_of_present_methods": 1,
+   "union_native_minus_il": [],
+   "union_il_minus_native": []
+  },
+  "string_literal_mismatches": [],
+  "string_literal_inlined_extras": [],
+  "monoscript_table": {
+   "apk_files": 6,
+   "cand_files": 5,
+   "apk_only": [
+    "Runtime\\NavMeshLink.deprecated.cs"
+   ],
+   "cand_only": [],
+   "type_list_diffs": {},
+   "exact": false
+  }
+ },
+ {
+  "package": "com.unity.ai.navigation",
+  "version": "2.0.0",
+  "assembly": "Unity.AI.Navigation",
+  "asmdef": "Runtime/Unity.AI.Navigation.asmdef",
+  "sources": 6,
+  "version_defines": [
+   {
+    "define": "NMC_CAN_ACCESS_TERRAIN",
+    "resource": "com.unity.modules.terrain",
+    "expression": "1.0.0",
+    "resolved_version": "1.0.0",
+    "defined": true
+   }
+  ],
+  "compile_errors": [],
+  "api_summary": {
+   "types_apk": 7,
+   "types_cand": 7,
+   "types_matched": 7,
+   "fields_apk": 74,
+   "fields_cand": 70,
+   "fields_matched": 61,
+   "methods_apk": 145,
+   "methods_cand": 136,
+   "props_apk": 44,
+   "props_cand": 48,
+   "events_apk": 0,
+   "events_cand": 0,
+   "methods_matched": 122,
+   "props_matched": 44,
+   "mismatch_total": 40,
+   "mismatch_kinds": {
+    "type.custom_attrs": 4,
+    "field.apk_only": 11,
+    "field.custom_attrs": 1,
+    "method.apk_only": 17,
+    "method.custom_attrs": 6,
+    "field.attrs": 1
+   },
+   "absent_in_apk": {
+    "field_absent_in_apk": 7,
+    "method_absent_in_apk": 8,
+    "property_absent_in_apk": 4
+   }
+  },
+  "api_mismatches": [
+   {
+    "kind": "type.custom_attrs",
+    "where": "Unity.AI.Navigation.NavMeshLink",
+    "apk": [
+     "{\"args\": [\"Navigation/NavMesh Link\", \"33\"], \"type\": \"UnityEngine.AddComponentMenu\"}"
+    ],
+    "cand": [
+     "{\"args\": [\"Navigation/NavMeshLink\", \"33\"], \"type\": \"UnityEngine.AddComponentMenu\"}"
+    ]
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::m_SerializedVersion",
+    "apk": "System.Byte",
+    "cand": null
+   },
+   {
+    "kind": "field.custom_attrs",
+    "where": "Unity.AI.Navigation.NavMeshLink::m_CostModifier",
+    "apk": [
+     "{\"args\": [\"0\"], \"type\": \"UnityEngine.MinAttribute\"}"
+    ],
+    "cand": []
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::m_IsOverridingCost",
+    "apk": "System.Boolean",
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::ClearTrackedList():System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::UpgradeSerializedVersion():System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::Awake():System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::GetWorldPositions(UnityEngine.Vector3&,UnityEngine.Vector3&):System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::GetLocalPositions(UnityEngine.Vector3&,UnityEngine.Vector3&):System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshLink::LocalToWorldUnscaled():UnityEngine.Matrix4x4",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.custom_attrs",
+    "where": "Unity.AI.Navigation.NavMeshLink::get_autoUpdatePositions():System.Boolean",
+    "apk": [],
+    "cand": [
+     "{\"type\": \"System.Runtime.CompilerServices.CompilerGeneratedAttribute\"}"
+    ]
+   },
+   {
+    "kind": "method.custom_attrs",
+    "where": "Unity.AI.Navigation.NavMeshLink::set_autoUpdatePositions(System.Boolean):System.Void",
+    "apk": [],
+    "cand": [
+     "{\"type\": \"System.Runtime.CompilerServices.CompilerGeneratedAttribute\"}"
+    ]
+   },
+   {
+    "kind": "method.custom_attrs",
+    "where": "Unity.AI.Navigation.NavMeshLink::get_biDirectional():System.Boolean",
+    "apk": [],
+    "cand": [
+     "{\"type\": \"System.Runtime.CompilerServices.CompilerGeneratedAttribute\"}"
+    ]
+   },
+   {
+    "kind": "method.custom_attrs",
+    "where": "Unity.AI.Navigation.NavMeshLink::set_biDirectional(System.Boolean):System.Void",
+    "apk": [],
+    "cand": [
+     "{\"type\": \"System.Runtime.CompilerServices.CompilerGeneratedAttribute\"}"
+    ]
+   },
+   {
+    "kind": "method.custom_attrs",
+    "where": "Unity.AI.Navigation.NavMeshLink::get_costOverride():System.Single",
+    "apk": [],
+    "cand": [
+     "{\"type\": \"System.Runtime.CompilerServices.CompilerGeneratedAttribute\"}"
+    ]
+   },
+   {
+    "kind": "method.custom_attrs",
+    "where": "Unity.AI.Navigation.NavMeshLink::set_costOverride(System.Single):System.Void",
+    "apk": [],
+    "cand": [
+     "{\"type\": \"System.Runtime.CompilerServices.CompilerGeneratedAttribute\"}"
+    ]
+   },
+   {
+    "kind": "type.custom_attrs",
+    "where": "Unity.AI.Navigation.NavMeshModifier",
+    "apk": [
+     "{\"args\": [\"-103\"], \"type\": \"UnityEngine.DefaultExecutionOrder\"}",
+     "{\"args\": [\"Navigation/NavMesh Modifier\", \"32\"], \"type\": \"UnityEngine.AddComponentMenu\"}"
+    ],
+    "cand": [
+     "{\"args\": [\"Navigation/NavMeshModifier\", \"32\"], \"type\": \"UnityEngine.AddComponentMenu\"}"
+    ]
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshModifier::m_SerializedVersion",
+    "apk": "System.Byte",
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshModifier::s_RebuildNavMeshModifiers",
+    "apk": "System.Boolean",
+    "cand": null
+   },
+   {
+    "kind": "field.attrs",
+    "where": "Unity.AI.Navigation.NavMeshModifier::s_NavMeshModifiers",
+    "apk": "Private, Static",
+    "cand": "Private, Static, InitOnly"
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshModifier::s_NavMeshModifiersSet",
+    "apk": "System.Collections.Generic.HashSet`1<Unity.AI.Navigation.NavMeshModifier>",
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshModifier::ClearNavMeshModifiers():System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshModifier::RegisterModifier():System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshModifier::UnregisterModifier():System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "type.custom_attrs",
+    "where": "Unity.AI.Navigation.NavMeshModifierVolume",
+    "apk": [
+     "{\"args\": [\"Navigation/NavMesh Modifier Volume\", \"31\"], \"type\": \"UnityEngine.AddComponentMenu\"}"
+    ],
+    "cand": [
+     "{\"args\": [\"Navigation/NavMeshModifierVolume\", \"31\"], \"type\": \"UnityEngine.AddComponentMenu\"}"
+    ]
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshModifierVolume::m_SerializedVersion",
+    "apk": "System.Byte",
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshModifierVolume::ClearNavMeshModifiers():System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "type.custom_attrs",
+    "where": "Unity.AI.Navigation.NavMeshSurface",
+    "apk": [
+     "{\"args\": [\"Navigation/NavMesh Surface\", \"30\"], \"type\": \"UnityEngine.AddComponentMenu\"}"
+    ],
+    "cand": [
+     "{\"args\": [\"Navigation/NavMeshSurface\", \"30\"], \"type\": \"UnityEngine.AddComponentMenu\"}"
+    ]
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshSurface::m_SerializedVersion",
+    "apk": "System.Byte",
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshSurface::ClearNavMeshSurfaces():System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshSurface::CollectSourcesInVolume(UnityEngine.Bounds,System.Int32,UnityEngine.AI.NavMeshCollectGeometry,System.Int32,System.Boolean,System.Collections.Generic.List`1<UnityEngine.AI.NavMeshBuildMarkup>,System.Boolean,System.Collections.Generic.List`1<UnityEngine.AI.NavMeshBuildSource>):System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshSurface::CollectSourcesInHierarchy(UnityEngine.Transform,System.Int32,UnityEngine.AI.NavMeshCollectGeometry,System.Int32,System.Boolean,System.Collections.Generic.List`1<UnityEngine.AI.NavMeshBuildMarkup>,System.Boolean,System.Collections.Generic.List`1<UnityEngine.AI.NavMeshBuildSource>):System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<>9__86_0",
+    "apk": "System.Predicate`1<Unity.AI.Navigation.NavMeshModifierVolume>",
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<>9__87_0",
+    "apk": "System.Predicate`1<Unity.AI.Navigation.NavMeshModifier>",
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<>9__87_1",
+    "apk": "System.Predicate`1<UnityEngine.AI.NavMeshBuildSource>",
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<>9__87_2",
+    "apk": "System.Predicate`1<UnityEngine.AI.NavMeshBuildSource>",
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<AppendModifierVolumes>b__86_0(Unity.AI.Navigation.NavMeshModifierVolume):System.Boolean",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<CollectSources>b__87_0(Unity.AI.Navigation.NavMeshModifier):System.Boolean",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<CollectSources>b__87_1(UnityEngine.AI.NavMeshBuildSource):System.Boolean",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<CollectSources>b__87_2(UnityEngine.AI.NavMeshBuildSource):System.Boolean",
+    "apk": null,
+    "cand": null
+   }
+  ],
+  "present_in_candidate_absent_in_apk": [
+   {
+    "kind": "field_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshLink::<autoUpdatePositions>k__BackingField",
+    "cand": "System.Boolean",
+    "cand_attrs": "Private"
+   },
+   {
+    "kind": "field_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshLink::<biDirectional>k__BackingField",
+    "cand": "System.Boolean",
+    "cand_attrs": "Private"
+   },
+   {
+    "kind": "field_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshLink::<costOverride>k__BackingField",
+    "cand": "System.Single",
+    "cand_attrs": "Private"
+   },
+   {
+    "kind": "method_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshLink::get_startRelativeToThisGameObject():System.Boolean"
+   },
+   {
+    "kind": "method_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshLink::get_endRelativeToThisGameObject():System.Boolean"
+   },
+   {
+    "kind": "method_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshLink::get_localStartPosition():UnityEngine.Vector3"
+   },
+   {
+    "kind": "method_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshLink::get_localEndPosition():UnityEngine.Vector3"
+   },
+   {
+    "kind": "property_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshLink::startRelativeToThisGameObject"
+   },
+   {
+    "kind": "property_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshLink::endRelativeToThisGameObject"
+   },
+   {
+    "kind": "property_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshLink::localStartPosition"
+   },
+   {
+    "kind": "property_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshLink::localEndPosition"
+   },
+   {
+    "kind": "field_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<>9__84_0",
+    "cand": "System.Predicate`1<Unity.AI.Navigation.NavMeshModifierVolume>",
+    "cand_attrs": "Public, Static"
+   },
+   {
+    "kind": "field_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<>9__85_0",
+    "cand": "System.Predicate`1<Unity.AI.Navigation.NavMeshModifier>",
+    "cand_attrs": "Public, Static"
+   },
+   {
+    "kind": "field_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<>9__85_1",
+    "cand": "System.Predicate`1<UnityEngine.AI.NavMeshBuildSource>",
+    "cand_attrs": "Public, Static"
+   },
+   {
+    "kind": "field_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<>9__85_2",
+    "cand": "System.Predicate`1<UnityEngine.AI.NavMeshBuildSource>",
+    "cand_attrs": "Public, Static"
+   },
+   {
+    "kind": "method_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<AppendModifierVolumes>b__84_0(Unity.AI.Navigation.NavMeshModifierVolume):System.Boolean"
+   },
+   {
+    "kind": "method_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<CollectSources>b__85_0(Unity.AI.Navigation.NavMeshModifier):System.Boolean"
+   },
+   {
+    "kind": "method_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<CollectSources>b__85_1(UnityEngine.AI.NavMeshBuildSource):System.Boolean"
+   },
+   {
+    "kind": "method_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<CollectSources>b__85_2(UnityEngine.AI.NavMeshBuildSource):System.Boolean"
+   }
+  ],
+  "string_literal_check": {
+   "methods_checked": 128,
+   "equal": 128,
+   "native_extra_explained_by_inlining": 0,
+   "mismatch": 0,
+   "no_code": 0,
+   "union_native": 1,
+   "union_il_of_present_methods": 1,
+   "union_native_minus_il": [],
+   "union_il_minus_native": []
+  },
+  "string_literal_mismatches": [],
+  "string_literal_inlined_extras": [],
+  "monoscript_table": {
+   "apk_files": 6,
+   "cand_files": 6,
+   "apk_only": [],
+   "cand_only": [],
+   "type_list_diffs": {},
+   "exact": true
+  }
+ },
+ {
+  "package": "com.unity.ai.navigation",
+  "version": "2.0.3",
+  "assembly": "Unity.AI.Navigation",
+  "asmdef": "Runtime/Unity.AI.Navigation.asmdef",
+  "sources": 7,
+  "version_defines": [
+   {
+    "define": "NMC_CAN_ACCESS_TERRAIN",
+    "resource": "com.unity.modules.terrain",
+    "expression": "1.0.0",
+    "resolved_version": "1.0.0",
+    "defined": true
+   }
+  ],
+  "compile_errors": [],
+  "api_summary": {
+   "types_apk": 7,
+   "types_cand": 7,
+   "types_matched": 7,
+   "fields_apk": 74,
+   "fields_cand": 72,
+   "fields_matched": 71,
+   "methods_apk": 145,
+   "methods_cand": 143,
+   "props_apk": 44,
+   "props_cand": 44,
+   "events_apk": 0,
+   "events_cand": 0,
+   "methods_matched": 143,
+   "props_matched": 44,
+   "mismatch_total": 6,
+   "mismatch_kinds": {
+    "type.custom_attrs": 1,
+    "field.apk_only": 2,
+    "field.attrs": 1,
+    "method.apk_only": 2
+   },
+   "absent_in_apk": {}
+  },
+  "api_mismatches": [
+   {
+    "kind": "type.custom_attrs",
+    "where": "Unity.AI.Navigation.NavMeshModifier",
+    "apk": [
+     "{\"args\": [\"-103\"], \"type\": \"UnityEngine.DefaultExecutionOrder\"}"
+    ],
+    "cand": []
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshModifier::s_RebuildNavMeshModifiers",
+    "apk": "System.Boolean",
+    "cand": null
+   },
+   {
+    "kind": "field.attrs",
+    "where": "Unity.AI.Navigation.NavMeshModifier::s_NavMeshModifiers",
+    "apk": "Private, Static",
+    "cand": "Private, Static, InitOnly"
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshModifier::s_NavMeshModifiersSet",
+    "apk": "System.Collections.Generic.HashSet`1<Unity.AI.Navigation.NavMeshModifier>",
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshModifier::RegisterModifier():System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshModifier::UnregisterModifier():System.Void",
+    "apk": null,
+    "cand": null
+   }
+  ],
+  "present_in_candidate_absent_in_apk": [],
+  "string_literal_check": {
+   "methods_checked": 143,
+   "equal": 143,
+   "native_extra_explained_by_inlining": 0,
+   "mismatch": 0,
+   "no_code": 0,
+   "union_native": 1,
+   "union_il_of_present_methods": 1,
+   "union_native_minus_il": [],
+   "union_il_minus_native": []
+  },
+  "string_literal_mismatches": [],
+  "string_literal_inlined_extras": [],
+  "monoscript_table": {
+   "apk_files": 6,
+   "cand_files": 6,
+   "apk_only": [],
+   "cand_only": [],
+   "type_list_diffs": {},
+   "exact": true
+  }
+ },
+ {
+  "package": "com.unity.ai.navigation",
+  "version": "2.0.4",
+  "assembly": "Unity.AI.Navigation",
+  "asmdef": "Runtime/Unity.AI.Navigation.asmdef",
+  "sources": 7,
+  "version_defines": [
+   {
+    "define": "NMC_CAN_ACCESS_TERRAIN",
+    "resource": "com.unity.modules.terrain",
+    "expression": "1.0.0",
+    "resolved_version": "1.0.0",
+    "defined": true
+   }
+  ],
+  "compile_errors": [],
+  "api_summary": {
+   "types_apk": 7,
+   "types_cand": 7,
+   "types_matched": 7,
+   "fields_apk": 74,
+   "fields_cand": 72,
+   "fields_matched": 71,
+   "methods_apk": 145,
+   "methods_cand": 143,
+   "props_apk": 44,
+   "props_cand": 44,
+   "events_apk": 0,
+   "events_cand": 0,
+   "methods_matched": 143,
+   "props_matched": 44,
+   "mismatch_total": 5,
+   "mismatch_kinds": {
+    "field.apk_only": 2,
+    "field.attrs": 1,
+    "method.apk_only": 2
+   },
+   "absent_in_apk": {}
+  },
+  "api_mismatches": [
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshModifier::s_RebuildNavMeshModifiers",
+    "apk": "System.Boolean",
+    "cand": null
+   },
+   {
+    "kind": "field.attrs",
+    "where": "Unity.AI.Navigation.NavMeshModifier::s_NavMeshModifiers",
+    "apk": "Private, Static",
+    "cand": "Private, Static, InitOnly"
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshModifier::s_NavMeshModifiersSet",
+    "apk": "System.Collections.Generic.HashSet`1<Unity.AI.Navigation.NavMeshModifier>",
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshModifier::RegisterModifier():System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshModifier::UnregisterModifier():System.Void",
+    "apk": null,
+    "cand": null
+   }
+  ],
+  "present_in_candidate_absent_in_apk": [],
+  "string_literal_check": {
+   "methods_checked": 143,
+   "equal": 143,
+   "native_extra_explained_by_inlining": 0,
+   "mismatch": 0,
+   "no_code": 0,
+   "union_native": 1,
+   "union_il_of_present_methods": 1,
+   "union_native_minus_il": [],
+   "union_il_minus_native": []
+  },
+  "string_literal_mismatches": [],
+  "string_literal_inlined_extras": [],
+  "monoscript_table": {
+   "apk_files": 6,
+   "cand_files": 6,
+   "apk_only": [],
+   "cand_only": [],
+   "type_list_diffs": {},
+   "exact": true
+  }
+ },
+ {
+  "package": "com.unity.ai.navigation",
+  "version": "2.0.5",
+  "assembly": "Unity.AI.Navigation",
+  "asmdef": "Runtime/Unity.AI.Navigation.asmdef",
+  "sources": 7,
+  "version_defines": [
+   {
+    "define": "NMC_CAN_ACCESS_TERRAIN",
+    "resource": "com.unity.modules.terrain",
+    "expression": "1.0.0",
+    "resolved_version": "1.0.0",
+    "defined": true
+   }
+  ],
+  "compile_errors": [],
+  "api_summary": {
+   "types_apk": 7,
+   "types_cand": 7,
+   "types_matched": 7,
+   "fields_apk": 74,
+   "fields_cand": 72,
+   "fields_matched": 71,
+   "methods_apk": 145,
+   "methods_cand": 143,
+   "props_apk": 44,
+   "props_cand": 44,
+   "events_apk": 0,
+   "events_cand": 0,
+   "methods_matched": 143,
+   "props_matched": 44,
+   "mismatch_total": 5,
+   "mismatch_kinds": {
+    "field.apk_only": 2,
+    "field.attrs": 1,
+    "method.apk_only": 2
+   },
+   "absent_in_apk": {}
+  },
+  "api_mismatches": [
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshModifier::s_RebuildNavMeshModifiers",
+    "apk": "System.Boolean",
+    "cand": null
+   },
+   {
+    "kind": "field.attrs",
+    "where": "Unity.AI.Navigation.NavMeshModifier::s_NavMeshModifiers",
+    "apk": "Private, Static",
+    "cand": "Private, Static, InitOnly"
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshModifier::s_NavMeshModifiersSet",
+    "apk": "System.Collections.Generic.HashSet`1<Unity.AI.Navigation.NavMeshModifier>",
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshModifier::RegisterModifier():System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshModifier::UnregisterModifier():System.Void",
+    "apk": null,
+    "cand": null
+   }
+  ],
+  "present_in_candidate_absent_in_apk": [],
+  "string_literal_check": {
+   "methods_checked": 143,
+   "equal": 143,
+   "native_extra_explained_by_inlining": 0,
+   "mismatch": 0,
+   "no_code": 0,
+   "union_native": 1,
+   "union_il_of_present_methods": 1,
+   "union_native_minus_il": [],
+   "union_il_minus_native": []
+  },
+  "string_literal_mismatches": [],
+  "string_literal_inlined_extras": [],
+  "monoscript_table": {
+   "apk_files": 6,
+   "cand_files": 6,
+   "apk_only": [],
+   "cand_only": [],
+   "type_list_diffs": {},
+   "exact": true
+  }
+ },
+ {
+  "package": "com.unity.ai.navigation",
+  "version": "2.0.6",
+  "assembly": "Unity.AI.Navigation",
+  "asmdef": "Runtime/Unity.AI.Navigation.asmdef",
+  "sources": 7,
+  "version_defines": [
+   {
+    "define": "NMC_CAN_ACCESS_TERRAIN",
+    "resource": "com.unity.modules.terrain",
+    "expression": "1.0.0",
+    "resolved_version": "1.0.0",
+    "defined": true
+   }
+  ],
+  "compile_errors": [],
+  "api_summary": {
+   "types_apk": 7,
+   "types_cand": 7,
+   "types_matched": 7,
+   "fields_apk": 74,
+   "fields_cand": 72,
+   "fields_matched": 71,
+   "methods_apk": 145,
+   "methods_cand": 143,
+   "props_apk": 44,
+   "props_cand": 44,
+   "events_apk": 0,
+   "events_cand": 0,
+   "methods_matched": 143,
+   "props_matched": 44,
+   "mismatch_total": 5,
+   "mismatch_kinds": {
+    "field.apk_only": 2,
+    "field.attrs": 1,
+    "method.apk_only": 2
+   },
+   "absent_in_apk": {}
+  },
+  "api_mismatches": [
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshModifier::s_RebuildNavMeshModifiers",
+    "apk": "System.Boolean",
+    "cand": null
+   },
+   {
+    "kind": "field.attrs",
+    "where": "Unity.AI.Navigation.NavMeshModifier::s_NavMeshModifiers",
+    "apk": "Private, Static",
+    "cand": "Private, Static, InitOnly"
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshModifier::s_NavMeshModifiersSet",
+    "apk": "System.Collections.Generic.HashSet`1<Unity.AI.Navigation.NavMeshModifier>",
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshModifier::RegisterModifier():System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshModifier::UnregisterModifier():System.Void",
+    "apk": null,
+    "cand": null
+   }
+  ],
+  "present_in_candidate_absent_in_apk": [],
+  "string_literal_check": {
+   "methods_checked": 143,
+   "equal": 143,
+   "native_extra_explained_by_inlining": 0,
+   "mismatch": 0,
+   "no_code": 0,
+   "union_native": 1,
+   "union_il_of_present_methods": 1,
+   "union_native_minus_il": [],
+   "union_il_minus_native": []
+  },
+  "string_literal_mismatches": [],
+  "string_literal_inlined_extras": [],
+  "monoscript_table": {
+   "apk_files": 6,
+   "cand_files": 6,
+   "apk_only": [],
+   "cand_only": [],
+   "type_list_diffs": {},
+   "exact": true
+  }
+ },
+ {
+  "package": "com.unity.ai.navigation",
+  "version": "2.0.7",
+  "assembly": "Unity.AI.Navigation",
+  "asmdef": "Runtime/Unity.AI.Navigation.asmdef",
+  "sources": 7,
+  "version_defines": [
+   {
+    "define": "NMC_CAN_ACCESS_TERRAIN",
+    "resource": "com.unity.modules.terrain",
+    "expression": "1.0.0",
+    "resolved_version": "1.0.0",
+    "defined": true
+   }
+  ],
+  "compile_errors": [],
+  "api_summary": {
+   "types_apk": 7,
+   "types_cand": 7,
+   "types_matched": 7,
+   "fields_apk": 74,
+   "fields_cand": 72,
+   "fields_matched": 71,
+   "methods_apk": 145,
+   "methods_cand": 143,
+   "props_apk": 44,
+   "props_cand": 44,
+   "events_apk": 0,
+   "events_cand": 0,
+   "methods_matched": 143,
+   "props_matched": 44,
+   "mismatch_total": 5,
+   "mismatch_kinds": {
+    "field.apk_only": 2,
+    "field.attrs": 1,
+    "method.apk_only": 2
+   },
+   "absent_in_apk": {}
+  },
+  "api_mismatches": [
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshModifier::s_RebuildNavMeshModifiers",
+    "apk": "System.Boolean",
+    "cand": null
+   },
+   {
+    "kind": "field.attrs",
+    "where": "Unity.AI.Navigation.NavMeshModifier::s_NavMeshModifiers",
+    "apk": "Private, Static",
+    "cand": "Private, Static, InitOnly"
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshModifier::s_NavMeshModifiersSet",
+    "apk": "System.Collections.Generic.HashSet`1<Unity.AI.Navigation.NavMeshModifier>",
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshModifier::RegisterModifier():System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshModifier::UnregisterModifier():System.Void",
+    "apk": null,
+    "cand": null
+   }
+  ],
+  "present_in_candidate_absent_in_apk": [],
+  "string_literal_check": {
+   "methods_checked": 143,
+   "equal": 143,
+   "native_extra_explained_by_inlining": 0,
+   "mismatch": 0,
+   "no_code": 0,
+   "union_native": 1,
+   "union_il_of_present_methods": 1,
+   "union_native_minus_il": [],
+   "union_il_minus_native": []
+  },
+  "string_literal_mismatches": [],
+  "string_literal_inlined_extras": [],
+  "monoscript_table": {
+   "apk_files": 6,
+   "cand_files": 6,
+   "apk_only": [],
+   "cand_only": [],
+   "type_list_diffs": {},
+   "exact": true
+  }
+ },
+ {
+  "package": "com.unity.ai.navigation",
+  "version": "2.0.8",
+  "assembly": "Unity.AI.Navigation",
+  "asmdef": "Runtime/Unity.AI.Navigation.asmdef",
+  "sources": 7,
+  "version_defines": [
+   {
+    "define": "NMC_CAN_ACCESS_TERRAIN",
+    "resource": "com.unity.modules.terrain",
+    "expression": "1.0.0",
+    "resolved_version": "1.0.0",
+    "defined": true
+   }
+  ],
+  "compile_errors": [],
+  "api_summary": {
+   "types_apk": 7,
+   "types_cand": 7,
+   "types_matched": 7,
+   "fields_apk": 74,
+   "fields_cand": 72,
+   "fields_matched": 71,
+   "methods_apk": 145,
+   "methods_cand": 143,
+   "props_apk": 44,
+   "props_cand": 44,
+   "events_apk": 0,
+   "events_cand": 0,
+   "methods_matched": 143,
+   "props_matched": 44,
+   "mismatch_total": 5,
+   "mismatch_kinds": {
+    "field.apk_only": 2,
+    "field.attrs": 1,
+    "method.apk_only": 2
+   },
+   "absent_in_apk": {}
+  },
+  "api_mismatches": [
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshModifier::s_RebuildNavMeshModifiers",
+    "apk": "System.Boolean",
+    "cand": null
+   },
+   {
+    "kind": "field.attrs",
+    "where": "Unity.AI.Navigation.NavMeshModifier::s_NavMeshModifiers",
+    "apk": "Private, Static",
+    "cand": "Private, Static, InitOnly"
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshModifier::s_NavMeshModifiersSet",
+    "apk": "System.Collections.Generic.HashSet`1<Unity.AI.Navigation.NavMeshModifier>",
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshModifier::RegisterModifier():System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshModifier::UnregisterModifier():System.Void",
+    "apk": null,
+    "cand": null
+   }
+  ],
+  "present_in_candidate_absent_in_apk": [],
+  "string_literal_check": {
+   "methods_checked": 143,
+   "equal": 143,
+   "native_extra_explained_by_inlining": 0,
+   "mismatch": 0,
+   "no_code": 0,
+   "union_native": 1,
+   "union_il_of_present_methods": 1,
+   "union_native_minus_il": [],
+   "union_il_minus_native": []
+  },
+  "string_literal_mismatches": [],
+  "string_literal_inlined_extras": [],
+  "monoscript_table": {
+   "apk_files": 6,
+   "cand_files": 6,
+   "apk_only": [],
+   "cand_only": [],
+   "type_list_diffs": {},
+   "exact": true
+  }
+ },
+ {
+  "package": "com.unity.ai.navigation",
+  "version": "2.0.9",
+  "assembly": "Unity.AI.Navigation",
+  "asmdef": "Runtime/Unity.AI.Navigation.asmdef",
+  "sources": 7,
+  "version_defines": [
+   {
+    "define": "NMC_CAN_ACCESS_TERRAIN",
+    "resource": "com.unity.modules.terrain",
+    "expression": "1.0.0",
+    "resolved_version": "1.0.0",
+    "defined": true
+   }
+  ],
+  "compile_errors": [],
+  "api_summary": {
+   "types_apk": 7,
+   "types_cand": 7,
+   "types_matched": 7,
+   "fields_apk": 74,
+   "fields_cand": 74,
+   "fields_matched": 74,
+   "methods_apk": 145,
+   "methods_cand": 145,
+   "props_apk": 44,
+   "props_cand": 44,
+   "events_apk": 0,
+   "events_cand": 0,
+   "methods_matched": 145,
+   "props_matched": 44,
+   "mismatch_total": 0,
+   "mismatch_kinds": {},
+   "absent_in_apk": {}
+  },
+  "api_mismatches": [],
+  "present_in_candidate_absent_in_apk": [],
+  "string_literal_check": {
+   "methods_checked": 145,
+   "equal": 145,
+   "native_extra_explained_by_inlining": 0,
+   "mismatch": 0,
+   "no_code": 0,
+   "union_native": 1,
+   "union_il_of_present_methods": 1,
+   "union_native_minus_il": [],
+   "union_il_minus_native": []
+  },
+  "string_literal_mismatches": [],
+  "string_literal_inlined_extras": [],
+  "monoscript_table": {
+   "apk_files": 6,
+   "cand_files": 6,
+   "apk_only": [],
+   "cand_only": [],
+   "type_list_diffs": {},
+   "exact": true
+  }
+ },
+ {
+  "package": "com.unity.ai.navigation",
+  "version": "2.0.10",
+  "assembly": "Unity.AI.Navigation",
+  "asmdef": "Runtime/Unity.AI.Navigation.asmdef",
+  "sources": 7,
+  "version_defines": [
+   {
+    "define": "NMC_CAN_ACCESS_TERRAIN",
+    "resource": "com.unity.modules.terrain",
+    "expression": "1.0.0",
+    "resolved_version": "1.0.0",
+    "defined": true
+   }
+  ],
+  "compile_errors": [],
+  "api_summary": {
+   "types_apk": 7,
+   "types_cand": 7,
+   "types_matched": 7,
+   "fields_apk": 74,
+   "fields_cand": 74,
+   "fields_matched": 74,
+   "methods_apk": 145,
+   "methods_cand": 145,
+   "props_apk": 44,
+   "props_cand": 44,
+   "events_apk": 0,
+   "events_cand": 0,
+   "methods_matched": 145,
+   "props_matched": 44,
+   "mismatch_total": 0,
+   "mismatch_kinds": {},
+   "absent_in_apk": {}
+  },
+  "api_mismatches": [],
+  "present_in_candidate_absent_in_apk": [],
+  "string_literal_check": {
+   "methods_checked": 145,
+   "equal": 145,
+   "native_extra_explained_by_inlining": 0,
+   "mismatch": 0,
+   "no_code": 0,
+   "union_native": 1,
+   "union_il_of_present_methods": 1,
+   "union_native_minus_il": [],
+   "union_il_minus_native": []
+  },
+  "string_literal_mismatches": [],
+  "string_literal_inlined_extras": [],
+  "monoscript_table": {
+   "apk_files": 6,
+   "cand_files": 6,
+   "apk_only": [],
+   "cand_only": [],
+   "type_list_diffs": {},
+   "exact": true
+  }
+ },
+ {
+  "package": "com.unity.ai.navigation",
+  "version": "2.0.11",
+  "assembly": "Unity.AI.Navigation",
+  "asmdef": "Runtime/Unity.AI.Navigation.asmdef",
+  "sources": 7,
+  "version_defines": [
+   {
+    "define": "NMC_CAN_ACCESS_TERRAIN",
+    "resource": "com.unity.modules.terrain",
+    "expression": "1.0.0",
+    "resolved_version": "1.0.0",
+    "defined": true
+   }
+  ],
+  "compile_errors": [],
+  "api_summary": {
+   "types_apk": 7,
+   "types_cand": 7,
+   "types_matched": 7,
+   "fields_apk": 74,
+   "fields_cand": 74,
+   "fields_matched": 74,
+   "methods_apk": 145,
+   "methods_cand": 145,
+   "props_apk": 44,
+   "props_cand": 44,
+   "events_apk": 0,
+   "events_cand": 0,
+   "methods_matched": 145,
+   "props_matched": 44,
+   "mismatch_total": 0,
+   "mismatch_kinds": {},
+   "absent_in_apk": {}
+  },
+  "api_mismatches": [],
+  "present_in_candidate_absent_in_apk": [],
+  "string_literal_check": {
+   "methods_checked": 145,
+   "equal": 145,
+   "native_extra_explained_by_inlining": 0,
+   "mismatch": 0,
+   "no_code": 0,
+   "union_native": 1,
+   "union_il_of_present_methods": 1,
+   "union_native_minus_il": [],
+   "union_il_minus_native": []
+  },
+  "string_literal_mismatches": [],
+  "string_literal_inlined_extras": [],
+  "monoscript_table": {
+   "apk_files": 6,
+   "cand_files": 6,
+   "apk_only": [],
+   "cand_only": [],
+   "type_list_diffs": {},
+   "exact": true
+  }
+ },
+ {
+  "package": "com.unity.ai.navigation",
+  "version": "2.0.12",
+  "assembly": "Unity.AI.Navigation",
+  "asmdef": "Runtime/Unity.AI.Navigation.asmdef",
+  "sources": 7,
+  "version_defines": [
+   {
+    "define": "NMC_CAN_ACCESS_TERRAIN",
+    "resource": "com.unity.modules.terrain",
+    "expression": "1.0.0",
+    "resolved_version": "1.0.0",
+    "defined": true
+   }
+  ],
+  "compile_errors": [],
+  "api_summary": {
+   "types_apk": 7,
+   "types_cand": 7,
+   "types_matched": 7,
+   "fields_apk": 74,
+   "fields_cand": 74,
+   "fields_matched": 74,
+   "methods_apk": 145,
+   "methods_cand": 145,
+   "props_apk": 44,
+   "props_cand": 44,
+   "events_apk": 0,
+   "events_cand": 0,
+   "methods_matched": 145,
+   "props_matched": 44,
+   "mismatch_total": 0,
+   "mismatch_kinds": {},
+   "absent_in_apk": {}
+  },
+  "api_mismatches": [],
+  "present_in_candidate_absent_in_apk": [],
+  "string_literal_check": {
+   "methods_checked": 145,
+   "equal": 145,
+   "native_extra_explained_by_inlining": 0,
+   "mismatch": 0,
+   "no_code": 0,
+   "union_native": 1,
+   "union_il_of_present_methods": 1,
+   "union_native_minus_il": [],
+   "union_il_minus_native": []
+  },
+  "string_literal_mismatches": [],
+  "string_literal_inlined_extras": [],
+  "monoscript_table": {
+   "apk_files": 6,
+   "cand_files": 6,
+   "apk_only": [],
+   "cand_only": [],
+   "type_list_diffs": {},
+   "exact": true
+  }
+ },
+ {
+  "package": "com.unity.ai.navigation",
+  "version": "2.0.13",
+  "assembly": "Unity.AI.Navigation",
+  "asmdef": "Runtime/Unity.AI.Navigation.asmdef",
+  "sources": 7,
+  "version_defines": [
+   {
+    "define": "NMC_CAN_ACCESS_TERRAIN",
+    "resource": "com.unity.modules.terrain",
+    "expression": "1.0.0",
+    "resolved_version": "1.0.0",
+    "defined": true
+   }
+  ],
+  "compile_errors": [],
+  "api_summary": {
+   "types_apk": 7,
+   "types_cand": 7,
+   "types_matched": 7,
+   "fields_apk": 74,
+   "fields_cand": 74,
+   "fields_matched": 74,
+   "methods_apk": 145,
+   "methods_cand": 145,
+   "props_apk": 44,
+   "props_cand": 44,
+   "events_apk": 0,
+   "events_cand": 0,
+   "methods_matched": 145,
+   "props_matched": 44,
+   "mismatch_total": 0,
+   "mismatch_kinds": {},
+   "absent_in_apk": {}
+  },
+  "api_mismatches": [],
+  "present_in_candidate_absent_in_apk": [],
+  "string_literal_check": {
+   "methods_checked": 145,
+   "equal": 145,
+   "native_extra_explained_by_inlining": 0,
+   "mismatch": 0,
+   "no_code": 0,
+   "union_native": 1,
+   "union_il_of_present_methods": 1,
+   "union_native_minus_il": [],
+   "union_il_minus_native": []
+  },
+  "string_literal_mismatches": [],
+  "string_literal_inlined_extras": [],
+  "monoscript_table": {
+   "apk_files": 6,
+   "cand_files": 6,
+   "apk_only": [],
+   "cand_only": [],
+   "type_list_diffs": {},
+   "exact": true
+  }
+ },
+ {
+  "package": "com.unity.ai.navigation",
+  "version": "2.0.14",
+  "assembly": "Unity.AI.Navigation",
+  "asmdef": "Runtime/Unity.AI.Navigation.asmdef",
+  "sources": 7,
+  "version_defines": [
+   {
+    "define": "NMC_CAN_ACCESS_TERRAIN",
+    "resource": "com.unity.modules.terrain",
+    "expression": "1.0.0",
+    "resolved_version": "1.0.0",
+    "defined": true
+   }
+  ],
+  "compile_errors": [],
+  "api_summary": {
+   "types_apk": 7,
+   "types_cand": 7,
+   "types_matched": 7,
+   "fields_apk": 74,
+   "fields_cand": 74,
+   "fields_matched": 74,
+   "methods_apk": 145,
+   "methods_cand": 145,
+   "props_apk": 44,
+   "props_cand": 44,
+   "events_apk": 0,
+   "events_cand": 0,
+   "methods_matched": 145,
+   "props_matched": 44,
+   "mismatch_total": 0,
+   "mismatch_kinds": {},
+   "absent_in_apk": {}
+  },
+  "api_mismatches": [],
+  "present_in_candidate_absent_in_apk": [],
+  "string_literal_check": {
+   "methods_checked": 145,
+   "equal": 145,
+   "native_extra_explained_by_inlining": 0,
+   "mismatch": 0,
+   "no_code": 0,
+   "union_native": 1,
+   "union_il_of_present_methods": 1,
+   "union_native_minus_il": [],
+   "union_il_minus_native": []
+  },
+  "string_literal_mismatches": [],
+  "string_literal_inlined_extras": [],
+  "monoscript_table": {
+   "apk_files": 6,
+   "cand_files": 6,
+   "apk_only": [],
+   "cand_only": [],
+   "type_list_diffs": {},
+   "exact": true
+  }
+ },
+ {
+  "package": "com.unity.ai.navigation",
+  "version": "2.0.15",
+  "assembly": "Unity.AI.Navigation",
+  "asmdef": "Runtime/Unity.AI.Navigation.asmdef",
+  "sources": 7,
+  "version_defines": [
+   {
+    "define": "NMC_CAN_ACCESS_TERRAIN",
+    "resource": "com.unity.modules.terrain",
+    "expression": "1.0.0",
+    "resolved_version": "1.0.0",
+    "defined": true
+   }
+  ],
+  "compile_errors": [],
+  "api_summary": {
+   "types_apk": 7,
+   "types_cand": 8,
+   "types_matched": 7,
+   "fields_apk": 74,
+   "fields_cand": 74,
+   "fields_matched": 74,
+   "methods_apk": 145,
+   "methods_cand": 146,
+   "props_apk": 44,
+   "props_cand": 44,
+   "events_apk": 0,
+   "events_cand": 0,
+   "methods_matched": 143,
+   "props_matched": 44,
+   "mismatch_total": 2,
+   "mismatch_kinds": {
+    "method.attrs": 2
+   },
+   "absent_in_apk": {
+    "method_absent_in_apk": 1,
+    "type_absent_in_apk": 1
+   }
+  },
+  "api_mismatches": [
+   {
+    "kind": "method.attrs",
+    "where": "Unity.AI.Navigation.NavMeshSurface::CollectSources():System.Collections.Generic.List`1<UnityEngine.AI.NavMeshBuildSource>",
+    "apk": "CompilerControlled, Private, HideBySig",
+    "cand": "CompilerControlled, Assembly, HideBySig"
+   },
+   {
+    "kind": "method.attrs",
+    "where": "Unity.AI.Navigation.NavMeshSurface::CalculateWorldBounds(System.Collections.Generic.List`1<UnityEngine.AI.NavMeshBuildSource>):UnityEngine.Bounds",
+    "apk": "CompilerControlled, Private, HideBySig",
+    "cand": "CompilerControlled, Assembly, HideBySig"
+   }
+  ],
+  "present_in_candidate_absent_in_apk": [
+   {
+    "kind": "method_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshSurface::<CalculateWorldBounds>g__EncapsulateSafe|90_0(UnityEngine.Bounds,Unity.AI.Navigation.NavMeshSurface/<>c__DisplayClass90_0&):System.Void"
+   },
+   {
+    "kind": "type_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c__DisplayClass90_0"
+   }
+  ],
+  "string_literal_check": {
+   "methods_checked": 145,
+   "equal": 145,
+   "native_extra_explained_by_inlining": 0,
+   "mismatch": 0,
+   "no_code": 0,
+   "union_native": 1,
+   "union_il_of_present_methods": 1,
+   "union_native_minus_il": [],
+   "union_il_minus_native": []
+  },
+  "string_literal_mismatches": [],
+  "string_literal_inlined_extras": [],
+  "monoscript_table": {
+   "apk_files": 6,
+   "cand_files": 6,
+   "apk_only": [],
+   "cand_only": [],
+   "type_list_diffs": {},
+   "exact": true
+  }
+ },
+ {
+  "package": "com.unity.ai.navigation",
+  "version": "2.0.16",
+  "assembly": "Unity.AI.Navigation",
+  "asmdef": "Runtime/Unity.AI.Navigation.asmdef",
+  "sources": 7,
+  "version_defines": [
+   {
+    "define": "NMC_CAN_ACCESS_TERRAIN",
+    "resource": "com.unity.modules.terrain",
+    "expression": "1.0.0",
+    "resolved_version": "1.0.0",
+    "defined": true
+   },
+   {
+    "define": "NMC_CAN_ACCESS_PHYSICS",
+    "resource": "com.unity.modules.physics",
+    "expression": "1.0.0",
+    "resolved_version": "1.0.0",
+    "defined": true
+   }
+  ],
+  "compile_errors": [],
+  "api_summary": {
+   "types_apk": 7,
+   "types_cand": 12,
+   "types_matched": 7,
+   "fields_apk": 74,
+   "fields_cand": 72,
+   "fields_matched": 71,
+   "methods_apk": 145,
+   "methods_cand": 161,
+   "props_apk": 44,
+   "props_cand": 44,
+   "events_apk": 0,
+   "events_cand": 0,
+   "methods_matched": 140,
+   "props_matched": 44,
+   "mismatch_total": 8,
+   "mismatch_kinds": {
+    "method.attrs": 2,
+    "field.apk_only": 3,
+    "method.apk_only": 3
+   },
+   "absent_in_apk": {
+    "method_absent_in_apk": 19,
+    "field_absent_in_apk": 1,
+    "type_absent_in_apk": 5
+   }
+  },
+  "api_mismatches": [
+   {
+    "kind": "method.attrs",
+    "where": "Unity.AI.Navigation.NavMeshSurface::CollectSources():System.Collections.Generic.List`1<UnityEngine.AI.NavMeshBuildSource>",
+    "apk": "CompilerControlled, Private, HideBySig",
+    "cand": "CompilerControlled, Assembly, HideBySig"
+   },
+   {
+    "kind": "method.attrs",
+    "where": "Unity.AI.Navigation.NavMeshSurface::CalculateWorldBounds(System.Collections.Generic.List`1<UnityEngine.AI.NavMeshBuildSource>):UnityEngine.Bounds",
+    "apk": "CompilerControlled, Private, HideBySig",
+    "cand": "CompilerControlled, Assembly, HideBySig"
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<>9__87_0",
+    "apk": "System.Predicate`1<Unity.AI.Navigation.NavMeshModifier>",
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<>9__87_1",
+    "apk": "System.Predicate`1<UnityEngine.AI.NavMeshBuildSource>",
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<>9__87_2",
+    "apk": "System.Predicate`1<UnityEngine.AI.NavMeshBuildSource>",
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<CollectSources>b__87_0(Unity.AI.Navigation.NavMeshModifier):System.Boolean",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<CollectSources>b__87_1(UnityEngine.AI.NavMeshBuildSource):System.Boolean",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<CollectSources>b__87_2(UnityEngine.AI.NavMeshBuildSource):System.Boolean",
+    "apk": null,
+    "cand": null
+   }
+  ],
+  "present_in_candidate_absent_in_apk": [
+   {
+    "kind": "method_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshSurface::AppendTerrainTrees(System.Collections.Generic.List`1<UnityEngine.AI.NavMeshBuildSource>):System.Void"
+   },
+   {
+    "kind": "method_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshSurface::BuildPrototypeBakeInfo(UnityEngine.TreePrototype,System.Int32,System.Boolean):Unity.AI.Navigation.NavMeshSurface/TreePrototypeBakeInfo"
+   },
+   {
+    "kind": "method_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshSurface::FindModifierFor(UnityEngine.Transform,UnityEngine.Transform):Unity.AI.Navigation.NavMeshModifier"
+   },
+   {
+    "kind": "method_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshSurface::ResolveShapeSettings(UnityEngine.Transform,UnityEngine.Transform,System.Int32,System.Boolean):Unity.AI.Navigation.NavMeshSurface/TreeShapeSettings"
+   },
+   {
+    "kind": "method_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshSurface::CalculateShapesBounds(System.Collections.Generic.List`1<Unity.AI.Navigation.NavMeshSurface/TreeShape>):UnityEngine.Bounds"
+   },
+   {
+    "kind": "method_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshSurface::GetScaledSize(Unity.AI.Navigation.NavMeshSurface/TreeShape,UnityEngine.Matrix4x4):UnityEngine.Vector3"
+   },
+   {
+    "kind": "method_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshSurface::GetBuiltExtent(UnityEngine.AI.NavMeshBuildSourceShape,UnityEngine.Vector3):UnityEngine.Vector3"
+   },
+   {
+    "kind": "method_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshSurface::AnyRoundShapeIntersects(System.Collections.Generic.List`1<Unity.AI.Navigation.NavMeshSurface/TreeShape>,UnityEngine.Matrix4x4,UnityEngine.Bounds):System.Boolean"
+   },
+   {
+    "kind": "method_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshSurface::GetLocalToRoot(UnityEngine.Transform,UnityEngine.Transform):UnityEngine.Matrix4x4"
+   },
+   {
+    "kind": "method_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshSurface::MakeMeshShape(UnityEngine.Transform,UnityEngine.Transform,UnityEngine.Mesh,Unity.AI.Navigation.NavMeshSurface/TreeShapeSettings):Unity.AI.Navigation.NavMeshSurface/TreeShape"
+   },
+   {
+    "kind": "method_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshSurface::MakePrimitiveShape(UnityEngine.Transform,UnityEngine.Transform,UnityEngine.AI.NavMeshBuildSourceShape,UnityEngine.Vector3,UnityEngine.Vector3,UnityEngine.Quaternion,Unity.AI.Navigation.NavMeshSurface/TreeShapeSettings):Unity.AI.Navigation.NavMeshSurface/TreeShape"
+   },
+   {
+    "kind": "method_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshSurface::CollectRenderMeshShapes(UnityEngine.GameObject,System.Int32,System.Int32,System.Boolean,System.Collections.Generic.List`1<Unity.AI.Navigation.NavMeshSurface/TreeShape>):System.Boolean"
+   },
+   {
+    "kind": "method_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshSurface::IsDrawnByEnabledRenderer(UnityEngine.MeshFilter):System.Boolean"
+   },
+   {
+    "kind": "method_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshSurface::IsActiveBelowRoot(UnityEngine.Transform,UnityEngine.Transform):System.Boolean"
+   },
+   {
+    "kind": "method_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshSurface::CollectColliderShapes(UnityEngine.GameObject,System.Int32,System.Boolean,System.Collections.Generic.List`1<Unity.AI.Navigation.NavMeshSurface/TreeShape>):System.Boolean"
+   },
+   {
+    "kind": "method_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshSurface::CollectModifierVolumeShapes(UnityEngine.GameObject,System.Int32,System.Collections.Generic.List`1<Unity.AI.Navigation.NavMeshSurface/TreeShape>):System.Void"
+   },
+   {
+    "kind": "method_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshSurface::RemoveSourcesOfObjectsWith`1(System.Collections.Generic.List`1<UnityEngine.AI.NavMeshBuildSource>):System.Void"
+   },
+   {
+    "kind": "method_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshSurface::<CalculateWorldBounds>g__EncapsulateSafe|110_0(UnityEngine.Bounds,Unity.AI.Navigation.NavMeshSurface/<>c__DisplayClass110_0&):System.Void"
+   },
+   {
+    "kind": "field_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<>9__106_0",
+    "cand": "System.Predicate`1<Unity.AI.Navigation.NavMeshModifier>",
+    "cand_attrs": "Public, Static"
+   },
+   {
+    "kind": "method_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<CollectSources>b__106_0(Unity.AI.Navigation.NavMeshModifier):System.Boolean"
+   },
+   {
+    "kind": "type_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c__DisplayClass107_0`1"
+   },
+   {
+    "kind": "type_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c__DisplayClass110_0"
+   },
+   {
+    "kind": "type_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshSurface/TreePrototypeBakeInfo"
+   },
+   {
+    "kind": "type_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshSurface/TreeShape"
+   },
+   {
+    "kind": "type_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshSurface/TreeShapeSettings"
+   }
+  ],
+  "string_literal_check": {
+   "methods_checked": 142,
+   "equal": 142,
+   "native_extra_explained_by_inlining": 0,
+   "mismatch": 0,
+   "no_code": 0,
+   "union_native": 1,
+   "union_il_of_present_methods": 1,
+   "union_native_minus_il": [],
+   "union_il_minus_native": []
+  },
+  "string_literal_mismatches": [],
+  "string_literal_inlined_extras": [],
+  "monoscript_table": {
+   "apk_files": 6,
+   "cand_files": 6,
+   "apk_only": [],
+   "cand_only": [],
+   "type_list_diffs": {
+    "Runtime\\NavMeshSurface.cs": {
+     "apk": [
+      "Unity.AI.Navigation|NavMeshSurface"
+     ],
+     "cand": [
+      "Unity.AI.Navigation.NavMeshSurface|TreePrototypeBakeInfo",
+      "Unity.AI.Navigation.NavMeshSurface|TreeShape",
+      "Unity.AI.Navigation.NavMeshSurface|TreeShapeSettings",
+      "Unity.AI.Navigation|NavMeshSurface"
+     ]
+    }
+   },
+   "exact": false
+  }
+ },
+ {
+  "package": "com.unity.ai.navigation",
+  "version": "2.0.17",
+  "assembly": "Unity.AI.Navigation",
+  "asmdef": "Runtime/Unity.AI.Navigation.asmdef",
+  "sources": 7,
+  "version_defines": [
+   {
+    "define": "NMC_CAN_ACCESS_TERRAIN",
+    "resource": "com.unity.modules.terrain",
+    "expression": "1.0.0",
+    "resolved_version": "1.0.0",
+    "defined": true
+   },
+   {
+    "define": "NMC_CAN_ACCESS_PHYSICS",
+    "resource": "com.unity.modules.physics",
+    "expression": "1.0.0",
+    "resolved_version": "1.0.0",
+    "defined": true
+   }
+  ],
+  "compile_errors": [],
+  "api_summary": {
+   "types_apk": 7,
+   "types_cand": 12,
+   "types_matched": 7,
+   "fields_apk": 74,
+   "fields_cand": 72,
+   "fields_matched": 71,
+   "methods_apk": 145,
+   "methods_cand": 161,
+   "props_apk": 44,
+   "props_cand": 44,
+   "events_apk": 0,
+   "events_cand": 0,
+   "methods_matched": 140,
+   "props_matched": 44,
+   "mismatch_total": 8,
+   "mismatch_kinds": {
+    "method.attrs": 2,
+    "field.apk_only": 3,
+    "method.apk_only": 3
+   },
+   "absent_in_apk": {
+    "method_absent_in_apk": 19,
+    "field_absent_in_apk": 1,
+    "type_absent_in_apk": 5
+   }
+  },
+  "api_mismatches": [
+   {
+    "kind": "method.attrs",
+    "where": "Unity.AI.Navigation.NavMeshSurface::CollectSources():System.Collections.Generic.List`1<UnityEngine.AI.NavMeshBuildSource>",
+    "apk": "CompilerControlled, Private, HideBySig",
+    "cand": "CompilerControlled, Assembly, HideBySig"
+   },
+   {
+    "kind": "method.attrs",
+    "where": "Unity.AI.Navigation.NavMeshSurface::CalculateWorldBounds(System.Collections.Generic.List`1<UnityEngine.AI.NavMeshBuildSource>):UnityEngine.Bounds",
+    "apk": "CompilerControlled, Private, HideBySig",
+    "cand": "CompilerControlled, Assembly, HideBySig"
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<>9__87_0",
+    "apk": "System.Predicate`1<Unity.AI.Navigation.NavMeshModifier>",
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<>9__87_1",
+    "apk": "System.Predicate`1<UnityEngine.AI.NavMeshBuildSource>",
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<>9__87_2",
+    "apk": "System.Predicate`1<UnityEngine.AI.NavMeshBuildSource>",
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<CollectSources>b__87_0(Unity.AI.Navigation.NavMeshModifier):System.Boolean",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<CollectSources>b__87_1(UnityEngine.AI.NavMeshBuildSource):System.Boolean",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<CollectSources>b__87_2(UnityEngine.AI.NavMeshBuildSource):System.Boolean",
+    "apk": null,
+    "cand": null
+   }
+  ],
+  "present_in_candidate_absent_in_apk": [
+   {
+    "kind": "method_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshSurface::AppendTerrainTrees(System.Collections.Generic.List`1<UnityEngine.AI.NavMeshBuildSource>):System.Void"
+   },
+   {
+    "kind": "method_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshSurface::BuildPrototypeBakeInfo(UnityEngine.TreePrototype,System.Int32,System.Boolean):Unity.AI.Navigation.NavMeshSurface/TreePrototypeBakeInfo"
+   },
+   {
+    "kind": "method_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshSurface::FindModifierFor(UnityEngine.Transform,UnityEngine.Transform):Unity.AI.Navigation.NavMeshModifier"
+   },
+   {
+    "kind": "method_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshSurface::ResolveShapeSettings(UnityEngine.Transform,UnityEngine.Transform,System.Int32,System.Boolean):Unity.AI.Navigation.NavMeshSurface/TreeShapeSettings"
+   },
+   {
+    "kind": "method_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshSurface::CalculateShapesBounds(System.Collections.Generic.List`1<Unity.AI.Navigation.NavMeshSurface/TreeShape>):UnityEngine.Bounds"
+   },
+   {
+    "kind": "method_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshSurface::GetScaledSize(Unity.AI.Navigation.NavMeshSurface/TreeShape,UnityEngine.Matrix4x4):UnityEngine.Vector3"
+   },
+   {
+    "kind": "method_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshSurface::GetBuiltExtent(UnityEngine.AI.NavMeshBuildSourceShape,UnityEngine.Vector3):UnityEngine.Vector3"
+   },
+   {
+    "kind": "method_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshSurface::AnyRoundShapeIntersects(System.Collections.Generic.List`1<Unity.AI.Navigation.NavMeshSurface/TreeShape>,UnityEngine.Matrix4x4,UnityEngine.Bounds):System.Boolean"
+   },
+   {
+    "kind": "method_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshSurface::GetLocalToRoot(UnityEngine.Transform,UnityEngine.Transform):UnityEngine.Matrix4x4"
+   },
+   {
+    "kind": "method_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshSurface::MakeMeshShape(UnityEngine.Transform,UnityEngine.Transform,UnityEngine.Mesh,Unity.AI.Navigation.NavMeshSurface/TreeShapeSettings):Unity.AI.Navigation.NavMeshSurface/TreeShape"
+   },
+   {
+    "kind": "method_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshSurface::MakePrimitiveShape(UnityEngine.Transform,UnityEngine.Transform,UnityEngine.AI.NavMeshBuildSourceShape,UnityEngine.Vector3,UnityEngine.Vector3,UnityEngine.Quaternion,Unity.AI.Navigation.NavMeshSurface/TreeShapeSettings):Unity.AI.Navigation.NavMeshSurface/TreeShape"
+   },
+   {
+    "kind": "method_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshSurface::CollectRenderMeshShapes(UnityEngine.GameObject,System.Int32,System.Int32,System.Boolean,System.Collections.Generic.List`1<Unity.AI.Navigation.NavMeshSurface/TreeShape>):System.Boolean"
+   },
+   {
+    "kind": "method_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshSurface::IsDrawnByEnabledRenderer(UnityEngine.MeshFilter):System.Boolean"
+   },
+   {
+    "kind": "method_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshSurface::IsActiveBelowRoot(UnityEngine.Transform,UnityEngine.Transform):System.Boolean"
+   },
+   {
+    "kind": "method_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshSurface::CollectColliderShapes(UnityEngine.GameObject,System.Int32,System.Boolean,System.Collections.Generic.List`1<Unity.AI.Navigation.NavMeshSurface/TreeShape>):System.Boolean"
+   },
+   {
+    "kind": "method_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshSurface::CollectModifierVolumeShapes(UnityEngine.GameObject,System.Int32,System.Collections.Generic.List`1<Unity.AI.Navigation.NavMeshSurface/TreeShape>):System.Void"
+   },
+   {
+    "kind": "method_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshSurface::RemoveSourcesOfObjectsWith`1(System.Collections.Generic.List`1<UnityEngine.AI.NavMeshBuildSource>):System.Void"
+   },
+   {
+    "kind": "method_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshSurface::<CalculateWorldBounds>g__EncapsulateSafe|110_0(UnityEngine.Bounds,Unity.AI.Navigation.NavMeshSurface/<>c__DisplayClass110_0&):System.Void"
+   },
+   {
+    "kind": "field_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<>9__106_0",
+    "cand": "System.Predicate`1<Unity.AI.Navigation.NavMeshModifier>",
+    "cand_attrs": "Public, Static"
+   },
+   {
+    "kind": "method_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c::<CollectSources>b__106_0(Unity.AI.Navigation.NavMeshModifier):System.Boolean"
+   },
+   {
+    "kind": "type_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c__DisplayClass107_0`1"
+   },
+   {
+    "kind": "type_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshSurface/<>c__DisplayClass110_0"
+   },
+   {
+    "kind": "type_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshSurface/TreePrototypeBakeInfo"
+   },
+   {
+    "kind": "type_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshSurface/TreeShape"
+   },
+   {
+    "kind": "type_absent_in_apk",
+    "where": "Unity.AI.Navigation.NavMeshSurface/TreeShapeSettings"
+   }
+  ],
+  "string_literal_check": {
+   "methods_checked": 142,
+   "equal": 142,
+   "native_extra_explained_by_inlining": 0,
+   "mismatch": 0,
+   "no_code": 0,
+   "union_native": 1,
+   "union_il_of_present_methods": 1,
+   "union_native_minus_il": [],
+   "union_il_minus_native": []
+  },
+  "string_literal_mismatches": [],
+  "string_literal_inlined_extras": [],
+  "monoscript_table": {
+   "apk_files": 6,
+   "cand_files": 6,
+   "apk_only": [],
+   "cand_only": [],
+   "type_list_diffs": {
+    "Runtime\\NavMeshSurface.cs": {
+     "apk": [
+      "Unity.AI.Navigation|NavMeshSurface"
+     ],
+     "cand": [
+      "Unity.AI.Navigation.NavMeshSurface|TreePrototypeBakeInfo",
+      "Unity.AI.Navigation.NavMeshSurface|TreeShape",
+      "Unity.AI.Navigation.NavMeshSurface|TreeShapeSettings",
+      "Unity.AI.Navigation|NavMeshSurface"
+     ]
+    }
+   },
+   "exact": false
+  }
+ }
+]

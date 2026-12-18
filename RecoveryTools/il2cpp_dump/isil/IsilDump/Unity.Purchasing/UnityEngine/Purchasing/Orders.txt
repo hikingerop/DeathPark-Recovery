@@ -1,0 +1,73 @@
+Type: UnityEngine.Purchasing.Orders
+
+Method: System.Void .ctor(System.Collections.Generic.IReadOnlyList`1<UnityEngine.Purchasing.ConfirmedOrder> confirmedOrders, System.Collections.Generic.IReadOnlyList`1<UnityEngine.Purchasing.PendingOrder> pendingOrders, System.Collections.Generic.IReadOnlyList`1<UnityEngine.Purchasing.DeferredOrder> deferredOrders)
+
+Disassembly:
+	0x01888F2C LDRB W8, [X21 + 0xF90]
+	0x01888F30 TBNZ X8, 0x0, 0x1888F48
+	0x01888F34 ADRP X0, 0x59B000
+	0x01888F38 LDR X0, [X0 + 0x678]
+	0x01888F3C BL 0xD1D5B4
+	0x01888F40 MOVZ W8, 0x1
+	0x01888F44 STRB W8, [X21 + 0xF90]
+	0x01888F48 ADRP X24, 0x59B000
+	0x01888F4C LDR X24, [X24 + 0x678]
+	0x01888F50 LDR X21, [X20 + 0x90]!
+	0x01888F54 MOV X0, X21
+	0x01888F58 MOV X1, X19
+	0x01888F5C MOV X2, X31
+	0x01888F60 BL 0x12DB724
+	0x01888F64 CBZ X0, 0x1888F84
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move X21, X1
+	007 Move X1, X31
+	008 Move X19, X3
+	009 Move X20, X2
+	010 Move X22, X0
+	011 Call Object..ctor, X0
+	012 Move [X22+16], X21
+	013 Move [X22+24], X20
+	014 Move [X22+32], X19
+	015 Move X20, [X31+32]
+	016 Move X19, [X31+40]
+	017 Move X22, [X31+16]
+	018 Move X21, [X31+24]
+	019 Move X30, [X31+48]
+	020 Return 
+
+Method: System.Collections.Generic.IReadOnlyList`1<UnityEngine.Purchasing.ConfirmedOrder> get_ConfirmedOrders()
+
+Disassembly:
+	0x01888F68 LDR X23, [X24]
+	0x01888F6C MOV X22, X0
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Collections.Generic.IReadOnlyList`1<UnityEngine.Purchasing.PendingOrder> get_PendingOrders()
+
+Disassembly:
+	0x01888F70 MOV X1, X23
+	0x01888F74 BL 0xD1D6EC
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Collections.Generic.IReadOnlyList`1<UnityEngine.Purchasing.DeferredOrder> get_DeferredOrders()
+
+Disassembly:
+	0x01888F78 MOV X1, X0
+	0x01888F7C CBNZ X0, 0x1888F88
+
+ISIL:
+	001 Move X0, [X0+32]
+	002 Return X0
+

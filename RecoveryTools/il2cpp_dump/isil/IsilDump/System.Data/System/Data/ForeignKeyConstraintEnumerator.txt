@@ -1,0 +1,145 @@
+Type: System.Data.ForeignKeyConstraintEnumerator
+
+Method: System.Void .ctor(System.Data.DataSet dataSet)
+
+Disassembly:
+	0x01476154 BL 0x1453194
+
+ISIL:
+	001 Call ConstraintEnumerator..ctor, X0, X1
+	002 Return 
+
+Method: System.Boolean IsValidCandidate(System.Data.Constraint constraint)
+
+Disassembly:
+	0x01476158 CBZ X21, 0x1476198
+	0x0147615C MOV X22, X0
+	0x01476160 CBZ X0, 0x1476178
+	0x01476164 LDR X8, [X21]
+	0x01476168 MOV X0, X22
+	0x0147616C LDR X1, [X8 + 0x40]
+	0x01476170 BL 0xD1D6EC
+	0x01476174 CBZ X0, 0x14761B8
+	0x01476178 LDR W8, [X21 + 0x18]
+	0x0147617C CMP W23, W8
+	0x01476180 B.CS 0x14761B4
+	0x01476184 ADD X8, X21, X24, 0x3, LSL
+	0x01476188 ADD W23, W23, 0x1
+	0x0147618C STR X22, [X8 + 0x20]
+	0x01476190 LDR X8, [X20]
+	0x01476194 CBNZ X8, 0x1476128
+	0x01476198 BL 0xD1D814
+	0x0147619C MOV X0, X21
+	0x014761A0 LDP X20, X19, [X31 + 0x30]
+	0x014761A4 LDP X22, X21, [X31 + 0x20]
+	0x014761A8 LDP X24, X23, [X31 + 0x10]
+	0x014761AC LDR X30, [X31], #0x40
+	0x014761B0 RET
+	0x014761B4 BL 0xD1D81C
+	0x014761B8 BL 0xD1D838
+	0x014761BC MOV X1, X31
+	0x014761C0 BL 0xD1D6D8
+	0x014761C4 MOVZ W1, 0x16
+	0x014761C8 B 0x14761CC
+	0x014761CC STR X30, [X31 - 0x20]!
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X1
+	005 Move W8, [0xBE71ED]
+	006 Move TEMP, X8
+	007 And TEMP, TEMP, 1
+	008 Compare TEMP, 1
+	009 JumpIfEqual {14}
+	010 Move X0, [0x9CD0C0]
+	011 Call 0xD215B4
+	012 Move W8, 1
+	013 Move [X20+493], W8
+	014 Compare X19, 0
+	015 JumpIfEqual {22}
+	016 Move X8, [0x9CD0C0]
+	017 Move X9, [X19]
+	018 Move X8, [X8]
+	019 Move W11, [X9+304]
+	020 Move W10, [X8+304]
+	021 NotImplemented "Instruction CMP not yet implemented."
+	022 Move W0, W31
+	023 Move X9, [X9+200]
+	024 Add X9, X9, X10
+	025 NotImplemented "Instruction LDUR not yet implemented."
+	026 NotImplemented "Instruction CMP not yet implemented."
+	027 NotImplemented "Instruction CSET not yet implemented."
+	028 Move X20, [X31+16]
+	029 Move X19, [X31+24]
+	030 Move X30, [X31+32]
+	031 Return X0
+
+Method: System.Data.ForeignKeyConstraint GetForeignKeyConstraint()
+
+Disassembly:
+	0x014761D0 STP X20, X19, [X31 + 0x10]
+	0x014761D4 MOV W19, W1
+	0x014761D8 MOV X20, X0
+	0x014761DC BL 0x1475FF4
+	0x014761E0 LDR X8, [X20]
+	0x014761E4 CBZ X8, 0x147621C
+	0x014761E8 LDR W9, [X8 + 0x18]
+	0x014761EC CBZ W9, 0x1476220
+	0x014761F0 LDR X8, [X8 + 0x20]
+	0x014761F4 CBZ X8, 0x147621C
+	0x014761F8 MOV X1, X0
+	0x014761FC LDR X0, [X8 + 0x78]
+	0x01476200 CBZ X0, 0x147621C
+	0x01476204 MOV W2, W19
+	0x01476208 LDP X20, X19, [X31 + 0x10]
+	0x0147620C MOV X3, X31
+	0x01476210 MOV X4, X31
+	0x01476214 LDR X30, [X31], #0x20
+	0x01476218 B 0x1446E18
+	0x0147621C BL 0xD1D814
+	0x01476220 BL 0xD1D81C
+	0x01476224 STP X30, X23, [X31 - 0x30]!
+	0x01476228 STP X22, X21, [X31 + 0x10]
+	0x0147622C STP X20, X19, [X31 + 0x20]
+	0x01476230 LDR X8, [X0]
+	0x01476234 CBZ X8, 0x1476288
+	0x01476238 MOV W19, W2
+	0x0147623C MOV X20, X0
+	0x01476240 MOV W21, W1
+	0x01476244 MOV X22, X31
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X0
+	005 Move W8, [0xBE71EE]
+	006 Move TEMP, X8
+	007 And TEMP, TEMP, 1
+	008 Compare TEMP, 1
+	009 JumpIfEqual {14}
+	010 Move X0, [0x9CD0C0]
+	011 Call 0xD215B4
+	012 Move W8, 1
+	013 Move [X20+494], W8
+	014 Move X0, [X19+32]
+	015 Compare X0, 0
+	016 JumpIfEqual {27}
+	017 Move X8, [0x9CD0C0]
+	018 Move X1, [X8]
+	019 Move X8, [X0]
+	020 Move W10, [X8+304]
+	021 Move W9, [X1+304]
+	022 NotImplemented "Instruction CMP not yet implemented."
+	023 Move X8, [X8+200]
+	024 Add X8, X8, X9
+	025 NotImplemented "Instruction LDUR not yet implemented."
+	026 NotImplemented "Instruction CMP not yet implemented."
+	027 Move X20, [X31+16]
+	028 Move X19, [X31+24]
+	029 Move X30, [X31+32]
+	030 Return X0
+	031 Call 0xD21B94
+

@@ -1,0 +1,402 @@
+Type: UnityEngine.Rendering.RenderGraphModule.IRasterRenderGraphBuilder
+
+Method: System.Void SetRenderAttachment(UnityEngine.Rendering.RenderGraphModule.TextureHandle tex, System.Int32 index, UnityEngine.Rendering.RenderGraphModule.AccessFlags flags = 2)
+
+Disassembly:
+	0x0196188C MOV X2, X23
+	0x01961890 BL 0x1D185E0
+	0x01961894 LDR X8, [X31 + 0x78]
+	0x01961898 LDR W9, [X31 + 0x80]
+	0x0196189C STR X8, [X31 + 0x30]
+	0x019618A0 STR W9, [X31 + 0x38]
+	0x019618A4 CBZ X26, 0x1961B0C
+	0x019618A8 LDR W8, [X26 + 0x18]
+	0x019618AC CMP X20, X8
+	0x019618B0 B.CS 0x1961AFC
+	0x019618B4 LDR X0, [X29]
+	0x019618B8 LDUR X23, [X28 + 0x20]
+	0x019618BC LDR W8, [X0 + 0xE4]
+	0x019618C0 CBNZ W8, 0x19618C8
+	0x019618C4 BL 0xD1D6E8
+	0x019618C8 CBZ X23, 0x1961B14
+	0x019618CC ADRP X8, 0x4FC000
+	0x019618D0 LDRH W1, [X31 + 0x30]
+	0x019618D4 LDR X8, [X8 + 0x830]
+	0x019618D8 LDR X2, [X8]
+	0x019618DC MOV X0, X23
+	0x019618E0 BL 0xFCAF08
+	0x019618E4 MOV X23, X0
+	0x019618E8 LDR X0, [X19 + 0x20]
+	0x019618EC CBZ X0, 0x1961AF4
+	0x019618F0 ADD X1, X31, 0x30
+	0x019618F4 MOV X2, X31
+	0x019618F8 BL 0x1970C0C
+	0x019618FC MOV W8, W0
+	0x01961900 LDR X0, [X23]
+	0x01961904 AND W8, W8, 0x1
+	0x01961908 STRB W8, [X23 + 0x14]
+	0x0196190C CBZ X0, 0x1961B04
+	0x01961910 LDR X2, [X25]
+	0x01961914 STR W21, [X31 + 0x74]
+	0x01961918 ADD X1, X31, 0x74
+	0x0196191C BL 0xE231F8
+	0x01961920 LDRB W8, [X23 + 0x14]
+	0x01961924 LDR W9, [X22 + 0x30]
+	0x01961928 STRB W8, [X22 + 0x41]
+	0x0196192C ADD W8, W9, 0x1
+	0x01961930 STR W8, [X22 + 0x30]
+	0x01961934 B 0x1961810
+	0x01961938 ADRP X8, 0x4FC000
+	0x0196193C ADD X0, X31, 0x50
+	0x01961940 LDR X8, [X8 + 0x838]
+	0x01961944 LDR X1, [X8]
+	0x01961948 BL 0xFD90C8
+	0x0196194C LDR X8, [X31 + 0x8]
+	0x01961950 LDR X8, [X8 + 0x88]
+	0x01961954 CBZ X8, 0x1961C98
+	0x01961958 LDR W9, [X8 + 0x18]
+
+ISIL:
+	001 Move [X31-64], X30
+	002 Move [X31-56], X25
+	003 Move [X31+16], X24
+	004 Move [X31+24], X23
+	005 Move [X31+32], X22
+	006 Move [X31+40], X21
+	007 Move [X31+48], X20
+	008 Move [X31+56], X19
+	009 Move W19, W4
+	010 Move W8, [0x6FE78A]
+	011 Move X24, [0x5005F0]
+	012 Move W20, W3
+	013 Move X21, X2
+	014 Move X22, X1
+	015 Move X23, X0
+	016 Move TEMP, X8
+	017 And TEMP, TEMP, 1
+	018 Compare TEMP, 1
+	019 JumpIfEqual {24}
+	020 Move X0, [0x5005F0]
+	021 Call 0xD215B4
+	022 Move W8, 1
+	023 Move [X25+1930], W8
+	024 Move X8, [X23]
+	025 Move X1, [X24]
+	026 NotImplemented "Instruction LDRH not yet implemented."
+	027 Compare X9, 0
+	028 JumpIfEqual {35}
+	029 Move X10, [X8+176]
+	030 Add X10, X10, 8
+	031 NotImplemented "Instruction LDUR not yet implemented."
+	032 NotImplemented "Instruction CMP not yet implemented."
+	033 Subtract X9, X9, 1
+	034 Add X10, X10, 16
+	035 Move X0, X23
+	036 Move W2, 1
+	037 Call 0xD58F0C
+	038 Move W9, [X10]
+	039 Add W9, W9, 1
+	040 Add X8, X8, W9
+	041 Add X0, X8, 312
+	042 Move X8, [X0]
+	043 Move X7, [X0+8]
+	044 Move X0, X23
+	045 Move X1, X22
+	046 Move X2, X21
+	047 Move W3, W20
+	048 Move W4, W19
+	049 Move X20, [X31+48]
+	050 Move X19, [X31+56]
+	051 Move X22, [X31+32]
+	052 Move X21, [X31+40]
+	053 Move W5, W31
+	054 Move X24, [X31+16]
+	055 Move X23, [X31+24]
+	056 Move TEMP, 0
+	057 Not TEMP
+	058 Move W6, TEMP
+	059 Move X30, [X31+64]
+	060 Move X25, [X31+72]
+	061 CallNoReturn X8
+
+Method: System.Void SetRenderAttachment(UnityEngine.Rendering.RenderGraphModule.TextureHandle tex, System.Int32 index, UnityEngine.Rendering.RenderGraphModule.AccessFlags flags, System.Int32 mipLevel, System.Int32 depthSlice)
+
+Disassembly:
+	
+
+ISIL:
+No ISIL was generated
+Method: System.Void SetInputAttachment(UnityEngine.Rendering.RenderGraphModule.TextureHandle tex, System.Int32 index, UnityEngine.Rendering.RenderGraphModule.AccessFlags flags = 1)
+
+Disassembly:
+	0x0196195C CMP X20, X9
+	0x01961960 B.CS 0x1961C9C
+	0x01961964 ADD X8, X8, X20, 0x3, LSL
+	0x01961968 LDR X0, [X8 + 0x20]
+	0x0196196C CBZ X0, 0x1961C98
+	0x01961970 ADRP X8, 0x4FC000
+	0x01961974 ADD X1, X31, 0x10
+	0x01961978 LDR X8, [X8 + 0x850]
+	0x0196197C LDR X2, [X8]
+	0x01961980 BL 0x1013A40
+	0x01961984 LDP V0, V1, [X31 + 0x10]
+	0x01961988 ADD X8, X31, 0x50
+	0x0196198C STP X31, X8, [X31 + 0x10]
+	0x01961990 STP V0, V1, [X31 + 0x50]
+	0x01961994 LDR X1, [X27]
+	0x01961998 ADD X0, X31, 0x50
+	0x0196199C BL 0xFD90CC
+	0x019619A0 TBZ X0, 0x0, 0x1961AA8
+	0x019619A4 ADRP X8, 0x4FC000
+	0x019619A8 LDR X8, [X8 + 0x848]
+	0x019619AC LDR X23, [X8]
+	0x019619B0 LDR X0, [X23 + 0x20]
+	0x019619B4 ADD X8, X0, 0x135
+	0x019619B8 LDRH W9, [X8]
+	0x019619BC TBNZ X9, 0x0, 0x19619D8
+	0x019619C0 BL 0xD54BD8
+	0x019619C4 MOV X8, X0
+	0x019619C8 LDR X0, [X23 + 0x20]
+	0x019619CC ADD X9, X0, 0x135
+	0x019619D0 LDRH W9, [X9]
+	0x019619D4 B 0x19619DC
+	0x019619D8 MOV X8, X0
+	0x019619DC LDR X8, [X8 + 0xC0]
+	0x019619E0 LDR X8, [X8 + 0x10]
+	0x019619E4 LDR W23, [X8 + 0xFC]
+	0x019619E8 TBNZ X9, 0x0, 0x19619F0
+	0x019619EC BL 0xD54BD8
+	0x019619F0 LDR X8, [X0 + 0xC0]
+	0x019619F4 LDR X8, [X8 + 0x8]
+	0x019619F8 LDR X8, [X8 + 0x80]
+	0x019619FC ADD X0, X31, 0x50
+	0x01961A00 ADD X1, X8, 0x60
+	0x01961A04 BL 0xD1D5D8
+	0x01961A08 MOV X1, X0
+	0x01961A0C ADD X0, X31, 0x78
+	0x01961A10 MOV X2, X23
+	0x01961A14 BL 0x1D185E0
+	0x01961A18 CBZ X26, 0x1961B38
+	0x01961A1C LDR W8, [X26 + 0x18]
+	0x01961A20 CMP X20, X8
+	0x01961A24 B.CS 0x1961B28
+	0x01961A28 LDR X0, [X29]
+
+ISIL:
+	001 Move [X31-64], X30
+	002 Move [X31-56], X25
+	003 Move [X31+16], X24
+	004 Move [X31+24], X23
+	005 Move [X31+32], X22
+	006 Move [X31+40], X21
+	007 Move [X31+48], X20
+	008 Move [X31+56], X19
+	009 Move W19, W4
+	010 Move W8, [0x6FE78B]
+	011 Move X24, [0x5005F0]
+	012 Move W20, W3
+	013 Move X21, X2
+	014 Move X22, X1
+	015 Move X23, X0
+	016 Move TEMP, X8
+	017 And TEMP, TEMP, 1
+	018 Compare TEMP, 1
+	019 JumpIfEqual {24}
+	020 Move X0, [0x5005F0]
+	021 Call 0xD215B4
+	022 Move W8, 1
+	023 Move [X25+1931], W8
+	024 Move X8, [X23]
+	025 Move X1, [X24]
+	026 NotImplemented "Instruction LDRH not yet implemented."
+	027 Compare X9, 0
+	028 JumpIfEqual {35}
+	029 Move X10, [X8+176]
+	030 Add X10, X10, 8
+	031 NotImplemented "Instruction LDUR not yet implemented."
+	032 NotImplemented "Instruction CMP not yet implemented."
+	033 Subtract X9, X9, 1
+	034 Add X10, X10, 16
+	035 Move X0, X23
+	036 Move W2, 3
+	037 Call 0xD58F0C
+	038 Move W9, [X10]
+	039 Add W9, W9, 3
+	040 Add X8, X8, W9
+	041 Add X0, X8, 312
+	042 Move X8, [X0]
+	043 Move X7, [X0+8]
+	044 Move X0, X23
+	045 Move X1, X22
+	046 Move X2, X21
+	047 Move W3, W20
+	048 Move W4, W19
+	049 Move X20, [X31+48]
+	050 Move X19, [X31+56]
+	051 Move X22, [X31+32]
+	052 Move X21, [X31+40]
+	053 Move W5, W31
+	054 Move X24, [X31+16]
+	055 Move X23, [X31+24]
+	056 Move TEMP, 0
+	057 Not TEMP
+	058 Move W6, TEMP
+	059 Move X30, [X31+64]
+	060 Move X25, [X31+72]
+	061 CallNoReturn X8
+
+Method: System.Void SetInputAttachment(UnityEngine.Rendering.RenderGraphModule.TextureHandle tex, System.Int32 index, UnityEngine.Rendering.RenderGraphModule.AccessFlags flags, System.Int32 mipLevel, System.Int32 depthSlice)
+
+Disassembly:
+	
+
+ISIL:
+No ISIL was generated
+Method: System.Void SetRenderAttachmentDepth(UnityEngine.Rendering.RenderGraphModule.TextureHandle tex, UnityEngine.Rendering.RenderGraphModule.AccessFlags flags = 2)
+
+Disassembly:
+	0x01961A2C MOV X24, X29
+	0x01961A30 LDR W29, [X31 + 0x78]
+	0x01961A34 LDUR X23, [X28 + 0x20]
+	0x01961A38 LDR W8, [X0 + 0xE4]
+	0x01961A3C CBNZ W8, 0x1961A44
+	0x01961A40 BL 0xD1D6E8
+	0x01961A44 CBZ X23, 0x1961B40
+	0x01961A48 ADRP X8, 0x4FC000
+	0x01961A4C LDR X8, [X8 + 0x830]
+	0x01961A50 LDR X2, [X8]
+	0x01961A54 AND W1, W29, 0xFFFF
+	0x01961A58 MOV X0, X23
+	0x01961A5C BL 0xFCAF08
+	0x01961A60 LDR W8, [X0 + 0x10]
+	0x01961A64 MOV X23, X0
+	0x01961A68 LDR X0, [X0 + 0x8]
+	0x01961A6C ADD W8, W8, 0x1
+	0x01961A70 STR W8, [X23 + 0x10]
+	0x01961A74 CBZ X0, 0x1961B1C
+	0x01961A78 LDR X2, [X25]
+	0x01961A7C STR W21, [X31 + 0x88]
+	0x01961A80 ADD X1, X31, 0x88
+	0x01961A84 MOV X29, X24
+	0x01961A88 BL 0xE231F8
+	0x01961A8C LDR X0, [X23]
+	0x01961A90 CBZ X0, 0x1961B30
+	0x01961A94 LDR X2, [X25]
+	0x01961A98 STR W21, [X31 + 0x8C]
+	0x01961A9C ADD X1, X31, 0x8C
+	0x01961AA0 BL 0xE231F8
+	0x01961AA4 B 0x1961994
+	0x01961AA8 ADRP X8, 0x4FC000
+	0x01961AAC ADD X0, X31, 0x50
+	0x01961AB0 LDR X8, [X8 + 0x838]
+	0x01961AB4 LDR X1, [X8]
+	0x01961AB8 BL 0xFD90C8
+	0x01961ABC ADD X20, X20, 0x1
+	0x01961AC0 CMP X20, 0x3
+	0x01961AC4 B.NE 0x1961648
+	0x01961AC8 B 0x1961C64
+	0x01961ACC BL 0xD1D814
+	0x01961AD0 B 0x1961CA8
+	0x01961AD4 BL 0xD1D81C
+	0x01961AD8 B 0x1961CA8
+	0x01961ADC BL 0xD1D814
+	0x01961AE0 B 0x1961CA8
+	0x01961AE4 BL 0xD1D814
+	0x01961AE8 B 0x1961CA8
+	0x01961AEC BL 0xD1D814
+	0x01961AF0 B 0x1961CA8
+
+ISIL:
+	001 Move [X31-64], X30
+	002 Move [X31+16], X24
+	003 Move [X31+24], X23
+	004 Move [X31+32], X22
+	005 Move [X31+40], X21
+	006 Move [X31+48], X20
+	007 Move [X31+56], X19
+	008 Move W19, W3
+	009 Move W8, [0x6FE78C]
+	010 Move X23, [0x5005F0]
+	011 Move X20, X2
+	012 Move X21, X1
+	013 Move X22, X0
+	014 Move TEMP, X8
+	015 And TEMP, TEMP, 1
+	016 Compare TEMP, 1
+	017 JumpIfEqual {22}
+	018 Move X0, [0x5005F0]
+	019 Call 0xD215B4
+	020 Move W8, 1
+	021 Move [X24+1932], W8
+	022 Move X8, [X22]
+	023 Move X1, [X23]
+	024 NotImplemented "Instruction LDRH not yet implemented."
+	025 Compare X9, 0
+	026 JumpIfEqual {33}
+	027 Move X10, [X8+176]
+	028 Add X10, X10, 8
+	029 NotImplemented "Instruction LDUR not yet implemented."
+	030 NotImplemented "Instruction CMP not yet implemented."
+	031 Subtract X9, X9, 1
+	032 Add X10, X10, 16
+	033 Move X0, X22
+	034 Move W2, 5
+	035 Call 0xD58F0C
+	036 Move W9, [X10]
+	037 Add W9, W9, 5
+	038 Add X8, X8, W9
+	039 Add X0, X8, 312
+	040 Move X7, [X0]
+	041 Move X6, [X0+8]
+	042 Move X0, X22
+	043 Move X1, X21
+	044 Move X2, X20
+	045 Move W3, W19
+	046 Move X20, [X31+48]
+	047 Move X19, [X31+56]
+	048 Move W4, W31
+	049 Move X22, [X31+32]
+	050 Move X21, [X31+40]
+	051 Move TEMP, 0
+	052 Not TEMP
+	053 Move W5, TEMP
+	054 Move X24, [X31+16]
+	055 Move X23, [X31+24]
+	056 Move X30, [X31+64]
+	057 CallNoReturn X7
+
+Method: System.Void SetRenderAttachmentDepth(UnityEngine.Rendering.RenderGraphModule.TextureHandle tex, UnityEngine.Rendering.RenderGraphModule.AccessFlags flags, System.Int32 mipLevel, System.Int32 depthSlice)
+
+Disassembly:
+	
+
+ISIL:
+No ISIL was generated
+Method: UnityEngine.Rendering.RenderGraphModule.TextureHandle SetRandomAccessAttachment(UnityEngine.Rendering.RenderGraphModule.TextureHandle tex, System.Int32 index, UnityEngine.Rendering.RenderGraphModule.AccessFlags flags = 3)
+
+Disassembly:
+	
+
+ISIL:
+No ISIL was generated
+Method: UnityEngine.Rendering.RenderGraphModule.BufferHandle UseBufferRandomAccess(UnityEngine.Rendering.RenderGraphModule.BufferHandle tex, System.Int32 index, UnityEngine.Rendering.RenderGraphModule.AccessFlags flags = 1)
+
+Disassembly:
+	
+
+ISIL:
+No ISIL was generated
+Method: UnityEngine.Rendering.RenderGraphModule.BufferHandle UseBufferRandomAccess(UnityEngine.Rendering.RenderGraphModule.BufferHandle tex, System.Int32 index, System.Boolean preserveCounterValue, UnityEngine.Rendering.RenderGraphModule.AccessFlags flags = 1)
+
+Disassembly:
+	
+
+ISIL:
+No ISIL was generated
+Method: System.Void SetRenderFunc(UnityEngine.Rendering.RenderGraphModule.BaseRenderFunc`2<PassData, UnityEngine.Rendering.RenderGraphModule.RasterGraphContext> renderFunc)
+
+Disassembly:
+	
+
+ISIL:
+No ISIL was generated

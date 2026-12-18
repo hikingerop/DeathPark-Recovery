@@ -1,0 +1,194 @@
+Type: UnityEngine.Rendering.RenderGraphModule.NativeRenderPassCompiler.NativeListExtensions
+
+Method: System.ReadOnlySpan`1<T> MakeReadOnlySpan(ref Unity.Collections.NativeList`1<T> list, System.Int32 first, System.Int32 numElements)
+
+Disassembly:
+	0x00F45114 ADD X9, X9, 0xF
+	0x00F45118 AND X9, X9, 0x1FFFFFFFF
+	0x00F4511C SUB X21, X10, X9
+	0x00F45120 ADD X31, X21, 0x0
+	0x00F45124 STP X31, X31, [X29 - 0x30]
+	0x00F45128 LDR X0, [X8]
+	0x00F4512C ADD X9, X0, 0x135
+	0x00F45130 LDRH W9, [X9]
+	0x00F45134 TBNZ X9, 0x0, 0xF45140
+	0x00F45138 BL 0xD54BD8
+	0x00F4513C LDR X8, [X20 + 0x38]
+	0x00F45140 LDR X1, [X8 + 0x8]
+	0x00F45144 SUB X5, X29, 0x20
+	0x00F45148 MOV X2, X21
+	0x00F4514C MOV X3, X19
+	0x00F45150 MOV X4, X31
+	0x00F45154 BL 0xD1E1E8
+	0x00F45158 ADRP X8, 0xEE0000
+	0x00F4515C LDR X8, [X8 + 0x798]
+	0x00F45160 LDUR V0, [X29 - 0x20]
+	0x00F45164 LDR X0, [X8]
+	0x00F45168 STUR V0, [X29 - 0x30]
+	0x00F4516C LDR W8, [X0 + 0xE4]
+	0x00F45170 CBNZ W8, 0xF45178
+	0x00F45174 BL 0xD1D6E8
+	0x00F45178 SUB X0, X29, 0x30
+	0x00F4517C MOV X1, X31
+	0x00F45180 BL 0x1A4B05C
+	0x00F45184 LDR X8, [X22 + 0x28]
+	0x00F45188 LDUR X9, [X29 - 0x8]
+	0x00F4518C CMP X8, X9
+	0x00F45190 B.NE 0xF451A8
+	0x00F45194 ADD X31, X29, 0x0
+	0x00F45198 LDP X20, X19, [X31 + 0x20]
+	0x00F4519C LDP X22, X21, [X31 + 0x10]
+	0x00F451A0 LDP X29, X30, [X31], #0x30
+	0x00F451A4 RET
+	0x00F451A8 BL 0x1D18670
+	0x00F451AC STP X29, X30, [X31 - 0x30]!
+	0x00F451B0 STP X22, X21, [X31 + 0x10]
+	0x00F451B4 STP X20, X19, [X31 + 0x20]
+	0x00F451B8 ADD X29, X31, 0x0
+	0x00F451BC SUB X31, X31, 0x30
+	0x00F451C0 MRS X22, 0xC000
+	0x00F451C4 MOV X20, X1
+	0x00F451C8 MOV X19, X0
+	0x00F451CC LDR X8, [X22 + 0x28]
+	0x00F451D0 STUR X8, [X29 - 0x8]
+	0x00F451D4 LDR X8, [X1 + 0x38]
+	0x00F451D8 CBNZ X8, 0xF451FC
+	0x00F451DC ADRP X0, 0xEE0000
+	0x00F451E0 LDR X0, [X0 + 0x798]
+	0x00F451E4 BL 0xD1D5B4
+	0x00F451E8 LDR X8, [X20 + 0x38]
+	0x00F451EC CBNZ X8, 0xF451FC
+	0x00F451F0 MOV X0, X20
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31-40], X23
+	003 Move [X31+16], X22
+	004 Move [X31+24], X21
+	005 Move [X31+32], X20
+	006 Move [X31+40], X19
+	007 Move X8, [X3+56]
+	008 Move X21, X3
+	009 Move W19, W2
+	010 Move W20, W1
+	011 Move X22, X0
+	012 Compare X8, 0
+	013 JumpIfNotEqual {16}
+	014 Move X0, X21
+	015 Call 0xD58C34
+	016 Move X8, [X22]
+	017 Compare X8, 0
+	018 JumpIfEqual {76}
+	019 Move X9, [X21+56]
+	020 Move X23, [X8]
+	021 Move X21, [X9+48]
+	022 Move X9, [X9+32]
+	023 Move X0, [X21+32]
+	024 NotImplemented "Instruction LDRSW not yet implemented."
+	025 Add X10, X0, 309
+	026 NotImplemented "Instruction LDRH not yet implemented."
+	027 Move TEMP, X10
+	028 And TEMP, TEMP, 1
+	029 Compare TEMP, 1
+	030 JumpIfEqual {32}
+	031 Call 0xD58BD8
+	032 Move X8, [X0+192]
+	033 Move X0, [X8+48]
+	034 Call 0xD22300
+	035 Move TEMP, X0
+	036 And TEMP, TEMP, 1
+	037 Compare TEMP, 1
+	038 JumpIfNotEqual {61}
+	039 Move X0, [X21+32]
+	040 Add X8, X0, 309
+	041 NotImplemented "Instruction LDRH not yet implemented."
+	042 Move TEMP, X8
+	043 And TEMP, TEMP, 1
+	044 Compare TEMP, 1
+	045 Invalid "Jump target not found in method."
+	046 Call 0xD58BD8
+	047 Move X8, [0xEDD370]
+	048 Move X9, [X0+192]
+	049 Move X8, [X8+224]
+	050 Move X21, [X9+56]
+	051 Move W10, [X8+228]
+	052 Compare W10, 0
+	053 JumpIfNotEqual {56}
+	054 Move X0, X8
+	055 Call 0xD216E8
+	056 Move X0, X21
+	057 Move X1, X31
+	058 Call Type.GetTypeFromHandle, X0
+	059 Move X1, X31
+	060 Call ThrowHelper.ThrowInvalidTypeWithPointersNotSupported, X0
+	061 Move TEMP, X19
+	062 And TEMP, TEMP, -2147483648
+	063 Compare TEMP, -2147483648
+	064 JumpIfNotEqual {67}
+	065 Move X0, X31
+	066 Call ThrowHelper.ThrowArgumentOutOfRangeException
+	067 NotImplemented "Instruction SMADDL not yet implemented."
+	068 Move W1, W19
+	069 Move X20, [X31+32]
+	070 Move X19, [X31+40]
+	071 Move X22, [X31+16]
+	072 Move X21, [X31+24]
+	073 Move X30, [X31+48]
+	074 Move X23, [X31+56]
+	075 Return X0
+	076 Call 0xD21814
+
+Method: System.Int32 LastIndex(ref Unity.Collections.NativeList`1<T> list)
+
+Disassembly:
+	0x00F450C0 LDR X8, [X22 + 0x28]
+	0x00F450C4 STUR X8, [X29 - 0x8]
+	0x00F450C8 LDR X8, [X1 + 0x38]
+	0x00F450CC CBNZ X8, 0xF450F0
+	0x00F450D0 ADRP X0, 0xEE0000
+	0x00F450D4 LDR X0, [X0 + 0x798]
+	0x00F450D8 BL 0xD1D5B4
+	0x00F450DC LDR X8, [X20 + 0x38]
+	0x00F450E0 CBNZ X8, 0xF450F0
+	0x00F450E4 MOV X0, X20
+	0x00F450E8 BL 0xD54C34
+	0x00F450EC LDR X8, [X20 + 0x38]
+	0x00F450F0 LDR X0, [X8]
+	0x00F450F4 ADD X9, X0, 0x135
+	0x00F450F8 LDRH W9, [X9]
+	0x00F450FC TBNZ X9, 0x0, 0xF45108
+	0x00F45100 BL 0xD54BD8
+	0x00F45104 LDR X8, [X20 + 0x38]
+	0x00F45108 LDR W9, [X0 + 0xFC]
+	0x00F4510C ADD X10, X31, 0x0
+	0x00F45110 ADD W9, W9, 0x10
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X8, [X1+56]
+	005 Move X19, X0
+	006 Compare X8, 0
+	007 JumpIfNotEqual {12}
+	008 Move X0, X1
+	009 Move X20, X1
+	010 Call 0xD58C34
+	011 Move X8, [X20+56]
+	012 Move X8, [X8+8]
+	013 Move X19, [X19]
+	014 Move X0, [X8+32]
+	015 Add X8, X0, 309
+	016 NotImplemented "Instruction LDRH not yet implemented."
+	017 Move TEMP, X8
+	018 And TEMP, TEMP, 1
+	019 Compare TEMP, 1
+	020 JumpIfEqual {22}
+	021 Call 0xD58BD8
+	022 Move W8, [X19+8]
+	023 Move X20, [X31+16]
+	024 Move X19, [X31+24]
+	025 Subtract W0, W8, 1
+	026 Move X30, [X31+32]
+	027 Return X0
+

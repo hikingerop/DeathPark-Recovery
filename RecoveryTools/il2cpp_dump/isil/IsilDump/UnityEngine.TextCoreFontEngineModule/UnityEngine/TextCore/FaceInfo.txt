@@ -1,0 +1,252 @@
+Type: UnityEngine.TextCore.FaceInfo
+
+Method: System.Int32 get_faceIndex()
+
+Disassembly:
+	0x01ACAA70 MOV X0, X8
+	0x01ACAA74 BL 0xD1D804
+
+ISIL:
+	001 Move W0, [X0]
+	002 Return X0
+
+Method: System.String get_familyName()
+
+Disassembly:
+	0x01ACAA78 LDR X1, [X19]
+	0x01ACAA7C MOV X19, X0
+
+ISIL:
+	001 Move X0, [X0+8]
+	002 Return X0
+
+Method: System.String get_styleName()
+
+Disassembly:
+	0x01ACAA80 BL 0xFC3118
+	0x01ACAA84 LDR X8, [X20]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Single get_pointSize()
+
+Disassembly:
+	0x01ACAA88 LDP X22, X21, [X31 + 0x20]
+	0x01ACAA8C LDP X24, X23, [X31 + 0x10]
+
+ISIL:
+	001 Move S0, [X0+24]
+	002 Return V0
+
+Method: System.Single get_scale()
+
+Disassembly:
+	0x01ACAA90 LDR X8, [X8 + 0xB8]
+	0x01ACAA94 STR X19, [X8 + 0x50]
+
+ISIL:
+	001 Move S0, [X0+28]
+	002 Return V0
+
+Method: System.Void set_scale(System.Single value)
+
+Disassembly:
+	0x01ACAA98 LDP X20, X19, [X31 + 0x30]
+	0x01ACAA9C LDP X30, X25, [X31], #0x40
+
+ISIL:
+	001 Move [X0+28], S0
+	002 Return 
+
+Method: System.Int32 get_unitsPerEM()
+
+Disassembly:
+	0x01ACAAA0 RET
+	0x01ACAAA4 LDR S0, [X0]
+
+ISIL:
+	001 Move W0, [X0+32]
+	002 Return X0
+
+Method: System.Void set_unitsPerEM(System.Int32 value)
+
+Disassembly:
+	0x01ACAAA8 RET
+	0x01ACAAAC STR S0, [X0]
+
+ISIL:
+	001 Move [X0+32], W1
+	002 Return 
+
+Method: System.Single get_lineHeight()
+
+Disassembly:
+	0x01ACAAB0 RET
+	0x01ACAAB4 LDR S0, [X0 + 0x4]
+
+ISIL:
+	001 Move S0, [X0+36]
+	002 Return V0
+
+Method: System.Single get_ascentLine()
+
+Disassembly:
+	0x01ACAAB8 RET
+	0x01ACAABC STR S0, [X0 + 0x4]
+
+ISIL:
+	001 Move S0, [X0+40]
+	002 Return V0
+
+Method: System.Single get_capLine()
+
+Disassembly:
+	0x01ACAAC0 RET
+	0x01ACAAC4 LDR S0, [X0 + 0x8]
+
+ISIL:
+	001 Move S0, [X0+44]
+	002 Return V0
+
+Method: System.Void set_capLine(System.Single value)
+
+Disassembly:
+	0x01ACAAC8 RET
+	0x01ACAACC STR S0, [X0 + 0x8]
+
+ISIL:
+	001 Move [X0+44], S0
+	002 Return 
+
+Method: System.Single get_meanLine()
+
+Disassembly:
+	0x01ACAAD0 RET
+	0x01ACAAD4 LDR S0, [X0 + 0xC]
+
+ISIL:
+	001 Move S0, [X0+48]
+	002 Return V0
+
+Method: System.Void set_meanLine(System.Single value)
+
+Disassembly:
+	0x01ACAAD8 RET
+	0x01ACAADC FADD S2, S2, S6
+
+ISIL:
+	001 Move [X0+48], S0
+	002 Return 
+
+Method: System.Single get_baseline()
+
+Disassembly:
+	0x01ACAAE0 FADD S0, S0, S4
+	0x01ACAAE4 FADD S1, S1, S5
+
+ISIL:
+	001 Move S0, [X0+52]
+	002 Return V0
+
+Method: System.Single get_descentLine()
+
+Disassembly:
+	0x01ACAAE8 FADD S3, S3, S7
+	0x01ACAAEC RET
+
+ISIL:
+	001 Move S0, [X0+56]
+	002 Return V0
+
+Method: System.Single get_superscriptOffset()
+
+Disassembly:
+	0x01ACAAF0 SUB X31, X31, 0x30
+	0x01ACAAF4 STP X30, X21, [X31 + 0x10]
+
+ISIL:
+	001 Move S0, [X0+60]
+	002 Return V0
+
+Method: System.Single get_superscriptSize()
+
+Disassembly:
+	0x01ACAAF8 STP X20, X19, [X31 + 0x20]
+	0x01ACAAFC ADRP X21, 0x596000
+
+ISIL:
+	001 Move S0, [X0+64]
+	002 Return V0
+
+Method: System.Single get_subscriptOffset()
+
+Disassembly:
+	0x01ACAB00 ADRP X20, 0x39B000
+	0x01ACAB04 MOV X19, X0
+
+ISIL:
+	001 Move S0, [X0+68]
+	002 Return V0
+
+Method: System.Single get_subscriptSize()
+
+Disassembly:
+	0x01ACAB08 LDRB W8, [X21 + 0x240]
+	0x01ACAB0C LDR X20, [X20 + 0xC70]
+
+ISIL:
+	001 Move S0, [X0+72]
+	002 Return V0
+
+Method: System.Single get_underlineOffset()
+
+Disassembly:
+	0x01ACAB10 TBNZ X8, 0x0, 0x1ACAB28
+	0x01ACAB14 ADRP X0, 0x39B000
+
+ISIL:
+	001 Move S0, [X0+76]
+	002 Return V0
+
+Method: System.Single get_underlineThickness()
+
+Disassembly:
+	0x01ACAB18 LDR X0, [X0 + 0xC70]
+	0x01ACAB1C BL 0xD1D5B4
+
+ISIL:
+	001 Move S0, [X0+80]
+	002 Return V0
+
+Method: System.Single get_strikethroughOffset()
+
+Disassembly:
+	0x01ACAB20 MOVZ W8, 0x1
+	0x01ACAB24 STRB W8, [X21 + 0x240]
+
+ISIL:
+	001 Move S0, [X0+84]
+	002 Return V0
+
+Method: System.Void set_strikethroughOffset(System.Single value)
+
+Disassembly:
+	0x01ACAB28 LDR V0, [X19]
+	0x01ACAB2C LDR X0, [X20]
+
+ISIL:
+	001 Move [X0+84], S0
+	002 Return 
+
+Method: System.Single get_tabWidth()
+
+Disassembly:
+	0x01ACAB30 ADD X1, X31, 0x0
+	0x01ACAB34 STR V0, [X31]
+
+ISIL:
+	001 Move S0, [X0+92]
+	002 Return V0
+

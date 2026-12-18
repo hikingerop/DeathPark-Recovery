@@ -1,0 +1,37 @@
+Type: UnityEngine.UIElements.TabView+<>c__DisplayClass56_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x01C67B84 CBZ X20, 0x1C67CB0
+	0x01C67B88 ADRP X8, 0x20A000
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <FindTabByKey>b__0(UnityEngine.UIElements.Tab tab)
+
+Disassembly:
+	0x01C67FCC CBZ X20, 0x1C68324
+	0x01C67FD0 LDR X8, [X20]
+	0x01C67FD4 MOV X22, X1
+	0x01C67FD8 LDR X1, [X23]
+	0x01C67FDC MOV X21, X0
+	0x01C67FE0 LDRH W9, [X8 + 0x12E]
+	0x01C67FE4 CBZ X9, 0x1C68008
+	0x01C67FE8 LDR X10, [X8 + 0xB0]
+
+ISIL:
+	001 Compare X1, 0
+	002 JumpIfEqual {9}
+	003 Move X8, [X1+88]
+	004 Move X1, [X0+16]
+	005 Move X2, X31
+	006 Move X0, X8
+	007 Call String.op_Equality, X0, X1
+	008 Return X0
+	009 Move [X31-16], X30
+	010 Call 0xD21814
+

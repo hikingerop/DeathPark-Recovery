@@ -1,0 +1,96 @@
+Type: UnityEngine.Rendering.BatchPackedCullingViewID
+
+Method: System.Int32 GetHashCode()
+
+Disassembly:
+	0x01A6EA4C STP S0, S1, [X19 + 0x8]
+	0x01A6EA50 STR S2, [X19 + 0x10]
+
+ISIL:
+	001 Move X1, X31
+	002 Call UInt64.GetHashCode, X0
+	003 Return X0
+
+Method: System.Boolean Equals(UnityEngine.Rendering.BatchPackedCullingViewID other)
+
+Disassembly:
+	0x01A6EA54 BL 0x1A2EDD4
+	0x01A6EA58 CBZ X0, 0x1A6EB7C
+	0x01A6EA5C MOV X1, X31
+	0x01A6EA60 BL 0x1A3F874
+
+ISIL:
+	001 Move X8, [X0]
+	002 NotImplemented "Instruction CMP not yet implemented."
+	003 NotImplemented "Instruction CSET not yet implemented."
+	004 Return X0
+
+Method: System.Boolean Equals(System.Object obj)
+
+Disassembly:
+	0x01A6EA64 MOV X0, X20
+	0x01A6EA68 STP S0, S1, [X19 + 0x14]
+	0x01A6EA6C STP S2, S3, [X19 + 0x1C]
+	0x01A6EA70 BL 0x1A6E56C
+	0x01A6EA74 MOV X0, X20
+	0x01A6EA78 MOV X1, X31
+	0x01A6EA7C FMOV S8, S0
+	0x01A6EA80 FMOV S9, S1
+	0x01A6EA84 FMOV S10, S2
+	0x01A6EA88 FMOV S11, S3
+	0x01A6EA8C BL 0x1A0CDB8
+	0x01A6EA90 MOV X0, X20
+	0x01A6EA94 MOV X1, X31
+	0x01A6EA98 FMOV S12, S0
+	0x01A6EA9C FMOV S13, S1
+	0x01A6EAA0 FMOV S14, S2
+	0x01A6EAA4 FMOV S15, S3
+	0x01A6EAA8 BL 0x1A0D0CC
+	0x01A6EAAC FMOV S4, S0
+	0x01A6EAB0 FMOV S0, S12
+	0x01A6EAB4 FMOV S1, S13
+	0x01A6EAB8 FMOV S2, S14
+	0x01A6EABC FMOV S3, S15
+	0x01A6EAC0 BL 0x1A6DF7C
+	0x01A6EAC4 MOV X0, X20
+	0x01A6EAC8 STP S0, S1, [X31 + 0x30]
+	0x01A6EACC STP S2, S3, [X31 + 0x38]
+	0x01A6EAD0 BL 0x1A6E4A0
+	0x01A6EAD4 STP S0, S1, [X31 + 0x20]
+	0x01A6EAD8 FMOV S0, S8
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X20, X1
+	006 Move X19, X0
+	007 Move W8, [0x5F5173]
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x3F91E8]
+	013 Call 0xD215B4
+	014 Move W8, 1
+	015 Move [X21+371], W8
+	016 Compare X20, 0
+	017 JumpIfEqual {22}
+	018 Move X8, [0x3F91E8]
+	019 Move X9, [X20]
+	020 Move X8, [X8]
+	021 NotImplemented "Instruction CMP not yet implemented."
+	022 Move W0, W31
+	023 Move X0, X20
+	024 Call 0xD216F4
+	025 Move X8, [X19]
+	026 Move X9, [X0]
+	027 NotImplemented "Instruction CMP not yet implemented."
+	028 NotImplemented "Instruction CSET not yet implemented."
+	029 Move X20, [X31+16]
+	030 Move X19, [X31+24]
+	031 Move X30, [X31+32]
+	032 Move X21, [X31+40]
+	033 Return X0
+

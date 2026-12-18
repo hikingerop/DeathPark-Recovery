@@ -1,0 +1,36 @@
+Type: Tayx.Graphy.GraphyDebugger+<>c__DisplayClass18_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x01798A20 B 0x1798A28
+	0x01798A24 B 0x1798A28
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <GetFirstDebugPacketWithId>b__0(Tayx.Graphy.GraphyDebugger+DebugPacket x)
+
+Disassembly:
+	0x01799790 MOV X1, X0
+	0x01799794 ADD X0, X31, 0x38
+	0x01799798 MOV X2, X21
+	0x0179979C BL 0x1D185E0
+	0x017997A0 LDR X0, [X31 + 0x38]
+	0x017997A4 CBZ X0, 0x17997E0
+	0x017997A8 AND W1, W20, 0x1
+	0x017997AC MOV X2, X31
+
+ISIL:
+	001 Compare X1, 0
+	002 JumpIfEqual {8}
+	003 Move W8, [X1+20]
+	004 Move W9, [X0+16]
+	005 NotImplemented "Instruction CMP not yet implemented."
+	006 NotImplemented "Instruction CSET not yet implemented."
+	007 Return X0
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+

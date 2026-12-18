@@ -1,0 +1,85 @@
+Type: FPSTarget
+
+Method: System.Void Start()
+
+Disassembly:
+	0x00E184A4 B.NE 0xE184D8
+	0x00E184A8 LDR D0, [X31 + 0x8]
+	0x00E184AC FMOV S2, 1
+	0x00000000 INVALID
+	0x00E184B4 FCVTZS X8, D0
+	0x00E184B8 FADD S0, S1, S2
+	0x00E184BC ANDS X31, X8, 0x1
+	0x00E184C0 FCSEL S0, S1, S0, EQ
+	0x00E184C4 B 0xE184E4
+	0x00E184C8 FMOV S0, -0.5
+	0x00E184CC FADD S0, S8, S0
+	0x00E184D0 FRINTP S0, S0
+	0x00E184D4 B 0xE184E4
+	0x00E184D8 FMOV S0, 0.5
+	0x00E184DC FADD S0, S8, S0
+	0x00E184E0 FRINTM S0, S0
+	0x00E184E4 CBZ X19, 0xE18508
+	0x00E184E8 FMOV S1, 10
+	0x00E184EC FDIV S0, S0, S1
+	0x00E184F0 STR S0, [X19 + 0x14]
+	0x00E184F4 LDP X20, X19, [X31 + 0x30]
+	0x00E184F8 LDP X22, X21, [X31 + 0x20]
+	0x00E184FC LDP X30, X23, [X31 + 0x10]
+	0x00E18500 LDR V8, [X31], #0x40
+	0x00E18504 RET
+	0x00E18508 BL 0xD1D814
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X19, X0
+	006 Move W8, [0x124200E]
+	007 Move X20, [0x100A020]
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x100A020]
+	013 Call 0xD215B4
+	014 Move W8, 1
+	015 Move [X21+14], W8
+	016 Move W0, W31
+	017 Move X1, X31
+	018 Call QualitySettings.set_vSyncCount, X0
+	019 Move X0, [X20]
+	020 Move W19, [X19+32]
+	021 Move W8, [X0+228]
+	022 Compare W8, 0
+	023 JumpIfNotEqual {25}
+	024 Call 0xD216E8
+	025 Move W0, W19
+	026 Move X20, [X31+16]
+	027 Move X19, [X31+24]
+	028 Move X1, X31
+	029 Move X30, [X31+32]
+	030 Move X21, [X31+40]
+	031 Call Application.set_targetFrameRate, X0
+	032 Return 
+
+Method: System.Void Update()
+
+Disassembly:
+	0x00E1850C STR X30, [X31 - 0x30]!
+
+ISIL:
+	001 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x00E18510 STP X22, X21, [X31 + 0x10]
+	0x00E18514 STP X20, X19, [X31 + 0x20]
+
+ISIL:
+	001 Move X1, X31
+	002 Call MonoBehaviour..ctor, X0
+	003 Return 
+

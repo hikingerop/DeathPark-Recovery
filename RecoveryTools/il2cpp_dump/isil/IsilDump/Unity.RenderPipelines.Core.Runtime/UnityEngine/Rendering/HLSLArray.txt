@@ -1,0 +1,36 @@
+Type: UnityEngine.Rendering.HLSLArray
+
+Method: System.Void .ctor(System.Int32 arraySize, System.Type elementType)
+
+Disassembly:
+	0x01933CA4 BL 0x1A1BED4
+	0x01933CA8 STR W0, [X31 + 0x64]
+	0x01933CAC TBZ X0, 0x0, 0x1933F10
+	0x01933CB0 LDR X19, [X31 + 0x88]
+	0x01933CB4 MOV X0, X19
+	0x01933CB8 BL 0x1933F50
+	0x01933CBC LDR X9, [X31 + 0x78]
+	0x01933CC0 STP X22, X23, [X19 + 0x18]
+	0x01933CC4 MOVZ W21, 0x1
+	0x01933CC8 LDRB W8, [X9 + 0x10]
+	0x01933CCC LDR X10, [X9, X8, LSL #3]
+	0x01933CD0 LDRB W8, [X9 + 0x11]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W20, W1
+	006 Move X1, X31
+	007 Move X19, X2
+	008 Move X21, X0
+	009 Call Attribute..ctor, X0
+	010 Move [X21+16], W20
+	011 Move [X21+24], X19
+	012 Move X20, [X31+16]
+	013 Move X19, [X31+24]
+	014 Move X30, [X31+32]
+	015 Move X21, [X31+40]
+	016 Return 
+

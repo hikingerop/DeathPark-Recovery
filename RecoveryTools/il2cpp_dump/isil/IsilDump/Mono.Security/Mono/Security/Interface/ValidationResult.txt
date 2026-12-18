@@ -1,0 +1,70 @@
+Type: Mono.Security.Interface.ValidationResult
+
+Method: System.Void .ctor(System.Boolean trusted, System.Boolean user_denied, System.Int32 error_code, System.Nullable`1<Mono.Security.Interface.MonoSslPolicyErrors> policy_errors)
+
+Disassembly:
+	0x0110CBDC LDR X19, [X0]
+	0x0110CBE0 STR X19, [X31 + 0x8]
+	0x0110CBE4 BL 0x1D18620
+	0x0110CBE8 LDR X8, [X31 + 0x10]
+	0x0110CBEC MOV X1, X31
+	0x0110CBF0 LDR X0, [X8]
+	0x0110CBF4 BL 0x12E5A38
+	0x0110CBF8 CBZ X19, 0x110CBBC
+	0x0110CBFC MOV X0, X19
+	0x0110CC00 BL 0xD1D80C
+	0x0110CC04 MOV X19, X0
+	0x0110CC08 ADD X0, X31, 0x8
+	0x0110CC0C BL 0xC46038
+	0x0110CC10 MOV X0, X19
+	0x0110CC14 BL 0xE09EDC
+	0x0110CC18 BL 0xC44470
+	0x0110CC1C STP X30, X23, [X31 - 0x30]!
+	0x0110CC20 STP X22, X21, [X31 + 0x10]
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31-40], X23
+	003 Move [X31+16], X22
+	004 Move [X31+24], X21
+	005 Move [X31+32], X20
+	006 Move [X31+40], X19
+	007 Move W22, W1
+	008 Move X1, X31
+	009 Move X19, X4
+	010 Move W20, W3
+	011 Move W21, W2
+	012 Move X23, X0
+	013 Call Object..ctor, X0
+	014 Move [X23+16], W22
+	015 Move [X23+17], W21
+	016 Move X22, [X31+16]
+	017 Move X21, [X31+24]
+	018 Move [X23+20], W20
+	019 Move [X23+24], X19
+	020 Move X20, [X31+32]
+	021 Move X19, [X31+40]
+	022 Move X30, [X31+48]
+	023 Move X23, [X31+56]
+	024 Return 
+
+Method: System.Boolean get_Trusted()
+
+Disassembly:
+	0x0110CC24 STP X20, X19, [X31 + 0x20]
+	0x0110CC28 ADRP X20, 0xF4B000
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+
+Method: System.Boolean get_UserDenied()
+
+Disassembly:
+	0x0110CC2C ADRP X23, 0xD1D000
+	0x0110CC30 MOV X19, X0
+
+ISIL:
+	001 Move W0, [X0+17]
+	002 Return X0
+

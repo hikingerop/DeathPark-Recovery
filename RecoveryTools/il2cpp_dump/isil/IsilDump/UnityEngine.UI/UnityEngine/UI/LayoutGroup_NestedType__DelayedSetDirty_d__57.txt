@@ -1,0 +1,173 @@
+Type: UnityEngine.UI.LayoutGroup+<DelayedSetDirty>d__57
+
+Method: System.Void .ctor(System.Int32 <>1__state)
+
+Disassembly:
+	0x01CEC068 BL 0x1CF9480
+	0x01CEC06C LDRB W8, [X19 + 0xB9]
+	0x01CEC070 STR X31, [X19 + 0xA8]
+	0x01CEC074 CBZ W8, 0x1CEC088
+	0x01CEC078 MOV X0, X19
+	0x01CEC07C LDP X20, X19, [X31 + 0x10]
+	0x01CEC080 LDP X30, X21, [X31], #0x20
+	0x01CEC084 B 0x1CEAD34
+	0x01CEC088 LDP X20, X19, [X31 + 0x10]
+	0x01CEC08C LDP X30, X21, [X31], #0x20
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W19, W1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Object..ctor, X0
+	008 Move [X20+16], W19
+	009 Move X20, [X31+16]
+	010 Move X19, [X31+24]
+	011 Move X30, [X31+32]
+	012 Return 
+
+Method: System.Void System.IDisposable.Dispose()
+
+Disassembly:
+	0x01CEC090 RET
+
+ISIL:
+	001 Return 
+
+Method: System.Boolean MoveNext()
+
+Disassembly:
+	0x01CEC094 STP X30, X19, [X31 - 0x10]!
+	0x01CEC098 MOV X1, X31
+	0x01CEC09C MOV X19, X0
+	0x01CEC0A0 BL 0x1B16C48
+	0x01CEC0A4 MOV X0, X19
+	0x01CEC0A8 MOV X1, X31
+	0x01CEC0AC BL 0x1A2E6C0
+	0x01CEC0B0 TBZ X0, 0x0, 0x1CEC0DC
+	0x01CEC0B4 MOVZ W8, 0x1
+	0x01CEC0B8 MOV X0, X19
+	0x01CEC0BC STRB W8, [X19 + 0xA1]
+	0x01CEC0C0 BL 0x1CEBE94
+	0x01CEC0C4 LDR X8, [X19]
+	0x01CEC0C8 MOV X0, X19
+	0x01CEC0CC LDR X1, [X8 + 0x310]
+	0x01CEC0D0 LDR X2, [X8 + 0x308]
+	0x01CEC0D4 LDP X30, X19, [X31], #0x10
+	0x01CEC0D8 BR X2
+	0x01CEC0DC LDP X30, X19, [X31], #0x10
+	0x01CEC0E0 RET
+	0x01CEC0E4 RET
+	0x01CEC0E8 STP X30, X19, [X31 - 0x10]!
+	0x01CEC0EC MOV X1, X31
+	0x01CEC0F0 MOV X19, X0
+	0x01CEC0F4 BL 0x1B179B8
+	0x01CEC0F8 MOV X0, X19
+	0x01CEC0FC MOV X1, X31
+	0x01CEC100 BL 0x1A2E6C0
+	0x01CEC104 TBZ X0, 0x0, 0x1CEC130
+	0x01CEC108 MOVZ W8, 0x1
+	0x01CEC10C MOV X0, X19
+	0x01CEC110 STRB W8, [X19 + 0xA1]
+	0x01CEC114 BL 0x1CEBE94
+	0x01CEC118 LDR X8, [X19]
+	0x01CEC11C MOV X0, X19
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X19, X0
+	006 Move W8, [0x379DAC]
+	007 Move TEMP, X8
+	008 And TEMP, TEMP, 1
+	009 Compare TEMP, 1
+	010 JumpIfEqual {15}
+	011 Move X0, [0x176ED8]
+	012 Call 0xD215B4
+	013 Move W8, 1
+	014 Move [X20+3500], W8
+	015 Move W21, [X19+16]
+	016 Compare W21, 0
+	017 JumpIfEqual {32}
+	018 NotImplemented "Instruction CMP not yet implemented."
+	019 Move TEMP, 0
+	020 Not TEMP
+	021 Move W9, TEMP
+	022 Move X8, [0x176ED8]
+	023 Move X20, [X19+32]
+	024 Move [X19+16], W9
+	025 Move X0, [X8]
+	026 Move W8, [X0+228]
+	027 Compare W8, 0
+	028 JumpIfNotEqual {30}
+	029 Call 0xD216E8
+	030 Move X0, X20
+	031 Call LayoutRebuilder.MarkLayoutForRebuild, X0
+	032 Move W8, 1
+	033 Move [X19+24], X31
+	034 Move [X19+16], W8
+	035 Move X20, [X31+16]
+	036 Move X19, [X31+24]
+	037 NotImplemented "Instruction CMP not yet implemented."
+	038 NotImplemented "Instruction CSET not yet implemented."
+	039 Move X30, [X31+32]
+	040 Move X21, [X31+40]
+	041 Return X0
+
+Method: System.Object System.Collections.Generic.IEnumerator<System.Object>.get_Current()
+
+Disassembly:
+	0x01CEC120 LDR X1, [X8 + 0x310]
+	0x01CEC124 LDR X2, [X8 + 0x308]
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Void System.Collections.IEnumerator.Reset()
+
+Disassembly:
+	0x01CEC128 LDP X30, X19, [X31], #0x10
+	0x01CEC12C BR X2
+	0x01CEC130 LDP X30, X19, [X31], #0x10
+	0x01CEC134 RET
+	0x01CEC138 SUB X31, X31, 0x70
+	0x01CEC13C STP X29, X30, [X31 + 0x10]
+	0x01CEC140 STP X28, X27, [X31 + 0x20]
+	0x01CEC144 STP X26, X25, [X31 + 0x30]
+	0x01CEC148 STP X24, X23, [X31 + 0x40]
+	0x01CEC14C STP X22, X21, [X31 + 0x50]
+	0x01CEC150 STP X20, X19, [X31 + 0x60]
+	0x01CEC154 ADRP X19, 0x375000
+	0x01CEC158 ADRP X27, 0x189000
+	0x01CEC15C MOV X21, X0
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X0, [0x1359F0]
+	004 Call 0xD215C8
+	005 Call 0xD21804
+	006 Move X1, X31
+	007 Move X19, X0
+	008 Call NotSupportedException..ctor, X0
+	009 Move X0, [0x18D088]
+	010 Call 0xD215C8
+	011 Move X1, X0
+	012 Move X0, X19
+	013 Call 0xD216D8
+
+Method: System.Object System.Collections.IEnumerator.get_Current()
+
+Disassembly:
+	0x01CEC160 LDRB W8, [X19 + 0xDE6]
+	0x01CEC164 LDR X27, [X27 + 0x208]
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+

@@ -1,0 +1,59 @@
+Type: UnityEngine.Rendering.PostProcessing.PostProcessLayer+<>c__DisplayClass54_1
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x017CEDF8 LDR X8, [X8 + 0x20]
+	0x017CEDFC LDR X8, [X8 + 0xC0]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <UpdateBundleSortList>b__3(UnityEngine.Rendering.PostProcessing.PostProcessBundle b)
+
+Disassembly:
+	0x017CEE00 LDR X0, [X8 + 0xC8]
+	0x017CEE04 BL 0xD1E300
+	0x017CEE08 TBZ X0, 0x0, 0x17CEE30
+	0x017CEE0C LDR W2, [X19 + 0x18]
+	0x017CEE10 STR W31, [X19 + 0x18]
+	0x017CEE14 CMP W2, 0x1
+	0x017CEE18 B.LT 0x17CEE34
+	0x017CEE1C LDR X0, [X19 + 0x10]
+	0x017CEE20 MOV W1, W31
+	0x017CEE24 MOV X3, X31
+	0x017CEE28 BL 0x12B9FCC
+	0x017CEE2C B 0x17CEE34
+	0x017CEE30 STR W31, [X19 + 0x18]
+	0x017CEE34 LDP X20, X19, [X31 + 0x170]
+	0x017CEE38 LDP X22, X21, [X31 + 0x160]
+	0x017CEE3C LDP X24, X23, [X31 + 0x150]
+	0x017CEE40 LDP X26, X25, [X31 + 0x140]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Compare X1, 0
+	004 JumpIfEqual {23}
+	005 Move X19, X0
+	006 Move X0, [X1+24]
+	007 Compare X0, 0
+	008 JumpIfEqual {23}
+	009 Move X1, X31
+	010 Call "il2cpp_vm_object_is_inst", X0
+	011 Compare X0, 0
+	012 JumpIfEqual {23}
+	013 Move X8, [X0]
+	014 Move X9, [X8+744]
+	015 Move X1, [X8+752]
+	016 NotImplemented "Instruction BLR not yet implemented."
+	017 Move X1, [X19+16]
+	018 Move X2, X31
+	019 Move X30, [X31+16]
+	020 Move X19, [X31+24]
+	021 Call String.op_Equality, X0, X1
+	022 Return X0
+	023 Call 0xD21814
+

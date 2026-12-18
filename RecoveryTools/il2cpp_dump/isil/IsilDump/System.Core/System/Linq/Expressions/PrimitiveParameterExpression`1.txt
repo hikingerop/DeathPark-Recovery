@@ -1,0 +1,50 @@
+Type: System.Linq.Expressions.PrimitiveParameterExpression`1
+
+Method: System.Void .ctor(System.String name)
+
+Disassembly:
+	0x0103731C ADD X8, X0, 0x135
+	0x01037320 LDRH W8, [X8]
+
+ISIL:
+	001 Move X2, X31
+	002 Call ParameterExpression..ctor, X0, X1
+	003 Return 
+
+Method: System.Type get_Type()
+
+Disassembly:
+	0x01037324 TBNZ X8, 0x0, 0x103732C
+	0x01037328 BL 0xD54BD8
+	0x0103732C LDR X8, [X0 + 0xC0]
+	0x01037330 MOV X1, X21
+	0x01037334 LDR X0, [X8 + 0x10]
+	0x01037338 BL 0xD1D6F0
+	0x0103733C LDR X8, [X23 + 0x28]
+	0x01037340 LDUR X9, [X29 - 0x8]
+	0x01037344 CMP X8, X9
+	0x01037348 B.NE 0x1037364
+	0x0103734C ADD X31, X29, 0x0
+	0x01037350 LDP X20, X19, [X31 + 0x30]
+	0x01037354 LDR X23, [X31 + 0x10]
+	0x01037358 LDP X22, X21, [X31 + 0x20]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X8, [0xDEB370]
+	004 Move X9, [X1+32]
+	005 Move X0, [X8+224]
+	006 Move X8, [X9+192]
+	007 Move W9, [X0+228]
+	008 Move X19, [X8]
+	009 Compare W9, 0
+	010 JumpIfNotEqual {12}
+	011 Call 0xD216E8
+	012 Move X0, X19
+	013 Move X1, X31
+	014 Move X30, [X31+16]
+	015 Move X19, [X31+24]
+	016 Call Type.GetTypeFromHandle, X0
+	017 Return X0
+

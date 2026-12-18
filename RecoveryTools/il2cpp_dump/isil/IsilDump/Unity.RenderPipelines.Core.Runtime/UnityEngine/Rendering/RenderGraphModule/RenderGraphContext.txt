@@ -1,0 +1,88 @@
+Type: UnityEngine.Rendering.RenderGraphModule.RenderGraphContext
+
+Method: System.Void FromInternalContext(UnityEngine.Rendering.RenderGraphModule.InternalRenderGraphContext context)
+
+Disassembly:
+	0x0196D644 STRB W31, [X31]
+	0x0196D648 BL 0x1933FD4
+
+ISIL:
+	001 Move [X0], X1
+	002 Return 
+
+Method: UnityEngine.Rendering.ScriptableRenderContext get_renderContext()
+
+Disassembly:
+	0x0196D64C STR X0, [X19 + 0x20]
+	0x0196D650 LDP X20, X19, [X31 + 0x70]
+	0x0196D654 LDR X30, [X31 + 0x60]
+	0x0196D658 ADD X31, X31, 0x80
+	0x0196D65C RET
+	0x0196D660 STP X30, X19, [X31 - 0x10]!
+
+ISIL:
+	001 Move X8, [X0]
+	002 Compare X8, 0
+	003 JumpIfEqual {6}
+	004 Move X0, [X8+16]
+	005 Return X0
+	006 Move [X31-16], X30
+	007 Call 0xD21814
+
+Method: UnityEngine.Rendering.CommandBuffer get_cmd()
+
+Disassembly:
+	0x0196D604 MOVZ W1, 0x1
+	0x0196D608 MOV W2, W20
+	0x0196D60C LDR X8, [X8]
+	0x0196D610 MOVZ W3, 0x1
+	0x0196D614 MOVZ W6, 0x2
+	0x0196D618 STR W31, [X31 + 0x48]
+
+ISIL:
+	001 Move X8, [X0]
+	002 Compare X8, 0
+	003 JumpIfEqual {6}
+	004 Move X0, [X8+24]
+	005 Return X0
+	006 Move [X31-16], X30
+	007 Call 0xD21814
+
+Method: UnityEngine.Rendering.RenderGraphModule.RenderGraphObjectPool get_renderGraphPool()
+
+Disassembly:
+	0x0196D664 MOV X19, X0
+	0x0196D668 LDR X0, [X0 + 0x10]
+	0x0196D66C CBZ X0, 0x196D678
+	0x0196D670 MOV X1, X31
+	0x0196D674 BL 0x193412C
+	0x0196D678 LDR X0, [X19 + 0x18]
+
+ISIL:
+	001 Move X8, [X0]
+	002 Compare X8, 0
+	003 JumpIfEqual {6}
+	004 Move X0, [X8+32]
+	005 Return X0
+	006 Move [X31-16], X30
+	007 Call 0xD21814
+
+Method: UnityEngine.Rendering.RenderGraphModule.RenderGraphDefaultResources get_defaultResources()
+
+Disassembly:
+	0x0196D67C STR X31, [X19 + 0x10]
+	0x0196D680 CBZ X0, 0x196D68C
+	0x0196D684 MOV X1, X31
+	0x0196D688 BL 0x193412C
+	0x0196D68C LDR X0, [X19 + 0x20]
+	0x0196D690 STR X31, [X19 + 0x18]
+
+ISIL:
+	001 Move X8, [X0]
+	002 Compare X8, 0
+	003 JumpIfEqual {6}
+	004 Move X0, [X8+40]
+	005 Return X0
+	006 Move [X31-16], X30
+	007 Call 0xD21814
+

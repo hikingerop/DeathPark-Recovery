@@ -1,0 +1,46 @@
+Type: UnityEngine.Purchasing.MiniJSON.Json
+
+Method: System.Object Deserialize(System.String json)
+
+Disassembly:
+	0x018D6EB4 STP X20, X19, [X31 + 0x30]
+	0x018D6EB8 ADRP X21, 0x785000
+	0x018D6EBC ADRP X20, 0x547000
+	0x018D6EC0 MOV X19, X0
+	0x018D6EC4 LDRB W8, [X21 + 0x2A9]
+	0x018D6EC8 LDR X20, [X20 + 0xA10]
+	0x018D6ECC TBNZ X8, 0x0, 0x18D6EE4
+	0x018D6ED0 ADRP X0, 0x547000
+	0x018D6ED4 LDR X0, [X0 + 0xA10]
+	0x018D6ED8 BL 0xD1D5B4
+	0x018D6EDC MOVZ W8, 0x1
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X1, X31
+	004 Move X19, X0
+	005 Call String.IsNullOrEmpty, X0
+	006 Move TEMP, X0
+	007 And TEMP, TEMP, 1
+	008 Compare TEMP, 1
+	009 JumpIfNotEqual {14}
+	010 Move X0, X31
+	011 Move X30, [X31+16]
+	012 Move X19, [X31+24]
+	013 Return X0
+	014 Move X0, X19
+	015 Move X30, [X31+16]
+	016 Move X19, [X31+24]
+	017 Call Parser.Parse, X0
+	018 Return X0
+
+Method: System.String Serialize(System.Object obj)
+
+Disassembly:
+	0x018D6E84 FCSEL S1, S1, S0, GT
+
+ISIL:
+	001 Call Serializer.Serialize, X0
+	002 Return X0
+

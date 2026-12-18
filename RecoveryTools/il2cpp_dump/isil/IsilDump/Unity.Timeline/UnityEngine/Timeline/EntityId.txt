@@ -1,0 +1,126 @@
+Type: UnityEngine.Timeline.EntityId
+
+Method: System.Int32 op_Implicit(UnityEngine.Timeline.EntityId entityId)
+
+Disassembly:
+	0x019C3D14 STP X26, X25, [X31 + 0x40]
+
+ISIL:
+	001 Return X0
+
+Method: UnityEngine.Timeline.EntityId op_Implicit(System.Int32 instanceId)
+
+Disassembly:
+	0x019C3D18 STP X24, X23, [X31 + 0x50]
+
+ISIL:
+	001 Return X0
+
+Method: UnityEngine.Timeline.EntityId AllocateNextLowestEntityId()
+
+Disassembly:
+	0x019C3D1C STP X22, X21, [X31 + 0x60]
+	0x019C3D20 STP X20, X19, [X31 + 0x70]
+	0x019C3D24 ADRP X27, 0x698000
+	0x019C3D28 MOV W19, W7
+	0x019C3D2C MOV X20, X6
+	0x019C3D30 LDRB W8, [X27 + 0xBF3]
+	0x019C3D34 MOV X26, X5
+	0x019C3D38 MOV X21, X4
+	0x019C3D3C MOV X22, X3
+	0x019C3D40 MOV X23, X2
+	0x019C3D44 MOV X24, X1
+	0x019C3D48 MOV X25, X0
+	0x019C3D4C TBNZ X8, 0x0, 0x19C3D94
+	0x019C3D50 ADRP X0, 0x49D000
+	0x019C3D54 LDR X0, [X0 + 0x460]
+	0x019C3D58 BL 0xD1D5B4
+	0x019C3D5C ADRP X0, 0x45C000
+	0x019C3D60 LDR X0, [X0 + 0x6D8]
+	0x019C3D64 BL 0xD1D5B4
+	0x019C3D68 ADRP X0, 0x49C000
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W8, [0x69CBB3]
+	005 Move X20, [0x4A12A0]
+	006 Move TEMP, X8
+	007 And TEMP, TEMP, 1
+	008 Compare TEMP, 1
+	009 JumpIfEqual {14}
+	010 Move X0, [0x4A12A0]
+	011 Call 0xD215B4
+	012 Move W8, 1
+	013 Move [X19+2995], W8
+	014 Move X0, [X20]
+	015 Move W8, [X0+228]
+	016 Compare W8, 0
+	017 JumpIfNotEqual {19}
+	018 Call 0xD216E8
+	019 Move X20, [X31+16]
+	020 Move X19, [X31+24]
+	021 Move W0, 1
+	022 Move X30, [X31+32]
+	023 Return X0
+
+Method: System.Int32 CompareTo(UnityEngine.Timeline.EntityId other)
+
+Disassembly:
+	0x019C3D6C LDR X0, [X0 + 0x998]
+	0x019C3D70 BL 0xD1D5B4
+
+ISIL:
+	001 Move X2, X31
+	002 Call Int32.CompareTo, X0, X1
+	003 Return X0
+
+Method: System.Void .cctor()
+
+Disassembly:
+	0x019C3D74 ADRP X0, 0x49C000
+	0x019C3D78 LDR X0, [X0 + 0x9A0]
+	0x019C3D7C BL 0xD1D5B4
+	0x019C3D80 ADRP X0, 0x45C000
+	0x019C3D84 LDR X0, [X0 + 0xF58]
+	0x019C3D88 BL 0xD1D5B4
+	0x019C3D8C MOVZ W8, 0x1
+	0x019C3D90 STRB W8, [X27 + 0xBF3]
+	0x019C3D94 STR X31, [X31 + 0x18]
+	0x019C3D98 CBZ X26, 0x19C4000
+	0x019C3D9C ADRP X10, 0x49C000
+	0x019C3DA0 LDR X8, [X26]
+	0x019C3DA4 LDR X10, [X10 + 0x998]
+	0x019C3DA8 LDRH W9, [X8 + 0x12E]
+	0x019C3DAC LDR X1, [X10]
+	0x019C3DB0 CBZ X9, 0x19C3DD4
+	0x019C3DB4 LDR X10, [X8 + 0xB0]
+	0x019C3DB8 ADD X10, X10, 0x8
+	0x019C3DBC LDUR X11, [X10 - 0x8]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W8, [0x69CBB4]
+	005 Move X20, [0x4A12A0]
+	006 Move TEMP, X8
+	007 And TEMP, TEMP, 1
+	008 Compare TEMP, 1
+	009 JumpIfEqual {14}
+	010 Move X0, [0x4A12A0]
+	011 Call 0xD215B4
+	012 Move W8, 1
+	013 Move [X19+2996], W8
+	014 Move X8, [X20]
+	015 Move X20, [X31+16]
+	016 Move X19, [X31+24]
+	017 Move TEMP, 0
+	018 Not TEMP
+	019 Move W9, TEMP
+	020 Move X8, [X8+184]
+	021 Move [X8], W9
+	022 Move X30, [X31+32]
+	023 Return 
+

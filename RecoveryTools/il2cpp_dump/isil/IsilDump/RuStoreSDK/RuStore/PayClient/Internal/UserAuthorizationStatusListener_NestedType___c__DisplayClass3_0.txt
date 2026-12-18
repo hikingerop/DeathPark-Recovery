@@ -1,0 +1,51 @@
+Type: RuStore.PayClient.Internal.UserAuthorizationStatusListener+<>c__DisplayClass3_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x013A9484 BL 0xD1D5B4
+	0x013A9488 MOVZ W8, 0x1
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Void <OnSuccess>b__0()
+
+Disassembly:
+	0x013A9564 MOV X21, X1
+	0x013A9568 MOV X22, X0
+	0x013A956C TBNZ X8, 0x0, 0x13A9584
+	0x013A9570 ADRP X0, 0xA77000
+	0x013A9574 LDR X0, [X0 + 0xE80]
+	0x013A9578 BL 0xD1D5B4
+	0x013A957C MOVZ W8, 0x1
+	0x013A9580 STRB W8, [X23 + 0xA43]
+	0x013A9584 LDR X0, [X24]
+	0x013A9588 LDR W8, [X0 + 0xE4]
+	0x013A958C CBNZ W8, 0x13A9594
+	0x013A9590 BL 0xD1D6E8
+	0x013A9594 MOV X0, X31
+	0x013A9598 BL 0x123B8A0
+	0x013A959C MOV X1, X22
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X8, [X0+16]
+	003 Compare X8, 0
+	004 JumpIfEqual {17}
+	005 Move X8, [X8+40]
+	006 Compare X8, 0
+	007 JumpIfEqual {15}
+	008 Move W9, [X0+24]
+	009 Move X10, [X8+24]
+	010 Add X1, X31, 12
+	011 Move X0, [X8+64]
+	012 Move X2, [X8+40]
+	013 Move [X31+12], W9
+	014 NotImplemented "Instruction BLR not yet implemented."
+	015 Move X30, [X31+16]
+	016 Return 
+	017 Call 0xD21814
+

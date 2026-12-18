@@ -1,0 +1,35 @@
+Type: System.Reflection.AssemblyMetadataAttribute
+
+Method: System.Void .ctor(System.String key, System.String value)
+
+Disassembly:
+	0x011E7824 LDR X1, [X8 + 0x470]
+	0x011E7828 LDR X2, [X8 + 0x468]
+	0x011E782C BR X2
+	0x011E7830 STR X30, [X31 - 0x20]!
+	0x011E7834 STP X20, X19, [X31 + 0x10]
+	0x011E7838 ADRP X20, 0xE70000
+	0x011E783C MOV X19, X0
+	0x011E7840 LDRB W8, [X20 + 0x9FC]
+	0x011E7844 TBNZ X8, 0x0, 0x11E785C
+	0x011E7848 ADRP X0, 0xC3D000
+	0x011E784C LDR X0, [X0 + 0x9B8]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X20, X1
+	006 Move X1, X31
+	007 Move X19, X2
+	008 Move X21, X0
+	009 Call Attribute..ctor, X0
+	010 Move [X21+16], X20
+	011 Move [X21+24], X19
+	012 Move X20, [X31+16]
+	013 Move X19, [X31+24]
+	014 Move X30, [X31+32]
+	015 Move X21, [X31+40]
+	016 Return 
+

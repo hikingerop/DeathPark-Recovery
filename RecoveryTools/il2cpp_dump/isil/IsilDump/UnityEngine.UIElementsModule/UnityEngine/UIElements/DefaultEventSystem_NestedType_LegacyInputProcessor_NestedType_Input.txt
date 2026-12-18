@@ -1,0 +1,237 @@
+Type: UnityEngine.UIElements.DefaultEventSystem+LegacyInputProcessor+Input
+
+Method: System.Boolean GetButtonDown(System.String button)
+
+Disassembly:
+	0x01C78DA4 LDUR X11, [X10 - 0x8]
+	0x01C78DA8 CMP X11, X1
+	0x01C78DAC B.EQ 0x1C78DCC
+
+ISIL:
+	001 Move X0, X1
+	002 Move X1, X31
+	003 Call Input.GetButtonDown, X0
+	004 Return X0
+
+Method: System.Single GetAxisRaw(System.String axis)
+
+Disassembly:
+	0x01C78DB0 SUBS X9, X9, 0x1
+	0x01C78DB4 ADD X10, X10, 0x10
+	0x01C78DB8 B.NE 0x1C78DA4
+
+ISIL:
+	001 Move X0, X1
+	002 Move X1, X31
+	003 Call Input.GetAxis, X0
+	004 Return V0
+
+Method: System.Void ClearLastPenContactEvent()
+
+Disassembly:
+	0x01C78DBC MOV X0, X19
+	0x01C78DC0 MOV W2, W31
+
+ISIL:
+	001 Move X0, X31
+	002 Call Input.ClearLastPenContactEvent
+	003 Return 
+
+Method: UnityEngine.PenData GetLastPenContactEvent()
+
+Disassembly:
+	0x01C78DC4 BL 0xD54F0C
+	0x01C78DC8 B 0x1C78DD8
+	0x01C78DCC LDRSW X9, [X10]
+	0x01C78DD0 ADD X8, X8, X9, 0x4, LSL
+	0x01C78DD4 ADD X0, X8, 0x138
+	0x01C78DD8 LDP X8, X1, [X0]
+	0x01C78DDC MOV X0, X19
+	0x01C78DE0 BLR X8
+	0x01C78DE4 MOV X19, X0
+	0x01C78DE8 CBZ X0, 0x1C78EDC
+	0x01C78DEC LDR X8, [X19]
+	0x01C78DF0 LDP X9, X1, [X8 + 0x178]
+	0x01C78DF4 MOV X0, X19
+	0x01C78DF8 BLR X9
+
+ISIL:
+	001 Subtract X31, X31, 64
+	002 Move [X31+48], X30
+	003 Move [X31+56], X19
+	004 Move X19, X8
+	005 Add X8, X31, 8
+	006 Move X0, X31
+	007 Call Input.GetLastPenContactEvent
+	008 NotImplemented "Instruction LDUR not yet implemented."
+	009 NotImplemented "Instruction LDUR not yet implemented."
+	010 Move X8, [X31+40]
+	011 Move [X19], V0
+	012 Move [X19+8], V1
+	013 Move [X19+32], X8
+	014 Move X30, [X31+48]
+	015 Move X19, [X31+56]
+	016 Add X31, X31, 64
+	017 Return X0
+
+Method: System.Int32 get_touchCount()
+
+Disassembly:
+	0x01C78DFC CBZ X0, 0x1C78ED8
+	0x01C78E00 MOV X1, X31
+
+ISIL:
+	001 Move X0, X31
+	002 Call Input.get_touchCount
+	003 Return X0
+
+Method: UnityEngine.Touch GetTouch(System.Int32 index)
+
+Disassembly:
+	0x01C78E04 BL 0x1B653D0
+	0x01C78E08 FADD S2, S0, S2
+	0x01C78E0C FCMP S9, S0
+	0x01C78E10 FADD S0, S1, S3
+	0x01C78E14 FCCMP S9, S2, 0x0, GE
+	0x01C78E18 FCCMP S8, S1, 0x8, MI
+	0x01C78E1C FCCMP S8, S0, 0x0, GE
+	0x01C78E20 B.PL 0x1C78D20
+	0x01C78E24 MOV X20, X31
+	0x01C78E28 MOVZ W23, 0x5
+	0x01C78E2C B 0x1C78E3C
+	0x01C78E30 MOV X20, X31
+	0x01C78E34 MOV X19, X31
+	0x01C78E38 MOVZ W23, 0x6
+
+ISIL:
+	001 Subtract X31, X31, 96
+	002 Move [X31+80], X30
+	003 Move [X31+88], X19
+	004 Move W0, W1
+	005 Move X19, X8
+	006 Add X8, X31, 12
+	007 Move X1, X31
+	008 Call Input.GetTouch, X0
+	009 Add X1, X31, 12
+	010 Move X0, X19
+	011 Move W2, 68
+	012 Call 0x1D1C5E0
+	013 Move X30, [X31+80]
+	014 Move X19, [X31+88]
+	015 Add X31, X31, 96
+	016 Return X0
+
+Method: System.Boolean get_mousePresent()
+
+Disassembly:
+	0x01C78E3C ADD X8, X31, 0x18
+	0x01C78E40 LDR X21, [X8]
+
+ISIL:
+	001 Move X0, X31
+	002 Call Input.get_mousePresent
+	003 Return X0
+
+Method: System.Boolean GetMouseButtonDown(System.Int32 button)
+
+Disassembly:
+	0x01C78E44 CBZ X21, 0x1C78EA0
+	0x01C78E48 LDR X8, [X21]
+	0x01C78E4C LDR X1, [X22]
+
+ISIL:
+	001 Move W0, W1
+	002 Move X1, X31
+	003 Call Input.GetMouseButtonDown, X0
+	004 Return X0
+
+Method: System.Boolean GetMouseButtonUp(System.Int32 button)
+
+Disassembly:
+	0x01C78E50 LDRH W9, [X8 + 0x12E]
+	0x01C78E54 CBZ X9, 0x1C78E78
+	0x01C78E58 LDR X10, [X8 + 0xB0]
+
+ISIL:
+	001 Move W0, W1
+	002 Move X1, X31
+	003 Call Input.GetMouseButtonUp, X0
+	004 Return X0
+
+Method: UnityEngine.Vector3 get_mousePosition()
+
+Disassembly:
+	0x01C78E5C ADD X10, X10, 0x8
+	0x01C78E60 LDUR X11, [X10 - 0x8]
+
+ISIL:
+	001 Move X0, X31
+	002 Call Input.get_mousePosition
+	003 Return X0
+
+Method: System.Int32 get_mouseButtonCount()
+
+Disassembly:
+	0x01C78E64 CMP X11, X1
+	0x01C78E68 B.EQ 0x1C78E88
+
+ISIL:
+	001 Move W0, 3
+	002 Return X0
+
+Method: System.Boolean get_anyKey()
+
+Disassembly:
+	0x01C78E6C SUBS X9, X9, 0x1
+	0x01C78E70 ADD X10, X10, 0x10
+
+ISIL:
+	001 Move X0, X31
+	002 Call Input.get_anyKey
+	003 Return X0
+
+Method: System.Single get_unscaledTime()
+
+Disassembly:
+	0x01C78E74 B.NE 0x1C78E60
+	0x01C78E78 MOV X0, X21
+
+ISIL:
+	001 Move X0, X31
+	002 Call Time.get_unscaledTime
+	003 Return V0
+
+Method: System.Single get_doubleClickTime()
+
+Disassembly:
+	0x01C78E7C MOV W2, W31
+	0x01C78E80 BL 0xD54F0C
+	0x01C78E84 B 0x1C78E94
+	0x01C78E88 LDRSW X9, [X10]
+	0x01C78E8C ADD X8, X8, X9, 0x4, LSL
+	0x01C78E90 ADD X0, X8, 0x138
+	0x01C78E94 LDP X8, X1, [X0]
+	0x01C78E98 MOV X0, X21
+	0x01C78E9C BLR X8
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, X31
+	003 Call Event.GetDoubleClickTime
+	004 NotImplemented "Instruction SCVTF not yet implemented."
+	005 Move S1, [23379204]
+	006 Multiply S0, S0, S1
+	007 Move X30, [X31+16]
+	008 Return V0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x01C76844 ADD X0, X8, 0x138
+	0x01C76848 LDP X8, X2, [X0]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

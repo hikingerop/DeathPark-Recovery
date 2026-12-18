@@ -1,0 +1,23 @@
+Type: System.Runtime.InteropServices.HandleRef
+
+Method: System.Void .ctor(System.Object wrapper, System.IntPtr handle)
+
+Disassembly:
+	0x011DB3D0 CBNZ W8, 0x11DB3DC
+	0x011DB3D4 BL 0xD1D6E8
+
+ISIL:
+	001 Move [X0], X1
+	002 Move [X0+8], X2
+	003 Return 
+
+Method: System.IntPtr get_Handle()
+
+Disassembly:
+	0x011DB3D8 LDR X0, [X20]
+	0x011DB3DC LDR X8, [X0 + 0xB8]
+
+ISIL:
+	001 Move X0, [X0+8]
+	002 Return X0
+

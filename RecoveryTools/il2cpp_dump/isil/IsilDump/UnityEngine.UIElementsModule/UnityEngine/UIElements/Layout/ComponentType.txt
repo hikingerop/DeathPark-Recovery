@@ -1,0 +1,44 @@
+Type: UnityEngine.UIElements.Layout.ComponentType
+
+Method: UnityEngine.UIElements.Layout.ComponentType Create()
+
+Disassembly:
+	0x00F0C528 MOV X0, X25
+	0x00F0C52C MOV W1, W31
+	0x00F0C530 MOV X2, X20
+	0x00F0C534 STUR X25, [X29 - 0x58]
+	0x00F0C538 BL 0x1D186C0
+	0x00F0C53C LDUR X20, [X29 - 0xB8]
+	0x00F0C540 LDR X25, [X20 + 0x8]
+	0x00F0C544 LDR X8, [X25 + 0x38]
+	0x00F0C548 CBNZ X8, 0xF0C55C
+	0x00F0C54C MOV X0, X25
+	0x00F0C550 BL 0xD54C34
+	0x00F0C554 LDR X8, [X25 + 0x38]
+	0x00F0C558 LDR X20, [X19 + 0x38]
+	0x00F0C55C LDR X8, [X8]
+	0x00F0C560 LDUR W21, [X29 - 0x90]
+	0x00F0C564 MOV X0, X27
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X8, [X0+56]
+	004 Compare X8, 0
+	005 JumpIfNotEqual {9}
+	006 Move X19, X0
+	007 Call 0xD58C34
+	008 Move X8, [X19+56]
+	009 Move X19, [X8]
+	010 Move X8, [X19+56]
+	011 Compare X8, 0
+	012 JumpIfNotEqual {16}
+	013 Move X0, X19
+	014 Call 0xD58C34
+	015 Move X8, [X19+56]
+	016 Move X8, [X8]
+	017 Move W0, [X8+252]
+	018 Move X30, [X31+16]
+	019 Move X19, [X31+24]
+	020 Return X0
+

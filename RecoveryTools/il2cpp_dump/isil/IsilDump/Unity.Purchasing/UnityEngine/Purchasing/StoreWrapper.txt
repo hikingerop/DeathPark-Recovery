@@ -1,0 +1,73 @@
+Type: UnityEngine.Purchasing.StoreWrapper
+
+Method: System.String get_name()
+
+Disassembly:
+	0x018948C0 LDR X9, [X9]
+	0x018948C4 STR X9, [X0 + 0x1B0]
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: UnityEngine.Purchasing.Extension.Store get_instance()
+
+Disassembly:
+	0x018948C8 B.EQ 0x1894CA8
+	0x018948CC ADRP X9, 0x5B8000
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: UnityEngine.Purchasing.ConnectionState GetStoreConnectionState()
+
+Disassembly:
+	0x018948D0 CMP W8, 0x34
+	0x018948D4 LDR X9, [X9 + 0x800]
+	0x018948D8 LDR X9, [X9]
+	0x018948DC STR X9, [X0 + 0x1B8]
+	0x018948E0 B.LS 0x1894CA8
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {6}
+	004 Call InternalStore.GetStoreConnectionState, X0
+	005 Return X0
+	006 Move [X31-16], X30
+	007 Call 0xD21814
+
+Method: System.Void .ctor(System.String name, Purchasing.Extension.InternalStore instance)
+
+Disassembly:
+	0x018948E4 ADRP X9, 0x5B7000
+	0x018948E8 CMP W8, 0x35
+	0x018948EC LDR X9, [X9 + 0xD88]
+	0x018948F0 LDR X9, [X9]
+	0x018948F4 STR X9, [X0 + 0x1C0]
+	0x018948F8 B.EQ 0x1894CA8
+	0x018948FC ADRP X9, 0x5B8000
+	0x01894900 CMP W8, 0x36
+	0x01894904 LDR X9, [X9 + 0x7F0]
+	0x01894908 LDR X9, [X9]
+	0x0189490C STR X9, [X0 + 0x1C8]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X20, X1
+	006 Move X1, X31
+	007 Move X19, X2
+	008 Move X21, X0
+	009 Call Object..ctor, X0
+	010 Move [X21+16], X19
+	011 Move [X21+24], X20
+	012 Move X20, [X31+16]
+	013 Move X19, [X31+24]
+	014 Move X30, [X31+32]
+	015 Move X21, [X31+40]
+	016 Return 
+

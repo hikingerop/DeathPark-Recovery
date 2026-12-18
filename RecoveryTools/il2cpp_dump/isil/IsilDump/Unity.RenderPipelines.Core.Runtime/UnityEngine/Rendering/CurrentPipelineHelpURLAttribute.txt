@@ -1,0 +1,74 @@
+Type: UnityEngine.Rendering.CurrentPipelineHelpURLAttribute
+
+Method: System.String get_pageName()
+
+Disassembly:
+	0x01902FB4 LDR X0, [X0 + 0xB0]
+	0x01902FB8 BL 0xD1D5B4
+
+ISIL:
+	001 Move X0, [X0+40]
+	002 Return X0
+
+Method: System.String get_pageHash()
+
+Disassembly:
+	0x01902FBC ADRP X0, 0x559000
+	0x01902FC0 LDR X0, [X0 + 0xB8]
+
+ISIL:
+	001 Move X0, [X0+48]
+	002 Return X0
+
+Method: System.Void .ctor(System.String pageName, System.String pageHash = )
+
+Disassembly:
+	0x01902FC4 BL 0xD1D5B4
+	0x01902FC8 ADRP X0, 0x559000
+	0x01902FCC LDR X0, [X0 + 0x18]
+	0x01902FD0 BL 0xD1D5B4
+	0x01902FD4 ADRP X0, 0x559000
+	0x01902FD8 LDR X0, [X0 + 0xC0]
+	0x01902FDC BL 0xD1D5B4
+	0x01902FE0 MOVZ W8, 0x1
+	0x01902FE4 STRB W8, [X20 + 0x486]
+	0x01902FE8 ADRP X28, 0x559000
+	0x01902FEC ADRP X25, 0x559000
+	0x01902FF0 LDR X28, [X28 + 0xB8]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X19, X2
+	006 Move X20, X1
+	007 Move X1, X31
+	008 Move X2, X31
+	009 Move X21, X0
+	010 Call HelpURLAttribute..ctor, X0, X1
+	011 Move [X21+40], X20
+	012 Move [X21+48], X19
+	013 Move X20, [X31+16]
+	014 Move X19, [X31+24]
+	015 Move X30, [X31+32]
+	016 Move X21, [X31+40]
+	017 Return 
+
+Method: System.String get_URL()
+
+Disassembly:
+	0x01902FF4 LDRB W8, [X19 + 0x159]
+	0x01902FF8 LDR X25, [X25 + 0xC0]
+	0x01902FFC CBZ W8, 0x1903104
+	0x01903000 LDR X20, [X19 + 0x38]
+	0x01903004 MOV X0, X19
+	0x01903008 BL 0x190202C
+
+ISIL:
+	001 Move X8, [0x520370]
+	002 Move X8, [X8+144]
+	003 Move X8, [X8+184]
+	004 Move X0, [X8]
+	005 Return X0
+

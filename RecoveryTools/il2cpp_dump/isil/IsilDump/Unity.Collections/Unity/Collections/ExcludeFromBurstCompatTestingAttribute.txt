@@ -1,0 +1,40 @@
+Type: Unity.Collections.ExcludeFromBurstCompatTestingAttribute
+
+Method: System.Void set_Reason(System.String value)
+
+Disassembly:
+	0x017AD570 MOVZ W8, 0x1
+	0x017AD574 STRB W8, [X20 + 0xAAB]
+
+ISIL:
+	001 Move [X0+16], X1
+	002 Return 
+
+Method: System.Void .ctor(System.String _reason)
+
+Disassembly:
+	0x017AD578 MOV X0, X19
+	0x017AD57C BL 0x17AD4DC
+	0x017AD580 CBZ X0, 0x17AD5F0
+	0x017AD584 ADRP X10, 0x6A3000
+	0x017AD588 LDR X8, [X0]
+	0x017AD58C MOV X19, X0
+	0x017AD590 LDR X10, [X10 + 0x190]
+	0x017AD594 LDRH W9, [X8 + 0x12E]
+	0x017AD598 LDR X1, [X10]
+	0x017AD59C CBZ X9, 0x17AD5C0
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Attribute..ctor, X0
+	008 Move [X20+16], X19
+	009 Move X20, [X31+16]
+	010 Move X19, [X31+24]
+	011 Move X30, [X31+32]
+	012 Return 
+

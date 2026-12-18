@@ -1,0 +1,103 @@
+Type: Newtonsoft.Json.Utilities.ImmutableCollectionsUtils+ImmutableCollectionTypeInfo
+
+Method: System.Void .ctor(System.String contractTypeName, System.String createdTypeName, System.String builderTypeName)
+
+Disassembly:
+	0x01346150 LDR X9, [X8 + 0x2D8]
+	0x01346154 LDR X2, [X8 + 0x2E0]
+	0x01346158 BLR X9
+	0x0134615C MOV X1, X31
+	0x01346160 MOV X2, X31
+	0x01346164 MOV X19, X0
+	0x01346168 BL 0x11E57D4
+	0x0134616C TBZ X0, 0x0, 0x134618C
+	0x01346170 CBZ X19, 0x134619C
+	0x01346174 MOV X0, X19
+	0x01346178 MOV X1, X31
+	0x0134617C BL 0x11E5700
+	0x01346180 TBZ X0, 0x0, 0x134618C
+	0x01346184 MOVZ W0, 0x1
+	0x01346188 B 0x1346190
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move X21, X1
+	007 Move X1, X31
+	008 Move X19, X3
+	009 Move X20, X2
+	010 Move X22, X0
+	011 Call Object..ctor, X0
+	012 Move [X22+16], X21
+	013 Move [X22+24], X20
+	014 Move [X22+32], X19
+	015 Move X20, [X31+32]
+	016 Move X19, [X31+40]
+	017 Move X22, [X31+16]
+	018 Move X21, [X31+24]
+	019 Move X30, [X31+48]
+	020 Return 
+
+Method: System.String get_ContractTypeName()
+
+Disassembly:
+	0x0134618C MOV W0, W31
+	0x01346190 LDP X20, X19, [X31 + 0x10]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Void set_ContractTypeName(System.String value)
+
+Disassembly:
+	0x01346194 LDP X30, X21, [X31], #0x20
+	0x01346198 RET
+
+ISIL:
+	001 Move [X0+16], X1
+	002 Return 
+
+Method: System.String get_CreatedTypeName()
+
+Disassembly:
+	0x0134619C BL 0xD1D814
+	0x013461A0 STP X30, X21, [X31 - 0x20]!
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Void set_CreatedTypeName(System.String value)
+
+Disassembly:
+	0x013461A4 STP X20, X19, [X31 + 0x10]
+	0x013461A8 ADRP X20, 0xD12000
+
+ISIL:
+	001 Move [X0+24], X1
+	002 Return 
+
+Method: System.String get_BuilderTypeName()
+
+Disassembly:
+	0x013461AC ADRP X21, 0xADF000
+	0x013461B0 MOV X19, X0
+
+ISIL:
+	001 Move X0, [X0+32]
+	002 Return X0
+
+Method: System.Void set_BuilderTypeName(System.String value)
+
+Disassembly:
+	0x013461B4 LDRB W8, [X20 + 0x709]
+	0x013461B8 LDR X21, [X21 + 0x5B8]
+
+ISIL:
+	001 Move [X0+32], X1
+	002 Return 
+

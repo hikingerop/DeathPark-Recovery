@@ -1,0 +1,159 @@
+Type: System.OrdinalCaseSensitiveComparer
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x012B1B28 LDR X9, [X9 + 0x370]
+	0x012B1B2C LDR X8, [X9 + 0xE0]
+
+ISIL:
+	001 Move W1, W31
+	002 Call OrdinalComparer..ctor, X0, X1
+	003 Return 
+
+Method: System.Int32 Compare(System.String x, System.String y)
+
+Disassembly:
+	0x012B2390 LDP X20, X19, [X31 + 0x10]
+	0x012B2394 CSET W0, EQ
+	0x012B2398 LDR X30, [X31], #0x20
+	0x012B239C RET
+
+ISIL:
+	001 Move X0, X1
+	002 Move X1, X2
+	003 Move X2, X31
+	004 Call String.CompareOrdinal, X0, X1
+	005 Return X0
+
+Method: System.Boolean Equals(System.String x, System.String y)
+
+Disassembly:
+	0x012B23A0 STR X30, [X31 - 0x20]!
+	0x012B23A4 STP X20, X19, [X31 + 0x10]
+	0x012B23A8 LDR X8, [X0]
+	0x012B23AC MOV X19, X0
+
+ISIL:
+	001 Move X0, X1
+	002 Move X1, X2
+	003 Move X2, X31
+	004 Call String.Equals, X0, X1
+	005 Return X0
+
+Method: System.Int32 GetHashCode(System.String obj)
+
+Disassembly:
+	0x012B23B0 LDR X9, [X8 + 0x5A8]
+	0x012B23B4 LDR X1, [X8 + 0x5B0]
+	0x012B23B8 BLR X9
+	0x012B23BC TBZ X0, 0x0, 0x12B2428
+	0x012B23C0 LDR X8, [X19]
+	0x012B23C4 MOV X0, X19
+	0x012B23C8 MOVZ W1, 0x34
+	0x012B23CC LDR X9, [X8 + 0x6C8]
+	0x012B23D0 LDR X2, [X8 + 0x6D0]
+
+ISIL:
+	001 Compare X1, 0
+	002 JumpIfEqual {9}
+	003 Move X9, [X1]
+	004 Move X0, X1
+	005 Move X2, [X9+344]
+	006 Move X8, [X9+352]
+	007 Move X1, X8
+	008 CallNoReturn X2
+	009 Move [X31-16], X30
+	010 Move W0, W31
+	011 Call ThrowHelper.ThrowArgumentNullException, X0
+
+Method: System.Void GetObjectData(System.Runtime.Serialization.SerializationInfo info, System.Runtime.Serialization.StreamingContext context)
+
+Disassembly:
+	0x012B23D4 BLR X9
+	0x012B23D8 CBZ X0, 0x12B2408
+	0x012B23DC LDR W8, [X0 + 0x18]
+	0x012B23E0 CMP W8, 0x1
+	0x012B23E4 B.NE 0x12B2408
+	0x012B23E8 LDR X0, [X0 + 0x20]
+	0x012B23EC CBZ X0, 0x12B2484
+	0x012B23F0 LDR X8, [X0]
+	0x012B23F4 LDP X20, X19, [X31 + 0x10]
+	0x012B23F8 LDR X1, [X8 + 0x270]
+	0x012B23FC LDR X2, [X8 + 0x268]
+	0x012B2400 LDR X30, [X31], #0x20
+	0x012B2404 BR X2
+	0x012B2408 ADRP X0, 0xB71000
+	0x012B240C LDR X0, [X0 + 0x178]
+	0x012B2410 BL 0xD1D5C8
+	0x012B2414 BL 0xD1D804
+	0x012B2418 MOV X19, X0
+	0x012B241C ADRP X0, 0xB82000
+	0x012B2420 LDR X0, [X0 + 0x9A0]
+	0x012B2424 B 0x12B2444
+	0x012B2428 ADRP X0, 0xB71000
+	0x012B242C LDR X0, [X0 + 0x178]
+	0x012B2430 BL 0xD1D5C8
+	0x012B2434 BL 0xD1D804
+	0x012B2438 MOV X19, X0
+	0x012B243C ADRP X0, 0xB82000
+	0x012B2440 LDR X0, [X0 + 0x878]
+	0x012B2444 BL 0xD1D5C8
+	0x012B2448 MOV X20, X0
+	0x012B244C ADRP X0, 0xB82000
+	0x012B2450 LDR X0, [X0 + 0x880]
+	0x012B2454 BL 0xD1D5C8
+	0x012B2458 MOV X2, X0
+	0x012B245C MOV X0, X19
+	0x012B2460 MOV X1, X20
+	0x012B2464 MOV X3, X31
+	0x012B2468 BL 0x121E31C
+	0x012B246C ADRP X0, 0xB82000
+	0x012B2470 LDR X0, [X0 + 0x9A8]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X19, X1
+	006 Move W8, [0xDAA167]
+	007 Move X20, [0xB86808]
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 Invalid "Jump target not found in method."
+	012 Move X0, [0xB86808]
+	013 Call 0xD215B4
+	014 Move X0, [0xB867D8]
+	015 Call 0xD215B4
+	016 Move W8, 1
+	017 Move [X21+359], W8
+	018 Move X8, [0xB70370]
+	019 Move X20, [X20]
+	020 Move X0, [X8+224]
+	021 Move W8, [X0+228]
+	022 Compare W8, 0
+	023 JumpIfNotEqual {25}
+	024 Call 0xD216E8
+	025 Move X0, X20
+	026 Call Type.GetTypeFromHandle, X0
+	027 Compare X19, 0
+	028 JumpIfEqual {44}
+	029 Move X1, X0
+	030 Move X0, X19
+	031 Move X20, [0xB867D8]
+	032 Move X2, X31
+	033 Call SerializationInfo.SetType, X0, X1
+	034 Move X1, [X20]
+	035 Move X0, X19
+	036 Move W2, W31
+	037 Move X20, [X31+16]
+	038 Move X19, [X31+24]
+	039 Move X3, X31
+	040 Move X30, [X31+32]
+	041 Move X21, [X31+40]
+	042 Call SerializationInfo.AddValue, X0, X1, X2
+	043 Return 
+	044 Call 0xD21814
+

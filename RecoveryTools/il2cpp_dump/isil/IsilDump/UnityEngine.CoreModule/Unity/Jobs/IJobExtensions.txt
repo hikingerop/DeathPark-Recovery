@@ -1,0 +1,54 @@
+Type: Unity.Jobs.IJobExtensions
+
+Method: System.Void EarlyJobInit()
+
+Disassembly:
+	0x00F2E6B8 BL 0xFF087C
+	0x00F2E6BC MOV X0, X20
+	0x00F2E6C0 LDP X20, X19, [X31 + 0x10]
+	0x00F2E6C4 LDR X30, [X31], #0x20
+	0x00F2E6C8 RET
+	0x00F2E6CC STR X30, [X31 - 0x20]!
+	0x00F2E6D0 STP X20, X19, [X31 + 0x10]
+	0x00F2E6D4 LDR X8, [X1 + 0x38]
+	0x00F2E6D8 MOV X20, X1
+	0x00F2E6DC MOV X19, X0
+	0x00F2E6E0 CBNZ X8, 0xF2E6F0
+	0x00F2E6E4 MOV X0, X20
+	0x00F2E6E8 BL 0xD54C34
+	0x00F2E6EC LDR X8, [X20 + 0x38]
+	0x00F2E6F0 LDR X0, [X8 + 0x8]
+	0x00F2E6F4 ADD X8, X0, 0x135
+	0x00F2E6F8 LDRH W8, [X8]
+	0x00F2E6FC TBNZ X8, 0x0, 0xF2E704
+	0x00F2E700 BL 0xD54BD8
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X8, [X0+56]
+	004 Move X19, X0
+	005 Compare X8, 0
+	006 JumpIfNotEqual {10}
+	007 Move X0, X19
+	008 Call 0xD58C34
+	009 Move X8, [X19+56]
+	010 Move X0, [X8+8]
+	011 Add X8, X0, 309
+	012 NotImplemented "Instruction LDRH not yet implemented."
+	013 Move TEMP, X8
+	014 And TEMP, TEMP, 1
+	015 Compare TEMP, 1
+	016 JumpIfEqual {18}
+	017 Call 0xD58BD8
+	018 Move W8, [X0+228]
+	019 Compare W8, 0
+	020 JumpIfNotEqual {22}
+	021 Call 0xD216E8
+	022 Move X8, [X19+56]
+	023 Move X0, [X8]
+	024 Move X30, [X31+16]
+	025 Move X19, [X31+24]
+	026 Call 0x100680C
+	027 Return 
+

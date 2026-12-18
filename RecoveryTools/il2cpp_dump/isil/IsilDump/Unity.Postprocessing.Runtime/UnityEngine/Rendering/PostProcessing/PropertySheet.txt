@@ -1,0 +1,231 @@
+Type: UnityEngine.Rendering.PostProcessing.PropertySheet
+
+Method: UnityEngine.MaterialPropertyBlock get_properties()
+
+Disassembly:
+	0x017D4234 BL 0x19F2680
+	0x017D4238 LDR S1, [X19 + 0x20]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Void set_properties(UnityEngine.MaterialPropertyBlock value)
+
+Disassembly:
+	0x017D423C ADD X0, X31, 0x80
+	0x017D4240 MOV X1, X31
+
+ISIL:
+	001 Move [X0+16], X1
+	002 Return 
+
+Method: UnityEngine.Material get_material()
+
+Disassembly:
+	0x017D4244 FADD S0, S0, S1
+	0x017D4248 BL 0x19F2688
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Void set_material(UnityEngine.Material value)
+
+Disassembly:
+	0x017D424C LDR X0, [X19 + 0x10]
+	0x017D4250 CBZ X0, 0x17D4318
+
+ISIL:
+	001 Move [X0+24], X1
+	002 Return 
+
+Method: System.Void .ctor(UnityEngine.Material material)
+
+Disassembly:
+	0x017D4254 LDR X21, [X19 + 0x28]
+	0x017D4258 MOV X1, X31
+	0x017D425C BL 0x19F2AD8
+	0x017D4260 CBZ X21, 0x17D4318
+	0x017D4264 MOV X1, X0
+	0x017D4268 MOV X0, X21
+	0x017D426C MOV X2, X31
+	0x017D4270 BL 0x19F2C24
+	0x017D4274 LDR X0, [X19 + 0x28]
+	0x017D4278 CBZ X0, 0x17D4318
+	0x017D427C LDR V0, [X31 + 0xA]
+	0x017D4280 LDUR V1, [X22 + 0x2C]
+	0x017D4284 ADD X1, X31, 0x20
+	0x017D4288 MOV X2, X31
+	0x017D428C STR V0, [X31 + 0x2]
+	0x017D4290 STUR V1, [X31 + 0x2C]
+	0x017D4294 BL 0x19F2DD8
+	0x017D4298 LDR X0, [X19 + 0x28]
+	0x017D429C CBZ X0, 0x17D4318
+	0x017D42A0 LDR V0, [X31 + 0x8]
+	0x017D42A4 LDUR V1, [X22 + 0xC]
+	0x017D42A8 ADD X1, X31, 0x0
+	0x017D42AC MOV X2, X31
+	0x017D42B0 STR V0, [X31]
+	0x017D42B4 STUR V1, [X31 + 0xC]
+	0x017D42B8 BL 0x19F2DD8
+	0x017D42BC MOV X21, X31
+	0x017D42C0 SCVTF S0, W21, 0x7
+	0x017D42C4 LDR X22, [X19 + 0x38]
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move X20, X1
+	007 Move W8, [0x88AB8B]
+	008 Move X21, [0x680FF0]
+	009 Move X19, X0
+	010 Move TEMP, X8
+	011 And TEMP, TEMP, 1
+	012 Compare TEMP, 1
+	013 JumpIfEqual {18}
+	014 Move X0, [0x680FF0]
+	015 Call 0xD215B4
+	016 Move W8, 1
+	017 Move [X22+2955], W8
+	018 Move X0, X19
+	019 Move X1, X31
+	020 Call Object..ctor, X0
+	021 Move X0, [X21]
+	022 Move [X19+24], X20
+	023 Call 0xD21804
+	024 Move X1, X31
+	025 Move X20, X0
+	026 Call MaterialPropertyBlock..ctor, X0
+	027 Move [X19+16], X20
+	028 Move X20, [X31+32]
+	029 Move X19, [X31+40]
+	030 Move X22, [X31+16]
+	031 Move X21, [X31+24]
+	032 Move X30, [X31+48]
+	033 Return 
+
+Method: System.Void ClearKeywords()
+
+Disassembly:
+	0x017C2770 ADRP X0, 0x68E000
+	0x017C2774 LDR X0, [X0 + 0x8C8]
+	0x017C2778 BL 0xD1D5B4
+	0x017C277C ADRP X0, 0x65D000
+	0x017C2780 LDR X0, [X0 + 0xF58]
+	0x017C2784 BL 0xD1D5B4
+	0x017C2788 ADRP X0, 0x68E000
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Compare X0, 0
+	003 JumpIfEqual {8}
+	004 Move X1, X31
+	005 Move X2, X31
+	006 Call Material.set_shaderKeywords, X0, X1
+	007 Return 
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+
+Method: System.Void EnableKeyword(System.String keyword)
+
+Disassembly:
+	0x017C27B4 BL 0xD1D5B4
+	0x017C27B8 ADRP X0, 0x68E000
+	0x017C27BC LDR X0, [X0 + 0x8F0]
+	0x017C27C0 BL 0xD1D5B4
+	0x017C27C4 ADRP X0, 0x68E000
+	0x017C27C8 LDR X0, [X0 + 0x8F8]
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X2, X31
+	005 Call Material.EnableKeyword, X0, X1
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void DisableKeyword(System.String keyword)
+
+Disassembly:
+	0x017D42C8 MOV X0, X19
+	0x017D42CC MOV W1, W20
+	0x017D42D0 BL 0x17D4320
+	0x017D42D4 CBZ X22, 0x17D4318
+	0x017D42D8 LDR W8, [X22 + 0x18]
+	0x017D42DC CMP X21, X8
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X2, X31
+	005 Call Material.DisableKeyword, X0, X1
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void Release()
+
+Disassembly:
+	0x017D42E0 B.CS 0x17D431C
+	0x017D42E4 ADD X8, X22, X21, 0x2, LSL
+	0x017D42E8 ADD X21, X21, 0x1
+	0x017D42EC CMP X21, 0x80
+	0x017D42F0 STR S0, [X8 + 0x20]
+	0x017D42F4 B.NE 0x17D42C0
+	0x017D42F8 MOV X0, X31
+	0x017D42FC BL 0x1A3C734
+	0x017D4300 STR W0, [X19 + 0x30]
+	0x017D4304 LDP X20, X19, [X31 + 0xE0]
+	0x017D4308 LDR X30, [X31 + 0xC0]
+	0x017D430C LDP X22, X21, [X31 + 0xD0]
+	0x017D4310 ADD X31, X31, 0xF0
+	0x017D4314 RET
+	0x017D4318 BL 0xD1D814
+	0x017D431C BL 0xD1D81C
+	0x017D4320 STR X30, [X31 - 0x10]!
+	0x017D4324 CBZ W1, 0x17D4344
+	0x017D4328 CMP W1, 0x1
+	0x017D432C B.EQ 0x17D4350
+	0x017D4330 LDRB W8, [X0 + 0x18]
+	0x017D4334 CBZ W8, 0x17D4350
+	0x017D4338 LDR X0, [X0 + 0x28]
+	0x017D433C CBNZ X0, 0x17D4358
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X19, X0
+	006 Move W8, [0x88AB8C]
+	007 Move X20, [0x655AD8]
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x655AD8]
+	013 Call 0xD215B4
+	014 Move W8, 1
+	015 Move [X21+2956], W8
+	016 Move X0, [X20]
+	017 Move X20, [X19+24]
+	018 Move W8, [X0+228]
+	019 Compare W8, 0
+	020 JumpIfNotEqual {22}
+	021 Call 0xD216E8
+	022 Move X0, X20
+	023 Call RuntimeUtilities.Destroy, X0
+	024 Move [X19+24], X31
+	025 Move X20, [X31+16]
+	026 Move X19, [X31+24]
+	027 Move X30, [X31+32]
+	028 Move X21, [X31+40]
+	029 Return 
+

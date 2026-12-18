@@ -1,0 +1,35 @@
+Type: Newtonsoft.Json.Serialization.DefaultContractResolver+<>c__DisplayClass42_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x01356D7C STR X23, [X22 + 0x20]
+	0x01356D80 CBZ X20, 0x1356D9C
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.String <CreateObjectContract>b__0(System.String s)
+
+Disassembly:
+	0x01356D84 LDR X8, [X22]
+	0x01356D88 MOV X0, X20
+	0x01356D8C LDR X1, [X8 + 0x40]
+	0x01356D90 BL 0xD1D6EC
+	0x01356D94 CBZ X0, 0x1356DE4
+	0x01356D98 LDR X8, [X22 + 0x18]
+	0x01356D9C ANDS X31, X8, 0xFFFFFFFF
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {8}
+	004 Move X8, [X0]
+	005 Move X3, [X8+408]
+	006 Move X2, [X8+416]
+	007 CallNoReturn X3
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+

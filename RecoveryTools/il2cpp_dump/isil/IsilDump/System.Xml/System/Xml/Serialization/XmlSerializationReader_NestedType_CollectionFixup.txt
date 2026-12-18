@@ -1,0 +1,93 @@
+Type: System.Xml.Serialization.XmlSerializationReader+CollectionFixup
+
+Method: System.Void .ctor(System.Object collection, System.Xml.Serialization.XmlSerializationCollectionFixupCallback callback, System.String id)
+
+Disassembly:
+	0x0167A904 LDRB W8, [X23 + 0xA9]
+	0x0167A908 MOV W22, W3
+	0x0167A90C MOV X19, X2
+	0x0167A910 MOV X21, X1
+	0x0167A914 STR X4, [X31 + 0x8]
+	0x0167A918 TBNZ X8, 0x0, 0x167A954
+	0x0167A91C ADRP X0, 0x7A6000
+	0x0167A920 LDR X0, [X0 + 0x738]
+	0x0167A924 BL 0xD1D5B4
+	0x0167A928 ADRP X0, 0x7AA000
+	0x0167A92C LDR X0, [X0 + 0x9B8]
+	0x0167A930 BL 0xD1D5B4
+	0x0167A934 ADRP X0, 0x7CD000
+	0x0167A938 LDR X0, [X0 + 0xCE8]
+	0x0167A93C BL 0xD1D5B4
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move X21, X1
+	007 Move X1, X31
+	008 Move X19, X3
+	009 Move X20, X2
+	010 Move X22, X0
+	011 Call Object..ctor, X0
+	012 Move [X22+16], X20
+	013 Move [X22+24], X21
+	014 Move [X22+40], X19
+	015 Move X20, [X31+32]
+	016 Move X19, [X31+40]
+	017 Move X22, [X31+16]
+	018 Move X21, [X31+24]
+	019 Move X30, [X31+48]
+	020 Return 
+
+Method: System.Xml.Serialization.XmlSerializationCollectionFixupCallback get_Callback()
+
+Disassembly:
+	0x0167A940 ADRP X0, 0x7C2000
+	0x0167A944 LDR X0, [X0 + 0x70]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Object get_Collection()
+
+Disassembly:
+	0x0167A948 BL 0xD1D5B4
+	0x0167A94C MOVZ W8, 0x1
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Object get_Id()
+
+Disassembly:
+	0x0167A950 STRB W8, [X23 + 0xA9]
+	0x0167A954 CBZ X21, 0x167AB58
+
+ISIL:
+	001 Move X0, [X0+40]
+	002 Return X0
+
+Method: System.Object get_CollectionItems()
+
+Disassembly:
+	0x0167A958 LDR X23, [X21 + 0x10]
+	0x0167A95C CBZ X23, 0x167AB58
+
+ISIL:
+	001 Move X0, [X0+32]
+	002 Return X0
+
+Method: System.Void set_CollectionItems(System.Object value)
+
+Disassembly:
+	0x0167A960 MOV X0, X23
+	0x0167A964 MOV X1, X31
+
+ISIL:
+	001 Move [X0+32], X1
+	002 Return 
+

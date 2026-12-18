@@ -1,0 +1,21 @@
+Type: System.Data.DataTable+RowDiffIdUsageSection
+
+Method: System.Void Prepare(System.Data.DataTable table)
+
+Disassembly:
+	0x0146C3E0 CMP W8, 0x20
+	0x0146C3E4 LDR X9, [X9 + 0x288]
+	0x0146C3E8 LDR X9, [X9]
+	0x0146C3EC STR X9, [X0 + 0x118]
+	0x0146C3F0 B.LS 0x146C4B4
+	0x0146C3F4 ADRP X9, 0x9D4000
+
+ISIL:
+	001 Move [X0], X1
+	002 Compare X1, 0
+	003 JumpIfEqual {6}
+	004 Move [X1+520], X31
+	005 Return 
+	006 Move [X31-16], X30
+	007 Call 0xD21814
+

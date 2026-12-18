@@ -1,0 +1,69 @@
+Type: UnityEngine.UIElements.DefaultEventSystem+FocusBasedEventSequenceContext
+
+Method: System.Void .ctor(UnityEngine.UIElements.DefaultEventSystem es)
+
+Disassembly:
+	0x01C740C4 CBNZ X22, 0x1C740D4
+	0x01C740C8 B 0x1C74158
+	0x01C740CC MOVZ W5, 0x1
+	0x01C740D0 CBZ X22, 0x1C74158
+	0x01C740D4 ADRP X8, 0x1FE000
+	0x01C740D8 MOVI D2, 0x0
+	0x01C740DC MOVI D5, 0x0
+	0x01C740E0 LDR X8, [X8 + 0xB60]
+	0x01C740E4 FMOV S0, S8
+	0x01C740E8 FMOV S1, S9
+	0x01C740EC FMOV S3, S10
+	0x01C740F0 FMOV S4, S11
+	0x01C740F4 MOV X0, X22
+	0x01C740F8 LDR X6, [X8]
+	0x01C740FC MOV W1, W20
+	0x01C74100 MOV X2, X21
+	0x01C74104 MOV X3, X23
+	0x01C74108 MOV X4, X24
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move [X0], X1
+	004 Compare X1, 0
+	005 JumpIfEqual {23}
+	006 Move X0, [X1+16]
+	007 Move X19, X1
+	008 Move [X1+24], X0
+	009 Compare X0, 0
+	010 JumpIfEqual {19}
+	011 Move X8, [X0]
+	012 Move X9, [X8+616]
+	013 Move X1, [X8+624]
+	014 NotImplemented "Instruction BLR not yet implemented."
+	015 Compare X0, 0
+	016 JumpIfEqual {23}
+	017 Move X1, X31
+	018 Call FocusController.GetLeafFocusedElement, X0
+	019 Move [X19+32], X0
+	020 Move X30, [X31+16]
+	021 Move X19, [X31+24]
+	022 Return 
+	023 Call 0xD21814
+
+Method: System.Void Dispose()
+
+Disassembly:
+	0x01C75F60 MOVZ W23, 0xC
+	0x01C75F64 LDR X8, [X31 + 0x8]
+	0x01C75F68 LDR X22, [X8]
+	0x01C75F6C CBZ X22, 0x1C75FD0
+	0x01C75F70 ADRP X10, 0x1AA000
+	0x01C75F74 LDR X8, [X22]
+
+ISIL:
+	001 Move X8, [X0]
+	002 Compare X8, 0
+	003 JumpIfEqual {7}
+	004 Move [X8+24], X31
+	005 Move [X8+32], X31
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+

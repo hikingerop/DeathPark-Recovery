@@ -1,0 +1,105 @@
+Type: Mono.Unity.UnityTls+unitytls_interface_struct+unitytls_tlsctx_set_trace_level_t
+
+Method: System.Void .ctor(System.Object object, System.IntPtr method)
+
+Disassembly:
+	0x0142ACAC LDR X8, [X0 + 0x10]
+	0x0142ACB0 MOV X19, X0
+	0x0142ACB4 CBZ X8, 0x142ACDC
+	0x0142ACB8 BL 0x1425060
+	0x0142ACBC CBZ X0, 0x142AD14
+	0x0142ACC0 LDR X8, [X0 + 0x10]
+	0x0142ACC4 LDR X0, [X19 + 0x10]
+	0x0142ACC8 STR X8, [X19 + 0x20]
+	0x0142ACCC CBZ X0, 0x142AD14
+	0x0142ACD0 MOV X1, X31
+	0x0142ACD4 BL 0x170B9D0
+	0x0142ACD8 STR X31, [X19 + 0x10]
+	0x0142ACDC LDR X8, [X19 + 0x18]
+	0x0142ACE0 CBZ X8, 0x142AD0C
+	0x0142ACE4 BL 0x1425060
+	0x0142ACE8 CBZ X0, 0x142AD14
+	0x0142ACEC LDR X8, [X0 + 0x88]
+	0x0142ACF0 CBZ X8, 0x142AD14
+	0x0142ACF4 LDR X1, [X19 + 0x18]
+	0x0142ACF8 LDR X9, [X8 + 0x18]
+	0x0142ACFC LDR X0, [X8 + 0x40]
+	0x0142AD00 LDR X2, [X8 + 0x28]
+	0x0142AD04 BLR X9
+	0x0142AD08 STR X31, [X19 + 0x18]
+	0x0142AD0C LDP X30, X19, [X31], #0x10
+	0x0142AD10 RET
+	0x0142AD14 BL 0xD1D814
+	0x0142AD18 STR X30, [X31 - 0x20]!
+	0x0142AD1C STP X20, X19, [X31 + 0x10]
+	0x0142AD20 LDR X8, [X0]
+	0x0142AD24 MOV W20, W1
+	0x0142AD28 MOV X19, X0
+	0x0142AD2C LDP X9, X8, [X8 + 0x1D8]
+	0x0142AD30 MOV X1, X8
+	0x0142AD34 BLR X9
+	0x0142AD38 MOV X0, X19
+	0x0142AD3C MOV W1, W20
+	0x0142AD40 MOV X2, X31
+	0x0142AD44 LDP X20, X19, [X31 + 0x10]
+	0x0142AD48 LDR X30, [X31], #0x20
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X8, [X2+8]
+	006 Move X19, X0
+	007 Move [X0+32], X1
+	008 Move [X0+40], X2
+	009 Move W21, [X2+82]
+	010 Move [X0+64], X0
+	011 Move X20, X1
+	012 Move [X0+16], X8
+	013 Move X0, X2
+	014 Call 0xD21670
+	015 Move TEMP, X0
+	016 And TEMP, TEMP, 1
+	017 Compare TEMP, 1
+	018 JumpIfNotEqual {21}
+	019 NotImplemented "Instruction CMP not yet implemented."
+	020 Add X8, X8, 2004
+	021 NotImplemented "Instruction CMP not yet implemented."
+	022 Add X8, X8, 1972
+	023 Move [X19+24], X8
+	024 Compare X20, 0
+	025 Invalid "Jump target not found in method."
+	026 Move X8, [X19+16]
+	027 Move X9, [X19+32]
+	028 Move [X19+24], X8
+	029 Move [X19+64], X9
+	030 Add X8, X8, 1884
+	031 Move [X19+56], X8
+	032 Move X20, [X31+16]
+	033 Move X19, [X31+24]
+	034 Move X30, [X31+32]
+	035 Move X21, [X31+40]
+	036 Return 
+	037 Add X1, X1, 2348
+	038 Move X0, X31
+	039 Call 0xD21830
+	040 Move X1, X31
+	041 Call 0xD216D8
+
+Method: System.Void Invoke(Mono.Unity.UnityTls+unitytls_tlsctx* ctx, Mono.Unity.UnityTls+unitytls_log_level level)
+
+Disassembly:
+	0x0142AD4C B 0x170BE78
+	0x0142AD50 LDP W8, W9, [X0 + 0x18]
+	0x0142AD54 ADD W0, W9, W8
+	0x0142AD58 RET
+	0x0142AD5C LDR X8, [X0 + 0x10]
+
+ISIL:
+	001 Move X8, [X0+64]
+	002 Move X3, [X0+40]
+	003 Move X4, [X0+24]
+	004 Move X0, X8
+	005 CallNoReturn X4
+

@@ -1,0 +1,185 @@
+Type: Settings.RemoteSettingsManager+<Start>d__8
+
+Method: System.Void .ctor(System.Int32 <>1__state)
+
+Disassembly:
+	0x00EA6390 LDR X0, [X0 + 0xAC0]
+	0x00EA6394 BL 0xD1D5B4
+	0x00EA6398 ADRP X0, 0xF77000
+	0x00EA639C LDR X0, [X0 + 0xA28]
+	0x00EA63A0 BL 0xD1D5B4
+	0x00EA63A4 ADRP X0, 0xF78000
+	0x00EA63A8 LDR X0, [X0 + 0x108]
+	0x00EA63AC BL 0xD1D5B4
+	0x00EA63B0 MOVZ W8, 0x1
+	0x00EA63B4 STRB W8, [X22 + 0x697]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W19, W1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Object..ctor, X0
+	008 Move [X20+16], W19
+	009 Move X20, [X31+16]
+	010 Move X19, [X31+24]
+	011 Move X30, [X31+32]
+	012 Return 
+
+Method: System.Void System.IDisposable.Dispose()
+
+Disassembly:
+	0x00EA71B0 LDR X2, [X24]
+
+ISIL:
+	001 Return 
+
+Method: System.Boolean MoveNext()
+
+Disassembly:
+	0x00EA71B4 MOV X1, X19
+	0x00EA71B8 MOV X3, X31
+	0x00EA71BC MOV X21, X0
+	0x00EA71C0 BL 0x1224448
+	0x00EA71C4 CBZ X20, 0xEA72C4
+	0x00EA71C8 LDR X8, [X20]
+	0x00EA71CC ADRP X24, 0xF7B000
+	0x00EA71D0 LDRH W9, [X8 + 0x12E]
+	0x00EA71D4 LDR X24, [X24 + 0x7B8]
+	0x00EA71D8 LDR X1, [X23]
+	0x00EA71DC CBZ X9, 0xEA7200
+	0x00EA71E0 LDR X10, [X8 + 0xB0]
+	0x00EA71E4 ADD X10, X10, 0x8
+	0x00EA71E8 LDUR X11, [X10 - 0x8]
+	0x00EA71EC CMP X11, X1
+	0x00EA71F0 B.EQ 0xEA7210
+	0x00EA71F4 SUBS X9, X9, 0x1
+	0x00EA71F8 ADD X10, X10, 0x10
+	0x00EA71FC B.NE 0xEA71E8
+	0x00EA7200 MOV X0, X20
+	0x00EA7204 MOVZ W2, 0xA
+	0x00EA7208 BL 0xD54F0C
+	0x00EA720C B 0xEA7220
+	0x00EA7210 LDR W9, [X10]
+	0x00EA7214 ADD W9, W9, 0xA
+	0x00EA7218 ADD X8, X8, W9, 0x4, SXTW
+	0x00EA721C ADD X0, X8, 0x138
+	0x00EA7220 LDP X8, X2, [X0]
+	0x00EA7224 MOV X0, X20
+	0x00EA7228 MOV X1, X21
+	0x00EA722C BLR X8
+	0x00EA7230 LDR X0, [X22]
+	0x00EA7234 LDR X20, [X19 + 0x50]
+	0x00EA7238 BL 0xD1D804
+	0x00EA723C LDR X2, [X24]
+	0x00EA7240 MOV X1, X19
+	0x00EA7244 MOV X3, X31
+	0x00EA7248 MOV X21, X0
+	0x00EA724C BL 0x1224448
+	0x00EA7250 CBZ X20, 0xEA72C4
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X19, X0
+	006 Move W8, [0x11B366B]
+	007 Move TEMP, X8
+	008 And TEMP, TEMP, 1
+	009 Compare TEMP, 1
+	010 JumpIfEqual {15}
+	011 Move X0, [0xF7ABA0]
+	012 Call 0xD215B4
+	013 Move W8, 1
+	014 Move [X20+1643], W8
+	015 Move W21, [X19+16]
+	016 Compare W21, 0
+	017 Invalid "Jump target not found in method."
+	018 NotImplemented "Instruction CMP not yet implemented."
+	019 Move X0, [X19+32]
+	020 Move TEMP, 0
+	021 Not TEMP
+	022 Move W8, TEMP
+	023 Move [X19+16], W8
+	024 Compare X0, 0
+	025 JumpIfEqual {48}
+	026 Call RemoteSettingsManager.Init, X0
+	027 Move TEMP, 0
+	028 Not TEMP
+	029 Move W9, TEMP
+	030 Move X8, [0xF7ABA0]
+	031 Move [X19+16], W9
+	032 Move X0, [X8]
+	033 Call 0xD21804
+	034 Move S0, 3
+	035 Move X1, X31
+	036 Move X20, X0
+	037 Call WaitForSeconds..ctor, X0, V0
+	038 Move W8, 1
+	039 Move [X19+24], X20
+	040 Move [X19+16], W8
+	041 Move X20, [X31+16]
+	042 Move X19, [X31+24]
+	043 NotImplemented "Instruction CMP not yet implemented."
+	044 NotImplemented "Instruction CSET not yet implemented."
+	045 Move X30, [X31+32]
+	046 Move X21, [X31+40]
+	047 Return X0
+	048 Call 0xD21814
+
+Method: System.Object System.Collections.Generic.IEnumerator<System.Object>.get_Current()
+
+Disassembly:
+	0x00EA7254 LDR X8, [X20]
+	0x00EA7258 LDR X1, [X23]
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Void System.Collections.IEnumerator.Reset()
+
+Disassembly:
+	0x00EA725C LDRH W9, [X8 + 0x12E]
+	0x00EA7260 CBZ X9, 0xEA7284
+	0x00EA7264 LDR X10, [X8 + 0xB0]
+	0x00EA7268 ADD X10, X10, 0x8
+	0x00EA726C LDUR X11, [X10 - 0x8]
+	0x00EA7270 CMP X11, X1
+	0x00EA7274 B.EQ 0xEA7294
+	0x00EA7278 SUBS X9, X9, 0x1
+	0x00EA727C ADD X10, X10, 0x10
+	0x00EA7280 B.NE 0xEA726C
+	0x00EA7284 MOV X0, X20
+	0x00EA7288 MOVZ W2, 0xC
+	0x00EA728C BL 0xD54F0C
+	0x00EA7290 B 0xEA72A4
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X0, [0xF7A9F0]
+	004 Call 0xD215C8
+	005 Call 0xD21804
+	006 Move X1, X31
+	007 Move X19, X0
+	008 Call NotSupportedException..ctor, X0
+	009 Move X0, [0xF7F620]
+	010 Call 0xD215C8
+	011 Move X1, X0
+	012 Move X0, X19
+	013 Call 0xD216D8
+
+Method: System.Object System.Collections.IEnumerator.get_Current()
+
+Disassembly:
+	0x00EA7294 LDR W9, [X10]
+	0x00EA7298 ADD W9, W9, 0xC
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+

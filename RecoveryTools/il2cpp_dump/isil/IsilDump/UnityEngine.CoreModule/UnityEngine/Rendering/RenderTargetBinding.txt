@@ -1,0 +1,81 @@
+Type: UnityEngine.Rendering.RenderTargetBinding
+
+Method: UnityEngine.Rendering.RenderTargetIdentifier[] get_colorRenderTargets()
+
+Disassembly:
+	0x01A52000 CBNZ X5, 0x1A52018
+	0x01A52004 ADRP X0, 0xFFFFFFFFFEBF5000
+
+ISIL:
+	001 Move X0, [X0]
+	002 Return X0
+
+Method: UnityEngine.Rendering.RenderTargetIdentifier get_depthRenderTarget()
+
+Disassembly:
+	0x01A52008 ADD X0, X0, 0x750
+	0x01A5200C BL 0xD1D578
+	0x01A52010 MOV X5, X0
+	0x01A52014 STR X0, [X24 + 0xC98]
+	0x01A52018 MOV X0, X23
+	0x01A5201C MOV X1, X22
+
+ISIL:
+	001 NotImplemented "Instruction LDUR not yet implemented."
+	002 NotImplemented "Instruction LDUR not yet implemented."
+	003 Move X9, [X0+40]
+	004 Move [X8], V0
+	005 Move [X8+8], V1
+	006 Move [X8+32], X9
+	007 Return X0
+
+Method: UnityEngine.Rendering.RenderBufferLoadAction[] get_colorLoadActions()
+
+Disassembly:
+	0x01A52020 MOV W2, W21
+	0x01A52024 MOV X3, X20
+
+ISIL:
+	001 Move X0, [X0+48]
+	002 Return X0
+
+Method: UnityEngine.Rendering.RenderBufferStoreAction[] get_colorStoreActions()
+
+Disassembly:
+	0x01A52028 MOV W4, W19
+	0x01A5202C LDP X20, X19, [X31 + 0x30]
+
+ISIL:
+	001 Move X0, [X0+56]
+	002 Return X0
+
+Method: UnityEngine.Rendering.RenderBufferLoadAction get_depthLoadAction()
+
+Disassembly:
+	0x01A52030 LDP X22, X21, [X31 + 0x20]
+	0x01A52034 LDP X24, X23, [X31 + 0x10]
+
+ISIL:
+	001 Move W0, [X0+64]
+	002 Return X0
+
+Method: UnityEngine.Rendering.RenderBufferStoreAction get_depthStoreAction()
+
+Disassembly:
+	0x01A52038 LDR X30, [X31], #0x40
+	0x01A5203C BR X5
+
+ISIL:
+	001 Move W0, [X0+68]
+	002 Return X0
+
+Method: UnityEngine.Rendering.RenderTargetFlags get_flags()
+
+Disassembly:
+	0x01A52040 STP X30, X23, [X31 - 0x30]!
+	0x01A52044 STP X22, X21, [X31 + 0x10]
+
+ISIL:
+	001 Move W0, [X0+72]
+	002 Return X0
+

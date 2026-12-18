@@ -1,0 +1,18 @@
+Type: System.Decimal+DecCalc+PowerOvfl
+
+Method: System.Void .ctor(System.UInt32 hi, System.UInt32 mid, System.UInt32 lo)
+
+Disassembly:
+	0x012FA950 BL 0xD1D630
+	0x012FA954 LDR X0, [X21]
+	0x012FA958 MOVZ W9, 0x1
+	0x012FA95C STR W9, [X19 + 0x20]
+	0x012FA960 LDR W8, [X0 + 0xE4]
+
+ISIL:
+	001 Move W8, W3
+	002 Move [X0], W1
+	003 Or X8, X8, X2
+	004 Move [X0+8], X8
+	005 Return 
+

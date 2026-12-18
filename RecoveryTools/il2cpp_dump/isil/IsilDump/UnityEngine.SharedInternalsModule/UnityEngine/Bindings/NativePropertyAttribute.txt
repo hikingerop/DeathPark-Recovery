@@ -1,0 +1,64 @@
+Type: UnityEngine.Bindings.NativePropertyAttribute
+
+Method: System.Void set_TargetType(UnityEngine.Bindings.TargetType value)
+
+Disassembly:
+	0x01AC7F88 BR X3
+	0x01AC7F8C STR X30, [X31 - 0x20]!
+
+ISIL:
+	001 Move [X0+28], W1
+	002 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x01AC7F90 STP X20, X19, [X31 + 0x10]
+	0x01AC7F94 ADRP X20, 0x599000
+
+ISIL:
+	001 Move X1, X31
+	002 Call Attribute..ctor, X0
+	003 Return 
+
+Method: System.Void .ctor(System.String name)
+
+Disassembly:
+	0x01AC7F98 MOV W19, W0
+
+ISIL:
+	001 Call NativeMethodAttribute..ctor, X0, X1
+	002 Return 
+
+Method: System.Void .ctor(System.String name, System.Boolean isFree, UnityEngine.Bindings.TargetType targetType)
+
+Disassembly:
+	0x01AC7F9C LDR X1, [X20 + 0x178]
+	0x01AC7FA0 CBNZ X1, 0x1AC7FB8
+	0x01AC7FA4 ADRP X0, 0xFFFFFFFFFEB84000
+	0x01AC7FA8 ADD X0, X0, 0x716
+	0x01AC7FAC BL 0xD1D578
+	0x01AC7FB0 MOV X1, X0
+	0x01AC7FB4 STR X0, [X20 + 0x178]
+	0x01AC7FB8 AND W0, W19, 0x1
+	0x01AC7FBC LDP X20, X19, [X31 + 0x10]
+	0x01AC7FC0 LDR X30, [X31], #0x20
+	0x01AC7FC4 BR X1
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W19, W3
+	006 Move W20, W2
+	007 Move X21, X0
+	008 Call NativeMethodAttribute..ctor, X0, X1
+	009 Move [X21+25], W20
+	010 Move [X21+28], W19
+	011 Move X20, [X31+16]
+	012 Move X19, [X31+24]
+	013 Move X30, [X31+32]
+	014 Move X21, [X31+40]
+	015 Return 
+

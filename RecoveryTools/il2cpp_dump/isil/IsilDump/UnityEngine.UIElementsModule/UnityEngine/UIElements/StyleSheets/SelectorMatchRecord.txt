@@ -1,0 +1,160 @@
+Type: UnityEngine.UIElements.StyleSheets.SelectorMatchRecord
+
+Method: System.Void .ctor(UnityEngine.UIElements.StyleSheet sheet, System.Int32 styleSheetIndexInStack)
+
+Disassembly:
+	0x01C09308 ADD X31, X31, 0x40
+	0x01C0930C RET
+	0x01C09310 SUB X31, X31, 0x30
+	0x01C09314 STP X31, X30, [X31 + 0x8]
+
+ISIL:
+	001 Move [X0+8], X31
+	002 Move [X0+16], X31
+	003 Move [X0], X1
+	004 Move [X0+8], W2
+	005 Return 
+
+Method: System.Int32 Compare(UnityEngine.UIElements.StyleSheets.SelectorMatchRecord a, UnityEngine.UIElements.StyleSheets.SelectorMatchRecord b)
+
+Disassembly:
+	0x01C09318 STP X20, X19, [X31 + 0x20]
+	0x01C0931C MOV X19, X1
+	0x01C09320 ADD X20, X31, 0x0
+	0x01C09324 STR X31, [X31]
+	0x01C09328 BL 0x1C09014
+	0x01C0932C STP X0, X1, [X31]
+	0x01C09330 ADD X0, X20, 0x8
+	0x01C09334 MOV X1, X31
+	0x01C09338 BL 0x1B8C3B0
+	0x01C0933C CMP W0, 0x1
+	0x01C09340 B.NE 0x1C09358
+	0x01C09344 LDR W0, [X31 + 0xC]
+	0x01C09348 MOV X1, X31
+	0x01C0934C BL 0x1B8CEEC
+	0x01C09350 CBNZ X19, 0x1C09384
+	0x01C09354 B 0x1C093C0
+	0x01C09358 ADD X0, X20, 0x8
+	0x01C0935C MOV X1, X31
+	0x01C09360 BL 0x1B8C3B0
+	0x01C09364 CMP W0, 0x7
+	0x01C09368 B.NE 0x1C093A8
+	0x01C0936C LDR X0, [X31]
+	0x01C09370 CBZ X0, 0x1C093C0
+	0x01C09374 LDR X1, [X31 + 0x8]
+	0x01C09378 MOV X2, X31
+	0x01C0937C BL 0x1B8C7CC
+	0x01C09380 CBZ X19, 0x1C093C0
+	0x01C09384 MOV X20, X0
+	0x01C09388 MOV X0, X19
+	0x01C0938C MOV X1, X31
+	0x01C09390 BL 0x1148A00
+	0x01C09394 MOV X1, X0
+	0x01C09398 MOV X0, X20
+	0x01C0939C MOV X2, X31
+	0x01C093A0 BL 0x1142EA4
+	0x01C093A4 B 0x1C093AC
+	0x01C093A8 MOV W0, W31
+	0x01C093AC LDP X20, X19, [X31 + 0x20]
+	0x01C093B0 AND W0, W0, 0x1
+	0x01C093B4 LDR X30, [X31 + 0x10]
+	0x01C093B8 ADD X31, X31, 0x30
+	0x01C093BC RET
+	0x01C093C0 BL 0xD1D814
+	0x01C093C4 SUB X31, X31, 0x20
+	0x01C093C8 STP X30, X19, [X31 + 0x10]
+	0x01C093CC STP X31, X31, [X31]
+	0x01C093D0 ADD X19, X31, 0x0
+	0x01C093D4 BL 0x1C09014
+	0x01C093D8 STP X0, X1, [X31]
+	0x01C093DC ADD X0, X19, 0x8
+	0x01C093E0 MOV X1, X31
+	0x01C093E4 BL 0x1B8C3B0
+	0x01C093E8 LDP X30, X19, [X31 + 0x10]
+	0x01C093EC CMP W0, 0x2
+	0x01C093F0 CSET W0, EQ
+	0x01C093F4 ADD X31, X31, 0x20
+	0x01C093F8 RET
+	0x01C093FC SUB X31, X31, 0x20
+	0x01C09400 STP X30, X19, [X31 + 0x10]
+	0x01C09404 STP X31, X31, [X31]
+	0x01C09408 ADD X19, X31, 0x0
+	0x01C0940C BL 0x1C09014
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move X21, X0
+	007 Move X20, X0
+	008 Move [X31+12], W31
+	009 Move X0, [X21+8]
+	010 Compare X0, 0
+	011 JumpIfEqual {75}
+	012 Move X19, X1
+	013 Move X1, X31
+	014 Call StyleSheet.get_isDefaultStyleSheet, X0
+	015 Move X8, [X19]
+	016 Compare X8, 0
+	017 JumpIfEqual {75}
+	018 Move W22, W0
+	019 Move X0, X8
+	020 Move X1, X31
+	021 Call StyleSheet.get_isDefaultStyleSheet, X0
+	022 And W8, W22, 1
+	023 And W9, W0, 1
+	024 NotImplemented "Instruction CMP not yet implemented."
+	025 Move X0, [X20]
+	026 Compare X0, 0
+	027 JumpIfEqual {75}
+	028 Move X1, X31
+	029 Call StyleSheet.get_isDefaultStyleSheet, X0
+	030 Move TEMP, 0
+	031 Not TEMP
+	032 Move W8, TEMP
+	033 And W31, W0, 1
+	034 NotImplemented "Instruction CSNEG not yet implemented."
+	035 Move X0, [X20+16]
+	036 Compare X0, 0
+	037 JumpIfEqual {75}
+	038 Move X1, X31
+	039 Call StyleComplexSelector.get_specificity, X0
+	040 Move X8, [X19+16]
+	041 Move [X31+12], W0
+	042 Compare X8, 0
+	043 JumpIfEqual {75}
+	044 Move X0, X8
+	045 Move X1, X31
+	046 Call StyleComplexSelector.get_specificity, X0
+	047 Move W1, W0
+	048 Add X0, X31, 12
+	049 Move X2, X31
+	050 Call Int32.CompareTo, X0, X1
+	051 Compare W0, 0
+	052 JumpIfNotEqual {69}
+	053 Move W1, [X19+8]
+	054 Move X0, X21
+	055 Move X2, X31
+	056 Call Int32.CompareTo, X0, X1
+	057 Compare W0, 0
+	058 JumpIfNotEqual {69}
+	059 Move X8, [X20+16]
+	060 Compare X8, 0
+	061 JumpIfEqual {75}
+	062 Move X9, [X19+16]
+	063 Compare X9, 0
+	064 JumpIfEqual {75}
+	065 Move W1, [X9+80]
+	066 Add X0, X8, 80
+	067 Move X2, X31
+	068 Call Int32.CompareTo, X0, X1
+	069 Move X20, [X31+32]
+	070 Move X19, [X31+40]
+	071 Move X22, [X31+16]
+	072 Move X21, [X31+24]
+	073 Move X30, [X31+48]
+	074 Return X0
+	075 Call 0xD21814
+

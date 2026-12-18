@@ -1,0 +1,103 @@
+Type: UnityEngine.Rendering.RenderGraphModule.RenderGraphLogIndent
+
+Method: System.Void .ctor(UnityEngine.Rendering.RenderGraphModule.RenderGraphLogger logger, System.Int32 indentation = 1)
+
+Disassembly:
+	0x019718AC EOR W8, W8, W21, 0x0
+	0x019718B0 LDP X22, X21, [X31 + 0x10]
+	0x019718B4 MUL W8, W8, W9
+	0x019718B8 EOR W8, W10, W8, 0x0
+	0x019718BC MUL W8, W8, W9
+	0x019718C0 STR W8, [X20]
+	0x019718C4 LDR W10, [X19 + 0x10]
+	0x019718C8 EOR W8, W10, W8, 0x0
+	0x019718CC MUL W8, W8, W9
+
+ISIL:
+	001 Move [X0+16], W31
+	002 Move [X0], W2
+	003 Move [X0+8], X1
+	004 Compare X1, 0
+	005 JumpIfEqual {8}
+	006 Move X0, X1
+	007 Move W1, W2
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+
+Method: System.Void Dispose()
+
+Disassembly:
+	0x01971940 LDR W1, [X8 + 0x8]
+	0x01971944 LDR X30, [X31], #0x20
+	0x01971948 RET
+	0x0197194C SUB X31, X31, 0x20
+	0x01971950 STP X30, X19, [X31 + 0x10]
+	0x01971954 MOV X19, X0
+	0x01971958 ADD X0, X31, 0x0
+	0x0197195C MOVZ W2, 0x2
+	0x01971960 MOV W3, W31
+	0x01971964 STR W31, [X31 + 0x8]
+	0x01971968 STR X31, [X31]
+	0x0197196C BL 0x197198C
+	0x01971970 LDR X8, [X31]
+
+ISIL:
+	001 Move W8, [X0+16]
+	002 Compare W8, 0
+	003 JumpIfEqual {5}
+	004 Return 
+	005 Move [X31-16], X30
+	006 Move [X31-8], X19
+	007 Move X19, X0
+	008 Move X0, [X0+8]
+	009 Compare X0, 0
+	010 JumpIfEqual {13}
+	011 Move W1, [X19]
+	012 Call RenderGraphLogger.DecrementIndentation, X0, X1
+	013 Move W8, 1
+	014 Move [X19+16], W8
+	015 Move X30, [X31+16]
+	016 Move X19, [X31+24]
+	017 Return 
+
+Method: System.Void Dispose(System.Boolean disposing)
+
+Disassembly:
+	0x01971974 LDR W9, [X31 + 0x8]
+	0x01971978 STR X8, [X19]
+	0x0197197C STR W9, [X19 + 0x8]
+	0x01971980 LDP X30, X19, [X31 + 0x10]
+	0x01971984 ADD X31, X31, 0x20
+	0x01971988 RET
+	0x0197198C STR X30, [X31 - 0x40]!
+	0x01971990 STP X24, X23, [X31 + 0x10]
+	0x01971994 STP X22, X21, [X31 + 0x20]
+	0x01971998 STP X20, X19, [X31 + 0x30]
+	0x0197199C ADRP X24, 0x6EA000
+	0x019719A0 ADRP X23, 0x4E8000
+	0x019719A4 MOV W22, W3
+	0x019719A8 LDRB W8, [X24 + 0x893]
+
+ISIL:
+	001 Move W8, [X0+16]
+	002 Compare W8, 0
+	003 JumpIfEqual {5}
+	004 Return 
+	005 Move [X31-16], X30
+	006 Move [X31-8], X19
+	007 Move X19, X0
+	008 Move TEMP, X1
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfNotEqual {17}
+	012 Move X0, [X19+8]
+	013 Compare X0, 0
+	014 JumpIfEqual {17}
+	015 Move W1, [X19]
+	016 Call RenderGraphLogger.DecrementIndentation, X0, X1
+	017 Move W8, 1
+	018 Move [X19+16], W8
+	019 Move X30, [X31+16]
+	020 Move X19, [X31+24]
+	021 Return 
+

@@ -1,0 +1,78 @@
+Type: UnityEngine.Purchasing.AppleStoreImpl+<>c__DisplayClass65_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x018BEF84 BL 0xD1D5B4
+	0x018BEF88 MOVZ W8, 0x1
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Void <MessageCallback>b__0()
+
+Disassembly:
+	0x018C213C MOV X1, X0
+	0x018C2140 MOV X0, X19
+	0x018C2144 BLR X8
+	0x018C2148 LDR X8, [X19]
+	0x018C214C LDR X20, [X21]
+	0x018C2150 LDRH W9, [X8 + 0x12E]
+	0x018C2154 LDR X1, [X20 + 0x20]
+	0x018C2158 LDRH W2, [X20 + 0x50]
+	0x018C215C CBZ X9, 0x18C2180
+	0x018C2160 LDR X10, [X8 + 0xB0]
+	0x018C2164 ADD X10, X10, 0x8
+	0x018C2168 LDUR X11, [X10 - 0x8]
+	0x018C216C CMP X11, X1
+	0x018C2170 B.EQ 0x18C218C
+	0x018C2174 SUBS X9, X9, 0x1
+	0x018C2178 ADD X10, X10, 0x10
+	0x018C217C B.NE 0x18C2168
+	0x018C2180 MOV X0, X19
+	0x018C2184 BL 0xD54F0C
+	0x018C2188 B 0x18C219C
+	0x018C218C LDR W9, [X10]
+	0x018C2190 ADD W9, W9, W2
+	0x018C2194 ADD X8, X8, W9, 0x4, SXTW
+	0x018C2198 ADD X0, X8, 0x138
+	0x018C219C ADRP X24, 0x596000
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X19, X0
+	006 Move W8, [0x79D1CF]
+	007 Move X21, [0x59AA20]
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x59AA20]
+	013 Call 0xD215B4
+	014 Move W8, 1
+	015 Move [X20+463], W8
+	016 Move X8, [X21]
+	017 Move X8, [X8+184]
+	018 Move X0, [X8+8]
+	019 Compare X0, 0
+	020 JumpIfEqual {30}
+	021 Move W3, [X19+32]
+	022 Move X1, [X19+16]
+	023 Move X2, [X19+24]
+	024 Move X20, [X31+16]
+	025 Move X19, [X31+24]
+	026 Move X30, [X31+32]
+	027 Move X21, [X31+40]
+	028 Call AppleStoreImpl.ProcessCallbackMessage, X0, X1, X2, X3
+	029 Return 
+	030 Move X20, [X31+16]
+	031 Move X19, [X31+24]
+	032 Move X30, [X31+32]
+	033 Move X21, [X31+40]
+	034 Return 
+

@@ -1,0 +1,188 @@
+Type: System.Xml.TernaryTreeReadOnly
+
+Method: System.Void .ctor(System.Byte[] nodeBuffer)
+
+Disassembly:
+	0x0160A7AC LDRSW X9, [X10]
+	0x0160A7B0 ADD X8, X8, X9, 0x4, LSL
+	0x0160A7B4 ADD X0, X8, 0x138
+	0x0160A7B8 LDP X8, X1, [X0]
+	0x0160A7BC MOV X0, X19
+	0x0160A7C0 BLR X8
+	0x0160A7C4 B 0x160A798
+	0x0160A7C8 LDR X0, [X20 + 0x28]
+	0x0160A7CC ADD W22, W22, 0x1
+	0x0160A7D0 CBNZ X0, 0x160A26C
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Object..ctor, X0
+	008 Move [X20+16], X19
+	009 Move X20, [X31+16]
+	010 Move X19, [X31+24]
+	011 Move X30, [X31+32]
+	012 Return 
+
+Method: System.Byte FindCaseInsensitiveString(System.String stringToFind)
+
+Disassembly:
+	0x0160952C LDR X0, [X21 + 0x18]
+	0x01609530 CBZ X0, 0x1609554
+	0x01609534 LDR X8, [X0]
+	0x01609538 AND W2, W20, 0x1
+	0x0160953C MOV X1, X19
+	0x01609540 LDP X20, X19, [X31 + 0x10]
+	0x01609544 LDR X3, [X8 + 0x350]
+	0x01609548 LDR X4, [X8 + 0x348]
+	0x0160954C LDP X30, X21, [X31], #0x20
+	0x01609550 BR X4
+	0x01609554 BL 0xD1D814
+	0x01609558 STP X30, X19, [X31 - 0x10]!
+	0x0160955C MOV X19, X0
+	0x01609560 BL 0x1608DE0
+	0x01609564 LDR X0, [X19 + 0x18]
+	0x01609568 CBZ X0, 0x1609578
+	0x0160956C MOV X1, X31
+	0x01609570 LDP X30, X19, [X31], #0x10
+	0x01609574 B 0x1626148
+	0x01609578 BL 0xD1D814
+	0x0160957C STR X30, [X31 - 0x30]!
+	0x01609580 STP X22, X21, [X31 + 0x10]
+	0x01609584 STP X20, X19, [X31 + 0x20]
+	0x01609588 ADRP X21, 0xA50000
+	0x0160958C MOV X20, X1
+	0x01609590 MOV X19, X0
+	0x01609594 LDRB W8, [X21 + 0xD9A]
+	0x01609598 TBNZ X8, 0x0, 0x16095B0
+	0x0160959C ADRP X0, 0x83D000
+	0x016095A0 LDR X0, [X0 + 0xF8]
+	0x016095A4 BL 0xD1D5B4
+	0x016095A8 MOVZ W8, 0x1
+	0x016095AC STRB W8, [X21 + 0xD9A]
+	0x016095B0 MOV X0, X19
+	0x016095B4 MOV X1, X31
+	0x016095B8 BL 0x1626A6C
+	0x016095BC CBZ X20, 0x160962C
+	0x016095C0 MOV X0, X20
+	0x016095C4 MOV X1, X31
+	0x016095C8 BL 0x1626ED0
+	0x016095CC STR X0, [X19 + 0x38]
+	0x016095D0 CBZ X0, 0x160962C
+	0x016095D4 ADRP X8, 0x815000
+	0x016095D8 ADRP X9, 0x83D000
+	0x016095DC MOVZ W21, 0x1
+	0x016095E0 LDR X8, [X8 + 0x370]
+	0x016095E4 LDR X8, [X8 + 0x90]
+	0x016095E8 LDR X9, [X9 + 0xF8]
+	0x016095EC STRB W21, [X0 + 0x85]
+	0x016095F0 LDR X8, [X8 + 0xB8]
+	0x016095F4 LDR X22, [X8]
+	0x016095F8 LDR X8, [X9]
+	0x016095FC MOV X0, X8
+	0x01609600 BL 0xD1D804
+	0x01609604 MOV X1, X31
+	0x01609608 MOV X20, X0
+	0x0160960C BL 0x1626A6C
+	0x01609610 STR X22, [X20 + 0x78]
+	0x01609614 STRB W21, [X20 + 0x3C]
+	0x01609618 LDP X22, X21, [X31 + 0x10]
+	0x0160961C STR X20, [X19 + 0x40]
+	0x01609620 LDP X20, X19, [X31 + 0x20]
+	0x01609624 LDR X30, [X31], #0x30
+	0x01609628 RET
+	0x0160962C BL 0xD1D814
+	0x01609630 STP X30, X21, [X31 - 0x20]!
+	0x01609634 STP X20, X19, [X31 + 0x10]
+	0x01609638 MOV X20, X1
+	0x0160963C MOV X1, X31
+	0x01609640 MOV W19, W2
+	0x01609644 MOV X21, X0
+	0x01609648 BL 0x1626A6C
+	0x0160964C STR X20, [X21 + 0x78]
+	0x01609650 STRB W19, [X21 + 0x3C]
+	0x01609654 LDP X20, X19, [X31 + 0x10]
+	0x01609658 LDP X30, X21, [X31], #0x20
+	0x0160965C RET
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Compare X1, 0
+	007 JumpIfEqual {75}
+	008 Move X19, X1
+	009 Move X21, [X0+16]
+	010 Move X0, X1
+	011 Move W1, W31
+	012 Move X2, X31
+	013 Call String.get_Chars, X0, X1
+	014 And W8, W0, 0xFFFF
+	015 NotImplemented "Instruction CMP not yet implemented."
+	016 Move W8, W31
+	017 Compare X21, 0
+	018 JumpIfEqual {75}
+	019 Move W8, [X21+24]
+	020 Compare W8, 0
+	021 JumpIfEqual {74}
+	022 And W9, W0, 0xFFFF
+	023 Move W22, W31
+	024 Move W20, W31
+	025 Subtract W11, W9, 32
+	026 NotImplemented "Instruction CMP not yet implemented."
+	027 Move W10, W31
+	028 NotImplemented "Instruction CSEL not yet implemented."
+	029 Add X11, X21, W10
+	030 Move X10, W10
+	031 Move W11, [X11+32]
+	032 NotImplemented "Instruction CMP not yet implemented."
+	033 Or X10, X10, 1
+	034 Or X10, X10, 3
+	035 NotImplemented "Instruction CMP not yet implemented."
+	036 Add X10, X21, X10
+	037 Move W10, [X10+32]
+	038 Compare W10, 0
+	039 JumpIfEqual {62}
+	040 Add W22, W22, W10
+	041 Move W10, W22
+	042 ShiftRight W10, 30
+	043 And W10, W10, 0x1FFFFFFF
+	044 NotImplemented "Instruction CMP not yet implemented."
+	045 Compare W9, 0
+	046 JumpIfEqual {70}
+	047 Move W8, [X19+16]
+	048 Add W20, W20, 1
+	049 NotImplemented "Instruction CMP not yet implemented."
+	050 Move W9, W31
+	051 Move X0, X19
+	052 Move W1, W20
+	053 Move X2, X31
+	054 Call String.get_Chars, X0, X1
+	055 And W8, W0, 0xFFFF
+	056 NotImplemented "Instruction CMP not yet implemented."
+	057 Subtract W9, W8, 32
+	058 NotImplemented "Instruction CMP not yet implemented."
+	059 NotImplemented "Instruction CSEL not yet implemented."
+	060 Add W22, W22, 1
+	061 Move W8, [X21+24]
+	062 Move W8, W31
+	063 Move X20, [X31+32]
+	064 Move X19, [X31+40]
+	065 Move W0, W8
+	066 Move X22, [X31+16]
+	067 Move X21, [X31+24]
+	068 Move X30, [X31+48]
+	069 Return X0
+	070 Or X9, X10, 3
+	071 NotImplemented "Instruction CMP not yet implemented."
+	072 Add X8, X21, X9
+	073 Move W8, [X8+32]
+	074 Call 0xD2181C
+	075 Call 0xD21814
+

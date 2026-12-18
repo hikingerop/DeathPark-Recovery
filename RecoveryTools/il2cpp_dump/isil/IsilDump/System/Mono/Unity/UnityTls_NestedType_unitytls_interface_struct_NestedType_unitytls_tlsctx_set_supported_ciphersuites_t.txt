@@ -1,0 +1,105 @@
+Type: Mono.Unity.UnityTls+unitytls_interface_struct+unitytls_tlsctx_set_supported_ciphersuites_t
+
+Method: System.Void .ctor(System.Object object, System.IntPtr method)
+
+Disassembly:
+	0x0142A5BC LDRSW X24, [X31 + 0x38]
+	0x0142A5C0 LDR X23, [X23]
+	0x0142A5C4 ADD X8, X31, 0x30
+	0x0142A5C8 STR X23, [X8, X24, LSL #3]
+	0x0142A5CC ADD W8, W24, 0x1
+	0x0142A5D0 STR W8, [X31 + 0x38]
+	0x0142A5D4 BL 0x1D18620
+	0x0142A5D8 BL 0x1425060
+	0x0142A5DC CBNZ X0, 0x142A604
+	0x0142A5E0 BL 0xD1D814
+	0x0142A5E4 MOVZ W0, 0x8
+	0x0142A5E8 BL 0x1D18640
+	0x0142A5EC LDR X8, [X23]
+	0x0142A5F0 STR X8, [X0]
+	0x0142A5F4 ADRP X1, 0x8F4000
+	0x0142A5F8 ADD X1, X1, 0xA48
+	0x0142A5FC MOV X2, X31
+	0x0142A600 BL 0x1D18650
+	0x0142A604 LDR X8, [X0 + 0x88]
+	0x0142A608 CBNZ X8, 0x142A610
+	0x0142A60C BL 0xD1D814
+	0x0142A610 LDR X0, [X8 + 0x40]
+	0x0142A614 LDR X9, [X8 + 0x18]
+	0x0142A618 LDR X2, [X8 + 0x28]
+	0x0142A61C MOV X1, X21
+	0x0142A620 BLR X9
+	0x0142A624 STR W24, [X31 + 0x38]
+	0x0142A628 MOV X0, X23
+	0x0142A62C BL 0xD1D80C
+	0x0142A630 B 0x142A638
+	0x0142A634 B 0x142A638
+	0x0142A638 MOV X25, X0
+	0x0142A63C B 0x142A56C
+	0x0142A640 MOV X23, X1
+	0x0142A644 MOV X25, X0
+	0x0142A648 BL 0x1D18620
+	0x0142A64C MOV W1, W23
+	0x0142A650 B 0x142A56C
+	0x0142A654 MOV X25, X0
+	0x0142A658 ADD X0, X31, 0x20
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X8, [X2+8]
+	006 Move X19, X0
+	007 Move [X0+32], X1
+	008 Move [X0+40], X2
+	009 Move W21, [X2+82]
+	010 Move [X0+64], X0
+	011 Move X20, X1
+	012 Move [X0+16], X8
+	013 Move X0, X2
+	014 Call 0xD21670
+	015 Move TEMP, X0
+	016 And TEMP, TEMP, 1
+	017 Compare TEMP, 1
+	018 JumpIfNotEqual {21}
+	019 NotImplemented "Instruction CMP not yet implemented."
+	020 Add X8, X8, 348
+	021 NotImplemented "Instruction CMP not yet implemented."
+	022 Add X8, X8, 308
+	023 Move [X19+24], X8
+	024 Compare X20, 0
+	025 Invalid "Jump target not found in method."
+	026 Move X8, [X19+16]
+	027 Move X9, [X19+32]
+	028 Move [X19+24], X8
+	029 Move [X19+64], X9
+	030 Add X8, X8, 196
+	031 Move [X19+56], X8
+	032 Move X20, [X31+16]
+	033 Move X19, [X31+24]
+	034 Move X30, [X31+32]
+	035 Move X21, [X31+40]
+	036 Return 
+	037 Add X1, X1, 2348
+	038 Move X0, X31
+	039 Call 0xD21830
+	040 Move X1, X31
+	041 Call 0xD216D8
+
+Method: System.Void Invoke(Mono.Unity.UnityTls+unitytls_tlsctx* ctx, Mono.Unity.UnityTls+unitytls_ciphersuite* supportedCiphersuites, System.IntPtr supportedCiphersuitesLen, Mono.Unity.UnityTls+unitytls_errorstate* errorState)
+
+Disassembly:
+	0x0142A65C BL 0xCE09D8
+	0x0142A660 MOV X0, X25
+	0x0142A664 BL 0xE09EDC
+	0x0142A668 BL 0xC44470
+	0x0142A66C STR X30, [X31 - 0x40]!
+
+ISIL:
+	001 Move X8, [X0+64]
+	002 Move X6, [X0+24]
+	003 Move X5, [X0+40]
+	004 Move X0, X8
+	005 CallNoReturn X6
+

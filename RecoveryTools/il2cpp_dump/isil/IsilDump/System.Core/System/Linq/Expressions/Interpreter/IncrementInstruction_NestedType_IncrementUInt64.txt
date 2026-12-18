@@ -1,0 +1,90 @@
+Type: System.Linq.Expressions.Interpreter.IncrementInstruction+IncrementUInt64
+
+Method: System.Int32 Run(System.Linq.Expressions.Interpreter.InterpretedFrame frame)
+
+Disassembly:
+	0x013ED308 ADRP X9, 0xA4F000
+	0x013ED30C LDR X8, [X0 + 0xB8]
+	0x013ED310 LDR X9, [X9 + 0x908]
+	0x013ED314 LDR X21, [X8]
+	0x013ED318 LDR X0, [X9]
+	0x013ED31C BL 0xD1D804
+	0x013ED320 MOV X1, X31
+	0x013ED324 MOV X19, X0
+	0x013ED328 BL 0x12D8828
+	0x013ED32C LDR X8, [X20]
+	0x013ED330 STR X21, [X19 + 0x10]
+	0x013ED334 LDR X8, [X8 + 0xB8]
+	0x013ED338 STR X19, [X8 + 0x28]
+	0x013ED33C MOV X0, X19
+	0x013ED340 LDP X20, X19, [X31 + 0x20]
+	0x013ED344 LDP X22, X21, [X31 + 0x10]
+	0x013ED348 LDR X30, [X31], #0x30
+	0x013ED34C RET
+	0x013ED350 MOV X0, X31
+	0x013ED354 BL 0x141D570
+	0x013ED358 MOV X19, X0
+	0x013ED35C ADRP X0, 0xA4F000
+	0x013ED360 LDR X0, [X0 + 0x968]
+	0x013ED364 BL 0xD1D5C8
+	0x013ED368 MOV X1, X0
+	0x013ED36C MOV X0, X19
+	0x013ED370 BL 0xD1D6D8
+	0x013ED374 STP X30, X19, [X31 - 0x10]!
+	0x013ED378 MOV X19, X0
+	0x013ED37C MOV X0, X1
+	0x013ED380 MOV W1, W2
+	0x013ED384 BL 0x13ED398
+	0x013ED388 MOV X1, X0
+	0x013ED38C MOV X0, X19
+	0x013ED390 LDP X30, X19, [X31], #0x10
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Compare X1, 0
+	005 JumpIfEqual {35}
+	006 Move X0, X1
+	007 Move X19, X1
+	008 Call InterpretedFrame.Pop, X0
+	009 Compare X0, 0
+	010 JumpIfEqual {27}
+	011 Move X20, [0xA35370]
+	012 Move X8, [X0]
+	013 Move X1, [X20+112]
+	014 Move X8, [X8+64]
+	015 Move X9, [X1+64]
+	016 NotImplemented "Instruction CMP not yet implemented."
+	017 Call 0xD216F4
+	018 Move X8, [X20+112]
+	019 Move X9, [X0]
+	020 Add X1, X31, 8
+	021 Add X9, X9, 1
+	022 Move X0, X8
+	023 Move [X31+8], X9
+	024 Call 0xD216F0
+	025 Move X1, X0
+	026 Move X0, X19
+	027 Move X0, X19
+	028 Move X1, X31
+	029 Call InterpretedFrame.Push, X0, X1
+	030 Move X20, [X31+16]
+	031 Move X19, [X31+24]
+	032 Move W0, 1
+	033 Move X30, [X31+32]
+	034 Return X0
+	035 Call 0xD21814
+	036 Call 0xD21B94
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x013ECF80 LDR X0, [X19]
+	0x013ECF84 ADRP X9, 0xA50000
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

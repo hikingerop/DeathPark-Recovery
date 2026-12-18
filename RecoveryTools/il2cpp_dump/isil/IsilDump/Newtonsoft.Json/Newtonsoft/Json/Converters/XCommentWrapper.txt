@@ -1,0 +1,165 @@
+Type: Newtonsoft.Json.Converters.XCommentWrapper
+
+Method: System.Xml.Linq.XComment get_Text()
+
+Disassembly:
+	0x01397B48 MOV X1, X8
+	0x01397B4C MOV X24, X23
+	0x01397B50 MOV W23, W25
+	0x01397B54 MOV X25, X21
+	0x01397B58 MOV X21, X29
+	0x01397B5C MOV X29, X8
+	0x01397B60 BL 0xFC860C
+	0x01397B64 TBZ X0, 0x0, 0x1397C24
+	0x01397B68 STR X29, [X31 + 0x38]
+	0x01397B6C ADRP X8, 0xAA3000
+	0x01397B70 MOV X29, X21
+	0x01397B74 STR X20, [X31 + 0x18]
+	0x01397B78 LDR X20, [X31 + 0xB8]
+	0x01397B7C MOV X21, X25
+	0x01397B80 LDR X8, [X8 + 0x320]
+	0x01397B84 MOV W25, W23
+	0x01397B88 MOV X23, X24
+	0x01397B8C LDR X0, [X8]
+	0x01397B90 CBZ X20, 0x1397BBC
+	0x01397B94 LDR X8, [X20]
+	0x01397B98 LDRB W9, [X0 + 0x130]
+	0x01397B9C LDRB W10, [X8 + 0x130]
+	0x01397BA0 CMP W10, W9
+	0x01397BA4 B.CC 0x1397BBC
+	0x01397BA8 LDR X8, [X8 + 0xC8]
+	0x01397BAC ADD X8, X8, X9, 0x3, LSL
+	0x01397BB0 LDUR X8, [X8 - 0x8]
+	0x01397BB4 CMP X8, X0
+	0x01397BB8 B.EQ 0x1397CFC
+	0x01397BBC BL 0xD1D804
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X0
+	005 Move W8, [0xCC598C]
+	006 Move TEMP, X8
+	007 And TEMP, TEMP, 1
+	008 Compare TEMP, 1
+	009 JumpIfEqual {14}
+	010 Move X0, [0xAA7390]
+	011 Call 0xD215B4
+	012 Move W8, 1
+	013 Move [X20+2444], W8
+	014 Move X0, [X19+16]
+	015 Compare X0, 0
+	016 JumpIfEqual {27}
+	017 Move X8, [0xAA7390]
+	018 Move X1, [X8]
+	019 Move X8, [X0]
+	020 Move W10, [X8+304]
+	021 Move W9, [X1+304]
+	022 NotImplemented "Instruction CMP not yet implemented."
+	023 Move X8, [X8+200]
+	024 Add X8, X8, X9
+	025 NotImplemented "Instruction LDUR not yet implemented."
+	026 NotImplemented "Instruction CMP not yet implemented."
+	027 Move X20, [X31+16]
+	028 Move X19, [X31+24]
+	029 Move X30, [X31+32]
+	030 Return X0
+	031 Call 0xD21B94
+
+Method: System.Void .ctor(System.Xml.Linq.XComment text)
+
+Disassembly:
+	0x01397BC0 ADRP X8, 0xAA3000
+	0x01397BC4 MOV X20, X0
+	0x01397BC8 LDR X8, [X8 + 0x388]
+	0x01397BCC LDR X1, [X8]
+	0x01397BD0 BL 0x1011C90
+	0x01397BD4 CBZ X20, 0x1398308
+	0x01397BD8 LDR X29, [X31 + 0xB8]
+	0x01397BDC STR X21, [X31 + 0x10]
+	0x01397BE0 CBZ X29, 0x1397CCC
+	0x01397BE4 LDR X21, [X22]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Object..ctor, X0
+	008 Move [X20+16], X19
+	009 Move X20, [X31+16]
+	010 Move X19, [X31+24]
+	011 Move X30, [X31+32]
+	012 Return 
+
+Method: System.String get_Value()
+
+Disassembly:
+	0x01397BE8 MOV X0, X29
+	0x01397BEC MOV X1, X21
+	0x01397BF0 BL 0xD1D6EC
+	0x01397BF4 MOV X1, X0
+	0x01397BF8 CBNZ X0, 0x1397CD0
+	0x01397BFC B 0x1398318
+	0x01397C00 CBZ X21, 0x1397C54
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Call XCommentWrapper.get_Text, X0
+	003 Compare X0, 0
+	004 JumpIfEqual {8}
+	005 Move X0, [X0+40]
+	006 Move X30, [X31+16]
+	007 Return X0
+	008 Call 0xD21814
+
+Method: Newtonsoft.Json.Converters.IXmlNode get_ParentNode()
+
+Disassembly:
+	0x01397C04 MOV X0, X8
+	0x01397C08 MOV X1, X21
+	0x01397C0C MOV X2, X31
+	0x01397C10 STR X8, [X31 + 0x38]
+	0x01397C14 BL 0x1142EA4
+	0x01397C18 TBZ X0, 0x0, 0x1397C60
+	0x01397C1C MOV X28, X31
+	0x01397C20 B 0x1397E60
+	0x01397C24 ADRP X8, 0xA87000
+	0x01397C28 MOV X0, X28
+	0x01397C2C MOV X1, X29
+	0x01397C30 LDR X8, [X8 + 0x938]
+	0x01397C34 MOV X2, X20
+	0x01397C38 LDR X3, [X8]
+	0x01397C3C BL 0xFC4078
+	0x01397C40 MOV X29, X21
+	0x01397C44 MOV X21, X25
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X0
+	004 Call XCommentWrapper.get_Text, X0
+	005 Compare X0, 0
+	006 JumpIfEqual {24}
+	007 Move X1, X31
+	008 Call XObject.get_Parent, X0
+	009 Compare X0, 0
+	010 JumpIfEqual {21}
+	011 Move X0, X19
+	012 Call XCommentWrapper.get_Text, X0
+	013 Compare X0, 0
+	014 JumpIfEqual {24}
+	015 Move X1, X31
+	016 Call XObject.get_Parent, X0
+	017 Move X30, [X31+16]
+	018 Move X19, [X31+24]
+	019 Call XContainerWrapper.WrapNode, X0
+	020 Return X0
+	021 Move X30, [X31+16]
+	022 Move X19, [X31+24]
+	023 Return X0
+	024 Call 0xD21814
+

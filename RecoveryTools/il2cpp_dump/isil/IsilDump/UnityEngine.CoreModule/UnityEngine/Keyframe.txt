@@ -1,0 +1,176 @@
+Type: UnityEngine.Keyframe
+
+Method: System.Void .ctor(System.Single time, System.Single value)
+
+Disassembly:
+	0x019F665C ADRP X0, 0x46B000
+	0x019F6660 LDR X0, [X0 + 0x4D0]
+	0x019F6664 BL 0xD1D5B4
+	0x019F6668 MOVZ W8, 0x1
+
+ISIL:
+	001 Move [X0], S0
+	002 Move [X0+8], S1
+	003 Move [X0+8], X31
+	004 Move [X0+16], X31
+	005 Move [X0+24], W31
+	006 Return 
+
+Method: System.Void .ctor(System.Single time, System.Single value, System.Single inTangent, System.Single outTangent)
+
+Disassembly:
+	0x019F666C STRB W8, [X19 + 0xC37]
+	0x019F6670 CBZ X20, 0x19F66B8
+	0x019F6674 LDR X19, [X20 + 0x10]
+	0x019F6678 CBNZ X19, 0x19F6688
+	0x019F667C MOV X0, X20
+
+ISIL:
+	001 Move [X0], S0
+	002 Move [X0+8], S1
+	003 Move [X0+8], S2
+	004 Move [X0+16], S3
+	005 Move [X0+24], W31
+	006 Move [X0+16], X31
+	007 Return 
+
+Method: System.Single get_time()
+
+Disassembly:
+	0x019F6680 MOV X1, X31
+	0x019F6684 BL 0x1A3A2E4
+
+ISIL:
+	001 Move S0, [X0]
+	002 Return V0
+
+Method: System.Void set_time(System.Single value)
+
+Disassembly:
+	0x019F6688 ADRP X20, 0x666000
+	0x019F668C LDR X1, [X20 + 0xD10]
+
+ISIL:
+	001 Move [X0], S0
+	002 Return 
+
+Method: System.Single get_value()
+
+Disassembly:
+	0x019F6690 CBNZ X1, 0x19F66A8
+	0x019F6694 ADRP X0, 0xFFFFFFFFFEC64000
+
+ISIL:
+	001 Move S0, [X0+4]
+	002 Return V0
+
+Method: System.Void set_value(System.Single value)
+
+Disassembly:
+	0x019F6698 ADD X0, X0, 0x7D9
+	0x019F669C BL 0xD1D578
+
+ISIL:
+	001 Move [X0+4], S0
+	002 Return 
+
+Method: System.Single get_inTangent()
+
+Disassembly:
+	0x019F66A0 MOV X1, X0
+	0x019F66A4 STR X0, [X20 + 0xD10]
+
+ISIL:
+	001 Move S0, [X0+8]
+	002 Return V0
+
+Method: System.Void set_inTangent(System.Single value)
+
+Disassembly:
+	0x019F66A8 MOV X0, X19
+	0x019F66AC LDP X20, X19, [X31 + 0x10]
+
+ISIL:
+	001 Move [X0+8], S0
+	002 Return 
+
+Method: System.Single get_outTangent()
+
+Disassembly:
+	0x019F66B0 LDR X30, [X31], #0x20
+	0x019F66B4 BR X1
+
+ISIL:
+	001 Move S0, [X0+12]
+	002 Return V0
+
+Method: System.Void set_outTangent(System.Single value)
+
+Disassembly:
+	0x019F66B8 BL 0xD1D814
+	0x019F66BC STR X30, [X31 - 0x20]!
+
+ISIL:
+	001 Move [X0+12], S0
+	002 Return 
+
+Method: System.Single get_inWeight()
+
+Disassembly:
+	0x019F66C0 STP X20, X19, [X31 + 0x10]
+	0x019F66C4 ADRP X20, 0x666000
+
+ISIL:
+	001 Move S0, [X0+20]
+	002 Return V0
+
+Method: System.Void set_inWeight(System.Single value)
+
+Disassembly:
+	0x019F66C8 MOV X19, X0
+	0x019F66CC LDR X1, [X20 + 0xD10]
+
+ISIL:
+	001 Move [X0+20], S0
+	002 Return 
+
+Method: System.Single get_outWeight()
+
+Disassembly:
+	0x019F66D0 CBNZ X1, 0x19F66E8
+	0x019F66D4 ADRP X0, 0xFFFFFFFFFEC64000
+
+ISIL:
+	001 Move S0, [X0+24]
+	002 Return V0
+
+Method: System.Void set_outWeight(System.Single value)
+
+Disassembly:
+	0x019F66D8 ADD X0, X0, 0x7D9
+	0x019F66DC BL 0xD1D578
+
+ISIL:
+	001 Move [X0+24], S0
+	002 Return 
+
+Method: UnityEngine.WeightedMode get_weightedMode()
+
+Disassembly:
+	0x019F66E0 MOV X1, X0
+	0x019F66E4 STR X0, [X20 + 0xD10]
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+
+Method: System.Void set_weightedMode(UnityEngine.WeightedMode value)
+
+Disassembly:
+	0x019F66E8 MOV X0, X19
+	0x019F66EC LDP X20, X19, [X31 + 0x10]
+
+ISIL:
+	001 Move [X0+16], W1
+	002 Return 
+

@@ -1,0 +1,96 @@
+Type: UnityEngine.GraphicsBufferHandle
+
+Method: System.Int32 GetHashCode()
+
+Disassembly:
+	0x01A0FE08 LDR X1, [X22]
+	0x01A0FE0C MOV X0, X19
+
+ISIL:
+	001 Move X1, X31
+	002 Call UInt32.GetHashCode, X0
+	003 Return X0
+
+Method: System.Boolean Equals(System.Object obj)
+
+Disassembly:
+	0x01A0FE10 BL 0xF419A4
+	0x01A0FE14 MOV W3, W0
+	0x01A0FE18 MOV X0, X20
+	0x01A0FE1C MOV X1, X19
+	0x01A0FE20 LDP X20, X19, [X31 + 0x20]
+	0x01A0FE24 MOV W2, W31
+	0x01A0FE28 LDP X22, X21, [X31 + 0x10]
+	0x01A0FE2C MOV W4, W31
+	0x01A0FE30 LDR X30, [X31], #0x30
+	0x01A0FE34 B 0x1A0FE40
+	0x01A0FE38 MOV W4, W31
+	0x01A0FE3C B 0x1A0FE40
+	0x01A0FE40 STP X30, X25, [X31 - 0x40]!
+	0x01A0FE44 STP X24, X23, [X31 + 0x10]
+	0x01A0FE48 STP X22, X21, [X31 + 0x20]
+	0x01A0FE4C STP X20, X19, [X31 + 0x30]
+	0x01A0FE50 ADRP X24, 0x64E000
+	0x01A0FE54 ADRP X25, 0x452000
+	0x01A0FE58 MOV W19, W4
+	0x01A0FE5C LDRB W8, [X24 + 0x69A]
+	0x01A0FE60 LDR X25, [X25 + 0xAB8]
+	0x01A0FE64 MOV W20, W3
+	0x01A0FE68 MOV W21, W2
+	0x01A0FE6C MOV X22, X1
+	0x01A0FE70 MOV X23, X0
+	0x01A0FE74 TBNZ X8, 0x0, 0x1A0FE8C
+	0x01A0FE78 ADRP X0, 0x452000
+	0x01A0FE7C LDR X0, [X0 + 0xAB8]
+	0x01A0FE80 BL 0xD1D5B4
+	0x01A0FE84 MOVZ W8, 0x1
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X20, X1
+	006 Move X19, X0
+	007 Move W8, [0x652512]
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x456958]
+	013 Call 0xD215B4
+	014 Move W8, 1
+	015 Move [X21+1298], W8
+	016 Compare X20, 0
+	017 JumpIfEqual {22}
+	018 Move X8, [0x456958]
+	019 Move X9, [X20]
+	020 Move X8, [X8]
+	021 NotImplemented "Instruction CMP not yet implemented."
+	022 Move W0, W31
+	023 Move X0, X20
+	024 Call 0xD216F4
+	025 Move W8, [X19]
+	026 Move W9, [X0]
+	027 NotImplemented "Instruction CMP not yet implemented."
+	028 NotImplemented "Instruction CSET not yet implemented."
+	029 Move X20, [X31+16]
+	030 Move X19, [X31+24]
+	031 Move X30, [X31+32]
+	032 Move X21, [X31+40]
+	033 Return X0
+
+Method: System.Boolean Equals(UnityEngine.GraphicsBufferHandle other)
+
+Disassembly:
+	0x01A0FE88 STRB W8, [X24 + 0x69A]
+	0x01A0FE8C MOV X0, X23
+	0x01A0FE90 MOV X2, X22
+	0x01A0FE94 MOV W3, W21
+
+ISIL:
+	001 Move W8, [X0]
+	002 NotImplemented "Instruction CMP not yet implemented."
+	003 NotImplemented "Instruction CSET not yet implemented."
+	004 Return X0
+

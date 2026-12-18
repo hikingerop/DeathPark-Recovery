@@ -1,0 +1,180 @@
+Type: System.Runtime.CompilerServices.RuntimeOps
+
+Method: System.Boolean ExpandoTryGetValue(System.Dynamic.ExpandoObject expando, System.Object indexClass, System.Int32 index, System.String name, System.Boolean ignoreCase, out System.Object value)
+
+Disassembly:
+	0x0141911C CMP W1, 0x1
+	0x01419120 B.NE 0x1419144
+	0x01419124 MOV X0, X19
+	0x01419128 BL 0x1D18610
+	0x0141912C LDR X20, [X0]
+
+ISIL:
+	001 Compare X0, 0
+	002 JumpIfEqual {4}
+	003 And W4, W4, 1
+	004 Move [X31-16], X30
+	005 Call 0xD21814
+
+Method: System.Object ExpandoTrySetValue(System.Dynamic.ExpandoObject expando, System.Object indexClass, System.Int32 index, System.Object value, System.String name, System.Boolean ignoreCase)
+
+Disassembly:
+	0x01419258 LDR X1, [X23]
+	0x0141925C MOV X0, X19
+	0x01419260 MOV X2, X31
+	0x01419264 BL 0x141AE6C
+	0x01419268 MOV X0, X21
+	0x0141926C MOV X3, X20
+	0x01419270 MOV X4, X19
+	0x01419274 LDP X20, X19, [X31 + 0x20]
+	0x01419278 MOV X1, X31
+	0x0141927C LDP X22, X21, [X31 + 0x10]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Compare X0, 0
+	004 JumpIfEqual {13}
+	005 And W5, W5, 1
+	006 Move W6, W31
+	007 Move X19, X3
+	008 Call ExpandoObject.TrySetValue, X0, X1, X2, X3, X4, X5, X6
+	009 Move X0, X19
+	010 Move X30, [X31+16]
+	011 Move X19, [X31+24]
+	012 Return X0
+	013 Call 0xD21814
+
+Method: System.Boolean ExpandoTryDeleteValue(System.Dynamic.ExpandoObject expando, System.Object indexClass, System.Int32 index, System.String name, System.Boolean ignoreCase)
+
+Disassembly:
+	0x0141961C LDR W8, [X0 + 0xE4]
+	0x01419620 CBNZ W8, 0x141962C
+	0x01419624 BL 0xD1D6E8
+	0x01419628 LDR X0, [X21]
+	0x0141962C LDR X8, [X0 + 0xB8]
+	0x01419630 MOV X21, X31
+	0x01419634 STR W31, [X19 + 0x20]
+	0x01419638 LDR X8, [X8]
+	0x0141963C STR X8, [X19 + 0x18]
+	0x01419640 ADD X8, X31, 0x24
+	0x01419644 LDRB W8, [X8]
+	0x01419648 CBZ W8, 0x141965C
+	0x0141964C LDR X8, [X31 + 0x18]
+	0x01419650 MOV X1, X31
+	0x01419654 LDR X0, [X8]
+	0x01419658 BL 0x12FB104
+	0x0141965C CBNZ X21, 0x1419760
+	0x01419660 LDR X24, [X19 + 0x28]
+	0x01419664 CBZ X24, 0x141973C
+	0x01419668 CBZ X20, 0x1419758
+	0x0141966C LDR X8, [X20 + 0x10]
+	0x01419670 CBZ X8, 0x1419758
+	0x01419674 LDR X8, [X8 + 0x10]
+	0x01419678 CBZ X8, 0x1419758
+	0x0141967C LDR X8, [X8 + 0x18]
+	0x01419680 CMP W8, 0x1
+	0x01419684 B.LT 0x141973C
+	0x01419688 ADRP X25, 0xA21000
+	0x0141968C ADRP X26, 0xA20000
+	0x01419690 MOV X21, X31
+	0x01419694 LDR X25, [X25 + 0x108]
+	0x01419698 LDR X26, [X26 + 0x9A0]
+	0x0141969C AND X27, X8, 0x0
+	0x014196A0 MOV X0, X20
+	0x014196A4 MOV W1, W21
+	0x014196A8 MOV X2, X31
+	0x014196AC BL 0x141A868
+	0x014196B0 LDR X8, [X25]
+
+ISIL:
+	001 Move [X31-64], X30
+	002 Move [X31-56], X25
+	003 Move [X31+16], X24
+	004 Move [X31+24], X23
+	005 Move [X31+32], X22
+	006 Move [X31+40], X21
+	007 Move [X31+48], X20
+	008 Move [X31+56], X19
+	009 Move W21, W4
+	010 Move W8, [0xC43E93]
+	011 Move X24, [0xA25108]
+	012 Move X19, X3
+	013 Move W20, W2
+	014 Move X22, X1
+	015 Move X23, X0
+	016 Move TEMP, X8
+	017 And TEMP, TEMP, 1
+	018 Compare TEMP, 1
+	019 JumpIfEqual {24}
+	020 Move X0, [0xA25108]
+	021 Call 0xD215B4
+	022 Move W8, 1
+	023 Move [X25+3731], W8
+	024 Move X0, [X24]
+	025 Move W8, [X0+228]
+	026 Compare W8, 0
+	027 JumpIfNotEqual {29}
+	028 Call 0xD216E8
+	029 Compare X23, 0
+	030 JumpIfEqual {47}
+	031 Move X8, [X24]
+	032 And W4, W21, 1
+	033 Move X0, X23
+	034 Move X1, X22
+	035 Move W2, W20
+	036 Move X3, X19
+	037 Move X8, [X8+184]
+	038 Move X20, [X31+48]
+	039 Move X19, [X31+56]
+	040 Move X22, [X31+32]
+	041 Move X21, [X31+40]
+	042 Move X24, [X31+16]
+	043 Move X23, [X31+24]
+	044 Move X5, [X8+40]
+	045 Move X30, [X31+64]
+	046 Move X25, [X31+72]
+	047 Call 0xD21814
+
+Method: System.Boolean ExpandoCheckVersion(System.Dynamic.ExpandoObject expando, System.Object version)
+
+Disassembly:
+	0x014199AC LDR X0, [X0 + 0xDB8]
+	0x014199B0 BL 0xD1D5B4
+	0x014199B4 ADRP X0, 0xA0B000
+	0x014199B8 LDR X0, [X0 + 0x128]
+	0x014199BC BL 0xD1D5B4
+	0x014199C0 ADRP X0, 0xA0B000
+	0x014199C4 LDR X0, [X0 + 0x130]
+	0x014199C8 BL 0xD1D5B4
+	0x014199CC MOVZ W8, 0x1
+	0x014199D0 STRB W8, [X23 + 0xED9]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X0, 0
+	003 JumpIfEqual {12}
+	004 Move X8, [X0+24]
+	005 Compare X8, 0
+	006 JumpIfEqual {12}
+	007 Move X8, [X8+16]
+	008 NotImplemented "Instruction CMP not yet implemented."
+	009 NotImplemented "Instruction CSET not yet implemented."
+	010 Move X30, [X31+16]
+	011 Return X0
+	012 Call 0xD21814
+
+Method: System.Void ExpandoPromoteClass(System.Dynamic.ExpandoObject expando, System.Object oldClass, System.Object newClass)
+
+Disassembly:
+	0x014199EC BL 0x141AE6C
+	0x014199F0 LDR X0, [X21 + 0x10]
+	0x014199F4 ADD X8, X31, 0x34
+	0x014199F8 STRB W31, [X31 + 0x34]
+
+ISIL:
+	001 Compare X0, 0
+	002 JumpIfEqual {3}
+	003 Move [X31-16], X30
+	004 Call 0xD21814
+

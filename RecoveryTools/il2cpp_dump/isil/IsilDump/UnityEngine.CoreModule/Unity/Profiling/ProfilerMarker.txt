@@ -1,0 +1,100 @@
+Type: Unity.Profiling.ProfilerMarker
+
+Method: System.Void .ctor(System.String name)
+
+Disassembly:
+	0x019F2218 CBNZ W8, 0x19F2220
+	0x019F221C BL 0xD1D6E8
+	0x019F2220 MOV X0, X25
+	0x019F2224 MOV X1, X19
+	0x019F2228 MOV X2, X31
+	0x019F222C BL 0x1A33320
+	0x019F2230 TBNZ X0, 0x0, 0x19F22B4
+	0x019F2234 LDR W8, [X20 + 0x18]
+	0x019F2238 ADD X27, X27, 0x1
+	0x019F223C ADD X28, X28, 0x10
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X0
+	004 Move X0, X1
+	005 Move W1, 1
+	006 Move W2, W31
+	007 Move W3, W31
+	008 Call ProfilerUnsafeUtility.CreateMarker, X0, X1, X2, X3
+	009 Move [X19], X0
+	010 Move X30, [X31+16]
+	011 Move X19, [X31+24]
+	012 Return 
+
+Method: System.Void .ctor(Unity.Profiling.ProfilerCategory category, System.String name)
+
+Disassembly:
+	0x019F23D0 ADD X1, X31, 0x18
+	0x019F23D4 STR S0, [X31 + 0x18]
+	0x019F23D8 BL 0xD1D6F0
+	0x019F23DC MOV X21, X0
+	0x019F23E0 MOV X0, X20
+	0x019F23E4 MOV X1, X21
+	0x019F23E8 BL 0xC44668
+	0x019F23EC MOV X0, X20
+	0x019F23F0 MOVZ W1, 0x3
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X0
+	004 Move X0, X2
+	005 Move W2, W31
+	006 Move W3, W31
+	007 Call ProfilerUnsafeUtility.CreateMarker, X0, X1, X2, X3
+	008 Move [X19], X0
+	009 Move X30, [X31+16]
+	010 Move X19, [X31+24]
+	011 Return 
+
+Method: Unity.Profiling.ProfilerMarker+AutoScope Auto()
+
+Disassembly:
+	0x019F23F4 MOV X2, X21
+	0x019F23F8 BL 0xC4762C
+	0x019F23FC MOV X0, X19
+	0x019F2400 BL 0xC44BE4
+	0x019F2404 LDR X8, [X19]
+	0x019F2408 MOV X0, X19
+	0x019F240C LDP X9, X1, [X8 + 0x188]
+	0x019F2410 BLR X9
+	0x019F2414 LDR X8, [X22 + 0x48]
+	0x019F2418 STR W0, [X31 + 0x14]
+	0x019F241C ADD X1, X31, 0x14
+	0x019F2420 MOV X0, X8
+	0x019F2424 BL 0xD1D6F0
+	0x019F2428 MOV X21, X0
+	0x019F242C MOV X0, X20
+	0x019F2430 MOV X1, X21
+	0x019F2434 BL 0xC44668
+	0x019F2438 MOV X0, X20
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, [X0]
+	005 Compare X19, 0
+	006 JumpIfEqual {16}
+	007 Move X8, [0x66E910]
+	008 Compare X8, 0
+	009 JumpIfNotEqual {14}
+	010 Add X0, X0, 2838
+	011 Call 0xD21578
+	012 Move X8, X0
+	013 Move [X20+2320], X0
+	014 Move X0, X19
+	015 NotImplemented "Instruction BLR not yet implemented."
+	016 Move X0, X19
+	017 Move X20, [X31+16]
+	018 Move X19, [X31+24]
+	019 Move X30, [X31+32]
+	020 Return X0
+

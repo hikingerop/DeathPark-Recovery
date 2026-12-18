@@ -1,0 +1,19 @@
+Type: UnityEngine.TextGenerator+BindingsMarshaller
+
+Method: System.IntPtr ConvertToNative(UnityEngine.TextGenerator textGenerator)
+
+Disassembly:
+	0x01B0E420 MOV X21, X0
+	0x01B0E424 CBZ X0, 0x1B0E43C
+	0x01B0E428 LDR X8, [X20]
+	0x01B0E42C MOV X0, X21
+	0x01B0E430 LDR X1, [X8 + 0x40]
+
+ISIL:
+	001 Compare X0, 0
+	002 JumpIfEqual {5}
+	003 Move X0, [X0+16]
+	004 Return X0
+	005 Move [X31-16], X30
+	006 Call 0xD21814
+

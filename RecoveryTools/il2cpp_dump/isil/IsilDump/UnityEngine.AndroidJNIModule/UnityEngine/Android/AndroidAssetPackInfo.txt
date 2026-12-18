@@ -1,0 +1,85 @@
+Type: UnityEngine.Android.AndroidAssetPackInfo
+
+Method: System.Void .ctor(System.String name, UnityEngine.Android.AndroidAssetPackStatus status, System.UInt64 size, System.UInt64 bytesDownloaded, System.Single transferProgress, UnityEngine.Android.AndroidAssetPackError error)
+
+Disassembly:
+	0x019E5AD4 STR X0, [X21 + 0x558]
+	0x019E5AD8 MOV X0, X20
+	0x019E5ADC MOV W1, W19
+	0x019E5AE0 LDP X20, X19, [X31 + 0x10]
+	0x019E5AE4 LDP X30, X21, [X31], #0x20
+	0x019E5AE8 BR X2
+	0x019E5AEC BL 0xD1D814
+	0x019E5AF0 STP X30, X21, [X31 - 0x20]!
+	0x019E5AF4 STP X20, X19, [X31 + 0x10]
+	0x019E5AF8 ADRP X21, 0x677000
+	0x019E5AFC MOV W19, W1
+	0x019E5B00 MOV X20, X0
+	0x019E5B04 LDR X2, [X21 + 0x558]
+	0x019E5B08 CBNZ X2, 0x19E5B20
+	0x019E5B0C ADRP X0, 0xFFFFFFFFFEC5B000
+	0x019E5B10 ADD X0, X0, 0x7E6
+	0x019E5B14 BL 0xD1D578
+	0x019E5B18 MOV X2, X0
+	0x019E5B1C STR X0, [X21 + 0x558]
+	0x019E5B20 MOV X0, X20
+	0x019E5B24 MOV W1, W19
+	0x019E5B28 LDP X20, X19, [X31 + 0x10]
+	0x019E5B2C LDP X30, X21, [X31], #0x20
+	0x019E5B30 BR X2
+	0x019E5B34 STR X30, [X31 - 0x20]!
+
+ISIL:
+	001 Move [X31-64], D8
+	002 Move [X31+8], X30
+	003 Move [X31+16], X24
+	004 Move [X31+24], X23
+	005 Move [X31+32], X22
+	006 Move [X31+40], X21
+	007 Move [X31+48], X20
+	008 Move [X31+56], X19
+	009 Move X23, X1
+	010 Move X1, X31
+	011 Move W19, W5
+	012 Move S8, S0
+	013 Move X20, X4
+	014 Move X21, X3
+	015 Move W22, W2
+	016 Move X24, X0
+	017 Call Object..ctor, X0
+	018 Move [X24+16], X23
+	019 Move X30, [X31+8]
+	020 Move [X24+24], W22
+	021 Move [X24+32], X21
+	022 Move [X24+40], X20
+	023 Move X22, [X31+32]
+	024 Move X21, [X31+40]
+	025 Move [X24+48], S8
+	026 Move [X24+52], W19
+	027 Move X20, [X31+48]
+	028 Move X19, [X31+56]
+	029 Move X24, [X31+16]
+	030 Move X23, [X31+24]
+	031 Move V8, [X31+64]
+	032 Return 
+
+Method: System.Boolean DownloadInProgress(UnityEngine.Android.AndroidAssetPackStatus status)
+
+Disassembly:
+	0x019E5B38 STP X20, X19, [X31 + 0x10]
+	0x019E5B3C ADRP X19, 0x677000
+	0x019E5B40 MOV X20, X0
+	0x019E5B44 LDRB W8, [X19 + 0x551]
+	0x019E5B48 TBNZ X8, 0x0, 0x19E5B60
+	0x019E5B4C ADRP X0, 0x47C000
+	0x019E5B50 LDR X0, [X0 + 0x38]
+
+ISIL:
+	001 NotImplemented "Instruction CMP not yet implemented."
+	002 Or W8, W0, 2
+	003 NotImplemented "Instruction CCMP not yet implemented."
+	004 NotImplemented "Instruction CSET not yet implemented."
+	005 NotImplemented "Instruction CMP not yet implemented."
+	006 NotImplemented "Instruction CSEL not yet implemented."
+	007 Return X0
+

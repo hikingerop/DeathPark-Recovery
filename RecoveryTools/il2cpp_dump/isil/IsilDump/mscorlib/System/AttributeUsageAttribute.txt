@@ -1,0 +1,144 @@
+Type: System.AttributeUsageAttribute
+
+Method: System.Void .ctor(System.AttributeTargets validOn)
+
+Disassembly:
+	0x0122A708 ADRP X0, 0xC06000
+	0x0122A70C LDR X0, [X0 + 0xFA8]
+	0x0122A710 BL 0xD1D5C8
+	0x0122A714 MOV X1, X0
+	0x0122A718 MOV X0, X19
+	0x0122A71C BL 0xD1D6D8
+	0x0122A720 BL 0xD1D814
+	0x0122A724 STP X30, X21, [X31 - 0x20]!
+	0x0122A728 STP X20, X19, [X31 + 0x10]
+	0x0122A72C ADRP X20, 0xE2D000
+	0x0122A730 ADRP X21, 0xBF6000
+	0x0122A734 MOV W19, W0
+	0x0122A738 LDRB W8, [X20 + 0xC68]
+	0x0122A73C LDR X21, [X21 + 0xE80]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W19, W1
+	005 Move W8, 0x7FFF
+	006 Move W9, 1
+	007 Move X1, X31
+	008 Move X20, X0
+	009 Move [X0+16], W8
+	010 Move [X0+21], W9
+	011 Call Attribute..ctor, X0
+	012 Move [X20+16], W19
+	013 Move X20, [X31+16]
+	014 Move X19, [X31+24]
+	015 Move X30, [X31+32]
+	016 Return 
+
+Method: System.Boolean get_AllowMultiple()
+
+Disassembly:
+	0x0122A740 TBNZ X8, 0x0, 0x122A758
+	0x0122A744 ADRP X0, 0xBF6000
+
+ISIL:
+	001 Move W0, [X0+20]
+	002 Return X0
+
+Method: System.Void set_AllowMultiple(System.Boolean value)
+
+Disassembly:
+	0x0122A748 LDR X0, [X0 + 0xE80]
+	0x0122A74C BL 0xD1D5B4
+
+ISIL:
+	001 Move [X0+20], W1
+	002 Return 
+
+Method: System.Boolean get_Inherited()
+
+Disassembly:
+	0x0122A750 MOVZ W8, 0x1
+	0x0122A754 STRB W8, [X20 + 0xC68]
+
+ISIL:
+	001 Move W0, [X0+21]
+	002 Return X0
+
+Method: System.Void set_Inherited(System.Boolean value)
+
+Disassembly:
+	0x0122A758 LDR X0, [X21]
+	0x0122A75C LDR W8, [X0 + 0xE4]
+
+ISIL:
+	001 Move [X0+21], W1
+	002 Return 
+
+Method: System.Void .cctor()
+
+Disassembly:
+	0x0122A760 CBNZ W8, 0x122A768
+	0x0122A764 BL 0xD1D6E8
+	0x0122A768 MOV X0, X31
+	0x0122A76C BL 0x123ADC8
+	0x0122A770 CBZ X0, 0x122A79C
+	0x0122A774 LDR X8, [X0]
+	0x0122A778 LDP X9, X1, [X8 + 0x1D8]
+	0x0122A77C BLR X9
+	0x0122A780 CBZ X0, 0x122A79C
+	0x0122A784 LDR X8, [X0]
+	0x0122A788 MOV W1, W19
+	0x0122A78C LDP X20, X19, [X31 + 0x10]
+	0x0122A790 LDP X3, X2, [X8 + 0x1C8]
+	0x0122A794 LDP X30, X21, [X31], #0x20
+	0x0122A798 BR X3
+	0x0122A79C BL 0xD1D814
+	0x0122A7A0 STP X30, X21, [X31 - 0x20]!
+	0x0122A7A4 STP X20, X19, [X31 + 0x10]
+	0x0122A7A8 ADRP X20, 0xE2D000
+	0x0122A7AC ADRP X21, 0xBF6000
+	0x0122A7B0 MOV W19, W0
+	0x0122A7B4 LDRB W8, [X20 + 0xC69]
+	0x0122A7B8 LDR X21, [X21 + 0xE80]
+	0x0122A7BC TBNZ X8, 0x0, 0x122A7D4
+	0x0122A7C0 ADRP X0, 0xBF6000
+	0x0122A7C4 LDR X0, [X0 + 0xE80]
+	0x0122A7C8 BL 0xD1D5B4
+	0x0122A7CC MOVZ W8, 0x1
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0xE31C2F]
+	006 Move X20, [0xC0AE70]
+	007 Move TEMP, X8
+	008 And TEMP, TEMP, 1
+	009 Compare TEMP, 1
+	010 JumpIfEqual {15}
+	011 Move X0, [0xC0AE70]
+	012 Call 0xD215B4
+	013 Move W8, 1
+	014 Move [X19+3119], W8
+	015 Move X0, [X20]
+	016 Call 0xD21804
+	017 Move W21, 0x7FFF
+	018 Move W8, 1
+	019 Move X1, X31
+	020 Move X19, X0
+	021 Move [X0+16], W21
+	022 Move [X0+21], W8
+	023 Call Attribute..ctor, X0
+	024 Move X8, [X20]
+	025 Move [X19+16], W21
+	026 Move X8, [X8+184]
+	027 Move [X8], X19
+	028 Move X20, [X31+16]
+	029 Move X19, [X31+24]
+	030 Move X30, [X31+32]
+	031 Move X21, [X31+40]
+	032 Return 
+

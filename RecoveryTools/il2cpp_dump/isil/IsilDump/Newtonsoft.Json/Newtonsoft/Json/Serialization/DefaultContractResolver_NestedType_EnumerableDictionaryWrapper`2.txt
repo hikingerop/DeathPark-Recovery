@@ -1,0 +1,149 @@
+Type: Newtonsoft.Json.Serialization.DefaultContractResolver+EnumerableDictionaryWrapper`2
+
+Method: System.Void .ctor(System.Collections.Generic.IEnumerable`1<System.Collections.Generic.KeyValuePair`2<TEnumeratorKey, TEnumeratorValue>> e)
+
+Disassembly:
+	0x00FD9344 LDP X22, X21, [X31 + 0x20]
+	0x00FD9348 LDP X24, X23, [X31 + 0x10]
+	0x00FD934C LDP X29, X30, [X31], #0x40
+	0x00FD9350 RET
+	0x00FD9354 LDR X8, [X23 + 0x28]
+	0x00FD9358 LDUR X9, [X29 - 0x8]
+	0x00FD935C CMP X8, X9
+	0x00FD9360 B.NE 0xFD937C
+	0x00FD9364 BL 0xD1D814
+	0x00FD9368 LDR X8, [X23 + 0x28]
+	0x00FD936C LDUR X9, [X29 - 0x8]
+	0x00FD9370 CMP X8, X9
+	0x00FD9374 B.NE 0xFD937C
+	0x00FD9378 BL 0xD1D81C
+	0x00FD937C BL 0x1D18670
+	0x00FD9380 STP X30, X23, [X31 - 0x30]!
+	0x00FD9384 STP X22, X21, [X31 + 0x10]
+	0x00FD9388 STP X20, X19, [X31 + 0x20]
+	0x00FD938C LDR X8, [X1 + 0x20]
+	0x00FD9390 MOV X20, X1
+	0x00FD9394 MOV X19, X0
+	0x00FD9398 ADD X9, X8, 0x135
+	0x00FD939C LDRH W9, [X9]
+	0x00FD93A0 TBNZ X9, 0x0, 0xFD93BC
+	0x00FD93A4 MOV X0, X8
+	0x00FD93A8 BL 0xD54BD8
+	0x00FD93AC LDR X8, [X20 + 0x20]
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move X19, X1
+	007 Move W8, [0x1081E45]
+	008 Move X21, [0xE50CE0]
+	009 Move X20, X0
+	010 Move TEMP, X8
+	011 And TEMP, TEMP, 1
+	012 Compare TEMP, 1
+	013 JumpIfEqual {18}
+	014 Move X0, [0xE50CE0]
+	015 Call 0xD215B4
+	016 Move W8, 1
+	017 Move [X22+3653], W8
+	018 Move X0, X20
+	019 Move X1, X31
+	020 Call Object..ctor, X0
+	021 Move X1, [X21]
+	022 Move X0, X19
+	023 Move X2, X31
+	024 Call ValidationUtils.ArgumentNotNull, X0, X1
+	025 Move [X20+16], X19
+	026 Move X20, [X31+32]
+	027 Move X19, [X31+40]
+	028 Move X22, [X31+16]
+	029 Move X21, [X31+24]
+	030 Move X30, [X31+48]
+	031 Return 
+
+Method: System.Collections.Generic.IEnumerator`1<System.Collections.Generic.KeyValuePair`2<System.Object, System.Object>> GetEnumerator()
+
+Disassembly:
+	0x00FD93B0 ADD X9, X8, 0x135
+	0x00FD93B4 LDRH W9, [X9]
+	0x00FD93B8 B 0xFD93C0
+	0x00FD93BC MOV X0, X8
+	0x00FD93C0 LDR X10, [X0 + 0xC0]
+	0x00FD93C4 LDR X10, [X10 + 0x10]
+	0x00FD93C8 LDR W21, [X10 + 0xFC]
+	0x00FD93CC TBNZ X9, 0x0, 0xFD93DC
+	0x00FD93D0 MOV X0, X8
+	0x00FD93D4 BL 0xD54BD8
+	0x00FD93D8 MOV X8, X0
+	0x00FD93DC LDR X8, [X8 + 0xC0]
+	0x00FD93E0 MOV X0, X19
+	0x00FD93E4 LDR X8, [X8 + 0x8]
+	0x00FD93E8 LDR X8, [X8 + 0x80]
+	0x00FD93EC ADD X1, X8, 0x40
+	0x00FD93F0 BL 0xD1D5D8
+	0x00FD93F4 MOV X8, X0
+	0x00FD93F8 LDR X0, [X20 + 0x20]
+	0x00FD93FC LDR W22, [X8]
+	0x00FD9400 ADD X9, X0, 0x135
+	0x00FD9404 LDRH W9, [X9]
+	0x00FD9408 TBNZ X9, 0x0, 0xFD9410
+	0x00FD940C BL 0xD54BD8
+	0x00FD9410 LDR X8, [X0 + 0xC0]
+	0x00FD9414 MOV X0, X19
+	0x00FD9418 LDR X8, [X8 + 0x8]
+	0x00FD941C LDR X1, [X8 + 0x80]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X8, [X1+32]
+	005 Move X20, X1
+	006 Move X19, X0
+	007 Move X8, [X8+192]
+	008 Move X8, [X8+16]
+	009 Add X9, X8, 309
+	010 NotImplemented "Instruction LDRH not yet implemented."
+	011 Move TEMP, X9
+	012 And TEMP, TEMP, 1
+	013 Compare TEMP, 1
+	014 JumpIfEqual {18}
+	015 Move X0, X8
+	016 Call 0xD58BD8
+	017 Move X8, X0
+	018 Move X0, X8
+	019 Call 0xD21804
+	020 Move X8, [X20+32]
+	021 Move W1, W31
+	022 Move X20, X0
+	023 Move X8, [X8+192]
+	024 Move X2, [X8+24]
+	025 Call 0xF7B638, X0, X1
+	026 Compare X20, 0
+	027 JumpIfEqual {34}
+	028 Move X0, X20
+	029 Move [X20+40], X19
+	030 Move X20, [X31+16]
+	031 Move X19, [X31+24]
+	032 Move X30, [X31+32]
+	033 Return X0
+	034 Call 0xD21814
+
+Method: System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator()
+
+Disassembly:
+	0x00FD9420 BL 0xD1D5D8
+	0x00FD9424 LDR X8, [X0]
+	0x00FD9428 CBZ X8, 0xFD9504
+	0x00FD942C LDR W8, [X8 + 0x1C]
+
+ISIL:
+	001 Move X8, [X1+32]
+	002 Move X8, [X8+192]
+	003 Move X1, [X8+32]
+	004 Call 0xFD93B0, X0
+	005 Return X0
+

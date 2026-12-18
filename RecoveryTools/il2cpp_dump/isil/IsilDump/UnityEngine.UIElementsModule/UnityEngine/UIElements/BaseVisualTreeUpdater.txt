@@ -1,0 +1,388 @@
+Type: UnityEngine.UIElements.BaseVisualTreeUpdater
+
+Method: System.Int64 UnityEngine.UIElements.IVisualTreeUpdater.get_FrameCount()
+
+Disassembly:
+	0x01BC6510 ADD X31, X31, 0x60
+	0x01BC6514 B 0x1BC6244
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Void UnityEngine.UIElements.IVisualTreeUpdater.set_FrameCount(System.Int64 value)
+
+Disassembly:
+	0x01BC6518 BL 0xD1D814
+	0x01BC651C STR X30, [X31 - 0x40]!
+
+ISIL:
+	001 Move [X0+16], X1
+	002 Return 
+
+Method: System.Void add_panelChanged(System.Action`1<UnityEngine.UIElements.BaseVisualElementPanel> value)
+
+Disassembly:
+	0x01BC6520 STP X24, X23, [X31 + 0x10]
+	0x01BC6524 STP X22, X21, [X31 + 0x20]
+	0x01BC6528 STP X20, X19, [X31 + 0x30]
+	0x01BC652C ADRP X22, 0x49A000
+	0x01BC6530 ADRP X23, 0x257000
+	0x01BC6534 MOV X19, X2
+	0x01BC6538 LDRB W8, [X22 + 0xFEF]
+	0x01BC653C LDR X23, [X23 + 0xA20]
+	0x01BC6540 MOV X21, X1
+	0x01BC6544 MOV X20, X0
+	0x01BC6548 TBNZ X8, 0x0, 0x1BC656C
+	0x01BC654C ADRP X0, 0x257000
+	0x01BC6550 LDR X0, [X0 + 0xA20]
+	0x01BC6554 BL 0xD1D5B4
+	0x01BC6558 ADRP X0, 0x2A7000
+	0x01BC655C LDR X0, [X0 + 0x988]
+	0x01BC6560 BL 0xD1D5B4
+	0x01BC6564 MOVZ W8, 0x1
+	0x01BC6568 STRB W8, [X22 + 0xFEF]
+	0x01BC656C LDR X0, [X23]
+	0x01BC6570 LDR W8, [X0 + 0xE4]
+	0x01BC6574 CBNZ W8, 0x1BC657C
+	0x01BC6578 BL 0xD1D6E8
+	0x01BC657C CMP X19, 0x0
+	0x01BC6580 MOV X1, X31
+	0x01BC6584 CSET W0, NE
+	0x01BC6588 BL 0x19FAABC
+	0x01BC658C CBZ X19, 0x1BC6878
+	0x01BC6590 LDR X8, [X19 + 0x18]
+	0x01BC6594 MOV X1, X31
+	0x01BC6598 CMP X8, X21
+	0x01BC659C CSET W0, EQ
+	0x01BC65A0 BL 0x19FAABC
+	0x01BC65A4 CBZ X20, 0x1BC6878
+	0x01BC65A8 MOV X0, X20
+	0x01BC65AC MOV X1, X19
+	0x01BC65B0 MOV X2, X19
+	0x01BC65B4 MOV X3, X31
+	0x01BC65B8 BL 0x1BD9998
+	0x01BC65BC LDP X8, X9, [X19 + 0x20]
+	0x01BC65C0 CBZ X8, 0x1BC65C8
+	0x01BC65C4 STR X9, [X8 + 0x28]
+	0x01BC65C8 CBZ X9, 0x1BC65D0
+	0x01BC65CC STR X8, [X9 + 0x20]
+
+ISIL:
+	001 Move [X31-64], X30
+	002 Move [X31+16], X24
+	003 Move [X31+24], X23
+	004 Move [X31+32], X22
+	005 Move [X31+40], X21
+	006 Move [X31+48], X20
+	007 Move [X31+56], X19
+	008 Move X19, X1
+	009 Move X20, X0
+	010 Move W8, [0x49EEDE]
+	011 Move TEMP, X8
+	012 And TEMP, TEMP, 1
+	013 Compare TEMP, 1
+	014 Invalid "Jump target not found in method."
+	015 Move X0, [0x2A6E40]
+	016 Call 0xD215B4
+	017 Move W8, 1
+	018 Move [X21+3806], W8
+	019 Move X24, [0x2A6E40]
+	020 Add X20, X20, 24
+	021 Move X21, [X20]
+	022 Move X0, X21
+	023 Move X1, X19
+	024 Move X2, X31
+	025 Call Delegate.Combine, X0, X1
+	026 Compare X0, 0
+	027 JumpIfEqual {35}
+	028 Move X23, [X24]
+	029 Move X22, X0
+	030 Move X1, X23
+	031 Call 0xD216EC
+	032 Move X1, X0
+	033 Compare X0, 0
+	034 JumpIfNotEqual {36}
+	035 Move X1, X31
+	036 Move X0, X20
+	037 Move X2, X21
+	038 Call 0xD587CC
+	039 NotImplemented "Instruction CMP not yet implemented."
+	040 Move X21, X0
+	041 Move X20, [X31+48]
+	042 Move X19, [X31+56]
+	043 Move X22, [X31+32]
+	044 Move X21, [X31+40]
+	045 Move X24, [X31+16]
+	046 Move X23, [X31+24]
+	047 Move X30, [X31+64]
+	048 Return 
+	049 Move X0, X22
+	050 Move X1, X23
+	051 Call 0xD21B94
+
+Method: System.Void remove_panelChanged(System.Action`1<UnityEngine.UIElements.BaseVisualElementPanel> value)
+
+Disassembly:
+	0x01BC65D0 CBZ X21, 0x1BC6878
+	0x01BC65D4 MOV X24, X21
+	0x01BC65D8 LDP X9, X8, [X24 + 0xC8]!
+	0x01BC65DC CMP X9, X19
+	0x01BC65E0 B.EQ 0x1BC6638
+	0x01BC65E4 CMP X8, X19
+	0x01BC65E8 B.NE 0x1BC671C
+	0x01BC65EC LDR X8, [X19 + 0x20]
+	0x01BC65F0 CBZ X8, 0x1BC6878
+	0x01BC65F4 LDR X0, [X23]
+	0x01BC65F8 LDR X22, [X8 + 0x18]
+	0x01BC65FC LDR W9, [X0 + 0xE4]
+	0x01BC6600 CBNZ W9, 0x1BC6608
+	0x01BC6604 BL 0xD1D6E8
+	0x01BC6608 CMP X22, X21
+	0x01BC660C MOV X1, X31
+	0x01BC6610 CSET W0, EQ
+	0x01BC6614 BL 0x19FAABC
+	0x01BC6618 LDR X8, [X21 + 0xC8]
+	0x01BC661C MOV X1, X31
+	0x01BC6620 CMP X8, 0x0
+	0x01BC6624 CSET W0, NE
+	0x01BC6628 BL 0x19FAABC
+	0x01BC662C LDR X8, [X19 + 0x20]
+	0x01BC6630 STR X8, [X21 + 0xD0]
+	0x01BC6634 B 0x1BC671C
+	0x01BC6638 CMP X8, X19
+	0x01BC663C B.EQ 0x1BC668C
+	0x01BC6640 LDR X8, [X19 + 0x28]
+	0x01BC6644 CBZ X8, 0x1BC6878
+	0x01BC6648 LDR X0, [X23]
+	0x01BC664C LDR X22, [X8 + 0x18]
+	0x01BC6650 LDR W9, [X0 + 0xE4]
+	0x01BC6654 CBNZ W9, 0x1BC665C
+	0x01BC6658 BL 0xD1D6E8
+	0x01BC665C CMP X22, X21
+	0x01BC6660 MOV X1, X31
+	0x01BC6664 CSET W0, EQ
+	0x01BC6668 BL 0x19FAABC
+	0x01BC666C LDR X8, [X21 + 0xD0]
+	0x01BC6670 MOV X1, X31
+	0x01BC6674 CMP X8, 0x0
+	0x01BC6678 CSET W0, NE
+	0x01BC667C BL 0x19FAABC
+
+ISIL:
+	001 Move [X31-64], X30
+	002 Move [X31+16], X24
+	003 Move [X31+24], X23
+	004 Move [X31+32], X22
+	005 Move [X31+40], X21
+	006 Move [X31+48], X20
+	007 Move [X31+56], X19
+	008 Move X19, X1
+	009 Move X20, X0
+	010 Move W8, [0x49EEDF]
+	011 Move TEMP, X8
+	012 And TEMP, TEMP, 1
+	013 Compare TEMP, 1
+	014 Invalid "Jump target not found in method."
+	015 Move X0, [0x2A6E40]
+	016 Call 0xD215B4
+	017 Move W8, 1
+	018 Move [X21+3807], W8
+	019 Move X24, [0x2A6E40]
+	020 Add X20, X20, 24
+	021 Move X21, [X20]
+	022 Move X0, X21
+	023 Move X1, X19
+	024 Move X2, X31
+	025 Call Delegate.Remove, X0, X1
+	026 Compare X0, 0
+	027 JumpIfEqual {35}
+	028 Move X23, [X24]
+	029 Move X22, X0
+	030 Move X1, X23
+	031 Call 0xD216EC
+	032 Move X1, X0
+	033 Compare X0, 0
+	034 JumpIfNotEqual {36}
+	035 Move X1, X31
+	036 Move X0, X20
+	037 Move X2, X21
+	038 Call 0xD587CC
+	039 NotImplemented "Instruction CMP not yet implemented."
+	040 Move X21, X0
+	041 Move X20, [X31+48]
+	042 Move X19, [X31+56]
+	043 Move X22, [X31+32]
+	044 Move X21, [X31+40]
+	045 Move X24, [X31+16]
+	046 Move X23, [X31+24]
+	047 Move X30, [X31+64]
+	048 Return 
+	049 Move X0, X22
+	050 Move X1, X23
+	051 Call 0xD21B94
+
+Method: UnityEngine.UIElements.BaseVisualElementPanel get_panel()
+
+Disassembly:
+	0x01BC255C LDR X24, [X24 + 0xE40]
+	0x01BC2560 LDR X21, [X20 + 0x18]!
+
+ISIL:
+	001 Move X0, [X0+32]
+	002 Return X0
+
+Method: System.Void set_panel(UnityEngine.UIElements.BaseVisualElementPanel value)
+
+Disassembly:
+	0x01BC6680 LDR X8, [X19 + 0x28]
+	0x01BC6684 STR X8, [X21 + 0xC8]
+	0x01BC6688 B 0x1BC671C
+	0x01BC668C LDR X8, [X19 + 0x20]
+	0x01BC6690 CBZ X8, 0x1BC669C
+	0x01BC6694 LDR X22, [X8 + 0x18]
+	0x01BC6698 B 0x1BC66A0
+	0x01BC669C MOV X22, X31
+
+ISIL:
+	001 Move X8, [X0+24]
+	002 Move [X0+32], X1
+	003 Compare X8, 0
+	004 JumpIfEqual {9}
+	005 Move X0, [X8+64]
+	006 Move X2, [X8+40]
+	007 Move X3, [X8+24]
+	008 CallNoReturn X3
+	009 Return 
+
+Method: UnityEngine.UIElements.VisualElement get_visualTree()
+
+Disassembly:
+	0x01BC3F6C LDR X0, [X0 + 0x830]
+	0x01BC3F70 BL 0xD1D5B4
+	0x01BC3F74 ADRP X0, 0x2AA000
+	0x01BC3F78 LDR X0, [X0 + 0x838]
+	0x01BC3F7C BL 0xD1D5B4
+	0x01BC3F80 MOVZ W8, 0x1
+	0x01BC3F84 STRB W8, [X21 + 0xFD4]
+	0x01BC3F88 LDRB W8, [X19 + 0x20]
+
+ISIL:
+	001 Move X0, [X0+32]
+	002 Compare X0, 0
+	003 JumpIfEqual {8}
+	004 Move X8, [X0]
+	005 Move X1, [X8+976]
+	006 Move X2, [X8+968]
+	007 CallNoReturn X2
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+
+Method: Unity.Profiling.ProfilerMarker get_profilerMarker()
+
+Disassembly:
+	
+
+ISIL:
+No ISIL was generated
+Method: System.Void Dispose()
+
+Disassembly:
+	0x01BC66A0 LDR X0, [X23]
+	0x01BC66A4 LDR W8, [X0 + 0xE4]
+	0x01BC66A8 CBNZ W8, 0x1BC66B0
+	0x01BC66AC BL 0xD1D6E8
+	0x01BC66B0 ADRP X8, 0x2A7000
+	0x01BC66B4 CMP X22, X21
+	0x01BC66B8 MOV X2, X31
+	0x01BC66BC LDR X8, [X8 + 0x988]
+	0x01BC66C0 CSET W0, NE
+	0x01BC66C4 LDR X1, [X8]
+	0x01BC66C8 BL 0x19FABEC
+	0x01BC66CC LDR X8, [X19 + 0x28]
+	0x01BC66D0 CBZ X8, 0x1BC66DC
+	0x01BC66D4 LDR X9, [X8 + 0x18]
+	0x01BC66D8 B 0x1BC66E0
+	0x01BC66DC MOV X9, X31
+	0x01BC66E0 CMP X9, X21
+	0x01BC66E4 B.EQ 0x1BC66F0
+	0x01BC66E8 MOVZ W22, 0x1
+	0x01BC66EC B 0x1BC66FC
+	0x01BC66F0 LDR X9, [X21 + 0xD8]
+	0x01BC66F4 CMP X8, X9
+	0x01BC66F8 CSET W22, EQ
+	0x01BC66FC LDR X0, [X23]
+	0x01BC6700 LDR W8, [X0 + 0xE4]
+	0x01BC6704 CBNZ W8, 0x1BC670C
+	0x01BC6708 BL 0xD1D6E8
+	0x01BC670C MOV W0, W22
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X19, X0
+	006 Move W8, [0x49EEE0]
+	007 Move X20, [0x262078]
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x262078]
+	013 Call 0xD215B4
+	014 Move W8, 1
+	015 Move [X21+3808], W8
+	016 Move X8, [X19]
+	017 Move X0, X19
+	018 Move W1, 1
+	019 Move X9, [X8+520]
+	020 Move X2, [X8+528]
+	021 NotImplemented "Instruction BLR not yet implemented."
+	022 Move X0, [X20]
+	023 Move W8, [X0+228]
+	024 Compare W8, 0
+	025 JumpIfNotEqual {27}
+	026 Call 0xD216E8
+	027 Move X0, X19
+	028 Move X20, [X31+16]
+	029 Move X19, [X31+24]
+	030 Move X1, X31
+	031 Move X30, [X31+32]
+	032 Move X21, [X31+40]
+	033 Call GC.SuppressFinalize, X0
+	034 Return 
+
+Method: System.Void Dispose(System.Boolean disposing)
+
+Disassembly:
+	0x01BC6710 MOV X1, X31
+
+ISIL:
+	001 Return 
+
+Method: System.Void Update()
+
+Disassembly:
+	
+
+ISIL:
+No ISIL was generated
+Method: System.Void OnVersionChanged(UnityEngine.UIElements.VisualElement ve, UnityEngine.UIElements.VersionChangeType versionChangeType)
+
+Disassembly:
+	
+
+ISIL:
+No ISIL was generated
+Method: System.Void .ctor()
+
+Disassembly:
+	0x01BC2630 MOV X1, X23
+	0x01BC2634 BL 0xD1D6EC
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

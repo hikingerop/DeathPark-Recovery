@@ -1,0 +1,305 @@
+Type: Unity.Services.Core.Internal.UnityServicesInternal
+
+Method: System.Void set_State(Unity.Services.Core.ServicesInitializationState value)
+
+Disassembly:
+	0x019A47BC STR X20, [X19 + 0x10]
+	0x019A47C0 MOV X1, X31
+
+ISIL:
+	001 Move [X0+16], W1
+	002 Return 
+
+Method: Unity.Services.Core.Internal.CoreRegistry get_Registry()
+
+Disassembly:
+	0x019A47C4 LDP X20, X19, [X31 + 0x20]
+	0x019A47C8 LDP X22, X21, [X31 + 0x10]
+
+ISIL:
+	001 Move X0, [X0+32]
+	002 Return X0
+
+Method: System.Void .ctor(Unity.Services.Core.Internal.CoreRegistry registry, Unity.Services.Core.Internal.CoreMetrics coreMetrics, Unity.Services.Core.Internal.CoreDiagnostics coreDiagnostics)
+
+Disassembly:
+	0x019A42A4 MOVZ W8, 0x1
+	0x019A42A8 STRB W8, [X21 + 0xA72]
+	0x019A42AC CBZ X20, 0x19A42F4
+	0x019A42B0 ADRP X8, 0x4BB000
+	0x019A42B4 MOV X0, X20
+	0x019A42B8 LDR X8, [X8 + 0x720]
+	0x019A42BC LDR X1, [X8]
+	0x019A42C0 BL 0x10151F4
+	0x019A42C4 STR X0, [X19 + 0x8]
+	0x019A42C8 LDR X8, [X19 + 0x20]
+	0x019A42CC ADD X0, X31, 0x0
+	0x019A42D0 LDP V1, V0, [X19]
+	0x019A42D4 MOV X1, X31
+	0x019A42D8 STR X8, [X31 + 0x20]
+	0x019A42DC STP V1, V0, [X31]
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move X21, X1
+	007 Move X1, X31
+	008 Move X19, X3
+	009 Move X20, X2
+	010 Move X22, X0
+	011 Call Object..ctor, X0
+	012 Move [X22+32], X21
+	013 Move [X22+40], X20
+	014 Move [X22+48], X19
+	015 Move X20, [X31+32]
+	016 Move X19, [X31+40]
+	017 Move X22, [X31+16]
+	018 Move X21, [X31+24]
+	019 Move X30, [X31+48]
+	020 Return 
+
+Method: System.Boolean HasRequestedInitialization()
+
+Disassembly:
+	0x019A47CC LDR X30, [X31], #0x30
+	0x019A47D0 B 0x12D8828
+	0x019A47D4 MOV X1, X31
+	0x019A47D8 B 0x12D8828
+
+ISIL:
+	001 Move X8, [X0+24]
+	002 NotImplemented "Instruction CMP not yet implemented."
+	003 NotImplemented "Instruction CSET not yet implemented."
+	004 Return X0
+
+Method: System.Threading.Tasks.Task InitializeServicesAsync()
+
+Disassembly:
+	0x019A47DC STP X30, X23, [X31 - 0x30]!
+	0x019A47E0 STP X22, X21, [X31 + 0x10]
+	0x019A47E4 STP X20, X19, [X31 + 0x20]
+	0x019A47E8 ADRP X23, 0x6B7000
+	0x019A47EC ADRP X22, 0x479000
+	0x019A47F0 ADRP X20, 0x4BB000
+	0x019A47F4 ADRP X21, 0x4BB000
+	0x019A47F8 LDR X22, [X22 + 0x9C8]
+	0x019A47FC LDRB W9, [X23 + 0xA7C]
+	0x019A4800 LDR X20, [X20 + 0x758]
+	0x019A4804 LDR X21, [X21 + 0x760]
+	0x019A4808 MOV X19, X8
+	0x019A480C TBNZ X9, 0x0, 0x19A483C
+	0x019A4810 ADRP X0, 0x479000
+	0x019A4814 LDR X0, [X0 + 0x9C8]
+	0x019A4818 BL 0xD1D5B4
+	0x019A481C ADRP X0, 0x4BB000
+	0x019A4820 LDR X0, [X0 + 0x760]
+	0x019A4824 BL 0xD1D5B4
+	0x019A4828 ADRP X0, 0x4BB000
+	0x019A482C LDR X0, [X0 + 0x758]
+	0x019A4830 BL 0xD1D5B4
+	0x019A4834 MOVZ W8, 0x1
+	0x019A4838 STRB W8, [X23 + 0xA7C]
+	0x019A483C LDR X0, [X22]
+	0x019A4840 MOVZ W1, 0x1BE5
+	0x019A4844 BL 0xD1D658
+	0x019A4848 LDR X1, [X20]
+	0x019A484C MOV X2, X31
+	0x019A4850 MOV X20, X0
+	0x019A4854 BL 0x11DD0B8
+	0x019A4858 LDR X0, [X22]
+	0x019A485C MOVZ W1, 0x11BF
+	0x019A4860 BL 0xD1D658
+	0x019A4864 LDR X1, [X21]
+	0x019A4868 MOV X2, X31
+	0x019A486C MOV X21, X0
+	0x019A4870 BL 0x11DD0B8
+	0x019A4874 ADRP X8, 0xFFFFFFFFFEC85000
+	0x019A4878 STP X20, X21, [X19]
+	0x019A487C LDR D0, [X8 + 0xC08]
+	0x019A4880 STR X31, [X19 + 0x18]
+	0x019A4884 LDP X22, X21, [X31 + 0x10]
+	0x019A4888 STR D0, [X19 + 0x10]
+	0x019A488C LDP X20, X19, [X31 + 0x20]
+	0x019A4890 LDP X30, X23, [X31], #0x30
+	0x019A4894 RET
+	0x019A4898 MOV X1, X31
+
+ISIL:
+	001 Subtract X31, X31, 128
+	002 Move [X31+96], X30
+	003 Move [X31+104], X21
+	004 Move [X31+112], X20
+	005 Move [X31+120], X19
+	006 Move X19, X0
+	007 Move W8, [0x6BBA3E]
+	008 Move X20, [0x4806C8]
+	009 Move TEMP, X8
+	010 And TEMP, TEMP, 1
+	011 Compare TEMP, 1
+	012 JumpIfEqual {19}
+	013 Move X0, [0x4BF3B8]
+	014 Call 0xD215B4
+	015 Move X0, [0x4806C8]
+	016 Call 0xD215B4
+	017 Move W8, 1
+	018 Move [X21+2622], W8
+	019 NotImplemented "Instruction MOVI not yet implemented."
+	020 Move X0, [X20]
+	021 Move [X31+80], X31
+	022 Move W8, [X0+228]
+	023 Move [X31+4], V0
+	024 Move X20, [0x4BF3B8]
+	025 Move [X31+32], V0
+	026 Move [X31+40], V0
+	027 Compare W8, 0
+	028 JumpIfNotEqual {30}
+	029 Call 0xD216E8
+	030 Add X8, X31, 8
+	031 Move X0, X31
+	032 Call AsyncTaskMethodBuilder.Create
+	033 Move X8, [X31+24]
+	034 NotImplemented "Instruction LDUR not yet implemented."
+	035 Add X1, X31, 32
+	036 Move X2, [X20]
+	037 Move [X31+56], X8
+	038 Move [X31+64], X19
+	039 Add X19, X31, 32
+	040 Move TEMP, 0
+	041 Not TEMP
+	042 Move W8, TEMP
+	043 Or X0, X19, 15
+	044 Move [X31+40], V0
+	045 Move [X31+32], W8
+	046 Call 0xF05528, X0, X1
+	047 Or X0, X19, 15
+	048 Move X1, X31
+	049 Call AsyncTaskMethodBuilder.get_Task, X0
+	050 Move X20, [X31+112]
+	051 Move X19, [X31+120]
+	052 Move X30, [X31+96]
+	053 Move X21, [X31+104]
+	054 Add X31, X31, 128
+	055 Return X0
+
+Method: System.Void EnableInitialization()
+
+Disassembly:
+	0x019A44AC LDR X1, [X19 + 0x20]
+	0x019A44B0 ADD X0, X20, 0x20
+	0x019A44B4 MOV X2, X31
+
+ISIL:
+	001 Move W8, 1
+	002 Move [X0+20], W8
+	003 Return 
+
+Method: System.Threading.Tasks.Task EnableInitializationAsync()
+
+Disassembly:
+	0x019A46F4 MOV X1, X31
+	0x019A46F8 LDP X20, X19, [X31 + 0x20]
+	0x019A46FC LDP X22, X21, [X31 + 0x10]
+	0x019A4700 LDR X30, [X31], #0x30
+	0x019A4704 B 0x12D8828
+	0x019A4708 STR X30, [X31 - 0x20]!
+	0x019A470C STP X20, X19, [X31 + 0x10]
+	0x019A4710 ADRP X19, 0x6B7000
+	0x019A4714 ADRP X20, 0x4BB000
+	0x019A4718 LDRB W8, [X19 + 0xA7A]
+	0x019A471C LDR X20, [X20 + 0x750]
+	0x019A4720 TBNZ X8, 0x0, 0x19A4738
+	0x019A4724 ADRP X0, 0x4BB000
+	0x019A4728 LDR X0, [X0 + 0x750]
+	0x019A472C BL 0xD1D5B4
+	0x019A4730 MOVZ W8, 0x1
+	0x019A4734 STRB W8, [X19 + 0xA7A]
+	0x019A4738 LDR X0, [X20]
+	0x019A473C BL 0xD1D804
+	0x019A4740 MOV X19, X0
+	0x019A4744 BL 0x19A468C
+	0x019A4748 MOV X0, X19
+	0x019A474C LDP X20, X19, [X31 + 0x10]
+	0x019A4750 LDR X30, [X31], #0x20
+	0x019A4754 RET
+	0x019A4758 STR X30, [X31 - 0x30]!
+	0x019A475C STP X22, X21, [X31 + 0x10]
+	0x019A4760 STP X20, X19, [X31 + 0x20]
+	0x019A4764 ADRP X21, 0x6B7000
+	0x019A4768 ADRP X22, 0x47F000
+	0x019A476C ADRP X20, 0x47F000
+	0x019A4770 LDRB W8, [X21 + 0xA7B]
+	0x019A4774 LDR X22, [X22 + 0xB78]
+	0x019A4778 LDR X20, [X20 + 0xB68]
+	0x019A477C MOV X19, X0
+	0x019A4780 TBNZ X8, 0x0, 0x19A47A4
+	0x019A4784 ADRP X0, 0x47F000
+	0x019A4788 LDR X0, [X0 + 0xB68]
+	0x019A478C BL 0xD1D5B4
+	0x019A4790 ADRP X0, 0x47F000
+	0x019A4794 LDR X0, [X0 + 0xB78]
+	0x019A4798 BL 0xD1D5B4
+	0x019A479C MOVZ W8, 0x1
+	0x019A47A0 STRB W8, [X21 + 0xA7B]
+	0x019A47A4 LDR X0, [X22]
+	0x019A47A8 BL 0xD1D804
+	0x019A47AC LDR X1, [X20]
+
+ISIL:
+	001 Subtract X31, X31, 112
+	002 Move [X31+80], X30
+	003 Move [X31+88], X21
+	004 Move [X31+96], X20
+	005 Move [X31+104], X19
+	006 Move X19, X0
+	007 Move W8, [0x6BBA3F]
+	008 Move X20, [0x4806C8]
+	009 Move TEMP, X8
+	010 And TEMP, TEMP, 1
+	011 Compare TEMP, 1
+	012 JumpIfEqual {19}
+	013 Move X0, [0x4BF3B0]
+	014 Call 0xD215B4
+	015 Move X0, [0x4806C8]
+	016 Call 0xD215B4
+	017 Move W8, 1
+	018 Move [X21+2623], W8
+	019 NotImplemented "Instruction MOVI not yet implemented."
+	020 Move X0, [X20]
+	021 Move W8, [X0+228]
+	022 Move [X31+4], V0
+	023 Move X20, [0x4BF3B0]
+	024 Move [X31+32], V0
+	025 Move [X31+40], V0
+	026 Compare W8, 0
+	027 JumpIfNotEqual {29}
+	028 Call 0xD216E8
+	029 Add X8, X31, 8
+	030 Move X0, X31
+	031 Call AsyncTaskMethodBuilder.Create
+	032 Move X8, [X31+24]
+	033 NotImplemented "Instruction LDUR not yet implemented."
+	034 Add X1, X31, 32
+	035 Move X2, [X20]
+	036 Move [X31+56], X8
+	037 Move [X31+64], X19
+	038 Add X19, X31, 32
+	039 Move TEMP, 0
+	040 Not TEMP
+	041 Move W8, TEMP
+	042 Or X0, X19, 15
+	043 Move [X31+40], V0
+	044 Move [X31+32], W8
+	045 Call 0xF05528, X0, X1
+	046 Or X0, X19, 15
+	047 Move X1, X31
+	048 Call AsyncTaskMethodBuilder.get_Task, X0
+	049 Move X20, [X31+96]
+	050 Move X19, [X31+104]
+	051 Move X30, [X31+80]
+	052 Move X21, [X31+88]
+	053 Add X31, X31, 112
+	054 Return X0
+

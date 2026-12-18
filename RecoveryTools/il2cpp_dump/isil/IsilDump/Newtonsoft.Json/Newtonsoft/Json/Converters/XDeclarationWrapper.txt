@@ -1,0 +1,108 @@
+Type: Newtonsoft.Json.Converters.XDeclarationWrapper
+
+Method: System.Xml.Linq.XDeclaration get_Declaration()
+
+Disassembly:
+	0x013965A0 B 0x139632C
+	0x013965A4 ADRP X8, 0xAA4000
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Void .ctor(System.Xml.Linq.XDeclaration declaration)
+
+Disassembly:
+	0x013965A8 ADD X0, X31, 0x20
+	0x013965AC LDR X8, [X8 + 0x468]
+	0x013965B0 LDR X1, [X8]
+	0x013965B4 BL 0xFD90C8
+	0x013965B8 LDR W8, [X31 + 0x4]
+	0x013965BC TBZ X8, 0x0, 0x13965E8
+	0x013965C0 MOV X1, X20
+	0x013965C4 MOV X2, X21
+	0x013965C8 BL 0x1396FC8
+	0x013965CC CBZ X19, 0x1396AB8
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Object..ctor, X0
+	008 Move [X20+16], X31
+	009 Move [X20+24], X19
+	010 Move X20, [X31+16]
+	011 Move X19, [X31+24]
+	012 Move X30, [X31+32]
+	013 Return 
+
+Method: System.Xml.XmlNodeType get_NodeType()
+
+Disassembly:
+	0x013965F8 LDR X10, [X8 + 0xB0]
+	0x013965FC ADD X10, X10, 0x8
+
+ISIL:
+	001 Move W0, 17
+	002 Return X0
+
+Method: System.String get_Version()
+
+Disassembly:
+	0x01396600 LDUR X11, [X10 - 0x8]
+	0x01396604 CMP X11, X1
+	0x01396608 B.EQ 0x1396628
+	0x0139660C SUBS X9, X9, 0x1
+	0x01396610 ADD X10, X10, 0x10
+	0x01396614 B.NE 0x1396600
+
+ISIL:
+	001 Move X8, [X0+24]
+	002 Compare X8, 0
+	003 JumpIfEqual {6}
+	004 Move X0, [X8+16]
+	005 Return X0
+	006 Move [X31-16], X30
+	007 Call 0xD21814
+
+Method: System.String get_Encoding()
+
+Disassembly:
+	0x01396618 MOV X0, X20
+	0x0139661C MOVZ W2, 0x3
+	0x01396620 BL 0xD54F0C
+	0x01396624 B 0x1396638
+	0x01396628 LDR W9, [X10]
+	0x0139662C ADD W9, W9, 0x3
+
+ISIL:
+	001 Move X8, [X0+24]
+	002 Compare X8, 0
+	003 JumpIfEqual {6}
+	004 Move X0, [X8+24]
+	005 Return X0
+	006 Move [X31-16], X30
+	007 Call 0xD21814
+
+Method: System.String get_Standalone()
+
+Disassembly:
+	0x01396630 ADD X8, X8, W9, 0x4, SXTW
+	0x01396634 ADD X0, X8, 0x138
+	0x01396638 LDP X8, X1, [X0]
+	0x0139663C MOV X0, X20
+	0x01396640 BLR X8
+	0x01396644 MOV X1, X0
+
+ISIL:
+	001 Move X8, [X0+24]
+	002 Compare X8, 0
+	003 JumpIfEqual {6}
+	004 Move X0, [X8+32]
+	005 Return X0
+	006 Move [X31-16], X30
+	007 Call 0xD21814
+

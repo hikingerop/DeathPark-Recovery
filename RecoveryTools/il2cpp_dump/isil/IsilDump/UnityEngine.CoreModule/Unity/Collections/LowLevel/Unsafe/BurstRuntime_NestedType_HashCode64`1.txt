@@ -1,0 +1,114 @@
+Type: Unity.Collections.LowLevel.Unsafe.BurstRuntime+HashCode64`1
+
+Method: System.Void .cctor()
+
+Disassembly:
+	0x00FF80C4 B.CS 0xFF8178
+	0x00FF80C8 LDR W10, [X8 + 0x18]
+	0x00FF80CC CMP W10, W19
+	0x00FF80D0 B.LS 0xFF8178
+	0x00FF80D4 LDUR X11, [X29 - 0x18]
+	0x00FF80D8 LDR X10, [X8]
+	0x00FF80DC SXTW X21, W22
+	0x00FF80E0 MOVZ W1, 0x4
+	0x00FF80E4 LDR X11, [X11 + 0x20]
+	0x00FF80E8 LDR W10, [X10 + 0x104]
+	0x00FF80EC ADD X9, X9, X21, 0x2, LSL
+	0x00FF80F0 LDR X11, [X11 + 0xC0]
+	0x00FF80F4 NOP
+	0x00FF80F8 MADD X23, X10, X28, X8
+	0x00FF80FC LDR W9, [X9 + 0x20]
+	0x00FF8100 LDR X8, [X11 + 0x90]
+	0x00FF8104 SUB W25, W9, 0x1
+	0x00FF8108 LDR X24, [X8 + 0x80]
+	0x00FF810C ADD X0, X24, 0x20
+	0x00FF8110 BL 0xD1D5D4
+	0x00FF8114 ADD X0, X23, 0x20
+	0x00FF8118 ADD X1, X24, 0x20
+	0x00FF811C BL 0xD1D5D8
+	0x00FF8120 LDR X8, [X20 + 0x10]
+	0x00FF8124 STR W25, [X0]
+	0x00FF8128 CBZ X8, 0xFF8190
+	0x00FF812C LDR W9, [X8 + 0x18]
+	0x00FF8130 CMP W22, W9
+	0x00FF8134 B.CS 0xFF8178
+	0x00FF8138 ADD X8, X8, X21, 0x2, LSL
+	0x00FF813C ADD W9, W19, 0x1
+	0x00FF8140 STR W9, [X8 + 0x20]
+	0x00FF8144 LDUR X8, [X29 - 0x20]
+	0x00FF8148 LDR X8, [X8 + 0x28]
+	0x00FF814C LDUR X9, [X29 - 0x8]
+	0x00FF8150 CMP X8, X9
+	0x00FF8154 B.NE 0xFF81B0
+	0x00FF8158 ADD X31, X29, 0x0
+	0x00FF815C LDP X20, X19, [X31 + 0x50]
+	0x00FF8160 LDP X22, X21, [X31 + 0x40]
+	0x00FF8164 LDP X24, X23, [X31 + 0x30]
+	0x00FF8168 LDP X26, X25, [X31 + 0x20]
+	0x00FF816C LDP X28, X27, [X31 + 0x10]
+	0x00FF8170 LDP X29, X30, [X31], #0x60
+	0x00FF8174 RET
+	0x00FF8178 LDUR X8, [X29 - 0x20]
+	0x00FF817C LDR X8, [X8 + 0x28]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X0
+	005 Move X0, [X0+32]
+	006 Add X8, X0, 309
+	007 NotImplemented "Instruction LDRH not yet implemented."
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 Invalid "Jump target not found in method."
+	012 Call 0xD58BD8
+	013 Move X8, [0xE2A370]
+	014 Move X9, [X0+192]
+	015 Move X8, [X8+224]
+	016 Move X20, [X9]
+	017 Move W10, [X8+228]
+	018 Compare W10, 0
+	019 JumpIfNotEqual {22}
+	020 Move X0, X8
+	021 Call 0xD216E8
+	022 Move X0, X20
+	023 Move X1, X31
+	024 Call Type.GetTypeFromHandle, X0
+	025 Compare X0, 0
+	026 JumpIfEqual {59}
+	027 Move X8, [X0]
+	028 Move X9, [X8+744]
+	029 Move X1, [X8+752]
+	030 NotImplemented "Instruction BLR not yet implemented."
+	031 Move X1, X31
+	032 Call BurstRuntime.HashStringWithFNV1A64, X0
+	033 Move X8, [X19+32]
+	034 Move X19, X0
+	035 Add X9, X8, 309
+	036 NotImplemented "Instruction LDRH not yet implemented."
+	037 Move TEMP, X9
+	038 And TEMP, TEMP, 1
+	039 Compare TEMP, 1
+	040 JumpIfEqual {44}
+	041 Move X0, X8
+	042 Call 0xD58BD8
+	043 Move X8, X0
+	044 Move X8, [X8+192]
+	045 Move X0, [X8+16]
+	046 Add X8, X0, 309
+	047 NotImplemented "Instruction LDRH not yet implemented."
+	048 Move TEMP, X8
+	049 And TEMP, TEMP, 1
+	050 Compare TEMP, 1
+	051 JumpIfEqual {53}
+	052 Call 0xD58BD8
+	053 Move X8, [X0+184]
+	054 Move [X8], X19
+	055 Move X20, [X31+16]
+	056 Move X19, [X31+24]
+	057 Move X30, [X31+32]
+	058 Return 
+	059 Call 0xD21814
+

@@ -1,0 +1,57 @@
+Type: CAS.InitialConfiguration
+
+Method: System.Void .ctor(System.String error, CAS.IMediationManager manager, System.String countryCode, System.Boolean isConsentRequired, CAS.ConsentFlow+Status consentFlowStatus)
+
+Disassembly:
+	0x00EC2EA0 CMP X0, X21
+	0x00EC2EA4 MOV X21, X0
+	0x00EC2EA8 B.NE 0xEC2E68
+	0x00EC2EAC LDP X20, X19, [X31 + 0x20]
+	0x00EC2EB0 LDP X22, X21, [X31 + 0x10]
+	0x00EC2EB4 LDR X30, [X31], #0x30
+	0x00EC2EB8 RET
+	0x00EC2EBC MOV X0, X8
+	0x00EC2EC0 BL 0xD1DB94
+	0x00EC2EC4 STR X30, [X31 - 0x30]!
+	0x00EC2EC8 STP X22, X21, [X31 + 0x10]
+	0x00EC2ECC STP X20, X19, [X31 + 0x20]
+	0x00EC2ED0 ADRP X21, 0x1194000
+	0x00EC2ED4 MOV X19, X1
+	0x00EC2ED8 MOV X20, X0
+	0x00EC2EDC LDRB W8, [X21 + 0x7ED]
+	0x00EC2EE0 TBNZ X8, 0x0, 0xEC2EF8
+	0x00EC2EE4 ADRP X0, 0xF60000
+	0x00EC2EE8 LDR X0, [X0 + 0x7A0]
+	0x00EC2EEC BL 0xD1D5B4
+	0x00EC2EF0 MOVZ W8, 0x1
+
+ISIL:
+	001 Move [X31-64], X30
+	002 Move [X31+16], X24
+	003 Move [X31+24], X23
+	004 Move [X31+32], X22
+	005 Move [X31+40], X21
+	006 Move [X31+48], X20
+	007 Move [X31+56], X19
+	008 Move X23, X1
+	009 Move X1, X31
+	010 Move W19, W5
+	011 Move W20, W4
+	012 Move X21, X3
+	013 Move X22, X2
+	014 Move X24, X0
+	015 Call Object..ctor, X0
+	016 Move [X24+16], X23
+	017 Move [X24+24], X22
+	018 Move [X24+32], X21
+	019 Move X22, [X31+32]
+	020 Move X21, [X31+40]
+	021 Move [X24+40], W20
+	022 Move [X24+44], W19
+	023 Move X20, [X31+48]
+	024 Move X19, [X31+56]
+	025 Move X24, [X31+16]
+	026 Move X23, [X31+24]
+	027 Move X30, [X31+64]
+	028 Return 
+

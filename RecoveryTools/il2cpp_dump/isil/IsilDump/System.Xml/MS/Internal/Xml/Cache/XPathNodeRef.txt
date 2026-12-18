@@ -1,0 +1,47 @@
+Type: MS.Internal.Xml.Cache.XPathNodeRef
+
+Method: System.Void .ctor(MS.Internal.Xml.Cache.XPathNode[] page, System.Int32 idx)
+
+Disassembly:
+	0x016091C4 BL 0xD1D814
+	0x016091C8 STR X30, [X31 - 0x20]!
+	0x016091CC STP X20, X19, [X31 + 0x10]
+
+ISIL:
+	001 Move [X0], X1
+	002 Move [X0+8], W2
+	003 Return 
+
+Method: MS.Internal.Xml.Cache.XPathNode[] get_Page()
+
+Disassembly:
+	0x016091D0 MOV X19, X1
+	0x016091D4 MOV X20, X0
+
+ISIL:
+	001 Move X0, [X0]
+	002 Return X0
+
+Method: System.Int32 get_Index()
+
+Disassembly:
+	0x016091D8 BL 0x1608DE0
+	0x016091DC LDR X0, [X20 + 0x18]
+
+ISIL:
+	001 Move W0, [X0+8]
+	002 Return X0
+
+Method: System.Int32 GetHashCode()
+
+Disassembly:
+	0x016091E0 CBZ X0, 0x1609200
+	0x016091E4 LDR X8, [X0]
+	0x016091E8 MOV X1, X19
+	0x016091EC LDP X20, X19, [X31 + 0x10]
+
+ISIL:
+	001 Move X8, [X0]
+	002 Move W1, [X0+8]
+	003 Move X0, X8
+

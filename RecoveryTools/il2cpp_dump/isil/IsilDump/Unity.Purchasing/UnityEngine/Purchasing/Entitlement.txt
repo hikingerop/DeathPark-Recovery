@@ -1,0 +1,59 @@
+Type: UnityEngine.Purchasing.Entitlement
+
+Method: System.Void set_Order(UnityEngine.Purchasing.Order value)
+
+Disassembly:
+	0x01888B8C LDR X30, [X31], #0x40
+	0x01888B90 RET
+
+ISIL:
+	001 Move [X0+24], X1
+	002 Return 
+
+Method: System.Void .ctor(UnityEngine.Purchasing.Product product, UnityEngine.Purchasing.Order order, UnityEngine.Purchasing.EntitlementStatus status, System.String message = null)
+
+Disassembly:
+	0x01888B94 MOV X0, X22
+	0x01888B98 MOV X1, X23
+	0x01888B9C BL 0xD1DB94
+	0x01888BA0 STR X30, [X31 - 0x40]!
+	0x01888BA4 STP X24, X23, [X31 + 0x10]
+	0x01888BA8 STP X22, X21, [X31 + 0x20]
+	0x01888BAC STP X20, X19, [X31 + 0x30]
+	0x01888BB0 ADRP X21, 0x7D2000
+	0x01888BB4 MOV X19, X1
+	0x01888BB8 MOV X20, X0
+	0x01888BBC LDRB W8, [X21 + 0xF8B]
+	0x01888BC0 TBNZ X8, 0x0, 0x1888BD8
+	0x01888BC4 ADRP X0, 0x59B000
+	0x01888BC8 LDR X0, [X0 + 0x670]
+	0x01888BCC BL 0xD1D5B4
+	0x01888BD0 MOVZ W8, 0x1
+	0x01888BD4 STRB W8, [X21 + 0xF8B]
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31-40], X23
+	003 Move [X31+16], X22
+	004 Move [X31+24], X21
+	005 Move [X31+32], X20
+	006 Move [X31+40], X19
+	007 Move X22, X1
+	008 Move X1, X31
+	009 Move X19, X4
+	010 Move W20, W3
+	011 Move X21, X2
+	012 Move X23, X0
+	013 Call Object..ctor, X0
+	014 Move [X23+16], X22
+	015 Move [X23+24], X21
+	016 Move X22, [X31+16]
+	017 Move X21, [X31+24]
+	018 Move [X23+32], W20
+	019 Move [X23+40], X19
+	020 Move X20, [X31+32]
+	021 Move X19, [X31+40]
+	022 Move X30, [X31+48]
+	023 Move X23, [X31+56]
+	024 Return 
+

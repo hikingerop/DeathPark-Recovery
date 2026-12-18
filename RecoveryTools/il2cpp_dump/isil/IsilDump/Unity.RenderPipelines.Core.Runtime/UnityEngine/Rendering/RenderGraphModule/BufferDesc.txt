@@ -1,0 +1,89 @@
+Type: UnityEngine.Rendering.RenderGraphModule.BufferDesc
+
+Method: System.Void .ctor(System.Int32 count, System.Int32 stride)
+
+Disassembly:
+	0x01975FE8 CBZ X0, 0x1976020
+	0x01975FEC ADRP X8, 0x4E8000
+	0x01975FF0 ADD X1, X31, 0x20
+	0x01975FF4 LDR X8, [X8 + 0xF90]
+	0x01975FF8 LDR X2, [X8]
+	0x01975FFC BL 0xFCA230
+	0x01976000 LDP X20, X19, [X31 + 0x60]
+	0x01976004 MOV W8, W0
+
+ISIL:
+	001 Move D0, X31
+	002 Move V0.D[1], V0.D[0]
+	003 Move [X0], V0
+	004 Move D0, [20214816]
+	005 Move [X0], W1
+	006 Move [X0+4], W2
+	007 Move [X0+16], D0
+	008 Return 
+
+Method: System.Void .ctor(System.Int32 count, System.Int32 stride, UnityEngine.GraphicsBuffer+Target target)
+
+Disassembly:
+	0x01976008 LDP X22, X21, [X31 + 0x50]
+	0x0197600C ORR X0, X31, 0x100000001
+	0x01976010 LDR X30, [X31 + 0x40]
+	0x01976014 MOV W1, W8
+	0x01976018 ADD X31, X31, 0x70
+
+ISIL:
+	001 Move [X0+8], X31
+	002 Move [X0+16], X31
+	003 Move [X0], X31
+	004 Move [X0], W1
+	005 Move [X0+4], W2
+	006 Move [X0+16], W3
+	007 Move [X0+20], W31
+	008 Return 
+
+Method: System.Int32 GetHashCode()
+
+Disassembly:
+	0x0197601C RET
+	0x01976020 BL 0xD1D814
+	0x01976024 SUB X31, X31, 0x80
+	0x01976028 STP X30, X23, [X31 + 0x50]
+	0x0197602C STP X22, X21, [X31 + 0x60]
+	0x01976030 STP X20, X19, [X31 + 0x70]
+	0x01976034 ADRP X23, 0x6E5000
+	0x01976038 ADRP X22, 0x4E7000
+	0x0197603C MOV X20, X3
+	0x01976040 LDRB W8, [X23 + 0x86B]
+	0x01976044 LDR X22, [X22 + 0x628]
+	0x01976048 MOV X21, X2
+	0x0197604C MOV X19, X0
+	0x01976050 STR X1, [X31 + 0x48]
+	0x01976054 TBNZ X8, 0x0, 0x1976078
+	0x01976058 ADRP X0, 0x4E7000
+	0x0197605C LDR X0, [X0 + 0xF90]
+	0x01976060 BL 0xD1D5B4
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X0
+	004 Move X0, X31
+	005 Call HashFNV1A32.Create
+	006 Move W8, [X19]
+	007 Move W9, [X19+4]
+	008 Move W10, 403
+	009 NotImplemented "Instruction MOVK not yet implemented."
+	010 Xor W8, W8, W0
+	011 Multiply W8, W8, W10
+	012 Xor W8, W8, W9
+	013 Multiply W8, W8, W10
+	014 Move W9, [X19+16]
+	015 Move W11, [X19+20]
+	016 Xor W8, W8, W9
+	017 Multiply W8, W8, W10
+	018 Xor W8, W8, W11
+	019 Multiply W0, W8, W10
+	020 Move X30, [X31+16]
+	021 Move X19, [X31+24]
+	022 Return X0
+

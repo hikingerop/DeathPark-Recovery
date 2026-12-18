@@ -1,0 +1,95 @@
+Type: UnityEngine.Rendering.DebugUI+HistoryBoolField
+
+Method: System.Func`1<System.Boolean>[] get_historyGetter()
+
+Disassembly:
+	0x018FA074 LDR X8, [X8 + 0x738]
+	0x018FA078 LDR X0, [X8]
+
+ISIL:
+	001 Move X0, [X0+96]
+	002 Return X0
+
+Method: System.Void set_historyGetter(System.Func`1<System.Boolean>[] value)
+
+Disassembly:
+	0x018FA07C MOVZ W1, 0x4
+	0x018FA080 BL 0xD1D658
+
+ISIL:
+	001 Move [X0+96], X1
+	002 Return 
+
+Method: System.Int32 get_historyDepth()
+
+Disassembly:
+	0x018FA084 ADD X26, X22, W25, 0x2, SXTW
+	0x018FA088 MOV X23, X0
+	0x018FA08C LDR X0, [X29 + 0x78]
+	0x018FA090 LDR S0, [X26]
+	0x018FA094 STR S0, [X31 + 0x24]
+	0x018FA098 ADD X1, X31, 0x24
+
+ISIL:
+	001 Move X8, [X0+96]
+	002 Compare X8, 0
+	003 JumpIfEqual {6}
+	004 Move W0, [X8+24]
+	005 Return X0
+	006 Move W0, W31
+	007 Return X0
+
+Method: System.Boolean GetHistoryValue(System.Int32 historyIndex)
+
+Disassembly:
+	0x018FA09C BL 0xD1D6F0
+	0x018FA0A0 CBZ X23, 0x18FA800
+	0x018FA0A4 MOV X24, X0
+	0x018FA0A8 CBZ X0, 0x18FA0C0
+	0x018FA0AC LDR X8, [X23]
+	0x018FA0B0 LDR X1, [X8 + 0x40]
+	0x018FA0B4 MOV X0, X24
+	0x018FA0B8 BL 0xD1D6EC
+	0x018FA0BC CBZ X0, 0x18FA830
+	0x018FA0C0 LDR W8, [X23 + 0x18]
+	0x018FA0C4 CBZ W8, 0x18FA7FC
+	0x018FA0C8 STR X24, [X23 + 0x20]
+	0x018FA0CC LDR S0, [X26 + 0x4]
+	0x018FA0D0 LDR X0, [X29 + 0x78]
+	0x018FA0D4 STR S0, [X31 + 0x20]
+	0x018FA0D8 ADD X1, X31, 0x20
+	0x018FA0DC BL 0xD1D6F0
+	0x018FA0E0 MOV X24, X0
+	0x018FA0E4 CBZ X0, 0x18FA0FC
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X8, [X0+96]
+	003 Compare X8, 0
+	004 JumpIfEqual {19}
+	005 Move W9, [X8+24]
+	006 NotImplemented "Instruction CMP not yet implemented."
+	007 Add X8, X8, W1
+	008 Move X8, [X8+32]
+	009 Compare X8, 0
+	010 JumpIfEqual {19}
+	011 Move X9, [X8+24]
+	012 Move X0, [X8+64]
+	013 Add X1, X31, 12
+	014 Move X2, [X8+40]
+	015 NotImplemented "Instruction BLR not yet implemented."
+	016 Move W0, [X31+12]
+	017 Move X30, [X31+16]
+	018 Return X0
+	019 Call 0xD21814
+	020 Call 0xD2181C
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x018FA0E8 LDR X8, [X23]
+
+ISIL:
+	001 Call BoolField..ctor, X0
+	002 Return 
+

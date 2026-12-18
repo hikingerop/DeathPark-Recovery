@@ -1,0 +1,46 @@
+Type: System.Security.XmlSyntaxException
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x011674A4 LDP X30, X19, [X31], #0x10
+	0x011674A8 RET
+
+ISIL:
+	001 Move X1, X31
+	002 Call SystemException..ctor, X0
+	003 Return 
+
+Method: System.Void .ctor(System.Int32 lineNumber)
+
+Disassembly:
+	0x011674AC STP X30, X23, [X31 - 0x30]!
+	0x011674B0 STP X22, X21, [X31 + 0x10]
+
+ISIL:
+	001 Move X1, X31
+	002 Call SystemException..ctor, X0
+	003 Return 
+
+Method: System.Void .ctor(System.Int32 lineNumber, System.String message)
+
+Disassembly:
+	0x011674B4 STP X20, X19, [X31 + 0x20]
+	0x011674B8 ADRP X23, 0xEF0000
+
+ISIL:
+	001 Move X1, X31
+	002 Call SystemException..ctor, X0
+	003 Return 
+
+Method: System.Void .ctor(System.Runtime.Serialization.SerializationInfo info, System.Runtime.Serialization.StreamingContext context)
+
+Disassembly:
+	0x011674BC MOV X21, X3
+	0x011674C0 MOV X22, X2
+
+ISIL:
+	001 Move X4, X31
+	002 Call SystemException..ctor, X0, X1, X2
+	003 Return 
+

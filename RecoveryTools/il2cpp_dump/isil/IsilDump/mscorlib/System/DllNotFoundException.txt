@@ -1,0 +1,95 @@
+Type: System.DllNotFoundException
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0128282C B 0x1282834
+	0x01282830 MOVZ W27, 0x21
+	0x01282834 MOVZ W22, 0x2
+	0x01282838 B 0x1282848
+	0x0128283C MOVZ W27, 0x1C
+	0x01282840 B 0x1282848
+	0x01282844 MOVZ W27, 0x1B
+	0x01282848 CMP W27, W19
+	0x0128284C B.GT 0x1282B1C
+	0x01282850 CMP W19, 0x1A
+	0x01282854 STR W27, [X23]
+	0x01282858 B.LS 0x1282BFC
+	0x0128285C ADRP X8, 0xB9E000
+	0x01282860 LDR X8, [X8 + 0xAC0]
+	0x01282864 LDR X0, [X8]
+	0x01282868 LDR W8, [X0 + 0xE4]
+	0x0128286C CBNZ W8, 0x1282874
+	0x01282870 BL 0xD1D6E8
+	0x01282874 ADD X0, X31, 0x18
+	0x01282878 BL 0x1278E34
+	0x0128287C LDR X8, [X25]
+	0x01282880 MOV W23, W0
+	0x01282884 LDR W9, [X8 + 0xE4]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X19, X0
+	006 Move W8, [0xDD9F8F]
+	007 Move X21, [0xBB5F90]
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0xBB5F90]
+	013 Call 0xD215B4
+	014 Move W8, 1
+	015 Move [X20+3983], W8
+	016 Move X1, [X21]
+	017 Move X0, X19
+	018 Move X2, X31
+	019 Call TypeLoadException..ctor, X0, X1
+	020 Move W8, 0x1524
+	021 NotImplemented "Instruction MOVK not yet implemented."
+	022 Move [X19+96], W8
+	023 Move X20, [X31+16]
+	024 Move X19, [X31+24]
+	025 Move X30, [X31+32]
+	026 Move X21, [X31+40]
+	027 Return 
+
+Method: System.Void .ctor(System.String message)
+
+Disassembly:
+	0x01282888 CBNZ W9, 0x1282894
+	0x0128288C MOV X0, X8
+	0x01282890 BL 0xD1D6E8
+	0x01282894 MOVZ W28, 0xCCCD
+	0x01282898 MOVZ W8, 0x851F
+	0x0128289C MOVZ W10, 0x4DD3
+	0x012828A0 MOVK W28, 0xCCCC0000
+	0x012828A4 MOVK W8, 0x51EB0000
+	0x012828A8 MOVK W10, 0x10620000
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X2, X31
+	004 Move X19, X0
+	005 Call TypeLoadException..ctor, X0, X1
+	006 Move W8, 0x1524
+	007 NotImplemented "Instruction MOVK not yet implemented."
+	008 Move [X19+96], W8
+	009 Move X30, [X31+16]
+	010 Move X19, [X31+24]
+	011 Return 
+
+Method: System.Void .ctor(System.Runtime.Serialization.SerializationInfo info, System.Runtime.Serialization.StreamingContext context)
+
+Disassembly:
+	0x012828AC UMADDL X9, X23, X28, X31
+	0x012828B0 MOVZ W24, 0xFFF6
+
+ISIL:
+	001 Move X4, X31
+	002 Call TypeLoadException..ctor, X0, X1, X2
+	003 Return 
+

@@ -1,0 +1,1154 @@
+Type: MS.Internal.Xml.XPath.XPathScanner
+
+Method: System.Void .ctor(System.String xpathExpr)
+
+Disassembly:
+	0x01604DC0 RET
+	0x01604DC4 BL 0xD1D814
+	0x01604DC8 BL 0xD1D81C
+	0x01604DCC LDR X8, [X0]
+	0x01604DD0 CBZ X8, 0x1604DE4
+	0x01604DD4 LDRH W0, [X0 + 0xA]
+	0x01604DD8 LDR X8, [X8 + 0x28]
+	0x01604DDC STR X8, [X1]
+	0x01604DE0 RET
+	0x01604DE4 STR X30, [X31 - 0x10]!
+	0x01604DE8 BL 0xD1D814
+	0x01604DEC LDR W9, [X0 + 0x24]
+	0x01604DF0 MOV X8, X0
+	0x01604DF4 CBZ W9, 0x1604E0C
+	0x01604DF8 LDR X10, [X8 + 0x18]
+	0x01604DFC MOVZ W0, 0x1
+	0x01604E00 STP W9, W31, [X8 + 0x20]
+	0x01604E04 STP X10, X31, [X8 + 0x10]
+	0x01604E08 RET
+	0x01604E0C ADD X0, X8, 0x10
+	0x01604E10 ADD X1, X8, 0x20
+	0x01604E14 B 0x1604E18
+	0x01604E18 STR X30, [X31 - 0x10]!
+	0x01604E1C LDR X8, [X0]
+	0x01604E20 CBZ X8, 0x1604E6C
+	0x01604E24 LDRSW X9, [X1]
+	0x01604E28 LDR W10, [X8 + 0x18]
+	0x01604E2C CMP W9, W10
+	0x01604E30 B.CS 0x1604E70
+	0x01604E34 UBFM X11, X9, 0x3B, 0x3A
+	0x01604E38 ADD X10, X8, 0x20
+	0x01604E3C LDR X8, [X10, X11, LSL]
+	0x01604E40 CBZ X8, 0x1604E6C
+	0x01604E44 ADD X9, X10, X9, 0x5, LSL
+	0x01604E48 LDRH W9, [X9 + 0xA]
+	0x01604E4C CBZ W9, 0x1604E5C
+	0x01604E50 LDR X8, [X8 + 0x28]
+	0x01604E54 STR W9, [X1]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X8, 0x7FF80000
+	005 Move X19, X0
+	006 Move X20, X1
+	007 Move [X0+64], X8
+	008 Move X0, X31
+	009 Call XmlCharType.get_Instance
+	010 Move [X19+80], X0
+	011 Move X0, X19
+	012 Move X1, X31
+	013 Call Object..ctor, X0
+	014 Compare X20, 0
+	015 Invalid "Jump target not found in method."
+	016 Move X0, X19
+	017 Move [X19+16], X20
+	018 Call XPathScanner.NextChar, X0
+	019 Move X0, X19
+	020 Move X20, [X31+16]
+	021 Move X19, [X31+24]
+	022 Move X30, [X31+32]
+	023 Call XPathScanner.NextLex, X0
+	024 Return 
+	025 Move X8, [0x81E370]
+	026 Move X8, [X8+144]
+	027 Move X8, [X8+184]
+	028 Move X19, [X8]
+	029 Move X0, [0x845DC0]
+	030 Call 0xD215C8
+	031 Move X1, X19
+	032 Move X2, X31
+	033 Call XPathException.Create, X0, X1
+	034 Move X19, X0
+	035 Move X0, [0x845DC8]
+	036 Call 0xD215C8
+	037 Move X1, X0
+	038 Move X0, X19
+	039 Call 0xD216D8
+
+Method: System.String get_SourceText()
+
+Disassembly:
+	0x01608060 LDR X2, [X8 + 0x3A8]
+	0x01608064 LDP X30, X19, [X31], #0x10
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Char get_CurrentChar()
+
+Disassembly:
+	0x01608068 BR X2
+	0x0160806C BL 0xD1D814
+
+ISIL:
+	001 NotImplemented "Instruction LDRH not yet implemented."
+	002 Return X0
+
+Method: System.Boolean NextChar()
+
+Disassembly:
+	0x01608000 LDP X20, X19, [X31 + 0x10]
+	0x01608004 LDR X2, [X8 + 0x390]
+	0x01608008 LDR X3, [X8 + 0x388]
+	0x0160800C LDR X30, [X31], #0x20
+	0x01608010 BR X3
+	0x01608014 BL 0xD1D814
+	0x01608018 STP X30, X19, [X31 - 0x10]!
+	0x0160801C MOV X19, X0
+	0x01608020 BL 0x1607844
+	0x01608024 LDR X0, [X19 + 0x10]
+	0x01608028 CBZ X0, 0x1608040
+	0x0160802C LDR X8, [X0]
+	0x01608030 LDR X1, [X8 + 0x3A0]
+	0x01608034 LDR X2, [X8 + 0x398]
+	0x01608038 LDP X30, X19, [X31], #0x10
+	0x0160803C BR X2
+	0x01608040 BL 0xD1D814
+	0x01608044 STP X30, X19, [X31 - 0x10]!
+	0x01608048 MOV X19, X0
+	0x0160804C BL 0x1607844
+	0x01608050 LDR X0, [X19 + 0x10]
+	0x01608054 CBZ X0, 0x160806C
+	0x01608058 LDR X8, [X0]
+	0x0160805C LDR X1, [X8 + 0x3B0]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X19, X0
+	006 Move X0, [X0+16]
+	007 Compare X0, 0
+	008 JumpIfEqual {27}
+	009 Move W20, [X19+24]
+	010 Move W21, [X0+16]
+	011 NotImplemented "Instruction CMP not yet implemented."
+	012 Add W8, W20, 1
+	013 Move W1, W20
+	014 Move X2, X31
+	015 Move [X19+24], W8
+	016 Call String.get_Chars, X0, X1
+	017 Move W8, W0
+	018 Move W8, W31
+	019 NotImplemented "Instruction CMP not yet implemented."
+	020 NotImplemented "Instruction STRH not yet implemented."
+	021 Move X20, [X31+16]
+	022 Move X19, [X31+24]
+	023 NotImplemented "Instruction CSET not yet implemented."
+	024 Move X30, [X31+32]
+	025 Move X21, [X31+40]
+	026 Return X0
+	027 Call 0xD21814
+
+Method: MS.Internal.Xml.XPath.XPathScanner+LexKind get_Kind()
+
+Disassembly:
+	0x01608070 STP X30, X19, [X31 - 0x10]!
+	0x01608074 MOV X19, X0
+
+ISIL:
+	001 Move W0, [X0+28]
+	002 Return X0
+
+Method: System.String get_Name()
+
+Disassembly:
+	0x01608078 BL 0x1607844
+	0x0160807C LDR X0, [X19 + 0x10]
+
+ISIL:
+	001 Move X0, [X0+40]
+	002 Return X0
+
+Method: System.String get_Prefix()
+
+Disassembly:
+	0x01608080 CBZ X0, 0x1608098
+	0x01608084 LDR X8, [X0]
+
+ISIL:
+	001 Move X0, [X0+48]
+	002 Return X0
+
+Method: System.String get_StringValue()
+
+Disassembly:
+	0x01608088 LDR X1, [X8 + 0x3C0]
+	0x0160808C LDR X2, [X8 + 0x3B8]
+
+ISIL:
+	001 Move X0, [X0+56]
+	002 Return X0
+
+Method: System.Double get_NumberValue()
+
+Disassembly:
+	0x01608090 LDP X30, X19, [X31], #0x10
+	0x01608094 BR X2
+
+ISIL:
+	001 Move D0, [X0+64]
+	002 Return V0
+
+Method: System.Boolean get_CanBeFunction()
+
+Disassembly:
+	0x01608098 BL 0xD1D814
+	0x0160809C STR X30, [X31 - 0x30]!
+
+ISIL:
+	001 Move W0, [X0+72]
+	002 Return X0
+
+Method: System.Void SkipSpace()
+
+Disassembly:
+	0x016080A0 STP X22, X21, [X31 + 0x10]
+	0x016080A4 STP X20, X19, [X31 + 0x20]
+	0x016080A8 MOV W19, W3
+	0x016080AC MOV W20, W2
+	0x016080B0 MOV X21, X1
+	0x016080B4 MOV X22, X0
+	0x016080B8 BL 0x1607844
+	0x016080BC LDR X0, [X22 + 0x10]
+	0x016080C0 CBZ X0, 0x16080EC
+	0x016080C4 LDR X8, [X0]
+	0x016080C8 MOV X1, X21
+	0x016080CC MOV W2, W20
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X0
+	004 NotImplemented "Instruction LDRH not yet implemented."
+	005 Add X0, X19, 80
+	006 Move X2, X31
+	007 Call XmlCharType.IsWhiteSpace, X0, X1
+	008 Move TEMP, X0
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfNotEqual {18}
+	012 Move X0, X19
+	013 Call XPathScanner.NextChar, X0
+	014 Move TEMP, X0
+	015 And TEMP, TEMP, 1
+	016 Compare TEMP, 1
+	017 JumpIfEqual {4}
+	018 Move X30, [X31+16]
+	019 Move X19, [X31+24]
+	020 Return 
+
+Method: System.Boolean NextLex()
+
+Disassembly:
+	0x01606B74 LDR X8, [X8 + 0x6C0]
+	0x01606B78 CBZ W9, 0x1606B90
+	0x01606B7C MOVZ W1, 0x20
+	0x01606B80 MOVZ W9, 0x10000
+	0x01606B84 MOVK W1, 0x10000
+	0x01606B88 STR W9, [X19 + 0x64]
+	0x01606B8C B 0x1606B98
+	0x01606B90 LDR W9, [X19 + 0x64]
+	0x01606B94 ADD W1, W9, 0x20
+	0x01606B98 LDR X0, [X8]
+	0x01606B9C BL 0xD1D658
+	0x01606BA0 LDRB W8, [X20 + 0x84]
+	0x01606BA4 STR X0, [X19 + 0x70]
+	0x01606BA8 CBZ W8, 0x1606BCC
+	0x01606BAC LDR X8, [X19]
+	0x01606BB0 LDR W1, [X19 + 0xB4]
+	0x01606BB4 MOV X0, X19
+	0x01606BB8 LDR X9, [X8 + 0x378]
+	0x01606BBC LDR X2, [X8 + 0x380]
+	0x01606BC0 BLR X9
+	0x01606BC4 MOVZ W8, 0x1
+	0x01606BC8 STRB W8, [X19 + 0xBC]
+	0x01606BCC LDP X20, X19, [X31 + 0x20]
+	0x01606BD0 LDP X22, X21, [X31 + 0x10]
+	0x01606BD4 LDR X30, [X31], #0x30
+	0x01606BD8 RET
+	0x01606BDC BL 0xD1D814
+	0x01606BE0 B 0x1606BE4
+	0x01606BE4 STR X30, [X31 - 0x30]!
+	0x01606BE8 STP X22, X21, [X31 + 0x10]
+	0x01606BEC STP X20, X19, [X31 + 0x20]
+	0x01606BF0 ADRP X22, 0xA53000
+	0x01606BF4 MOV X20, X2
+	0x01606BF8 MOV X21, X1
+	0x01606BFC LDRB W8, [X22 + 0xD9E]
+	0x01606C00 MOV X19, X0
+	0x01606C04 TBNZ X8, 0x0, 0x1606C4C
+	0x01606C08 ADRP X0, 0x817000
+	0x01606C0C LDR X0, [X0 + 0x9C8]
+	0x01606C10 BL 0xD1D5B4
+	0x01606C14 ADRP X0, 0x840000
+	0x01606C18 LDR X0, [X0 + 0xA0]
+	0x01606C1C BL 0xD1D5B4
+	0x01606C20 ADRP X0, 0x819000
+	0x01606C24 LDR X0, [X0 + 0x6C0]
+	0x01606C28 BL 0xD1D5B4
+	0x01606C2C ADRP X0, 0x825000
+	0x01606C30 LDR X0, [X0 + 0x440]
+	0x01606C34 BL 0xD1D5B4
+	0x01606C38 ADRP X0, 0x81B000
+	0x01606C3C LDR X0, [X0 + 0xDB8]
+	0x01606C40 BL 0xD1D5B4
+	0x01606C44 MOVZ W8, 0x1
+	0x01606C48 STRB W8, [X22 + 0xD9E]
+	0x01606C4C MOV X0, X19
+	0x01606C50 MOV X1, X20
+	0x01606C54 BL 0x160A814
+	0x01606C58 STR X21, [X19 + 0x38]
+	0x01606C5C CBZ X20, 0x1606E58
+	0x01606C60 ADRP X8, 0x819000
+	0x01606C64 LDR X9, [X20 + 0x18]
+	0x01606C68 LDRB W10, [X20 + 0x10]
+	0x01606C6C LDR X8, [X8 + 0x6C0]
+	0x01606C70 STR X9, [X19 + 0x40]
+	0x01606C74 CBZ W10, 0x1606C84
+	0x01606C78 MOVZ W9, 0x10000
+	0x01606C7C STR W9, [X19 + 0x64]
+	0x01606C80 B 0x1606C88
+	0x01606C84 LDR W9, [X19 + 0x64]
+	0x01606C88 LDR X0, [X8]
+	0x01606C8C ADD W1, W9, 0x20
+	0x01606C90 BL 0xD1D658
+	0x01606C94 STR X0, [X19 + 0x70]
+	0x01606C98 CBZ X0, 0x1606E58
+	0x01606C9C ADRP X8, 0x817000
+	0x01606CA0 ADRP X22, 0x81B000
+	0x01606CA4 LDR X8, [X8 + 0x9C8]
+	0x01606CA8 LDR X22, [X22 + 0xDB8]
+	0x01606CAC LDR W1, [X0 + 0x18]
+	0x01606CB0 LDR X8, [X8]
+	0x01606CB4 MOV X0, X8
+	0x01606CB8 BL 0xD1D658
+	0x01606CBC STR X0, [X19 + 0x30]
+	0x01606CC0 LDR X0, [X22]
+	0x01606CC4 MOVZ W8, 0x1
+	0x01606CC8 MOVZ W1, 0x40
+	0x01606CCC STR W31, [X19 + 0x6C]
+	0x01606CD0 STRH W8, [X19 + 0x88]
+	0x01606CD4 STR W31, [X19 + 0x8C]
+	0x01606CD8 BL 0xD1D658
+	0x01606CDC STR X0, [X19 + 0x90]
+	0x01606CE0 CBZ X0, 0x1606E58
+	0x01606CE4 LDR W8, [X0 + 0x18]
+	0x01606CE8 CBZ W8, 0x1606E60
+	0x01606CEC ADRP X8, 0x840000
+	0x01606CF0 MOVZ W9, 0x1
+	0x01606CF4 LDR X8, [X8 + 0xA0]
+	0x01606CF8 STR W9, [X0 + 0x20]
+	0x01606CFC LDR X8, [X8]
+	0x01606D00 MOV X0, X8
+	0x01606D04 BL 0xD1D804
+	0x01606D08 MOV X1, X31
+	0x01606D0C MOV X22, X0
+	0x01606D10 BL 0x153FCFC
+	0x01606D14 LDR X0, [X20 + 0x18]
+	0x01606D18 STR X22, [X19 + 0x98]
+	0x01606D1C CBZ X0, 0x1606E58
+	0x01606D20 LDR X8, [X0]
+	0x01606D24 LDP X9, X1, [X8 + 0x1D8]
+	0x01606D28 BLR X9
+	0x01606D2C CBZ X0, 0x1606E64
+	0x01606D30 ADRP X8, 0x825000
+	0x01606D34 LDR X8, [X8 + 0x440]
+	0x01606D38 LDR X9, [X0]
+	0x01606D3C LDR X1, [X8]
+	0x01606D40 LDRB W10, [X9 + 0x130]
+	0x01606D44 LDRB W8, [X1 + 0x130]
+	0x01606D48 CMP W10, W8
+	0x01606D4C B.CC 0x1606E5C
+	0x01606D50 LDR X9, [X9 + 0xC8]
+	0x01606D54 ADD X9, X9, X8, 0x3, LSL
+	0x01606D58 LDUR X9, [X9 - 0x8]
+	0x01606D5C CMP X9, X1
+	0x01606D60 B.NE 0x1606E5C
+	0x01606D64 STR X0, [X19 + 0x40]
+	0x01606D68 LDR X9, [X0]
+	0x01606D6C LDRB W10, [X9 + 0x130]
+	0x01606D70 CMP W10, W8
+	0x01606D74 B.CC 0x1606E5C
+	0x01606D78 LDR X9, [X9 + 0xC8]
+	0x01606D7C ADD X8, X9, X8, 0x3, LSL
+	0x01606D80 LDUR X8, [X8 - 0x8]
+	0x01606D84 CMP X8, X1
+	0x01606D88 B.NE 0x1606E5C
+	0x01606D8C LDR X1, [X19 + 0x98]
+	0x01606D90 MOV X2, X31
+	0x01606D94 BL 0x115ED48
+	0x01606D98 LDR X0, [X19 + 0x40]
+	0x01606D9C CBZ X0, 0x1606E58
+	0x01606DA0 LDR X8, [X0]
+	0x01606DA4 LDR X9, [X8 + 0x338]
+	0x01606DA8 LDR X1, [X8 + 0x340]
+	0x01606DAC BLR X9
+	0x01606DB0 STR X0, [X19 + 0x78]
+	0x01606DB4 CBZ X21, 0x1606E58
+	0x01606DB8 LDR X8, [X21]
+	0x01606DBC MOV X0, X21
+	0x01606DC0 LDP X9, X1, [X8 + 0x1B8]
+	0x01606DC4 BLR X9
+	0x01606DC8 TBZ X0, 0x0, 0x1606DE0
+	0x01606DCC LDR X8, [X21]
+	0x01606DD0 MOV X0, X21
+	0x01606DD4 LDP X9, X1, [X8 + 0x1F8]
+	0x01606DD8 BLR X9
+	0x01606DDC CBNZ X0, 0x1606E20
+	0x01606DE0 LDR X0, [X19 + 0x40]
+	0x01606DE4 CBZ X0, 0x1606E58
+	0x01606DE8 LDR X8, [X0]
+	0x01606DEC LDP X9, X1, [X8 + 0x198]
+	0x01606DF0 BLR X9
+	0x01606DF4 CBZ X0, 0x1606E58
+	0x01606DF8 LDR X3, [X0 + 0x18]
+	0x01606DFC MOV X1, X0
+	0x01606E00 CBZ X3, 0x1606E20
+	0x01606E04 LDR X0, [X19 + 0x38]
+	0x01606E08 CBZ X0, 0x1606E58
+	0x01606E0C LDR X8, [X0]
+	0x01606E10 MOV W2, W31
+	0x01606E14 LDR X9, [X8 + 0x348]
+	0x01606E18 LDR X4, [X8 + 0x350]
+	0x01606E1C BLR X9
+	0x01606E20 LDRB W8, [X20 + 0x84]
+	0x01606E24 CBZ W8, 0x1606E48
+	0x01606E28 LDR X8, [X19]
+	0x01606E2C LDR W1, [X19 + 0xB4]
+	0x01606E30 MOV X0, X19
+	0x01606E34 LDR X9, [X8 + 0x378]
+	0x01606E38 LDR X2, [X8 + 0x380]
+	0x01606E3C BLR X9
+	0x01606E40 MOVZ W8, 0x1
+	0x01606E44 STRB W8, [X19 + 0xBC]
+	0x01606E48 LDP X20, X19, [X31 + 0x20]
+	0x01606E4C LDP X22, X21, [X31 + 0x10]
+	0x01606E50 LDR X30, [X31], #0x30
+	0x01606E54 RET
+	0x01606E58 BL 0xD1D814
+	0x01606E5C BL 0xD1DB94
+	0x01606E60 BL 0xD1D81C
+	0x01606E64 STR X31, [X19 + 0x40]
+	0x01606E68 BL 0xD1D814
+	0x01606E6C RET
+	0x01606E70 RET
+	0x01606E74 RET
+	0x01606E78 RET
+	0x01606E7C RET
+	0x01606E80 RET
+	0x01606E84 RET
+	0x01606E88 MOVZ W8, 0x1
+	0x01606E8C STRB W8, [X0 + 0x6A]
+	0x01606E90 RET
+	0x01606E94 STRB W31, [X0 + 0x6A]
+	0x01606E98 RET
+	0x01606E9C RET
+	0x01606EA0 MOV W0, W31
+	0x01606EA4 RET
+	0x01606EA8 B 0x1606EAC
+	0x01606EAC STR X30, [X31 - 0x20]!
+	0x01606EB0 STP X20, X19, [X31 + 0x10]
+	0x01606EB4 LDRB W8, [X0 + 0x88]
+	0x01606EB8 MOV X19, X0
+	0x01606EBC MOV X20, X1
+	0x01606EC0 CBZ W8, 0x1606ED8
+	0x01606EC4 LDRB W8, [X19 + 0x89]
+	0x01606EC8 CBZ W8, 0x1606ED8
+	0x01606ECC MOV X0, X19
+	0x01606ED0 MOV W1, W31
+	0x01606ED4 BL 0x160AD98
+	0x01606ED8 CBZ X20, 0x1606F0C
+	0x01606EDC MOV X0, X31
+	0x01606EE0 BL 0x11D8E54
+	0x01606EE4 LDRSW X8, [X20 + 0x10]
+	0x01606EE8 ADD X1, X20, W0, SXTW
+	0x01606EEC MOV X0, X19
+	0x01606EF0 ADD X2, X1, X8, 0x1, LSL
+	0x01606EF4 BL 0x160CCB0
+	0x01606EF8 LDR W8, [X19 + 0x50]
+	0x01606EFC STR W8, [X19 + 0x54]
+	0x01606F00 LDP X20, X19, [X31 + 0x10]
+	0x01606F04 LDR X30, [X31], #0x20
+	0x01606F08 RET
+	0x01606F0C BL 0xD1D814
+	0x01606F10 RET
+	0x01606F14 RET
+	0x01606F18 RET
+	0x01606F1C RET
+	0x01606F20 RET
+	0x01606F24 LDRB W8, [X0 + 0x6A]
+	0x01606F28 CBZ W8, 0x1606F30
+	0x01606F2C RET
+	0x01606F30 B 0x1606EAC
+	0x01606F34 LDRB W8, [X0 + 0x6A]
+	0x01606F38 CBZ W8, 0x1606F40
+	0x01606F3C RET
+	0x01606F40 B 0x1606EAC
+	0x01606F44 LDRB W8, [X0 + 0x6A]
+	0x01606F48 CBZ W8, 0x1606F50
+	0x01606F4C RET
+	0x01606F50 B 0x1606F54
+	0x01606F54 STR X30, [X31 - 0x30]!
+	0x01606F58 STP X22, X21, [X31 + 0x10]
+	0x01606F5C STP X20, X19, [X31 + 0x20]
+	0x01606F60 LDRB W8, [X0 + 0x88]
+	0x01606F64 MOV W20, W3
+	0x01606F68 MOV W21, W2
+	0x01606F6C MOV X19, X0
+	0x01606F70 MOV X22, X1
+
+ISIL:
+	001 Subtract X31, X31, 48
+	002 Move [X31+16], X30
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move X19, X0
+	007 Move W8, [0xA57D6E]
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {20}
+	012 Move X0, [0x81ECA8]
+	013 Call 0xD215B4
+	014 Move X0, [0x81EE80]
+	015 Call 0xD215B4
+	016 Move X0, [0x82D070]
+	017 Call 0xD215B4
+	018 Move W8, 1
+	019 Move [X20+3438], W8
+	020 Move X0, X19
+	021 Call XPathScanner.SkipSpace, X0
+	022 NotImplemented "Instruction LDRH not yet implemented."
+	023 NotImplemented "Instruction CMP not yet implemented."
+	024 Compare W0, 0
+	025 JumpIfEqual {70}
+	026 NotImplemented "Instruction CMP not yet implemented."
+	027 NotImplemented "Instruction CMP not yet implemented."
+	028 Subtract W8, W0, 40
+	029 NotImplemented "Instruction CMP not yet implemented."
+	030 NotImplemented "Instruction CMP not yet implemented."
+	031 Subtract W8, W0, 91
+	032 NotImplemented "Instruction CMP not yet implemented."
+	033 Move W9, 1
+	034 NotImplemented "Instruction LSLV not yet implemented."
+	035 Move X9, 5
+	036 NotImplemented "Instruction MOVK not yet implemented."
+	037 And X31, X8, X9
+	038 Move X8, [0x81C370]
+	039 Move X20, [0x81EE80]
+	040 Move X21, [0x81ECA8]
+	041 NotImplemented "Instruction STRH not yet implemented."
+	042 Add X1, X31, 12
+	043 Move X8, [X8+136]
+	044 Move X0, X8
+	045 Call 0xD216F0
+	046 Move X8, [X20]
+	047 Move X20, X0
+	048 Move W9, [X8+228]
+	049 Compare W9, 0
+	050 JumpIfNotEqual {53}
+	051 Move X0, X8
+	052 Call 0xD216E8
+	053 Move X0, X31
+	054 Call CultureInfo.get_InvariantCulture
+	055 Move X8, [X21]
+	056 Move X21, X0
+	057 Move W9, [X8+228]
+	058 Compare W9, 0
+	059 JumpIfNotEqual {62}
+	060 Move X0, X8
+	061 Call 0xD216E8
+	062 Move X0, X20
+	063 Move X1, X21
+	064 Move X2, X31
+	065 Call Convert.ToInt32, X0, X1
+	066 Move [X19+28], W0
+	067 Move X0, X19
+	068 Call XPathScanner.NextChar, X0
+	069 Move W0, 1
+	070 Move W8, 69
+	071 Move [X19+28], W8
+	072 NotImplemented "Instruction CMP not yet implemented."
+	073 NotImplemented "Instruction CMP not yet implemented."
+	074 NotImplemented "Instruction CMP not yet implemented."
+	075 NotImplemented "Instruction CMP not yet implemented."
+	076 Move W8, 60
+	077 Move X0, X19
+	078 Move [X19+28], W8
+	079 Call XPathScanner.NextChar, X0
+	080 NotImplemented "Instruction LDRH not yet implemented."
+	081 NotImplemented "Instruction CMP not yet implemented."
+	082 Move W8, 76
+	083 Subtract W8, W0, 35
+	084 NotImplemented "Instruction CMP not yet implemented."
+	085 NotImplemented "Instruction CMP not yet implemented."
+	086 NotImplemented "Instruction CMP not yet implemented."
+	087 Move W8, 115
+	088 Move X0, X19
+	089 Move [X19+28], W8
+	090 Call XPathScanner.ScanString, X0
+	091 Move X8, X0
+	092 Move W0, 1
+	093 Move [X19+56], X8
+	094 NotImplemented "Instruction CMP not yet implemented."
+	095 NotImplemented "Instruction CMP not yet implemented."
+	096 NotImplemented "Instruction CMP not yet implemented."
+	097 Move X1, X31
+	098 Call XmlCharType.IsDigit, X0
+	099 Move TEMP, X0
+	100 And TEMP, TEMP, 1
+	101 Compare TEMP, 1
+	102 JumpIfNotEqual {115}
+	103 Move W8, 100
+	104 Move X0, X19
+	105 Move [X19+28], W8
+	106 Call XPathScanner.ScanNumber, X0
+	107 Move W0, 1
+	108 Move [X19+64], D0
+	109 Move X20, [X31+32]
+	110 Move X19, [X31+40]
+	111 Move X30, [X31+16]
+	112 Move X21, [X31+24]
+	113 Add X31, X31, 48
+	114 Return X0
+	115 NotImplemented "Instruction LDRH not yet implemented."
+	116 Add X0, X19, 80
+	117 Move X2, X31
+	118 Call XmlCharType.IsStartNCNameSingleChar, X0, X1
+	119 Move TEMP, X0
+	120 And TEMP, TEMP, 1
+	121 Compare TEMP, 1
+	122 Invalid "Jump target not found in method."
+	123 Move W8, 110
+	124 Move X0, X19
+	125 Move [X19+28], W8
+	126 Call XPathScanner.ScanName, X0
+	127 Move X8, [0x81C370]
+	128 NotImplemented "Instruction LDRH not yet implemented."
+	129 Move X8, [X8+144]
+	130 NotImplemented "Instruction CMP not yet implemented."
+	131 Move X8, [X8+184]
+	132 Move X8, [X8]
+	133 Move [X19+40], X0
+	134 Move [X19+48], X8
+	135 Move X0, X19
+	136 Call XPathScanner.NextChar, X0
+	137 NotImplemented "Instruction LDRH not yet implemented."
+	138 NotImplemented "Instruction CMP not yet implemented."
+	139 Move X8, [X19+40]
+	140 NotImplemented "Instruction CMP not yet implemented."
+	141 Move [X19+48], X8
+	142 Move X0, X19
+	143 Call XPathScanner.NextChar, X0
+	144 Move X8, [0x82D070]
+	145 Move X8, [X8]
+	146 Move [X19+40], X8
+	147 Call XPathScanner.SkipSpace, X0
+	148 NotImplemented "Instruction LDRH not yet implemented."
+	149 NotImplemented "Instruction CMP not yet implemented."
+	150 Move X0, X19
+	151 Call XPathScanner.NextChar, X0
+	152 NotImplemented "Instruction LDRH not yet implemented."
+	153 NotImplemented "Instruction CMP not yet implemented."
+	154 Move X0, X19
+	155 Call XPathScanner.NextChar, X0
+	156 Move W8, 97
+	157 Move [X19+28], W8
+	158 Move X0, X19
+	159 Call XPathScanner.SkipSpace, X0
+	160 NotImplemented "Instruction LDRH not yet implemented."
+	161 NotImplemented "Instruction CMP not yet implemented."
+	162 NotImplemented "Instruction CSET not yet implemented."
+	163 Move [X19+72], W8
+	164 Move W8, 33
+	165 Move X0, X19
+	166 Move [X19+28], W8
+	167 Call XPathScanner.NextChar, X0
+	168 NotImplemented "Instruction LDRH not yet implemented."
+	169 NotImplemented "Instruction CMP not yet implemented."
+	170 Move W8, 78
+	171 Move W8, 46
+	172 Move X0, X19
+	173 Move [X19+28], W8
+	174 Call XPathScanner.NextChar, X0
+	175 NotImplemented "Instruction LDRH not yet implemented."
+	176 NotImplemented "Instruction CMP not yet implemented."
+	177 Move W8, 68
+	178 Move W8, 47
+	179 Move X0, X19
+	180 Move [X19+28], W8
+	181 Call XPathScanner.NextChar, X0
+	182 NotImplemented "Instruction LDRH not yet implemented."
+	183 NotImplemented "Instruction CMP not yet implemented."
+	184 Move W8, 83
+	185 Move W8, 62
+	186 Move X0, X19
+	187 Move [X19+28], W8
+	188 Call XPathScanner.NextChar, X0
+	189 NotImplemented "Instruction LDRH not yet implemented."
+	190 NotImplemented "Instruction CMP not yet implemented."
+	191 Move W8, 71
+	192 Move [X19+28], W8
+	193 Add X0, X19, 80
+	194 Move X2, X31
+	195 Call XmlCharType.IsStartNCNameSingleChar, X0, X1
+	196 Move TEMP, X0
+	197 And TEMP, TEMP, 1
+	198 Compare TEMP, 1
+	199 Invalid "Jump target not found in method."
+	200 Move X0, X19
+	201 Call XPathScanner.ScanName, X0
+	202 Move [X19+40], X0
+	203 Move X1, X31
+	204 Call XmlCharType.IsDigit, X0
+	205 Move TEMP, X0
+	206 And TEMP, TEMP, 1
+	207 Compare TEMP, 1
+	208 JumpIfNotEqual {69}
+	209 Move W8, 100
+	210 Move X0, X19
+	211 Move [X19+28], W8
+	212 Call XPathScanner.ScanFraction, X0
+	213 Move X19, [X19+16]
+	214 Move X0, [0x843DB0]
+	215 Move X19, [X19+16]
+	216 Move X0, [0x843EA0]
+	217 Call 0xD215C8
+	218 Move X1, X19
+	219 Move X2, X31
+	220 Call XPathException.Create, X0, X1
+	221 Move X19, X0
+	222 Move X0, [0x843EA8]
+	223 Call 0xD215C8
+	224 Move X1, X0
+	225 Move X0, X19
+	226 Call 0xD216D8
+
+Method: System.Double ScanNumber()
+
+Disassembly:
+	0x01608230 LDP X30, X19, [X31], #0x10
+	0x01608234 BR X2
+	0x01608238 BL 0xD1D814
+	0x0160823C STP X30, X19, [X31 - 0x10]!
+	0x01608240 MOV X19, X0
+	0x01608244 BL 0x1607844
+	0x01608248 LDR X0, [X19 + 0x10]
+	0x0160824C CBZ X0, 0x1608264
+	0x01608250 LDR X8, [X0]
+	0x01608254 LDR X1, [X8 + 0x450]
+	0x01608258 LDR X2, [X8 + 0x448]
+	0x0160825C LDP X30, X19, [X31], #0x10
+	0x01608260 BR X2
+	0x01608264 BL 0xD1D814
+	0x01608268 STP X30, X19, [X31 - 0x10]!
+	0x0160826C MOV X19, X0
+	0x01608270 BL 0x1607844
+	0x01608274 LDR X0, [X19 + 0x10]
+	0x01608278 CBZ X0, 0x1608294
+	0x0160827C LDR X8, [X0]
+	0x01608280 MOVZ W1, 0x1
+	0x01608284 LDR X2, [X8 + 0x460]
+	0x01608288 LDR X3, [X8 + 0x458]
+	0x0160828C LDP X30, X19, [X31], #0x10
+	0x01608290 BR X3
+	0x01608294 BL 0xD1D814
+	0x01608298 LDR X8, [X0]
+	0x0160829C MOVZ W1, 0x1
+	0x016082A0 LDR X2, [X8 + 0x460]
+	0x016082A4 LDR X3, [X8 + 0x458]
+	0x016082A8 BR X3
+	0x016082AC STP X30, X19, [X31 - 0x10]!
+	0x016082B0 MOV X19, X0
+	0x016082B4 BL 0x1607844
+	0x016082B8 LDR X0, [X19 + 0x10]
+	0x016082BC CBZ X0, 0x16082D4
+	0x016082C0 LDR X8, [X0]
+	0x016082C4 LDR X1, [X8 + 0x470]
+	0x016082C8 LDR X2, [X8 + 0x468]
+	0x016082CC LDP X30, X19, [X31], #0x10
+	0x016082D0 BR X2
+	0x016082D4 BL 0xD1D814
+	0x016082D8 STP X30, X19, [X31 - 0x10]!
+	0x016082DC MOV X19, X0
+	0x016082E0 BL 0x1607844
+	0x016082E4 LDR X0, [X19 + 0x10]
+	0x016082E8 CBZ X0, 0x1608300
+	0x016082EC LDR X8, [X0]
+	0x016082F0 LDR X1, [X8 + 0x480]
+	0x016082F4 LDR X2, [X8 + 0x478]
+	0x016082F8 LDP X30, X19, [X31], #0x10
+	0x016082FC BR X2
+	0x01608300 BL 0xD1D814
+	0x01608304 STP X30, X21, [X31 - 0x20]!
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X19, X0
+	006 Move W8, [0xA55D6F]
+	007 Move TEMP, X8
+	008 And TEMP, TEMP, 1
+	009 Compare TEMP, 1
+	010 JumpIfEqual {15}
+	011 Move X0, [0x8364B0]
+	012 Call 0xD215B4
+	013 Move W8, 1
+	014 Move [X20+3439], W8
+	015 NotImplemented "Instruction LDRH not yet implemented."
+	016 Move W21, [X19+24]
+	017 Move X1, X31
+	018 Call XmlCharType.IsDigit, X0
+	019 Move W20, W31
+	020 Move TEMP, X0
+	021 And TEMP, TEMP, 1
+	022 Compare TEMP, 1
+	023 JumpIfNotEqual {34}
+	024 Move X0, X19
+	025 Call XPathScanner.NextChar, X0
+	026 NotImplemented "Instruction LDRH not yet implemented."
+	027 Move X1, X31
+	028 Add W20, W20, 1
+	029 Call XmlCharType.IsDigit, X0
+	030 Move TEMP, X0
+	031 And TEMP, TEMP, 1
+	032 Compare TEMP, 1
+	033 JumpIfEqual {24}
+	034 NotImplemented "Instruction LDRH not yet implemented."
+	035 NotImplemented "Instruction CMP not yet implemented."
+	036 Move X0, X19
+	037 Call XPathScanner.NextChar, X0
+	038 NotImplemented "Instruction LDRH not yet implemented."
+	039 Move X1, X31
+	040 Add W20, W20, 1
+	041 Call XmlCharType.IsDigit, X0
+	042 Move TEMP, X0
+	043 And TEMP, TEMP, 1
+	044 Compare TEMP, 1
+	045 JumpIfEqual {36}
+	046 Move X0, [X19+16]
+	047 Compare X0, 0
+	048 JumpIfEqual {69}
+	049 Subtract W1, W21, 1
+	050 Move W2, W20
+	051 Move X19, [0x8364B0]
+	052 Move X3, X31
+	053 Call String.Substring, X0, X1, X2
+	054 Move X8, [X19]
+	055 Move X19, X0
+	056 Move W9, [X8+228]
+	057 Compare W9, 0
+	058 JumpIfNotEqual {61}
+	059 Move X0, X8
+	060 Call 0xD216E8
+	061 Move X0, X19
+	062 Move X20, [X31+16]
+	063 Move X19, [X31+24]
+	064 Move X1, X31
+	065 Move X30, [X31+32]
+	066 Move X21, [X31+40]
+	067 Call XmlConvert.ToXPathDouble, X0
+	068 Return V0
+	069 Call 0xD21814
+
+Method: System.Double ScanFraction()
+
+Disassembly:
+	0x016080D0 MOV W3, W19
+	0x016080D4 LDP X20, X19, [X31 + 0x20]
+	0x016080D8 LDP X22, X21, [X31 + 0x10]
+	0x016080DC LDR X4, [X8 + 0x3D0]
+	0x016080E0 LDR X5, [X8 + 0x3C8]
+	0x016080E4 LDR X30, [X31], #0x30
+	0x016080E8 BR X5
+	0x016080EC BL 0xD1D814
+	0x016080F0 STP X30, X19, [X31 - 0x10]!
+	0x016080F4 MOV X19, X0
+	0x016080F8 BL 0x1607844
+	0x016080FC LDR X0, [X19 + 0x10]
+	0x01608100 CBZ X0, 0x1608118
+	0x01608104 LDR X8, [X0]
+	0x01608108 LDR X1, [X8 + 0x3E0]
+	0x0160810C LDR X2, [X8 + 0x3D8]
+	0x01608110 LDP X30, X19, [X31], #0x10
+	0x01608114 BR X2
+	0x01608118 BL 0xD1D814
+	0x0160811C STP X30, X19, [X31 - 0x10]!
+	0x01608120 MOV X19, X0
+	0x01608124 BL 0x1607844
+	0x01608128 LDR X0, [X19 + 0x10]
+	0x0160812C CBZ X0, 0x1608144
+	0x01608130 LDR X8, [X0]
+	0x01608134 LDR X1, [X8 + 0x3F0]
+	0x01608138 LDR X2, [X8 + 0x3E8]
+	0x0160813C LDP X30, X19, [X31], #0x10
+	0x01608140 BR X2
+	0x01608144 BL 0xD1D814
+	0x01608148 STP X30, X19, [X31 - 0x10]!
+	0x0160814C MOV X19, X0
+	0x01608150 BL 0x1607844
+	0x01608154 LDR X0, [X19 + 0x10]
+	0x01608158 CBZ X0, 0x1608170
+	0x0160815C LDR X8, [X0]
+	0x01608160 LDR X1, [X8 + 0x400]
+	0x01608164 LDR X2, [X8 + 0x3F8]
+	0x01608168 LDP X30, X19, [X31], #0x10
+	0x0160816C BR X2
+	0x01608170 BL 0xD1D814
+	0x01608174 STP X30, X19, [X31 - 0x10]!
+	0x01608178 MOV X19, X0
+	0x0160817C BL 0x1607844
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X19, X0
+	006 Move W8, [0xA55D70]
+	007 Move TEMP, X8
+	008 And TEMP, TEMP, 1
+	009 Compare TEMP, 1
+	010 JumpIfEqual {15}
+	011 Move X0, [0x8364B0]
+	012 Call 0xD215B4
+	013 Move W8, 1
+	014 Move [X20+3440], W8
+	015 NotImplemented "Instruction LDRH not yet implemented."
+	016 Move W21, [X19+24]
+	017 Move X1, X31
+	018 Call XmlCharType.IsDigit, X0
+	019 Move W20, 1
+	020 Move TEMP, X0
+	021 And TEMP, TEMP, 1
+	022 Compare TEMP, 1
+	023 JumpIfNotEqual {34}
+	024 Move X0, X19
+	025 Call XPathScanner.NextChar, X0
+	026 NotImplemented "Instruction LDRH not yet implemented."
+	027 Move X1, X31
+	028 Add W20, W20, 1
+	029 Call XmlCharType.IsDigit, X0
+	030 Move TEMP, X0
+	031 And TEMP, TEMP, 1
+	032 Compare TEMP, 1
+	033 JumpIfEqual {24}
+	034 Move X0, [X19+16]
+	035 Compare X0, 0
+	036 JumpIfEqual {57}
+	037 Subtract W1, W21, 2
+	038 Move W2, W20
+	039 Move X19, [0x8364B0]
+	040 Move X3, X31
+	041 Call String.Substring, X0, X1, X2
+	042 Move X8, [X19]
+	043 Move X19, X0
+	044 Move W9, [X8+228]
+	045 Compare W9, 0
+	046 JumpIfNotEqual {49}
+	047 Move X0, X8
+	048 Call 0xD216E8
+	049 Move X0, X19
+	050 Move X20, [X31+16]
+	051 Move X19, [X31+24]
+	052 Move X1, X31
+	053 Move X30, [X31+32]
+	054 Move X21, [X31+40]
+	055 Call XmlConvert.ToXPathDouble, X0
+	056 Return V0
+	057 Call 0xD21814
+
+Method: System.String ScanString()
+
+Disassembly:
+	0x01608180 LDR X0, [X19 + 0x10]
+	0x01608184 CBZ X0, 0x160819C
+	0x01608188 LDR X8, [X0]
+	0x0160818C LDR X1, [X8 + 0x410]
+	0x01608190 LDR X2, [X8 + 0x408]
+	0x01608194 LDP X30, X19, [X31], #0x10
+	0x01608198 BR X2
+	0x0160819C BL 0xD1D814
+	0x016081A0 STP X30, X19, [X31 - 0x10]!
+	0x016081A4 MOV X19, X0
+	0x016081A8 BL 0x1607844
+	0x016081AC LDR X0, [X19 + 0x10]
+	0x016081B0 CBZ X0, 0x16081C8
+	0x016081B4 LDR X8, [X0]
+	0x016081B8 LDR X1, [X8 + 0x420]
+	0x016081BC LDR X2, [X8 + 0x418]
+	0x016081C0 LDP X30, X19, [X31], #0x10
+	0x016081C4 BR X2
+	0x016081C8 BL 0xD1D814
+	0x016081CC STP X30, X21, [X31 - 0x20]!
+	0x016081D0 STP X20, X19, [X31 + 0x10]
+	0x016081D4 MOV X19, X2
+	0x016081D8 MOV X20, X1
+	0x016081DC MOV X21, X0
+	0x016081E0 BL 0x1607844
+	0x016081E4 LDR X0, [X21 + 0x10]
+	0x016081E8 CBZ X0, 0x160820C
+	0x016081EC LDR X8, [X0]
+	0x016081F0 MOV X1, X20
+	0x016081F4 MOV X2, X19
+	0x016081F8 LDP X20, X19, [X31 + 0x10]
+	0x016081FC LDR X3, [X8 + 0x430]
+	0x01608200 LDR X4, [X8 + 0x428]
+	0x01608204 LDP X30, X21, [X31], #0x20
+	0x01608208 BR X4
+	0x0160820C BL 0xD1D814
+	0x01608210 STP X30, X19, [X31 - 0x10]!
+	0x01608214 MOV X19, X0
+	0x01608218 BL 0x1607844
+	0x0160821C LDR X0, [X19 + 0x10]
+	0x01608220 CBZ X0, 0x1608238
+	0x01608224 LDR X8, [X0]
+	0x01608228 LDR X1, [X8 + 0x440]
+	0x0160822C LDR X2, [X8 + 0x438]
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 NotImplemented "Instruction LDRH not yet implemented."
+	007 Move X19, X0
+	008 Call XPathScanner.NextChar, X0
+	009 NotImplemented "Instruction LDRH not yet implemented."
+	010 Move W21, [X19+24]
+	011 NotImplemented "Instruction CMP not yet implemented."
+	012 Move W20, W31
+	013 Move W20, W31
+	014 Move X0, X19
+	015 Call XPathScanner.NextChar, X0
+	016 Move TEMP, X0
+	017 And TEMP, TEMP, 1
+	018 Compare TEMP, 1
+	019 Invalid "Jump target not found in method."
+	020 NotImplemented "Instruction LDRH not yet implemented."
+	021 Add W20, W20, 1
+	022 NotImplemented "Instruction CMP not yet implemented."
+	023 Move X0, X19
+	024 Call XPathScanner.NextChar, X0
+	025 Move X0, [X19+16]
+	026 Compare X0, 0
+	027 JumpIfEqual {48}
+	028 Subtract W1, W21, 1
+	029 Move W2, W20
+	030 Move X3, X31
+	031 Move X20, [X31+32]
+	032 Move X19, [X31+40]
+	033 Move X22, [X31+16]
+	034 Move X21, [X31+24]
+	035 Move X30, [X31+48]
+	036 Call String.Substring, X0, X1, X2
+	037 Return X0
+	038 Move X0, "  "
+	039 Call 0xD215C8
+	040 Move X1, X31
+	041 Call XPathException.Create, X0
+	042 Move X19, X0
+	043 Move X0, [0x841FD8]
+	044 Call 0xD215C8
+	045 Move X1, X0
+	046 Move X0, X19
+	047 Call 0xD216D8
+	048 Call 0xD21814
+
+Method: System.String ScanName()
+
+Disassembly:
+	0x01608308 STP X20, X19, [X31 + 0x10]
+	0x0160830C ADRP X21, 0xA51000
+	0x01608310 MOV W19, W1
+	0x01608314 MOV X20, X0
+	0x01608318 LDRB W8, [X21 + 0xD86]
+	0x0160831C TBNZ X8, 0x0, 0x1608334
+	0x01608320 ADRP X0, 0x83B000
+	0x01608324 LDR X0, [X0 + 0x90]
+	0x01608328 BL 0xD1D5B4
+	0x0160832C MOVZ W8, 0x1
+	0x01608330 STRB W8, [X21 + 0xD86]
+	0x01608334 LDR X20, [X20 + 0x20]
+	0x01608338 CBZ X20, 0x16083A8
+	0x0160833C ADRP X10, 0x83B000
+	0x01608340 LDR X8, [X20]
+	0x01608344 LDR X10, [X10 + 0x90]
+	0x01608348 LDRH W9, [X8 + 0x12E]
+	0x0160834C LDR X1, [X10]
+	0x01608350 CBZ X9, 0x1608374
+	0x01608354 LDR X10, [X8 + 0xB0]
+	0x01608358 ADD X10, X10, 0x8
+	0x0160835C LDUR X11, [X10 - 0x8]
+	0x01608360 CMP X11, X1
+	0x01608364 B.EQ 0x1608384
+	0x01608368 SUBS X9, X9, 0x1
+	0x0160836C ADD X10, X10, 0x10
+	0x01608370 B.NE 0x160835C
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 NotImplemented "Instruction LDRH not yet implemented."
+	006 Move X19, X0
+	007 Move W21, [X0+24]
+	008 Add X0, X0, 80
+	009 Move X2, X31
+	010 Call XmlCharType.IsNCNameSingleChar, X0, X1
+	011 Move W20, W31
+	012 Move TEMP, X0
+	013 And TEMP, TEMP, 1
+	014 Compare TEMP, 1
+	015 JumpIfNotEqual {27}
+	016 Move X0, X19
+	017 Call XPathScanner.NextChar, X0
+	018 NotImplemented "Instruction LDRH not yet implemented."
+	019 Add X0, X19, 80
+	020 Move X2, X31
+	021 Add W20, W20, 1
+	022 Call XmlCharType.IsNCNameSingleChar, X0, X1
+	023 Move TEMP, X0
+	024 And TEMP, TEMP, 1
+	025 Compare TEMP, 1
+	026 JumpIfEqual {16}
+	027 Move X0, [X19+16]
+	028 Compare X0, 0
+	029 JumpIfEqual {39}
+	030 Move W2, W20
+	031 Move X20, [X31+16]
+	032 Move X19, [X31+24]
+	033 Subtract W1, W21, 1
+	034 Move X3, X31
+	035 Move X30, [X31+32]
+	036 Move X21, [X31+40]
+	037 Call String.Substring, X0, X1, X2
+	038 Return X0
+	039 Call 0xD21814
+

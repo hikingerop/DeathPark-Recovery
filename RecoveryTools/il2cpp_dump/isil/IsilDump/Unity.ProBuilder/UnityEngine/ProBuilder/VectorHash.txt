@@ -1,0 +1,338 @@
+Type: UnityEngine.ProBuilder.VectorHash
+
+Method: System.Int32 HashFloat(System.Single f)
+
+Disassembly:
+	0x0183A47C ADD X0, X31, 0xE0
+	0x0183A480 MOV X1, X31
+	0x0183A484 BL 0x1A215A8
+	0x0183A488 LDR W8, [X20 + 0x18]
+	0x0183A48C CMP W27, W8
+	0x0183A490 B.CS 0x183A4F8
+	0x0183A494 SMADDL X8, X27, X26, X20
+	0x0183A498 ADD W21, W21, 0x1
+	0x0183A49C STP S0, S1, [X8 + 0x20]
+	0x0183A4A0 STR S2, [X8 + 0x28]
+	0x0183A4A4 B 0x183A378
+	0x0183A4A8 MOV X0, X19
+	0x0183A4AC MOV X1, X31
+	0x0183A4B0 STR X20, [X19 + 0x58]
+	0x0183A4B4 BL 0x180BB34
+	0x0183A4B8 CBZ X0, 0x183A4F4
+
+ISIL:
+	001 Move W8, 0x447A0000
+	002 Move S1, W8
+	003 Multiply S0, S0, S1
+	004 NotImplemented "Instruction FCVTZS not yet implemented."
+	005 NotImplemented "Instruction FCVTZU not yet implemented."
+	006 NotImplemented "Instruction FCMP not yet implemented."
+	007 NotImplemented "Instruction CSEL not yet implemented."
+	008 Move X9, 5
+	009 NotImplemented "Instruction MOVK not yet implemented."
+	010 NotImplemented "Instruction INVALID not yet implemented."
+	011 Subtract X10, X8, X9
+	012 Add X9, X9, X10
+	013 Move X9, X9
+	014 ShiftRight X9, 30
+	015 And X9, X9, 0x7FFFFFFF
+	016 Add W9, W9, W9
+	017 Add W0, W8, W9
+	018 Return X0
+
+Method: System.Int32 GetHashCode(UnityEngine.Vector2 v)
+
+Disassembly:
+	0x0183A4BC MOV X1, X20
+	0x0183A4C0 MOV X2, X31
+	0x0183A4C4 BL 0x1A0F684
+	0x0183A4C8 LDP X20, X19, [X31 + 0x190]
+	0x0183A4CC LDR X29, [X31 + 0x148]
+	0x0183A4D0 LDP X22, X21, [X31 + 0x180]
+	0x0183A4D4 LDR D12, [X31 + 0x120]
+	0x0183A4D8 LDP X24, X23, [X31 + 0x170]
+	0x0183A4DC LDP X26, X25, [X31 + 0x160]
+	0x0183A4E0 LDP X30, X27, [X31 + 0x150]
+	0x0183A4E4 LDP D9, D8, [X31 + 0x138]
+	0x0183A4E8 LDP D11, D10, [X31 + 0x128]
+	0x0183A4EC ADD X31, X31, 0x1A0
+	0x0183A4F0 RET
+	0x0183A4F4 BL 0xD1D814
+	0x0183A4F8 BL 0xD1D81C
+	0x0183A4FC ADRP X0, 0x5E9000
+	0x0183A500 LDR X0, [X0 + 0xB50]
+	0x0183A504 BL 0xD1D5C8
+	0x0183A508 BL 0xD1D804
+	0x0183A50C MOV X19, X0
+	0x0183A510 ADRP X0, 0x619000
+	0x0183A514 LDR X0, [X0 + 0xF88]
+	0x0183A518 BL 0xD1D5C8
+	0x0183A51C MOV X1, X0
+	0x0183A520 MOV X0, X19
+	0x0183A524 MOV X2, X31
+	0x0183A528 BL 0x121E2B0
+	0x0183A52C ADRP X0, 0x61B000
+	0x0183A530 LDR X0, [X0 + 0x120]
+	0x0183A534 BL 0xD1D5C8
+
+ISIL:
+	001 Move W8, 0x447A0000
+	002 Move S2, W8
+	003 Multiply S0, S0, S2
+	004 Multiply S1, S1, S2
+	005 NotImplemented "Instruction FCVTZS not yet implemented."
+	006 NotImplemented "Instruction FCVTZU not yet implemented."
+	007 NotImplemented "Instruction FCMP not yet implemented."
+	008 NotImplemented "Instruction FCVTZS not yet implemented."
+	009 NotImplemented "Instruction FCVTZU not yet implemented."
+	010 NotImplemented "Instruction CSEL not yet implemented."
+	011 NotImplemented "Instruction FCMP not yet implemented."
+	012 Move X9, 5
+	013 NotImplemented "Instruction MOVK not yet implemented."
+	014 NotImplemented "Instruction INVALID not yet implemented."
+	015 NotImplemented "Instruction CSEL not yet implemented."
+	016 NotImplemented "Instruction INVALID not yet implemented."
+	017 Subtract X11, X8, X12
+	018 Add X11, X12, X11
+	019 Subtract X12, X10, X9
+	020 Add X9, X9, X12
+	021 Move X11, X11
+	022 ShiftRight X11, 30
+	023 And X11, X11, 0x7FFFFFFF
+	024 Move X9, X9
+	025 ShiftRight X9, 30
+	026 And X9, X9, 0x7FFFFFFF
+	027 Add W11, W11, W11
+	028 Add W9, W9, W9
+	029 Add W8, W8, W11
+	030 Move W11, 29
+	031 Add W9, W10, W9
+	032 NotImplemented "Instruction MADD not yet implemented."
+	033 Move W9, 0x58B3
+	034 Add W0, W8, W9
+	035 Return X0
+
+Method: System.Int32 GetHashCode(UnityEngine.Vector3 v)
+
+Disassembly:
+	0x01826234 ADRP X19, 0x62D000
+	0x01826238 MOV X1, X0
+	0x0182623C MOV X0, X20
+	0x01826240 LDR X19, [X19 + 0xBB0]
+	0x01826244 MOV X2, X31
+	0x01826248 BL 0x1A3718C
+	0x0182624C MOV X0, X21
+	0x01826250 MOV X1, X31
+	0x01826254 BL 0x180B964
+	0x01826258 LDR X8, [X19]
+	0x0182625C MOV X19, X0
+	0x01826260 LDR W9, [X8 + 0xE4]
+	0x01826264 CBNZ W9, 0x1826270
+	0x01826268 MOV X0, X8
+	0x0182626C BL 0xD1D6E8
+	0x01826270 MOV X0, X31
+	0x01826274 BL 0x17F4568
+	0x01826278 CBZ X19, 0x18262AC
+	0x0182627C MOV X1, X0
+	0x01826280 MOV X0, X19
+	0x01826284 MOV X2, X31
+	0x01826288 BL 0x1A06FE8
+	0x0182628C MOV X0, X21
+	0x01826290 LDP X20, X19, [X31 + 0x50]
+	0x01826294 LDP X22, X21, [X31 + 0x40]
+	0x01826298 LDR X30, [X31 + 0x38]
+	0x0182629C LDP D9, D8, [X31 + 0x28]
+	0x018262A0 LDR D10, [X31 + 0x20]
+	0x018262A4 ADD X31, X31, 0x60
+	0x018262A8 RET
+	0x018262AC BL 0xD1D814
+	0x018262B0 SUB X31, X31, 0xB0
+	0x018262B4 STR D8, [X31 + 0x60]
+	0x018262B8 STP X30, X25, [X31 + 0x70]
+	0x018262BC STP X24, X23, [X31 + 0x80]
+	0x018262C0 STP X22, X21, [X31 + 0x90]
+	0x018262C4 STP X20, X19, [X31 + 0xA0]
+	0x018262C8 FMOV S8, S2
+	0x018262CC STP V1, V0, [X31]
+	0x018262D0 ADRP X20, 0x834000
+	0x018262D4 ADRP X21, 0x62E000
+	0x018262D8 LDRB W8, [X20 + 0xDB8]
+	0x018262DC MOV W19, W0
+
+ISIL:
+	001 Move W8, 0x447A0000
+	002 Move S3, W8
+	003 Multiply S0, S0, S3
+	004 Multiply S1, S1, S3
+	005 NotImplemented "Instruction FCVTZS not yet implemented."
+	006 NotImplemented "Instruction FCVTZU not yet implemented."
+	007 NotImplemented "Instruction FCMP not yet implemented."
+	008 Multiply S0, S2, S3
+	009 NotImplemented "Instruction FCVTZS not yet implemented."
+	010 NotImplemented "Instruction FCVTZU not yet implemented."
+	011 NotImplemented "Instruction CSEL not yet implemented."
+	012 NotImplemented "Instruction FCMP not yet implemented."
+	013 Move X9, 5
+	014 NotImplemented "Instruction MOVK not yet implemented."
+	015 NotImplemented "Instruction FCVTZS not yet implemented."
+	016 NotImplemented "Instruction FCVTZU not yet implemented."
+	017 NotImplemented "Instruction INVALID not yet implemented."
+	018 NotImplemented "Instruction CSEL not yet implemented."
+	019 NotImplemented "Instruction FCMP not yet implemented."
+	020 NotImplemented "Instruction INVALID not yet implemented."
+	021 NotImplemented "Instruction CSEL not yet implemented."
+	022 NotImplemented "Instruction INVALID not yet implemented."
+	023 Subtract X14, X8, X12
+	024 Add X12, X12, X14
+	025 Subtract X14, X10, X11
+	026 Add X11, X11, X14
+	027 Move X12, X12
+	028 ShiftRight X12, 30
+	029 And X12, X12, 0x7FFFFFFF
+	030 Move X11, X11
+	031 ShiftRight X11, 30
+	032 And X11, X11, 0x7FFFFFFF
+	033 Subtract X14, X13, X9
+	034 Add W12, W12, W12
+	035 Add X9, X9, X14
+	036 Add W11, W11, W11
+	037 Add W8, W8, W12
+	038 Move W12, 29
+	039 Move X9, X9
+	040 ShiftRight X9, 30
+	041 And X9, X9, 0x7FFFFFFF
+	042 Add W10, W10, W11
+	043 NotImplemented "Instruction MADD not yet implemented."
+	044 Add W9, W9, W9
+	045 Add W9, W13, W9
+	046 NotImplemented "Instruction MADD not yet implemented."
+	047 Add W8, W8, 0xA0000
+	048 Add W0, W8, 3143
+	049 Return X0
+
+Method: System.Int32 GetHashCode(UnityEngine.Vector4 v)
+
+Disassembly:
+	0x0183A538 MOV X1, X0
+	0x0183A53C MOV X0, X19
+	0x0183A540 BL 0xD1D6D8
+	0x0183A544 STR D10, [X31 - 0x40]!
+	0x0183A548 STP D9, D8, [X31 + 0x8]
+	0x0183A54C STR X30, [X31 + 0x18]
+	0x0183A550 STP X22, X21, [X31 + 0x20]
+	0x0183A554 STP X20, X19, [X31 + 0x30]
+	0x0183A558 FMOV S8, S2
+	0x0183A55C FMOV S9, S1
+	0x0183A560 ADRP X21, 0x820000
+	0x0183A564 FMOV S10, S0
+	0x0183A568 ADRP X22, 0x5E3000
+	0x0183A56C LDRB W8, [X21 + 0xE1C]
+	0x0183A570 LDR X22, [X22 + 0xA10]
+	0x0183A574 MOV X20, X1
+	0x0183A578 MOV X19, X0
+	0x0183A57C TBNZ X8, 0x0, 0x183A5A0
+	0x0183A580 ADRP X0, 0x5E3000
+	0x0183A584 LDR X0, [X0 + 0xA10]
+	0x0183A588 BL 0xD1D5B4
+	0x0183A58C ADRP X0, 0x61B000
+	0x0183A590 LDR X0, [X0 + 0x110]
+	0x0183A594 BL 0xD1D5B4
+	0x0183A598 MOVZ W8, 0x1
+	0x0183A59C STRB W8, [X21 + 0xE1C]
+	0x0183A5A0 LDR X0, [X22]
+	0x0183A5A4 LDR W8, [X0 + 0xE4]
+	0x0183A5A8 CBNZ W8, 0x183A5B0
+	0x0183A5AC BL 0xD1D6E8
+	0x0183A5B0 MOV X0, X19
+	0x0183A5B4 MOV X1, X31
+	0x0183A5B8 MOV X2, X31
+	0x0183A5BC BL 0x1A33320
+	0x0183A5C0 TBNZ X0, 0x0, 0x183A624
+	0x0183A5C4 ADRP X21, 0x61B000
+	0x0183A5C8 LDR X21, [X21 + 0x110]
+	0x0183A5CC LDR X0, [X21]
+	0x0183A5D0 LDR W8, [X0 + 0xE4]
+	0x0183A5D4 CBNZ W8, 0x183A5DC
+	0x0183A5D8 BL 0xD1D6E8
+	0x0183A5DC CBZ X19, 0x183A66C
+	0x0183A5E0 LDR X8, [X21]
+	0x0183A5E4 MOV X0, X19
+	0x0183A5E8 MOV X1, X20
+	0x0183A5EC MOV X3, X31
+	0x0183A5F0 LDR X8, [X8 + 0xB8]
+	0x0183A5F4 LDR X2, [X8]
+	0x0183A5F8 BL 0x1814FDC
+	0x0183A5FC MOV X0, X19
+	0x0183A600 FMOV S1, S9
+	0x0183A604 FMOV S2, S8
+	0x0183A608 LDP X20, X19, [X31 + 0x30]
+	0x0183A60C LDR X30, [X31 + 0x18]
+	0x0183A610 LDP X22, X21, [X31 + 0x20]
+	0x0183A614 FMOV S0, S10
+
+ISIL:
+	001 Move W8, 0x447A0000
+	002 Move S4, W8
+	003 Multiply S0, S0, S4
+	004 Multiply S1, S1, S4
+	005 NotImplemented "Instruction FCVTZS not yet implemented."
+	006 NotImplemented "Instruction FCVTZU not yet implemented."
+	007 NotImplemented "Instruction FCMP not yet implemented."
+	008 Multiply S0, S2, S4
+	009 NotImplemented "Instruction FCVTZS not yet implemented."
+	010 NotImplemented "Instruction FCVTZU not yet implemented."
+	011 NotImplemented "Instruction CSEL not yet implemented."
+	012 NotImplemented "Instruction FCMP not yet implemented."
+	013 Move X9, 5
+	014 Multiply S1, S3, S4
+	015 NotImplemented "Instruction MOVK not yet implemented."
+	016 NotImplemented "Instruction FCVTZS not yet implemented."
+	017 NotImplemented "Instruction FCVTZU not yet implemented."
+	018 NotImplemented "Instruction INVALID not yet implemented."
+	019 NotImplemented "Instruction CSEL not yet implemented."
+	020 NotImplemented "Instruction FCMP not yet implemented."
+	021 NotImplemented "Instruction INVALID not yet implemented."
+	022 NotImplemented "Instruction FCVTZS not yet implemented."
+	023 NotImplemented "Instruction FCVTZU not yet implemented."
+	024 NotImplemented "Instruction CSEL not yet implemented."
+	025 NotImplemented "Instruction FCMP not yet implemented."
+	026 NotImplemented "Instruction INVALID not yet implemented."
+	027 Subtract X14, X8, X12
+	028 Add X12, X12, X14
+	029 NotImplemented "Instruction CSEL not yet implemented."
+	030 Subtract X15, X10, X11
+	031 Move W16, 29
+	032 Add X11, X11, X15
+	033 NotImplemented "Instruction INVALID not yet implemented."
+	034 Move X12, X12
+	035 ShiftRight X12, 30
+	036 And X12, X12, 0x7FFFFFFF
+	037 Move X11, X11
+	038 ShiftRight X11, 30
+	039 And X11, X11, 0x7FFFFFFF
+	040 Subtract X15, X13, X17
+	041 Add W12, W12, W12
+	042 Add X15, X17, X15
+	043 Add W11, W11, W11
+	044 Add W8, W8, W12
+	045 Move X12, X15
+	046 ShiftRight X12, 30
+	047 And X12, X12, 0x7FFFFFFF
+	048 Subtract X15, X14, X9
+	049 Add W10, W10, W11
+	050 Add X9, X9, X15
+	051 NotImplemented "Instruction MADD not yet implemented."
+	052 Add W10, W12, W12
+	053 Move X9, X9
+	054 ShiftRight X9, 30
+	055 And X9, X9, 0x7FFFFFFF
+	056 Add W10, W13, W10
+	057 NotImplemented "Instruction MADD not yet implemented."
+	058 Add W9, W9, W9
+	059 Add W9, W14, W9
+	060 NotImplemented "Instruction MADD not yet implemented."
+	061 Move W9, 0x640B
+	062 NotImplemented "Instruction MOVK not yet implemented."
+	063 Add W0, W8, W9
+	064 Return X0
+

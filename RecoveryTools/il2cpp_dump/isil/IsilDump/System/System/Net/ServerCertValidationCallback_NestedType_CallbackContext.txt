@@ -1,0 +1,49 @@
+Type: System.Net.ServerCertValidationCallback+CallbackContext
+
+Method: System.Void .ctor(System.Object request, System.Security.Cryptography.X509Certificates.X509Certificate certificate, System.Security.Cryptography.X509Certificates.X509Chain chain, System.Net.Security.SslPolicyErrors sslPolicyErrors)
+
+Disassembly:
+	0x0177A668 LDUR X9, [X9 - 0x8]
+	0x0177A66C CMP X9, X1
+	0x0177A670 B.NE 0x177A6B4
+	0x0177A674 LDR X9, [X8 + 0x238]
+	0x0177A678 LDR X1, [X8 + 0x240]
+	0x0177A67C MOV X0, X19
+	0x0177A680 BLR X9
+	0x0177A684 CBZ X0, 0x177A704
+	0x0177A688 ADRP X8, 0x6D4000
+	0x0177A68C LDR X8, [X8 + 0xB68]
+	0x0177A690 LDR X1, [X8]
+	0x0177A694 LDR X8, [X0]
+	0x0177A698 CMP X8, X1
+	0x0177A69C B.NE 0x177A708
+	0x0177A6A0 MOV X0, X19
+	0x0177A6A4 LDP X20, X19, [X31 + 0x10]
+	0x0177A6A8 MOV X1, X31
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31-40], X23
+	003 Move [X31+16], X22
+	004 Move [X31+24], X21
+	005 Move [X31+32], X20
+	006 Move [X31+40], X19
+	007 Move X22, X1
+	008 Move X1, X31
+	009 Move W19, W4
+	010 Move X20, X3
+	011 Move X21, X2
+	012 Move X23, X0
+	013 Call Object..ctor, X0
+	014 Move [X23+16], X22
+	015 Move [X23+24], X21
+	016 Move X22, [X31+16]
+	017 Move X21, [X31+24]
+	018 Move [X23+32], X20
+	019 Move [X23+40], W19
+	020 Move X20, [X31+32]
+	021 Move X19, [X31+40]
+	022 Move X30, [X31+48]
+	023 Move X23, [X31+56]
+	024 Return 
+

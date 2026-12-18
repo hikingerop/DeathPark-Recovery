@@ -1,0 +1,83 @@
+Type: Tayx.Graphy.Ram.G_RamMonitor
+
+Method: System.Single get_AllocatedRam()
+
+Disassembly:
+	0x0179F708 STR S0, [X19 + 0x58]
+	0x0179F70C BL 0x179F444
+
+ISIL:
+	001 Move S0, [X0+32]
+	002 Return V0
+
+Method: System.Single get_ReservedRam()
+
+Disassembly:
+	0x0179F710 LDP X20, X19, [X31 + 0x10]
+	0x0179F714 LDR X30, [X31], #0x20
+
+ISIL:
+	001 Move S0, [X0+36]
+	002 Return V0
+
+Method: System.Single get_MonoRam()
+
+Disassembly:
+	0x0179F718 RET
+	0x0179F71C LDRB W0, [X0 + 0x5D]
+
+ISIL:
+	001 Move S0, [X0+40]
+	002 Return V0
+
+Method: System.Void Update()
+
+Disassembly:
+	0x0179F720 RET
+	0x0179F724 LDRB W9, [X0 + 0x5D]
+	0x0179F728 AND W8, W1, 0x1
+	0x0179F72C CMP W9, W8
+	0x0179F730 B.NE 0x179F738
+	0x0179F734 RET
+	0x0179F738 STRB W8, [X0 + 0x5D]
+	0x0179F73C B 0x179F444
+	0x0179F740 LDRB W0, [X0 + 0x5E]
+	0x0179F744 RET
+	0x0179F748 STR X30, [X31 - 0x30]!
+	0x0179F74C STP X22, X21, [X31 + 0x10]
+	0x0179F750 STP X20, X19, [X31 + 0x20]
+	0x0179F754 ADRP X22, 0x8BB000
+	0x0179F758 MOV W20, W1
+	0x0179F75C MOV X19, X0
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X0
+	004 Move X0, X31
+	005 Call Profiler.GetTotalAllocatedMemoryLong
+	006 NotImplemented "Instruction SCVTF not yet implemented."
+	007 Move X0, X31
+	008 Move [X19+32], S0
+	009 Call Profiler.GetTotalReservedMemoryLong
+	010 NotImplemented "Instruction SCVTF not yet implemented."
+	011 Move X0, X31
+	012 Move [X19+36], S0
+	013 Call Profiler.GetMonoUsedSizeLong
+	014 NotImplemented "Instruction SCVTF not yet implemented."
+	015 Move [X19+40], S0
+	016 Move X30, [X31+16]
+	017 Move X19, [X31+24]
+	018 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0179F760 LDRB W8, [X22 + 0xA0E]
+	0x0179F764 AND W21, W1, 0x1
+
+ISIL:
+	001 Move X1, X31
+	002 Call MonoBehaviour..ctor, X0
+	003 Return 
+

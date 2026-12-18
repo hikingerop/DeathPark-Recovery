@@ -1,0 +1,163 @@
+Type: Levitate
+
+Method: System.Void Start()
+
+Disassembly:
+	0x00E5D7E0 LDR X21, [X8 + 0x10]
+	0x00E5D7E4 CBNZ X21, 0xE5D838
+	0x00E5D7E8 LDR W9, [X0 + 0xE4]
+	0x00E5D7EC CBNZ W9, 0xE5D7FC
+	0x00E5D7F0 BL 0xD1D6E8
+	0x00E5D7F4 LDR X8, [X23]
+	0x00E5D7F8 LDR X8, [X8 + 0xB8]
+	0x00E5D7FC ADRP X9, 0xFC1000
+	0x00E5D800 LDR X9, [X9 + 0x48]
+	0x00E5D804 LDR X22, [X8]
+	0x00E5D808 LDR X0, [X9]
+	0x00E5D80C BL 0xD1D804
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X1, X31
+	004 Move X19, X0
+	005 Call Component.get_transform, X0
+	006 Compare X0, 0
+	007 JumpIfEqual {16}
+	008 Move X1, X31
+	009 Call Transform.get_position, X0
+	010 Move [X19+44], S0
+	011 Move [X19+52], S1
+	012 Move [X19+52], S2
+	013 Move X30, [X31+16]
+	014 Move X19, [X31+24]
+	015 Return 
+	016 Call 0xD21814
+
+Method: System.Void Update()
+
+Disassembly:
+	0x00E5D810 ADRP X8, 0xFC3000
+	0x00E5D814 MOV X1, X22
+	0x00E5D818 MOV X3, X31
+	0x00E5D81C LDR X8, [X8 + 0x2A0]
+	0x00E5D820 MOV X21, X0
+	0x00E5D824 LDR X2, [X8]
+	0x00E5D828 BL 0xFF052C
+	0x00E5D82C LDR X8, [X23]
+	0x00E5D830 LDR X8, [X8 + 0xB8]
+	0x00E5D834 STR X21, [X8 + 0x10]
+	0x00E5D838 ADRP X8, 0xFC1000
+	0x00E5D83C MOV X0, X20
+	0x00E5D840 MOV X1, X21
+	0x00E5D844 LDR X8, [X8 + 0x38]
+	0x00E5D848 LDR X2, [X8]
+	0x00E5D84C BL 0xF1463C
+	0x00E5D850 TBZ X0, 0x0, 0xE5D87C
+	0x00E5D854 LDR X0, [X19 + 0x80]
+	0x00E5D858 CBZ X0, 0xE5D88C
+	0x00E5D85C ADRP X8, 0xFC1000
+	0x00E5D860 LDR X8, [X8 + 0x78]
+	0x00E5D864 LDP X20, X19, [X31 + 0x20]
+	0x00E5D868 MOV X2, X31
+	0x00E5D86C LDP X22, X21, [X31 + 0x10]
+	0x00E5D870 LDR X1, [X8]
+	0x00E5D874 LDP X30, X23, [X31], #0x30
+	0x00E5D878 B 0xE7199C
+	0x00E5D87C LDP X20, X19, [X31 + 0x20]
+	0x00E5D880 LDP X22, X21, [X31 + 0x10]
+	0x00E5D884 LDP X30, X23, [X31], #0x30
+	0x00E5D888 RET
+	0x00E5D88C BL 0xD1D814
+	0x00E5D890 STP X30, X19, [X31 - 0x10]!
+	0x00E5D894 LDR X1, [X0 + 0xB0]
+	0x00E5D898 MOV X19, X0
+	0x00E5D89C CBZ X1, 0xE5D8AC
+	0x00E5D8A0 MOV X0, X19
+	0x00E5D8A4 MOV X2, X31
+	0x00E5D8A8 BL 0x1A341E8
+	0x00E5D8AC BL 0xE5D8CC
+	0x00E5D8B0 MOV X1, X0
+	0x00E5D8B4 MOV X0, X19
+	0x00E5D8B8 MOV X2, X31
+	0x00E5D8BC BL 0x1A33F8C
+	0x00E5D8C0 STR X0, [X19 + 0xB0]
+	0x00E5D8C4 LDP X30, X19, [X31], #0x10
+	0x00E5D8C8 RET
+
+ISIL:
+	001 Move [X31-32], D8
+	002 Move [X31+8], X30
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X1, X31
+	006 Move X19, X0
+	007 Call Component.get_transform, X0
+	008 Move X20, X0
+	009 Move X0, X31
+	010 Call Time.get_deltaTime
+	011 Compare X20, 0
+	012 JumpIfEqual {52}
+	013 Move S1, [X19+32]
+	014 NotImplemented "Instruction MOVI not yet implemented."
+	015 Move X0, X20
+	016 Move W1, W31
+	017 Move X2, X31
+	018 Multiply S1, S0, S1
+	019 NotImplemented "Instruction MOVI not yet implemented."
+	020 Call Transform.Rotate, X0, X1, X2
+	021 NotImplemented "Instruction LDUR not yet implemented."
+	022 Move X0, X31
+	023 Move [X19+56], X8
+	024 Move W8, [X19+52]
+	025 Move S8, [X19+60]
+	026 Move [X19+64], W8
+	027 Call Time.get_fixedTime
+	028 Move S1, [8588676]
+	029 Multiply S0, S0, S1
+	030 Move S1, [X19+40]
+	031 Multiply S0, S0, S1
+	032 Call 0x1D1C680
+	033 Move S1, [X19+36]
+	034 Move X0, X19
+	035 Move X1, X31
+	036 Multiply S0, S1, S0
+	037 Add S0, S8, S0
+	038 Move [X19+60], S0
+	039 Call Component.get_transform, X0
+	040 Compare X0, 0
+	041 JumpIfEqual {52}
+	042 Move S0, [X19+56]
+	043 Move S1, [X19+60]
+	044 Move X1, X31
+	045 Move S2, [X19+64]
+	046 Move X20, [X31+16]
+	047 Move X19, [X31+24]
+	048 Move X30, [X31+8]
+	049 Move V8, [X31+32]
+	050 Call Transform.set_position, X0, X1
+	051 Return 
+	052 Call 0xD21814
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x00E5D8CC STR X30, [X31 - 0x20]!
+	0x00E5D8D0 STP X20, X19, [X31 + 0x10]
+	0x00E5D8D4 ADRP X19, 0x11F9000
+	0x00E5D8D8 ADRP X20, 0xFC3000
+	0x00E5D8DC LDRB W8, [X19 + 0x34A]
+	0x00E5D8E0 LDR X20, [X20 + 0x2C8]
+	0x00E5D8E4 TBNZ X8, 0x0, 0xE5D8FC
+	0x00E5D8E8 ADRP X0, 0xFC3000
+
+ISIL:
+	001 Move X1, X31
+	002 Move D0, [8582672]
+	003 Move W8, 0xCCCD
+	004 NotImplemented "Instruction MOVK not yet implemented."
+	005 Move [X0+32], D0
+	006 Move [X0+40], W8
+	007 Call MonoBehaviour..ctor, X0
+	008 Return 
+

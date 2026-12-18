@@ -1,0 +1,42 @@
+Type: Unity.Burst.BurstString+tFloatUnion64
+
+Method: System.Boolean IsNegative()
+
+Disassembly:
+	0x017AC2A4 MOV X3, X31
+	0x017AC2A8 STR X23, [X19 + 0x50]
+	0x017AC2AC BL 0x12AA5CC
+
+ISIL:
+	001 Move X8, [X0]
+	002 Move X0, X8
+	003 ShiftRight X0, 63
+	004 And X0, X0, 0x7FFFFFFF
+	005 Return X0
+
+Method: System.UInt32 GetExponent()
+
+Disassembly:
+	0x017AC28C LDR W8, [X19 + 0x18]
+	0x017AC290 CMP W8, 0x6
+	0x017AC294 B.LS 0x17AC340
+
+ISIL:
+	001 Move X8, [X0]
+	002 Move X0, X8
+	003 ShiftRight X0, 52
+	004 And X0, X0, 0x3FFFFFFF
+	005 Return X0
+
+Method: System.UInt64 GetMantissa()
+
+Disassembly:
+	0x017AC298 ADD X0, X22, 0x14
+	0x017AC29C MOV X1, X21
+	0x017AC2A0 MOV X2, X20
+
+ISIL:
+	001 Move X8, [X0]
+	002 And X0, X8, 0xFFFFF
+	003 Return X0
+

@@ -1,0 +1,88 @@
+Type: UnityEngine.Rendering.ProbeReferenceVolume+CellStreamingInfo
+
+Method: System.Boolean IsStreaming()
+
+Disassembly:
+	0x0191EF50 FMUL S0, S0, S3
+	0x0191EF54 FCMP S0, S1
+	0x0191EF58 FCSEL S0, S0, S1, GT
+	0x0191EF5C FABD S1, S9, S9
+	0x0191EF60 FCMP S1, S0
+	0x0191EF64 B.PL 0x191EF7C
+	0x0191EF68 LDP X20, X19, [X31 + 0x30]
+	0x0191EF6C LDR X30, [X31 + 0x10]
+
+ISIL:
+	001 Move X8, [X0+16]
+	002 Compare X8, 0
+	003 JumpIfEqual {8}
+	004 Move W8, [X8+24]
+	005 NotImplemented "Instruction CMP not yet implemented."
+	006 NotImplemented "Instruction CSET not yet implemented."
+	007 Return X0
+	008 Move W0, W31
+	009 Return X0
+
+Method: System.Boolean IsBlendingStreaming()
+
+Disassembly:
+	0x0191EF80 MOV X0, X19
+	0x0191EF84 MOV X2, X31
+	0x0191EF88 BL 0x1142EA8
+	0x0191EF8C MOV W21, W0
+	0x0191EF90 LDR X0, [X22]
+	0x0191EF94 STR X19, [X20 + 0x160]
+	0x0191EF98 STR S8, [X20 + 0x168]
+	0x0191EF9C LDR W8, [X0 + 0xE4]
+	0x0191EFA0 CBNZ W8, 0x191EFA8
+	0x0191EFA4 BL 0xD1D6E8
+	0x0191EFA8 ADRP X19, 0x73D000
+	0x0191EFAC LDRB W8, [X19 + 0x457]
+	0x0191EFB0 CBNZ W8, 0x191EFC8
+	0x0191EFB4 ADRP X0, 0x53D000
+	0x0191EFB8 LDR X0, [X0 + 0x18]
+
+ISIL:
+	001 Move X8, [X0+24]
+	002 Compare X8, 0
+	003 JumpIfEqual {8}
+	004 Move W8, [X8+24]
+	005 NotImplemented "Instruction CMP not yet implemented."
+	006 Move W0, 1
+	007 Return X0
+	008 Move X8, [X0+32]
+	009 Compare X8, 0
+	010 JumpIfEqual {15}
+	011 Move W8, [X8+24]
+	012 NotImplemented "Instruction CMP not yet implemented."
+	013 NotImplemented "Instruction CSET not yet implemented."
+	014 Return X0
+	015 Move W0, W31
+	016 Return X0
+
+Method: System.Void Clear()
+
+Disassembly:
+	0x0191EFBC BL 0xD1D5B4
+	0x0191EFC0 MOVZ W8, 0x1
+	0x0191EFC4 STRB W8, [X19 + 0x457]
+	0x0191EFC8 LDR X0, [X22]
+
+ISIL:
+	001 Move [X0+16], X31
+	002 Move [X0+24], X31
+	003 Move [X0+40], W31
+	004 Move [X0+32], X31
+	005 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0191EFCC LDR W8, [X0 + 0xE4]
+	0x0191EFD0 CBNZ W8, 0x191EFDC
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

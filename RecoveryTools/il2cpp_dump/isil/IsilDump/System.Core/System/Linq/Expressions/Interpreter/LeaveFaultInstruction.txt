@@ -1,0 +1,152 @@
+Type: System.Linq.Expressions.Interpreter.LeaveFaultInstruction
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x013E5398 MOV X19, X0
+	0x013E539C BL 0x13E5BDC
+
+ISIL:
+	001 Move X1, X31
+	002 Call Instruction..ctor, X0
+	003 Return 
+
+Method: System.Int32 get_ConsumedStack()
+
+Disassembly:
+	0x013E53A0 LDR X8, [X20]
+	0x013E53A4 LDR X8, [X8 + 0xB8]
+
+ISIL:
+	001 Move W0, 2
+	002 Return X0
+
+Method: System.Int32 get_ConsumedContinuations()
+
+Disassembly:
+	0x013E53A8 STR X19, [X8 + 0x30]
+	0x013E53AC B 0x13E53F0
+
+ISIL:
+	001 Move W0, 1
+	002 Return X0
+
+Method: System.String get_InstructionName()
+
+Disassembly:
+	0x013E53B0 ADRP X20, 0xA57000
+	0x013E53B4 LDR X20, [X20 + 0x578]
+	0x013E53B8 LDR X8, [X20]
+	0x013E53BC LDR X8, [X8 + 0xB8]
+	0x013E53C0 LDR X19, [X8 + 0x18]
+	0x013E53C4 CBNZ X19, 0x13E53F0
+	0x013E53C8 ADRP X8, 0xA57000
+	0x013E53CC LDR X8, [X8 + 0x590]
+	0x013E53D0 LDR X0, [X8]
+	0x013E53D4 BL 0xD1D804
+	0x013E53D8 MOV X1, X31
+	0x013E53DC MOV X19, X0
+	0x013E53E0 BL 0x13E5E94
+	0x013E53E4 LDR X8, [X20]
+	0x013E53E8 LDR X8, [X8 + 0xB8]
+	0x013E53EC STR X19, [X8 + 0x18]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W8, [0xC77CFE]
+	005 Move X20, [0xA5B348]
+	006 Move TEMP, X8
+	007 And TEMP, TEMP, 1
+	008 Compare TEMP, 1
+	009 JumpIfEqual {14}
+	010 Move X0, [0xA5B348]
+	011 Call 0xD215B4
+	012 Move W8, 1
+	013 Move [X19+3326], W8
+	014 Move X0, [X20]
+	015 Move X20, [X31+16]
+	016 Move X19, [X31+24]
+	017 Move X30, [X31+32]
+	018 Return X0
+
+Method: System.Int32 Run(System.Linq.Expressions.Interpreter.InterpretedFrame frame)
+
+Disassembly:
+	0x013E53F0 MOV X0, X19
+	0x013E53F4 LDP X20, X19, [X31 + 0x10]
+	0x013E53F8 LDP X30, X21, [X31], #0x20
+	0x013E53FC RET
+	0x013E5400 MOV X0, X31
+	0x013E5404 BL 0x141D570
+	0x013E5408 MOV X19, X0
+	0x013E540C ADRP X0, 0xA57000
+	0x013E5410 LDR X0, [X0 + 0x5B8]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X1, 0
+	003 JumpIfEqual {10}
+	004 Move X0, X1
+	005 Move X1, X31
+	006 Call InterpretedFrame.PopPendingContinuation, X0
+	007 Move W0, 1
+	008 Move X30, [X31+16]
+	009 Return X0
+	010 Call 0xD21814
+
+Method: System.Void .cctor()
+
+Disassembly:
+	0x013E5414 BL 0xD1D5C8
+	0x013E5418 MOV X1, X0
+	0x013E541C MOV X0, X19
+	0x013E5420 BL 0xD1D6D8
+	0x013E5424 MOV X1, X31
+	0x013E5428 B 0x13E5E94
+	0x013E542C MOV X1, X31
+	0x013E5430 B 0x13E5E94
+	0x013E5434 MOV X1, X31
+	0x013E5438 B 0x13E5E94
+	0x013E543C MOV X1, X31
+	0x013E5440 B 0x13E5E94
+	0x013E5444 STR X30, [X31 - 0x30]!
+	0x013E5448 STP X22, X21, [X31 + 0x10]
+	0x013E544C STP X20, X19, [X31 + 0x20]
+	0x013E5450 CBZ X1, 0x13E5508
+	0x013E5454 MOV X19, X1
+	0x013E5458 MOV X0, X1
+	0x013E545C MOV X1, X31
+	0x013E5460 BL 0x13E5868
+	0x013E5464 MOV X21, X0
+	0x013E5468 MOV X0, X19
+	0x013E546C MOV X1, X31
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W8, [0xC77CFF]
+	005 Move X20, [0xA5B350]
+	006 Move TEMP, X8
+	007 And TEMP, TEMP, 1
+	008 Compare TEMP, 1
+	009 JumpIfEqual {14}
+	010 Move X0, [0xA5B350]
+	011 Call 0xD215B4
+	012 Move W8, 1
+	013 Move [X19+3327], W8
+	014 Move X0, [X20]
+	015 Call 0xD21804
+	016 Move X1, X31
+	017 Move X19, X0
+	018 Call Instruction..ctor, X0
+	019 Move X8, [X20]
+	020 Move X8, [X8+184]
+	021 Move [X8], X19
+	022 Move X20, [X31+16]
+	023 Move X19, [X31+24]
+	024 Move X30, [X31+32]
+	025 Return 
+

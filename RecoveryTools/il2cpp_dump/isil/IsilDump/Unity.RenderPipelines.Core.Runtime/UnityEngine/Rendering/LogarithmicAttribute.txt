@@ -1,0 +1,35 @@
+Type: UnityEngine.Rendering.LogarithmicAttribute
+
+Method: System.Void .ctor(System.Int32 min, System.Int32 max)
+
+Disassembly:
+	0x01921604 LDR X4, [X9]
+	0x01921608 BL 0x101F014
+	0x0192160C LDP X8, X2, [X31 + 0x28]
+	0x01921610 STP X8, X2, [X25 + 0x68]
+	0x01921614 MADD W27, W19, W24, W27
+	0x01921618 LDR W8, [X20 + 0x148]
+	0x0192161C CBZ W8, 0x1921690
+	0x01921620 MUL W2, W8, W24
+	0x01921624 LDR X3, [X28]
+	0x01921628 ADD X0, X31, 0x48
+	0x0192162C MOV W1, W27
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W20, W1
+	006 Move X1, X31
+	007 Move W19, W2
+	008 Move X21, X0
+	009 Call PropertyAttribute..ctor, X0
+	010 Move [X21+20], W20
+	011 Move [X21+24], W19
+	012 Move X20, [X31+16]
+	013 Move X19, [X31+24]
+	014 Move X30, [X31+32]
+	015 Move X21, [X31+40]
+	016 Return 
+

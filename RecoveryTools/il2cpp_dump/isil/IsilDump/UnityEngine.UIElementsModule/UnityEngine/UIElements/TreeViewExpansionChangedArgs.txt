@@ -1,0 +1,43 @@
+Type: UnityEngine.UIElements.TreeViewExpansionChangedArgs
+
+Method: System.Void set_id(System.Int32 value)
+
+Disassembly:
+	0x01C1E1E4 CMP W21, 0xB
+	0x01C1E1E8 B.EQ 0x1C1E1F0
+
+ISIL:
+	001 Move [X0+16], W1
+	002 Return 
+
+Method: System.Void set_isExpanded(System.Boolean value)
+
+Disassembly:
+	0x01C1E1EC CBNZ W21, 0x1C1E308
+	0x01C1E1F0 LDR X0, [X19 + 0x550]
+
+ISIL:
+	001 Move [X0+20], W1
+	002 Return 
+
+Method: System.Void set_isAppliedToAllChildren(System.Boolean value)
+
+Disassembly:
+	0x01C1E1F4 CBZ X0, 0x1C1E3AC
+	0x01C1E1F8 BL 0x1C1E6D0
+
+ISIL:
+	001 Move [X0+21], W1
+	002 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x01C1E1FC LDR X0, [X31 + 0x70]
+	0x01C1E200 CBZ X0, 0x1C1E3B0
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

@@ -1,0 +1,42 @@
+Type: UnityEngine.TextCore.LowLevel.GlyphAnchorPoint
+
+Method: System.Single get_xCoordinate()
+
+Disassembly:
+	0x01ACEFFC STR X20, [X19 + 0xB0]
+	0x01ACF000 ADRP X20, 0x396000
+
+ISIL:
+	001 Move S0, [X0]
+	002 Return V0
+
+Method: System.Void set_xCoordinate(System.Single value)
+
+Disassembly:
+	0x01ACF004 LDR X20, [X20 + 0xF98]
+	0x01ACF008 LDR X0, [X21]
+
+ISIL:
+	001 Move [X0], S0
+	002 Return 
+
+Method: System.Single get_yCoordinate()
+
+Disassembly:
+	0x01ACF00C BL 0xD1D804
+	0x01ACF010 LDR X22, [X20]
+
+ISIL:
+	001 Move S0, [X0+4]
+	002 Return V0
+
+Method: System.Void set_yCoordinate(System.Single value)
+
+Disassembly:
+	0x01ACF014 MOV X1, X31
+	0x01ACF018 MOV X20, X0
+
+ISIL:
+	001 Move [X0+4], S0
+	002 Return 
+

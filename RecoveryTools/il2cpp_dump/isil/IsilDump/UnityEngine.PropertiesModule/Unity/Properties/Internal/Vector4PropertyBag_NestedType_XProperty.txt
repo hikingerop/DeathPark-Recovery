@@ -1,0 +1,119 @@
+Type: Unity.Properties.Internal.Vector4PropertyBag+XProperty
+
+Method: System.String get_Name()
+
+Disassembly:
+	0x01AC5518 LDR W8, [X31 + 0x4]
+	0x01AC551C TBZ X8, 0x0, 0x1AC5538
+	0x01AC5520 CBZ X21, 0x1AC558C
+	0x01AC5524 MOV X0, X21
+	0x01AC5528 BL 0x1AC572C
+	0x01AC552C B 0x1AC553C
+	0x01AC5530 MOV X0, X31
+	0x01AC5534 B 0x1AC555C
+	0x01AC5538 CBZ X21, 0x1AC558C
+	0x01AC553C LDR X0, [X21 + 0x20]
+	0x01AC5540 CBZ X0, 0x1AC558C
+	0x01AC5544 ADRP X8, 0x3A0000
+	0x01AC5548 LDR X8, [X8 + 0xA68]
+	0x01AC554C LDR X1, [X8]
+	0x01AC5550 BL 0xFC3AFC
+	0x01AC5554 CMP W0, 0x0
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W8, [0x59F06E]
+	005 Move X20, [0x363F60]
+	006 Move TEMP, X8
+	007 And TEMP, TEMP, 1
+	008 Compare TEMP, 1
+	009 JumpIfEqual {14}
+	010 Move X0, [0x363F60]
+	011 Call 0xD215B4
+	012 Move W8, 1
+	013 Move [X19+110], W8
+	014 Move X0, [X20]
+	015 Move X20, [X31+16]
+	016 Move X19, [X31+24]
+	017 Move X30, [X31+32]
+	018 Return X0
+
+Method: System.Boolean get_IsReadOnly()
+
+Disassembly:
+	0x01AC5558 CSEL X0, X21, X31, GT
+	0x01AC555C LDP X20, X19, [X31 + 0xA0]
+
+ISIL:
+	001 Move W0, W31
+	002 Return X0
+
+Method: System.Single GetValue(ref UnityEngine.Vector4 container)
+
+Disassembly:
+	0x01AC5560 LDP X22, X21, [X31 + 0x90]
+	0x01AC5564 LDP X24, X23, [X31 + 0x80]
+
+ISIL:
+	001 Move S0, [X1]
+	002 Return V0
+
+Method: System.Void SetValue(ref UnityEngine.Vector4 container, System.Single value)
+
+Disassembly:
+	0x01AC5568 LDP X26, X25, [X31 + 0x70]
+	0x01AC556C LDP X28, X27, [X31 + 0x60]
+
+ISIL:
+	001 Move [X1], S0
+	002 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x01AC53F8 LDR D0, [X31 + 0x8]
+	0x01AC53FC FMOV D1, -1
+	0x01AC5400 B 0x1AC5418
+	0x01AC5404 FCMP D0, D15
+	0x01AC5408 FMOV D14, -0.5
+	0x01AC540C B.NE 0x1AC5438
+	0x01AC5410 LDR D0, [X31 + 0x8]
+	0x01AC5414 FMOV D1, 1
+	0x01AC5418 FCVTZS X8, D0
+	0x01AC541C FADD D1, D0, D1
+	0x01AC5420 ANDS X31, X8, 0x1
+	0x01AC5424 FCSEL D0, D0, D1, EQ
+	0x01AC5428 B 0x1AC5440
+	0x01AC542C FADD D0, D11, D14
+	0x01AC5430 FRINTP D0, D0
+	0x01AC5434 B 0x1AC5440
+	0x01AC5438 FADD D0, D11, D15
+	0x01AC543C FRINTM D0, D0
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X19, X0
+	006 Move W8, [0x59F06F]
+	007 Move X21, [0x3A4878]
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x3A4878]
+	013 Call 0xD215B4
+	014 Move W8, 1
+	015 Move [X20+111], W8
+	016 Move X0, X19
+	017 Move X20, [X31+16]
+	018 Move X19, [X31+24]
+	019 Move X1, [X21]
+	020 Move X30, [X31+32]
+	021 Move X21, [X31+40]
+	022 Call 0x1039D70, X0
+	023 Return 
+

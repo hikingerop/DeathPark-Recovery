@@ -1,0 +1,65 @@
+Type: Mono.Security.Interface.MonoTlsProviderFactory
+
+Method: Mono.Security.Interface.MonoTlsProvider GetProvider()
+
+Disassembly:
+	0x0110CE90 ADRP X21, 0xD1D000
+	0x0110CE94 MOV W19, W0
+	0x0110CE98 LDRB W8, [X20 + 0x2DD]
+	0x0110CE9C LDR X21, [X21 + 0x848]
+	0x0110CEA0 TBNZ X8, 0x0, 0x110CEB8
+	0x0110CEA4 ADRP X0, 0xD1D000
+	0x0110CEA8 LDR X0, [X0 + 0x848]
+	0x0110CEAC BL 0xD1D5B4
+	0x0110CEB0 MOVZ W8, 0x1
+	0x0110CEB4 STRB W8, [X20 + 0x2DD]
+	0x0110CEB8 LDR X0, [X21]
+	0x0110CEBC BL 0xD1D804
+	0x0110CEC0 MOV W1, W19
+	0x0110CEC4 MOV X20, X0
+	0x0110CEC8 BL 0x11112FC
+	0x0110CECC MOV X0, X20
+	0x0110CED0 LDP X20, X19, [X31 + 0x10]
+	0x0110CED4 LDP X30, X21, [X31], #0x20
+	0x0110CED8 RET
+	0x0110CEDC STP X30, X21, [X31 - 0x20]!
+	0x0110CEE0 STP X20, X19, [X31 + 0x10]
+	0x0110CEE4 ADRP X20, 0xF4B000
+	0x0110CEE8 ADRP X21, 0xD1D000
+	0x0110CEEC MOV W19, W0
+	0x0110CEF0 LDRB W8, [X20 + 0x2EC]
+	0x0110CEF4 LDR X21, [X21 + 0x850]
+	0x0110CEF8 TBNZ X8, 0x0, 0x110CF10
+	0x0110CEFC ADRP X0, 0xD1D000
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move W8, [0xF4F29F]
+	004 Move TEMP, X8
+	005 And TEMP, TEMP, 1
+	006 Compare TEMP, 1
+	007 JumpIfEqual {12}
+	008 Move X0, [0xD21700]
+	009 Call 0xD215B4
+	010 Move W8, 1
+	011 Move [X19+671], W8
+	012 Move X0, X31
+	013 Call NoReflectionHelper.GetProvider
+	014 Compare X0, 0
+	015 JumpIfEqual {26}
+	016 Move X8, [0xD21700]
+	017 Move X1, [X8]
+	018 Move X8, [X0]
+	019 Move W10, [X8+304]
+	020 Move W9, [X1+304]
+	021 NotImplemented "Instruction CMP not yet implemented."
+	022 Move X8, [X8+200]
+	023 Add X8, X8, X9
+	024 NotImplemented "Instruction LDUR not yet implemented."
+	025 NotImplemented "Instruction CMP not yet implemented."
+	026 Move X30, [X31+16]
+	027 Move X19, [X31+24]
+	028 Return X0
+	029 Call 0xD21B94
+

@@ -1,0 +1,22 @@
+Type: UnityEngine.AsyncInstantiateOperationHelper
+
+Method: UnityEngine.Object[] CreateAsyncInstantiateOperationResultArray(UnityEngine.AsyncInstantiateOperation op, System.Int32 size)
+
+Disassembly:
+	0x01A2FA4C BL 0x12D8F7C
+	0x01A2FA50 CBZ X0, 0x1A2FA98
+	0x01A2FA54 LDR X8, [X0]
+	0x01A2FA58 MOV X3, X31
+	0x01A2FA5C MOV X6, X31
+	0x01A2FA60 MOV X7, X31
+
+ISIL:
+	001 Compare X0, 0
+	002 JumpIfEqual {7}
+	003 Move X8, [X0]
+	004 Move X3, [X8+376]
+	005 Move X2, [X8+384]
+	006 CallNoReturn X3
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+

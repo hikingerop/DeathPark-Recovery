@@ -1,0 +1,232 @@
+Type: TriggerOnEnterFive+<CheckGraffityVisible>d__39
+
+Method: System.Void .ctor(System.Int32 <>1__state)
+
+Disassembly:
+	0x00E40800 LDR X0, [X19]
+	0x00E40804 LDR W8, [X0 + 0xE4]
+	0x00E40808 CBNZ W8, 0xE40810
+	0x00E4080C BL 0xD1D6E8
+	0x00E40810 ADRP X20, 0x1216000
+	0x00E40814 LDRB W8, [X20 + 0xCB]
+	0x00E40818 CBNZ W8, 0xE40830
+	0x00E4081C ADRP X0, 0xFDD000
+	0x00E40820 LDR X0, [X0 + 0xA68]
+	0x00E40824 BL 0xD1D5B4
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W19, W1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Object..ctor, X0
+	008 Move [X20+16], W19
+	009 Move X20, [X31+16]
+	010 Move X19, [X31+24]
+	011 Move X30, [X31+32]
+	012 Return 
+
+Method: System.Void System.IDisposable.Dispose()
+
+Disassembly:
+	0x00E40C1C LDR X0, [X0 + 0x500]
+
+ISIL:
+	001 Return 
+
+Method: System.Boolean MoveNext()
+
+Disassembly:
+	0x00E40C20 BL 0xD1D5B4
+	0x00E40C24 MOVZ W8, 0x1
+	0x00E40C28 STRB W8, [X20 + 0x252]
+	0x00E40C2C LDR X0, [X21]
+	0x00E40C30 BL 0xD1D804
+	0x00E40C34 MOV X1, X31
+	0x00E40C38 MOV X20, X0
+	0x00E40C3C BL 0x12D8828
+	0x00E40C40 STR W31, [X20 + 0x10]
+	0x00E40C44 MOV X0, X20
+	0x00E40C48 STR X19, [X20 + 0x20]
+	0x00E40C4C LDP X20, X19, [X31 + 0x10]
+	0x00E40C50 LDP X30, X21, [X31], #0x20
+	0x00E40C54 RET
+	0x00E40C58 STR X30, [X31 - 0x20]!
+	0x00E40C5C STP X20, X19, [X31 + 0x10]
+	0x00E40C60 MOV W19, W1
+	0x00E40C64 MOV X1, X31
+	0x00E40C68 MOV X20, X0
+	0x00E40C6C BL 0x12D8828
+	0x00E40C70 STR W19, [X20 + 0x10]
+	0x00E40C74 LDP X20, X19, [X31 + 0x10]
+	0x00E40C78 LDR X30, [X31], #0x20
+	0x00E40C7C RET
+	0x00E40C80 MOV X1, X31
+	0x00E40C84 B 0x1A34D4C
+	0x00E40C88 MOV X1, X31
+	0x00E40C8C B 0x1A34D4C
+	0x00E40C90 STP X30, X19, [X31 - 0x10]!
+	0x00E40C94 CBZ X1, 0xE40CB8
+	0x00E40C98 LDR X8, [X0]
+	0x00E40C9C LDR W19, [X1 + 0x10]
+	0x00E40CA0 LDP X9, X1, [X8 + 0x198]
+	0x00E40CA4 BLR X9
+	0x00E40CA8 CMP W19, W0
+	0x00E40CAC CSET W0, EQ
+	0x00E40CB0 LDP X30, X19, [X31], #0x10
+	0x00E40CB4 RET
+	0x00E40CB8 BL 0xD1D814
+	0x00E40CBC RET
+	0x00E40CC0 STR X30, [X31 - 0x30]!
+	0x00E40CC4 STP X22, X21, [X31 + 0x10]
+	0x00E40CC8 STP X20, X19, [X31 + 0x20]
+	0x00E40CCC ADRP X20, 0x1216000
+	0x00E40CD0 MOV X19, X0
+	0x00E40CD4 LDRB W8, [X20 + 0x253]
+	0x00E40CD8 TBNZ X8, 0x0, 0xE40CFC
+	0x00E40CDC ADRP X0, 0xFDD000
+	0x00E40CE0 LDR X0, [X0 + 0xA10]
+	0x00E40CE4 BL 0xD1D5B4
+	0x00E40CE8 ADRP X0, 0xFDD000
+	0x00E40CEC LDR X0, [X0 + 0xBA0]
+	0x00E40CF0 BL 0xD1D5B4
+	0x00E40CF4 MOVZ W8, 0x1
+	0x00E40CF8 STRB W8, [X20 + 0x253]
+	0x00E40CFC LDR W21, [X19 + 0x10]
+	0x00E40D00 LDR X20, [X19 + 0x20]
+	0x00E40D04 CBZ W21, 0xE40D6C
+	0x00E40D08 CMP W21, 0x1
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W8, [X0+16]
+	005 NotImplemented "Instruction CMP not yet implemented."
+	006 Move X19, [X0+32]
+	007 Move X20, X0
+	008 Move TEMP, 0
+	009 Not TEMP
+	010 Move W8, TEMP
+	011 Move [X0+16], W8
+	012 Compare X19, 0
+	013 JumpIfEqual {76}
+	014 Move X0, [X19+96]
+	015 Compare X0, 0
+	016 JumpIfEqual {76}
+	017 Move X1, X31
+	018 Call GameObject.get_activeSelf, X0
+	019 Move TEMP, X0
+	020 And TEMP, TEMP, 1
+	021 Compare TEMP, 1
+	022 JumpIfNotEqual {68}
+	023 Move X1, [X19+96]
+	024 Call TriggerOnEnterFive.СheckVisible, X0, X1
+	025 Move TEMP, X0
+	026 And TEMP, TEMP, 1
+	027 Compare TEMP, 1
+	028 JumpIfNotEqual {73}
+	029 Move W8, [X19+248]
+	030 Compare W8, 0
+	031 JumpIfEqual {73}
+	032 Move X0, [X19+104]
+	033 Compare X0, 0
+	034 JumpIfEqual {76}
+	035 Move X1, X31
+	036 Call Door.Unlock, X0
+	037 Move X0, [X19+112]
+	038 Compare X0, 0
+	039 JumpIfEqual {76}
+	040 Move X1, X31
+	041 Call Door.Unlock, X0
+	042 Move X0, [X19+120]
+	043 Compare X0, 0
+	044 JumpIfEqual {76}
+	045 Move X1, X31
+	046 Call Door.Unlock, X0
+	047 Move X0, [X19+128]
+	048 Compare X0, 0
+	049 JumpIfEqual {76}
+	050 Move X1, X31
+	051 Call Door.Unlock, X0
+	052 Move X0, [X19+136]
+	053 Compare X0, 0
+	054 JumpIfEqual {76}
+	055 Move X1, X31
+	056 Call Door.Unlock, X0
+	057 Move X0, [X19+144]
+	058 Compare X0, 0
+	059 JumpIfEqual {76}
+	060 Move X1, X31
+	061 Call Door.Unlock, X0
+	062 Move X0, X19
+	063 Call TriggerOnEnterFive.EnableTriggers, X0
+	064 Move X1, X0
+	065 Move X0, X19
+	066 Move X2, X31
+	067 Call MonoBehaviour.StartCoroutine, X0, X1
+	068 Move W0, W31
+	069 Move X20, [X31+16]
+	070 Move X19, [X31+24]
+	071 Move X30, [X31+32]
+	072 Return X0
+	073 Move W0, 1
+	074 Move [X20+24], X31
+	075 Move [X20+16], W0
+	076 Call 0xD21814
+
+Method: System.Object System.Collections.Generic.IEnumerator<System.Object>.get_Current()
+
+Disassembly:
+	0x00E40D0C B.NE 0xE40E04
+	0x00E40D10 MOVN W8, 0x0
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Void System.Collections.IEnumerator.Reset()
+
+Disassembly:
+	0x00E40D14 STR W8, [X19 + 0x10]
+	0x00E40D18 CBZ X20, 0xE40E1C
+	0x00E40D1C LDR X0, [X20 + 0x50]
+	0x00E40D20 CBZ X0, 0xE40E1C
+	0x00E40D24 MOV W1, W31
+	0x00E40D28 MOV X2, X31
+	0x00E40D2C BL 0x1A31FD0
+	0x00E40D30 MOV X0, X20
+	0x00E40D34 MOV X1, X31
+	0x00E40D38 BL 0x1A2EEA4
+	0x00E40D3C ADRP X8, 0xFDD000
+	0x00E40D40 MOV X19, X0
+	0x00E40D44 LDR X8, [X8 + 0xA10]
+	0x00E40D48 LDR X8, [X8]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X0, [0xFE19F0]
+	004 Call 0xD215C8
+	005 Call 0xD21804
+	006 Move X1, X31
+	007 Move X19, X0
+	008 Call NotSupportedException..ctor, X0
+	009 Move X0, [0xFE3350]
+	010 Call 0xD215C8
+	011 Move X1, X0
+	012 Move X0, X19
+	013 Call 0xD216D8
+
+Method: System.Object System.Collections.IEnumerator.get_Current()
+
+Disassembly:
+	0x00E40D4C LDR W9, [X8 + 0xE4]
+	0x00E40D50 CBNZ W9, 0xE40D5C
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+

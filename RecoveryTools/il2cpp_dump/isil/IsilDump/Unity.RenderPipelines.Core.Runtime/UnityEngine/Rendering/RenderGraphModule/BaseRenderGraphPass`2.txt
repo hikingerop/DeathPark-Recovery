@@ -1,0 +1,177 @@
+Type: UnityEngine.Rendering.RenderGraphModule.BaseRenderGraphPass`2
+
+Method: System.Void Initialize(System.Int32 passIndex, PassData passData, System.String passName, UnityEngine.Rendering.RenderGraphModule.RenderGraphPassType passType, UnityEngine.Rendering.ProfilingSampler sampler)
+
+Disassembly:
+	0x00F99BCC ADD X10, X10, 0x8
+	0x00F99BD0 LDUR X11, [X10 - 0x8]
+	0x00F99BD4 CMP X11, X1
+	0x00F99BD8 B.EQ 0xF9A474
+	0x00F99BDC SUBS X9, X9, 0x1
+	0x00F99BE0 ADD X10, X10, 0x10
+	0x00F99BE4 B.NE 0xF99BD0
+	0x00F99BE8 MOV X0, X21
+	0x00F99BEC MOVZ W2, 0x4E
+	0x00F99BF0 BL 0xD54F0C
+	0x00F99BF4 B 0xF9A484
+	0x00F99BF8 LDRSW X9, [X10]
+	0x00F99BFC ADD X8, X8, X9, 0x4, LSL
+	0x00F99C00 ADD X0, X8, 0x138
+	0x00F99C04 LDP X8, X1, [X0]
+	0x00F99C08 MOV X0, X21
+	0x00F99C0C BLR X8
+	0x00F99C10 LDR X8, [X20 + 0x20]
+	0x00F99C14 MOV X0, X19
+	0x00F99C18 FMOV S8, S0
+	0x00F99C1C LDR X8, [X8 + 0xC0]
+	0x00F99C20 LDR X8, [X8 + 0x170]
+	0x00F99C24 LDR X8, [X8 + 0x20]
+
+ISIL:
+	001 Move [X31-64], X30
+	002 Move [X31+16], X24
+	003 Move [X31+24], X23
+	004 Move [X31+32], X22
+	005 Move [X31+40], X21
+	006 Move [X31+48], X20
+	007 Move [X31+56], X19
+	008 Compare X0, 0
+	009 JumpIfEqual {31}
+	010 Move W23, W1
+	011 Move X1, X31
+	012 Move X19, X5
+	013 Move W20, W4
+	014 Move X22, X3
+	015 Move X21, X0
+	016 Move X24, X2
+	017 Call RenderGraphPass.Clear, X0
+	018 Move [X21+176], X24
+	019 Move [X21+16], X22
+	020 Move [X21+24], W23
+	021 Move [X21+28], W20
+	022 Move X24, [X31+16]
+	023 Move X23, [X31+24]
+	024 Move [X21+32], X19
+	025 Move X20, [X31+48]
+	026 Move X19, [X31+56]
+	027 Move X22, [X31+32]
+	028 Move X21, [X31+40]
+	029 Move X30, [X31+64]
+	030 Return 
+	031 Call 0xD21814
+
+Method: System.Void Release(UnityEngine.Rendering.RenderGraphModule.RenderGraphObjectPool pool)
+
+Disassembly:
+	0x00F99C28 LDR X8, [X8 + 0xC0]
+	0x00F99C2C LDR X8, [X8]
+	0x00F99C30 LDR X8, [X8 + 0x80]
+	0x00F99C34 ADD X1, X8, 0x120
+	0x00F99C38 BL 0xD1D5D8
+	0x00F99C3C LDR X0, [X0]
+	0x00F99C40 CBZ X0, 0xF9A978
+	0x00F99C44 MOV X1, X31
+	0x00F99C48 BL 0x1B6331C
+	0x00F99C4C CBZ X0, 0xF9A978
+	0x00F99C50 LDR X8, [X0]
+	0x00F99C54 LDR X1, [X22]
+	0x00F99C58 MOV X21, X0
+	0x00F99C5C LDRH W9, [X8 + 0x12E]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Compare X1, 0
+	004 JumpIfEqual {18}
+	005 Move X8, [X2+32]
+	006 Move X19, X0
+	007 Move X9, [X8+192]
+	008 Move X8, [X0+176]
+	009 Move X0, X1
+	010 Move X2, [X9+16]
+	011 Move X1, X8
+	012 Call 0xF52C18, X0, X1
+	013 Move [X19+176], X31
+	014 Move [X19+184], X31
+	015 Move X30, [X31+16]
+	016 Move X19, [X31+24]
+	017 Return 
+	018 Call 0xD21814
+
+Method: System.Boolean HasRenderFunc()
+
+Disassembly:
+	0x00F99C60 CBZ X9, 0xF99C84
+	0x00F99C64 LDR X10, [X8 + 0xB0]
+	0x00F99C68 ADD X10, X10, 0x8
+	0x00F99C6C LDUR X11, [X10 - 0x8]
+
+ISIL:
+	001 Move X8, [X0+184]
+	002 NotImplemented "Instruction CMP not yet implemented."
+	003 NotImplemented "Instruction CSET not yet implemented."
+	004 Return X0
+
+Method: System.Int32 GetRenderFuncHash()
+
+Disassembly:
+	0x00F99C70 CMP X11, X1
+	0x00F99C74 B.EQ 0xF99C94
+	0x00F99C78 SUBS X9, X9, 0x1
+	0x00F99C7C ADD X10, X10, 0x10
+	0x00F99C80 B.NE 0xF99C6C
+	0x00F99C84 MOV X0, X21
+	0x00F99C88 MOV W2, W31
+	0x00F99C8C BL 0xD54F0C
+	0x00F99C90 B 0xF99CA0
+	0x00F99C94 LDRSW X9, [X10]
+	0x00F99C98 ADD X8, X8, X9, 0x4, LSL
+	0x00F99C9C ADD X0, X8, 0x138
+	0x00F99CA0 LDP X8, X1, [X0]
+	0x00F99CA4 MOV X0, X21
+	0x00F99CA8 BLR X8
+	0x00F99CAC LDR X8, [X20 + 0x20]
+	0x00F99CB0 MOV X0, X19
+	0x00F99CB4 FMOV S9, S1
+	0x00F99CB8 LDR X8, [X8 + 0xC0]
+	0x00F99CBC LDR X8, [X8 + 0x170]
+	0x00F99CC0 LDR X8, [X8 + 0x20]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, [X0+184]
+	004 Compare X19, 0
+	005 JumpIfEqual {21}
+	006 Move X0, X19
+	007 Move X1, X31
+	008 Call Delegate.get_Method, X0
+	009 Compare X0, 0
+	010 JumpIfEqual {25}
+	011 Move X8, [X0]
+	012 Move X9, [X8+344]
+	013 Move X1, [X8+352]
+	014 NotImplemented "Instruction BLR not yet implemented."
+	015 Move X8, [X19+32]
+	016 Move W19, W0
+	017 Move X1, X31
+	018 Move X0, X8
+	019 Call RuntimeHelpers.GetHashCode, X0
+	020 Xor W0, W0, W19
+	021 Move W0, W31
+	022 Move X30, [X31+16]
+	023 Move X19, [X31+24]
+	024 Return X0
+	025 Call 0xD21814
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x00F99CC4 LDR X8, [X8 + 0xC0]
+	0x00F99CC8 LDR X8, [X8]
+
+ISIL:
+	001 Move X1, X31
+	002 Call RenderGraphPass..ctor, X0
+	003 Return 
+

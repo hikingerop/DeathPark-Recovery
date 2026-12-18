@@ -1,0 +1,61 @@
+Type: System.Linq.Expressions.OpAssignMethodConversionBinaryExpression
+
+Method: System.Void .ctor(System.Linq.Expressions.ExpressionType nodeType, System.Linq.Expressions.Expression left, System.Linq.Expressions.Expression right, System.Type type, System.Reflection.MethodInfo method, System.Linq.Expressions.LambdaExpression conversion)
+
+Disassembly:
+	0x013B7A2C LDR W10, [X8 + 0xE4]
+	0x013B7A30 LDR X22, [X9]
+	0x013B7A34 CBNZ W10, 0x13B7A40
+	0x013B7A38 MOV X0, X8
+	0x013B7A3C BL 0xD1D6E8
+	0x013B7A40 MOV X0, X22
+	0x013B7A44 MOV X1, X31
+	0x013B7A48 BL 0x12A6C78
+	0x013B7A4C MOV X1, X0
+	0x013B7A50 MOV X0, X21
+	0x013B7A54 MOV X2, X31
+	0x013B7A58 BL 0x12AFA48
+	0x013B7A5C TBZ X0, 0x0, 0x13B7AA4
+	0x013B7A60 LDR X8, [X20]
+	0x013B7A64 MOV X0, X20
+	0x013B7A68 LDP X9, X1, [X8 + 0x188]
+	0x013B7A6C BLR X9
+	0x013B7A70 ADRP X8, 0xA84000
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31-40], X23
+	003 Move [X31+16], X22
+	004 Move [X31+24], X21
+	005 Move [X31+32], X20
+	006 Move [X31+40], X19
+	007 Move W22, W1
+	008 Move X1, X2
+	009 Move X2, X3
+	010 Move X19, X6
+	011 Move X20, X5
+	012 Move X21, X4
+	013 Move X23, X0
+	014 Call BinaryExpression..ctor, X0, X1, X2
+	015 Move [X23+32], W22
+	016 Move [X23+40], X21
+	017 Move [X23+48], X20
+	018 Move X22, [X31+16]
+	019 Move X21, [X31+24]
+	020 Move [X23+56], X19
+	021 Move X20, [X31+32]
+	022 Move X19, [X31+40]
+	023 Move X30, [X31+48]
+	024 Move X23, [X31+56]
+	025 Return 
+
+Method: System.Linq.Expressions.LambdaExpression GetConversion()
+
+Disassembly:
+	0x013B7AB4 LDR X8, [X19]
+	0x013B7AB8 MOV X21, X0
+
+ISIL:
+	001 Move X0, [X0+56]
+	002 Return X0
+

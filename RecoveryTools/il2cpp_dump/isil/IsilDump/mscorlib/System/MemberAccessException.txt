@@ -1,0 +1,95 @@
+Type: System.MemberAccessException
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0129D0C4 LDR X8, [X0 + 0xB8]
+	0x0129D0C8 LDR X8, [X8 + 0x40]
+	0x0129D0CC CBZ X8, 0x129D1F8
+	0x0129D0D0 MOVZ W9, 0x15
+	0x0129D0D4 LDR W10, [X8 + 0x18]
+	0x0129D0D8 AND W9, W9, W23, 0x1F
+	0x0129D0DC ADD W9, W21, W9
+	0x0129D0E0 CMP W9, W10
+	0x0129D0E4 B.CS 0x129D1FC
+	0x0129D0E8 ADD X8, X8, W9, 0x3, SXTW
+	0x0129D0EC LDR W9, [X0 + 0xE4]
+	0x0129D0F0 LDR X21, [X8 + 0x20]
+	0x0129D0F4 CBNZ W9, 0x129D0FC
+	0x0129D0F8 BL 0xD1D6E8
+	0x0129D0FC ADD X2, X31, 0xC
+	0x0129D100 MOV X0, X20
+	0x0129D104 MOV X1, X21
+	0x0129D108 BL 0x12A59A4
+	0x0129D10C MOV X20, X0
+	0x0129D110 TBNZ X20, 0xA, 0x129D12C
+	0x0129D114 LDR W8, [X31 + 0xC]
+	0x0129D118 B 0x129D15C
+	0x0129D11C CMP W23, 0x0
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X19, X0
+	006 Move W8, [0xDBF0A8]
+	007 Move X21, [0xB9B408]
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0xB9B408]
+	013 Call 0xD215B4
+	014 Move W8, 1
+	015 Move [X20+168], W8
+	016 Move X1, [X21]
+	017 Move X0, X19
+	018 Move X2, X31
+	019 Call SystemException..ctor, X0, X1
+	020 Move W8, 0x151A
+	021 NotImplemented "Instruction MOVK not yet implemented."
+	022 Move [X19+96], W8
+	023 Move X20, [X31+16]
+	024 Move X19, [X31+24]
+	025 Move X30, [X31+32]
+	026 Move X21, [X31+40]
+	027 Return 
+
+Method: System.Void .ctor(System.String message)
+
+Disassembly:
+	0x0129D120 MOVZ X8, 0x7FF00000
+	0x0129D124 CSEL X20, X8, X31, GT
+	0x0129D128 B 0x129D1C4
+	0x0129D12C UBFM X8, X20, 0xB, 0xB
+	0x0129D130 ADD X8, X20, X8
+	0x0129D134 ADD X9, X8, 0x3FF
+	0x0129D138 LDR W8, [X31 + 0xC]
+	0x0129D13C CMP X9, X20
+	0x0129D140 B.CS 0x129D158
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X2, X31
+	004 Move X19, X0
+	005 Call SystemException..ctor, X0, X1
+	006 Move W8, 0x151A
+	007 NotImplemented "Instruction MOVK not yet implemented."
+	008 Move [X19+96], W8
+	009 Move X30, [X31+16]
+	010 Move X19, [X31+24]
+	011 Return 
+
+Method: System.Void .ctor(System.Runtime.Serialization.SerializationInfo info, System.Runtime.Serialization.StreamingContext context)
+
+Disassembly:
+	0x0129D144 MOVZ X20, 0x80000000
+	0x0129D148 ADD W8, W8, 0x1
+
+ISIL:
+	001 Move X4, X31
+	002 Call SystemException..ctor, X0, X1, X2
+	003 Return 
+

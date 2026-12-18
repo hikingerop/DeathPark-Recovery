@@ -1,0 +1,52 @@
+Type: System.Linq.Expressions.Interpreter.CastInstruction+CastInstructionNoT+Ref
+
+Method: System.Void .ctor(System.Type t)
+
+Disassembly:
+	0x0141802C LDR X8, [X19]
+	0x01418030 ADRP X22, 0xA0E000
+	0x01418034 MOV X0, X19
+	0x01418038 LDR X22, [X22 + 0x888]
+	0x0141803C LDP X9, X1, [X8 + 0x1B8]
+	0x01418040 BLR X9
+	0x01418044 TBZ X0, 0x0, 0x141808C
+	0x01418048 LDR W8, [X21 + 0x18]
+	0x0141804C CBZ W8, 0x1418154
+	0x01418050 ADRP X8, 0xA20000
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Instruction..ctor, X0
+	008 Move [X20+16], X19
+	009 Move X20, [X31+16]
+	010 Move X19, [X31+24]
+	011 Move X30, [X31+32]
+	012 Return 
+
+Method: System.Void ConvertNull(System.Linq.Expressions.Interpreter.InterpretedFrame frame)
+
+Disassembly:
+	0x014181A4 ADRP X0, 0xA25000
+	0x014181A8 LDR X0, [X0 + 0xC40]
+	0x014181AC BL 0xD1D5C8
+	0x014181B0 MOV X1, X19
+	0x014181B4 MOV X2, X31
+	0x014181B8 BL 0x13D0570
+	0x014181BC B 0x14182E0
+
+ISIL:
+	001 Compare X1, 0
+	002 JumpIfEqual {8}
+	003 Move X0, X1
+	004 Move X1, X31
+	005 Move X2, X31
+	006 Call InterpretedFrame.Push, X0, X1
+	007 Return 
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+

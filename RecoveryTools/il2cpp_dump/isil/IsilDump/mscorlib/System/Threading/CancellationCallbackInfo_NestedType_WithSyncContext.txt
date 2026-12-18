@@ -1,0 +1,56 @@
+Type: System.Threading.CancellationCallbackInfo+WithSyncContext
+
+Method: System.Void .ctor(System.Action`1<System.Object> callback, System.Object stateForCallback, System.Threading.ExecutionContext targetExecutionContext, System.Threading.CancellationTokenSource cancellationTokenSource, System.Threading.SynchronizationContext targetSyncContext)
+
+Disassembly:
+	0x012FDF54 ADRP X0, 0xB39000
+	0x012FDF58 LDR X0, [X0 + 0x878]
+	0x012FDF5C BL 0xD1D5C8
+	0x012FDF60 MOV X1, X0
+	0x012FDF64 MOV X0, X20
+	0x012FDF68 BL 0xD1D6D8
+	0x012FDF6C LDR X8, [X0 + 0x40]
+	0x012FDF70 LDR X2, [X0 + 0x28]
+	0x012FDF74 LDR X3, [X0 + 0x18]
+	0x012FDF78 MOV X0, X8
+	0x012FDF7C BR X3
+	0x012FDF80 STP X30, X19, [X31 - 0x10]!
+	0x012FDF84 BL 0x12FE008
+	0x012FDF88 MOVZ W0, 0x1
+	0x012FDF8C LDP X30, X19, [X31], #0x10
+	0x012FDF90 RET
+	0x012FDF94 CMP W1, 0x1
+	0x012FDF98 MOV X19, X0
+	0x012FDF9C B.NE 0x12FDFFC
+	0x012FDFA0 MOV X0, X19
+
+ISIL:
+	001 Move [X31-64], X30
+	002 Move [X31+16], X24
+	003 Move [X31+24], X23
+	004 Move [X31+32], X22
+	005 Move [X31+40], X21
+	006 Move [X31+48], X20
+	007 Move [X31+56], X19
+	008 Move X23, X1
+	009 Move X1, X31
+	010 Move X19, X5
+	011 Move X20, X4
+	012 Move X21, X3
+	013 Move X22, X2
+	014 Move X24, X0
+	015 Call Object..ctor, X0
+	016 Move [X24+16], X23
+	017 Move [X24+24], X22
+	018 Move [X24+32], X21
+	019 Move [X24+40], X20
+	020 Move X22, [X31+32]
+	021 Move X21, [X31+40]
+	022 Move [X24+48], X19
+	023 Move X20, [X31+48]
+	024 Move X19, [X31+56]
+	025 Move X24, [X31+16]
+	026 Move X23, [X31+24]
+	027 Move X30, [X31+64]
+	028 Return 
+

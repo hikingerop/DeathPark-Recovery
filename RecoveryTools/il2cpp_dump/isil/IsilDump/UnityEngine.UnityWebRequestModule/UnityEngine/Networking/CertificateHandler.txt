@@ -1,0 +1,136 @@
+Type: UnityEngine.Networking.CertificateHandler
+
+Method: System.Void ReleaseFromScripting()
+
+Disassembly:
+	0x01D18884 LDR X17, [X16 + 0xAE0]
+	0x01D18888 ADD X16, X16, 0xAE0
+	0x01D1888C BR X17
+	0x01D18890 ADRP X16, 0x15E000
+	0x01D18894 LDR X17, [X16 + 0xAE8]
+	0x01D18898 ADD X16, X16, 0xAE8
+	0x01D1889C BR X17
+	0x01D188A0 ADRP X16, 0x15E000
+	0x01D188A4 LDR X17, [X16 + 0xAF0]
+	0x01D188A8 ADD X16, X16, 0xAF0
+	0x01D188AC BR X17
+	0x01D188B0 ADRP X16, 0x15E000
+	0x01D188B4 LDR X17, [X16 + 0xAF8]
+	0x01D188B8 ADD X16, X16, 0xAF8
+	0x01D188BC BR X17
+	0x01D188C0 ADRP X16, 0x15E000
+	0x01D188C4 LDR X17, [X16 + 0xB00]
+	0x01D188C8 ADD X16, X16, 0xB00
+	0x01D188CC BR X17
+	0x01D188D0 ADRP X16, 0x15E000
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Compare X0, 0
+	005 JumpIfEqual {23}
+	006 Move X19, [X0+16]
+	007 Compare X19, 0
+	008 Invalid "Jump target not found in method."
+	009 Move X1, X31
+	010 Call ThrowHelper.ThrowNullReferenceException, X0
+	011 Move X1, [0x34E028]
+	012 Compare X1, 0
+	013 JumpIfNotEqual {18}
+	014 Add X0, X0, 3896
+	015 Call 0xD21578
+	016 Move X1, X0
+	017 Move [X20+40], X0
+	018 Move X0, X19
+	019 Move X20, [X31+16]
+	020 Move X19, [X31+24]
+	021 Move X30, [X31+32]
+	022 CallNoReturn X1
+	023 Call 0xD21814
+
+Method: System.Boolean ValidateCertificate(System.Byte[] certificateData)
+
+Disassembly:
+	0x01D18910 ADRP X16, 0x15E000
+	0x01D18914 LDR X17, [X16 + 0xB28]
+
+ISIL:
+	001 Move W0, W31
+	002 Return X0
+
+Method: System.Boolean ValidateCertificateNative(System.Byte[] certificateData)
+
+Disassembly:
+	0x01D18918 ADD X16, X16, 0xB28
+	0x01D1891C BR X17
+	0x01D18920 ADRP X16, 0x15E000
+
+ISIL:
+	001 Move X8, [X0]
+	002 Move X3, [X8+376]
+	003 Move X2, [X8+384]
+	004 CallNoReturn X3
+
+Method: System.Void Dispose()
+
+Disassembly:
+	0x01D18924 LDR X17, [X16 + 0xB30]
+	0x01D18928 ADD X16, X16, 0xB30
+	0x01D1892C BR X17
+	0x01D18930 ADRP X16, 0x15E000
+	0x01D18934 LDR X17, [X16 + 0xB38]
+	0x01D18938 ADD X16, X16, 0xB38
+	0x01D1893C BR X17
+	0x01D18940 ADRP X16, 0x15E000
+
+ISIL:
+	001 Move X8, [X0+16]
+	002 Compare X8, 0
+	003 JumpIfEqual {11}
+	004 Move [X31-16], X30
+	005 Move [X31-8], X19
+	006 Move X19, X0
+	007 Call CertificateHandler.ReleaseFromScripting, X0
+	008 Move [X19+16], X31
+	009 Move X30, [X31+16]
+	010 Move X19, [X31+24]
+	011 Return 
+
+Method: System.Void ReleaseFromScripting_Injected(System.IntPtr _unity_self)
+
+Disassembly:
+	0x01D188D4 LDR X17, [X16 + 0xB08]
+	0x01D188D8 ADD X16, X16, 0xB08
+	0x01D188DC BR X17
+	0x01D188E0 ADRP X16, 0x15E000
+	0x01D188E4 LDR X17, [X16 + 0xB10]
+	0x01D188E8 ADD X16, X16, 0xB10
+	0x01D188EC BR X17
+	0x01D188F0 ADRP X16, 0x15E000
+	0x01D188F4 LDR X17, [X16 + 0xB18]
+	0x01D188F8 ADD X16, X16, 0xB18
+	0x01D188FC BR X17
+	0x01D18900 ADRP X16, 0x15E000
+	0x01D18904 LDR X17, [X16 + 0xB20]
+	0x01D18908 ADD X16, X16, 0xB20
+	0x01D1890C BR X17
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X0
+	005 Move X1, [0x34E028]
+	006 Compare X1, 0
+	007 JumpIfNotEqual {12}
+	008 Add X0, X0, 3896
+	009 Call 0xD21578
+	010 Move X1, X0
+	011 Move [X20+40], X0
+	012 Move X0, X19
+	013 Move X20, [X31+16]
+	014 Move X19, [X31+24]
+	015 Move X30, [X31+32]
+	016 CallNoReturn X1
+

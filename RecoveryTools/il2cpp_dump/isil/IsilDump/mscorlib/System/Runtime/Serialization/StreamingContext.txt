@@ -1,0 +1,150 @@
+Type: System.Runtime.Serialization.StreamingContext
+
+Method: System.Void .ctor(System.Runtime.Serialization.StreamingContextStates state)
+
+Disassembly:
+	0x011C5DE8 CMP W2, 0xE
+	0x011C5DEC B.EQ 0x11C5E18
+	0x011C5DF0 CMP W2, 0xD
+
+ISIL:
+	001 Move [X0+8], W1
+	002 Move [X0], X31
+	003 Return 
+
+Method: System.Void .ctor(System.Runtime.Serialization.StreamingContextStates state, System.Object additional)
+
+Disassembly:
+	0x011C5DF4 B.NE 0x11C5E40
+	0x011C5DF8 CBZ X1, 0x11C5E48
+	0x011C5DFC LDR X0, [X1 + 0x68]
+
+ISIL:
+	001 Move [X0+8], W1
+	002 Move [X0], X2
+	003 Return 
+
+Method: System.Object get_Context()
+
+Disassembly:
+	0x011C5E00 CBZ X0, 0x11C5E48
+	0x011C5E04 LDR X8, [X0]
+
+ISIL:
+	001 Move X0, [X0]
+	002 Return X0
+
+Method: System.Boolean Equals(System.Object obj)
+
+Disassembly:
+	0x011C5E08 LDP X9, X1, [X8 + 0x1D8]
+	0x011C5E0C BLR X9
+	0x011C5E10 AND W0, W0, 0xFF
+	0x011C5E14 B 0x11C5E3C
+	0x011C5E18 CBZ X1, 0x11C5E48
+	0x011C5E1C LDR X0, [X1 + 0x68]
+	0x011C5E20 CBZ X0, 0x11C5E48
+	0x011C5E24 LDR X8, [X0]
+	0x011C5E28 LDR X9, [X8 + 0x228]
+	0x011C5E2C LDR X1, [X8 + 0x230]
+	0x011C5E30 BLR X9
+	0x011C5E34 B 0x11C5E3C
+	0x011C5E38 MOVZ W0, 0x1
+	0x011C5E3C STR W0, [X19 + 0x10]
+	0x011C5E40 LDP X30, X19, [X31], #0x10
+	0x011C5E44 RET
+	0x011C5E48 BL 0xD1D814
+	0x011C5E4C RET
+	0x011C5E50 MOV X1, X31
+	0x011C5E54 B 0x12D8828
+	0x011C5E58 STR X30, [X31 - 0x10]!
+	0x011C5E5C CBZ X1, 0x11C5E7C
+	0x011C5E60 LDR X0, [X1 + 0x30]
+	0x011C5E64 CBZ X0, 0x11C5E7C
+	0x011C5E68 LDR X8, [X0]
+	0x011C5E6C MOVZ W1, 0xB
+	0x011C5E70 LDP X3, X2, [X8 + 0x1B8]
+	0x011C5E74 LDR X30, [X31], #0x10
+	0x011C5E78 BR X3
+	0x011C5E7C BL 0xD1D814
+	0x011C5E80 RET
+	0x011C5E84 RET
+	0x011C5E88 RET
+	0x011C5E8C STR X30, [X31 - 0x50]!
+	0x011C5E90 STP X26, X25, [X31 + 0x10]
+	0x011C5E94 STP X24, X23, [X31 + 0x20]
+	0x011C5E98 STP X22, X21, [X31 + 0x30]
+	0x011C5E9C STP X20, X19, [X31 + 0x40]
+	0x011C5EA0 ADRP X26, 0xE92000
+	0x011C5EA4 MOV X23, X6
+	0x011C5EA8 MOV W24, W5
+	0x011C5EAC LDRB W8, [X26 + 0x8D1]
+	0x011C5EB0 MOV X22, X4
+	0x011C5EB4 MOV X21, X3
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X19, X1
+	006 Move X20, X0
+	007 Move W8, [0xE968C4]
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0xC6D010]
+	013 Call 0xD215B4
+	014 Move W8, 1
+	015 Move [X21+2244], W8
+	016 Compare X19, 0
+	017 JumpIfEqual {38}
+	018 Move X21, [0xC6D010]
+	019 Move X9, [X19]
+	020 Move X8, [X21]
+	021 NotImplemented "Instruction CMP not yet implemented."
+	022 Move X0, X19
+	023 Call 0xD216F4
+	024 Move X8, [X20]
+	025 Move X9, [X0]
+	026 NotImplemented "Instruction CMP not yet implemented."
+	027 Move X1, [X21]
+	028 Move X8, [X19]
+	029 Move X0, X19
+	030 Move X8, [X8+64]
+	031 Move X9, [X1+64]
+	032 NotImplemented "Instruction CMP not yet implemented."
+	033 Call 0xD216F4
+	034 Move W8, [X20+8]
+	035 Move W9, [X0+8]
+	036 NotImplemented "Instruction CMP not yet implemented."
+	037 Move W0, 1
+	038 Move W0, W31
+	039 Move X20, [X31+16]
+	040 Move X19, [X31+24]
+	041 Move X30, [X31+32]
+	042 Move X21, [X31+40]
+	043 Return X0
+	044 Call 0xD21B94
+
+Method: System.Int32 GetHashCode()
+
+Disassembly:
+	0x011C5EB8 MOV X20, X2
+	0x011C5EBC MOV X25, X1
+
+ISIL:
+	001 Move W0, [X0+8]
+	002 Return X0
+
+Method: System.Runtime.Serialization.StreamingContextStates get_State()
+
+Disassembly:
+	0x011C5EC0 MOV X19, X0
+	0x011C5EC4 TBNZ X8, 0x0, 0x11C5EE8
+
+ISIL:
+	001 Move W0, [X0+8]
+	002 Return X0
+

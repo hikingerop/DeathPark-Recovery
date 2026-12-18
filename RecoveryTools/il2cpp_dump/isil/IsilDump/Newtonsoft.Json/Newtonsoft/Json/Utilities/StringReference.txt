@@ -1,0 +1,95 @@
+Type: Newtonsoft.Json.Utilities.StringReference
+
+Method: System.Char get_Item(System.Int32 i)
+
+Disassembly:
+	0x0133F94C MOV X21, X1
+	0x0133F950 MOV X19, X0
+	0x0133F954 TBNZ X8, 0x0, 0x133F9CC
+	0x0133F958 ADRP X0, 0xAE1000
+	0x0133F95C LDR X0, [X0 + 0xCA8]
+	0x0133F960 BL 0xD1D5B4
+	0x0133F964 ADRP X0, 0xAE1000
+	0x0133F968 LDR X0, [X0 + 0xE80]
+	0x0133F96C BL 0xD1D5B4
+	0x0133F970 ADRP X0, 0xAF8000
+	0x0133F974 LDR X0, [X0 + 0xC00]
+	0x0133F978 BL 0xD1D5B4
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X8, [X0]
+	003 Compare X8, 0
+	004 JumpIfEqual {11}
+	005 Move W9, [X8+24]
+	006 NotImplemented "Instruction CMP not yet implemented."
+	007 Add X8, X8, W1
+	008 NotImplemented "Instruction LDRH not yet implemented."
+	009 Move X30, [X31+16]
+	010 Return X0
+	011 Call 0xD21814
+	012 Call 0xD2181C
+
+Method: System.Char[] get_Chars()
+
+Disassembly:
+	0x0134E548 TBNZ X9, 0x0, 0x134E550
+	0x0134E54C BL 0xD54BD8
+
+ISIL:
+	001 Move X0, [X0]
+	002 Return X0
+
+Method: System.Int32 get_StartIndex()
+
+Disassembly:
+	0x0134E550 LDR X8, [X0 + 0xC0]
+	0x0134E554 ADD X0, X31, 0x0
+
+ISIL:
+	001 Move W0, [X0+8]
+	002 Return X0
+
+Method: System.Int32 get_Length()
+
+Disassembly:
+	0x0134E558 ADD X21, X31, 0x0
+	0x0134E55C LDR X8, [X8 + 0x8]
+
+ISIL:
+	001 Move W0, [X0+12]
+	002 Return X0
+
+Method: System.Void .ctor(System.Char[] chars, System.Int32 startIndex, System.Int32 length)
+
+Disassembly:
+	0x01340030 B 0x133FB3C
+	0x01340034 LDR X0, [X27]
+	0x01340038 LDR W23, [X20 + 0x10]
+
+ISIL:
+	001 Move [X0], X1
+	002 Move [X0+8], W2
+	003 Move [X0+12], W3
+	004 Return 
+
+Method: System.String ToString()
+
+Disassembly:
+	0x0133FC74 MOV X25, X0
+	0x0133FC78 MOV X0, X20
+	0x0133FC7C MOV X1, X31
+	0x0133FC80 BL 0x1148BF8
+	0x0133FC84 ADRP X8, 0xAE1000
+	0x0133FC88 MOV X20, X0
+
+ISIL:
+	001 Move X8, X0
+	002 Move X0, X31
+	003 Move X4, X31
+	004 Move W2, [X8+8]
+	005 Move W3, [X8+12]
+	006 Move X1, [X8]
+	007 Call String.CreateString, X0, X1, X2, X3
+	008 Return X0
+

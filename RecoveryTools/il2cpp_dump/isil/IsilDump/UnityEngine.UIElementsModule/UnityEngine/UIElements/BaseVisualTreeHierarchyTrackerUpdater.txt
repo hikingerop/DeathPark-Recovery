@@ -1,0 +1,378 @@
+Type: UnityEngine.UIElements.BaseVisualTreeHierarchyTrackerUpdater
+
+Method: System.Void OnHierarchyChange(UnityEngine.UIElements.VisualElement ve, UnityEngine.UIElements.HierarchyChangeType type)
+
+Disassembly:
+	
+
+ISIL:
+No ISIL was generated
+Method: System.Void OnVersionChanged(UnityEngine.UIElements.VisualElement ve, UnityEngine.UIElements.VersionChangeType versionChangeType)
+
+Disassembly:
+	0x01BC2D04 BL 0xD1D6E8
+	0x01BC2D08 LDR X0, [X22]
+	0x01BC2D0C LDR X8, [X0 + 0xB8]
+	0x01BC2D10 ADRP X23, 0x25B000
+	0x01BC2D14 LDR X23, [X23 + 0xB68]
+	0x01BC2D18 LDR X20, [X8 + 0x8]
+	0x01BC2D1C MOV X0, X20
+	0x01BC2D20 MOV X1, X19
+	0x01BC2D24 MOV X2, X31
+	0x01BC2D28 BL 0x12DB910
+	0x01BC2D2C MOV X21, X0
+
+ISIL:
+	001 Move TEMP, X2
+	002 And TEMP, TEMP, 4
+	003 Compare TEMP, 4
+	004 JumpIfEqual {6}
+	005 Return 
+	006 Move W8, [X0+40]
+	007 NotImplemented "Instruction CMP not yet implemented."
+	008 NotImplemented "Instruction CMP not yet implemented."
+	009 Compare W8, 0
+	010 JumpIfNotEqual {5}
+	011 Call BaseVisualTreeHierarchyTrackerUpdater.ProcessAddOrMove, X0, X1
+	012 Return 
+	013 Call BaseVisualTreeHierarchyTrackerUpdater.ProcessRemove, X0, X1
+	014 Return 
+
+Method: System.Void Update()
+
+Disassembly:
+	0x01BC2ECC LDR X23, [X23 + 0xB68]
+	0x01BC2ED0 LDR X20, [X8 + 0x10]
+	0x01BC2ED4 MOV X0, X20
+	0x01BC2ED8 MOV X1, X19
+	0x01BC2EDC MOV X2, X31
+	0x01BC2EE0 BL 0x12DB910
+	0x01BC2EE4 MOV X21, X0
+	0x01BC2EE8 CBZ X0, 0x1BC2EFC
+	0x01BC2EEC LDR X1, [X23]
+	0x01BC2EF0 LDR X8, [X21]
+	0x01BC2EF4 CMP X8, X1
+	0x01BC2EF8 B.NE 0x1BC2F40
+	0x01BC2EFC LDR X0, [X22]
+	0x01BC2F00 LDR W8, [X0 + 0xE4]
+	0x01BC2F04 CBNZ W8, 0x1BC2F10
+	0x01BC2F08 BL 0xD1D6E8
+	0x01BC2F0C LDR X0, [X22]
+	0x01BC2F10 LDR X8, [X0 + 0xB8]
+	0x01BC2F14 MOV X1, X21
+	0x01BC2F18 MOV X2, X20
+	0x01BC2F1C ADD X0, X8, 0x10
+	0x01BC2F20 BL 0xD547CC
+	0x01BC2F24 CMP X0, X20
+	0x01BC2F28 MOV X20, X0
+	0x01BC2F2C B.NE 0x1BC2ED4
+	0x01BC2F30 LDP X20, X19, [X31 + 0x20]
+	0x01BC2F34 LDP X22, X21, [X31 + 0x10]
+	0x01BC2F38 LDP X30, X23, [X31], #0x30
+	0x01BC2F3C RET
+	0x01BC2F40 MOV X0, X21
+	0x01BC2F44 BL 0xD1DB94
+	0x01BC2F48 SUB X31, X31, 0x30
+	0x01BC2F4C STP X30, X21, [X31 + 0x10]
+	0x01BC2F50 STP X20, X19, [X31 + 0x20]
+	0x01BC2F54 ADRP X21, 0x49E000
+	0x01BC2F58 ADRP X20, 0x264000
+	0x01BC2F5C MOV W19, W0
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X19, X0
+	006 Move W8, [0x4A2EB8]
+	007 Move X20, [0x25FA20]
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x25FA20]
+	013 Call 0xD215B4
+	014 Move W8, 1
+	015 Move [X21+3768], W8
+	016 Move X0, [X20]
+	017 Move W20, [X19+40]
+	018 Move W8, [X0+228]
+	019 Compare W8, 0
+	020 JumpIfNotEqual {22}
+	021 Call 0xD216E8
+	022 NotImplemented "Instruction CMP not yet implemented."
+	023 Move X1, X31
+	024 NotImplemented "Instruction CSET not yet implemented."
+	025 Call Debug.Assert, X0
+	026 Move W8, [X19+40]
+	027 NotImplemented "Instruction CMP not yet implemented."
+	028 Move X8, [X19]
+	029 Move X1, [X19+48]
+	030 Move X0, X19
+	031 Move W2, 2
+	032 Move X9, [X8+568]
+	033 Move X3, [X8+576]
+	034 NotImplemented "Instruction BLR not yet implemented."
+	035 Move [X19+40], W31
+	036 Move [X19+48], X31
+	037 Move [X19+56], X31
+	038 Move X20, [X31+16]
+	039 Move X19, [X31+24]
+	040 Move X30, [X31+32]
+	041 Move X21, [X31+40]
+	042 Return 
+
+Method: System.Void ProcessNewChange(UnityEngine.UIElements.VisualElement ve)
+
+Disassembly:
+	0x01BC2D30 CBZ X0, 0x1BC2D44
+	0x01BC2D34 LDR X1, [X23]
+	0x01BC2D38 LDR X8, [X21]
+	0x01BC2D3C CMP X8, X1
+	0x01BC2D40 B.NE 0x1BC2D88
+	0x01BC2D44 LDR X0, [X22]
+	0x01BC2D48 LDR W8, [X0 + 0xE4]
+	0x01BC2D4C CBNZ W8, 0x1BC2D58
+	0x01BC2D50 BL 0xD1D6E8
+	0x01BC2D54 LDR X0, [X22]
+	0x01BC2D58 LDR X8, [X0 + 0xB8]
+	0x01BC2D5C MOV X1, X21
+	0x01BC2D60 MOV X2, X20
+	0x01BC2D64 ADD X0, X8, 0x8
+	0x01BC2D68 BL 0xD547CC
+	0x01BC2D6C CMP X0, X20
+	0x01BC2D70 MOV X20, X0
+	0x01BC2D74 B.NE 0x1BC2D1C
+	0x01BC2D78 LDP X20, X19, [X31 + 0x20]
+	0x01BC2D7C LDP X22, X21, [X31 + 0x10]
+	0x01BC2D80 LDP X30, X23, [X31], #0x30
+	0x01BC2D84 RET
+	0x01BC2D88 MOV X0, X21
+	0x01BC2D8C BL 0xD1DB94
+	0x01BC2D90 STP X30, X23, [X31 - 0x30]!
+	0x01BC2D94 STP X22, X21, [X31 + 0x10]
+	0x01BC2D98 STP X20, X19, [X31 + 0x20]
+	0x01BC2D9C ADRP X20, 0x49E000
+	0x01BC2DA0 ADRP X22, 0x264000
+	0x01BC2DA4 MOV X19, X0
+	0x01BC2DA8 LDRB W8, [X20 + 0xEE9]
+	0x01BC2DAC LDR X22, [X22 + 0x648]
+	0x01BC2DB0 TBNZ X8, 0x0, 0x1BC2DD4
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move [X0+48], X1
+	005 Compare X1, 0
+	006 JumpIfEqual {37}
+	007 Move X20, X1
+	008 Move X19, X0
+	009 Move X0, X1
+	010 Move X1, X31
+	011 Call VisualElement.get_parent, X0
+	012 Move [X19+56], X0
+	013 Compare X0, 0
+	014 JumpIfEqual {19}
+	015 Move X8, [X19+56]
+	016 NotImplemented "Instruction CMP not yet implemented."
+	017 Move W8, 1
+	018 NotImplemented "Instruction CINC not yet implemented."
+	019 Move X0, X20
+	020 Move X1, X31
+	021 Call VisualElement.get_panel, X0
+	022 Compare X0, 0
+	023 JumpIfEqual {15}
+	024 Move X8, [X19]
+	025 Move X1, [X19+48]
+	026 Move X0, X19
+	027 Move W2, 2
+	028 Move X9, [X8+568]
+	029 Move X3, [X8+576]
+	030 NotImplemented "Instruction BLR not yet implemented."
+	031 Move W8, W31
+	032 Move [X19+40], W8
+	033 Move X20, [X31+16]
+	034 Move X19, [X31+24]
+	035 Move X30, [X31+32]
+	036 Return 
+	037 Call 0xD21814
+
+Method: System.Void ProcessAddOrMove(UnityEngine.UIElements.VisualElement ve)
+
+Disassembly:
+	0x01BC2E14 LDR X8, [X21]
+	0x01BC2E18 CMP X8, X1
+	0x01BC2E1C B.NE 0x1BC2E64
+	0x01BC2E20 LDR X0, [X22]
+	0x01BC2E24 LDR W8, [X0 + 0xE4]
+	0x01BC2E28 CBNZ W8, 0x1BC2E34
+	0x01BC2E2C BL 0xD1D6E8
+	0x01BC2E30 LDR X0, [X22]
+	0x01BC2E34 LDR X8, [X0 + 0xB8]
+	0x01BC2E38 MOV X1, X21
+	0x01BC2E3C MOV X2, X20
+	0x01BC2E40 ADD X0, X8, 0x10
+	0x01BC2E44 BL 0xD547CC
+	0x01BC2E48 CMP X0, X20
+	0x01BC2E4C MOV X20, X0
+	0x01BC2E50 B.NE 0x1BC2DF8
+	0x01BC2E54 LDP X20, X19, [X31 + 0x20]
+	0x01BC2E58 LDP X22, X21, [X31 + 0x10]
+	0x01BC2E5C LDP X30, X23, [X31], #0x30
+	0x01BC2E60 RET
+	0x01BC2E64 MOV X0, X21
+	0x01BC2E68 BL 0xD1DB94
+	0x01BC2E6C STP X30, X23, [X31 - 0x30]!
+	0x01BC2E70 STP X22, X21, [X31 + 0x10]
+	0x01BC2E74 STP X20, X19, [X31 + 0x20]
+	0x01BC2E78 ADRP X20, 0x49E000
+	0x01BC2E7C ADRP X22, 0x264000
+	0x01BC2E80 MOV X19, X0
+	0x01BC2E84 LDRB W8, [X20 + 0xEEA]
+	0x01BC2E88 LDR X22, [X22 + 0x648]
+	0x01BC2E8C TBNZ X8, 0x0, 0x1BC2EB0
+	0x01BC2E90 ADRP X0, 0x25B000
+	0x01BC2E94 LDR X0, [X0 + 0xB68]
+	0x01BC2E98 BL 0xD1D5B4
+	0x01BC2E9C ADRP X0, 0x264000
+	0x01BC2EA0 LDR X0, [X0 + 0x648]
+	0x01BC2EA4 BL 0xD1D5B4
+	0x01BC2EA8 MOVZ W8, 0x1
+	0x01BC2EAC STRB W8, [X20 + 0xEEA]
+	0x01BC2EB0 LDR X0, [X22]
+	0x01BC2EB4 LDR W8, [X0 + 0xE4]
+	0x01BC2EB8 CBNZ W8, 0x1BC2EC4
+	0x01BC2EBC BL 0xD1D6E8
+	0x01BC2EC0 LDR X0, [X22]
+	0x01BC2EC4 LDR X8, [X0 + 0xB8]
+	0x01BC2EC8 ADRP X23, 0x25B000
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move X20, X1
+	007 Move W8, [0x4A2EB9]
+	008 Move X21, [0x25FA20]
+	009 Move X19, X0
+	010 Move TEMP, X8
+	011 And TEMP, TEMP, 1
+	012 Compare TEMP, 1
+	013 JumpIfEqual {18}
+	014 Move X0, [0x25FA20]
+	015 Call 0xD215B4
+	016 Move W8, 1
+	017 Move [X22+3769], W8
+	018 Move X0, [X21]
+	019 Move X21, [X19+56]
+	020 Move W8, [X0+228]
+	021 Compare W8, 0
+	022 JumpIfNotEqual {24}
+	023 Call 0xD216E8
+	024 NotImplemented "Instruction CMP not yet implemented."
+	025 Move X1, X31
+	026 NotImplemented "Instruction CSET not yet implemented."
+	027 Call Debug.Assert, X0
+	028 Move X9, [X19]
+	029 Move X1, [X19+48]
+	030 Move X10, [X19+56]
+	031 Move X0, X19
+	032 Move X8, [X9+568]
+	033 Move X3, [X9+576]
+	034 NotImplemented "Instruction CMP not yet implemented."
+	035 Move W2, 2
+	036 NotImplemented "Instruction BLR not yet implemented."
+	037 Move X0, X19
+	038 Move X1, X20
+	039 Move X20, [X31+32]
+	040 Move X19, [X31+40]
+	041 Move X22, [X31+16]
+	042 Move X21, [X31+24]
+	043 Move X30, [X31+48]
+	044 Call BaseVisualTreeHierarchyTrackerUpdater.ProcessNewChange, X0, X1
+	045 Return 
+	046 Move W2, W31
+	047 NotImplemented "Instruction BLR not yet implemented."
+	048 Move [X19+40], W31
+	049 Move X20, [X31+32]
+	050 Move X19, [X31+40]
+	051 Move X22, [X31+16]
+	052 Move X21, [X31+24]
+	053 Move X30, [X31+48]
+	054 Return 
+
+Method: System.Void ProcessRemove(UnityEngine.UIElements.VisualElement ve)
+
+Disassembly:
+	0x01BC2DB4 ADRP X0, 0x25B000
+	0x01BC2DB8 LDR X0, [X0 + 0xB68]
+	0x01BC2DBC BL 0xD1D5B4
+	0x01BC2DC0 ADRP X0, 0x264000
+	0x01BC2DC4 LDR X0, [X0 + 0x648]
+	0x01BC2DC8 BL 0xD1D5B4
+	0x01BC2DCC MOVZ W8, 0x1
+	0x01BC2DD0 STRB W8, [X20 + 0xEE9]
+	0x01BC2DD4 LDR X0, [X22]
+	0x01BC2DD8 LDR W8, [X0 + 0xE4]
+	0x01BC2DDC CBNZ W8, 0x1BC2DE8
+	0x01BC2DE0 BL 0xD1D6E8
+	0x01BC2DE4 LDR X0, [X22]
+	0x01BC2DE8 LDR X8, [X0 + 0xB8]
+	0x01BC2DEC ADRP X23, 0x25B000
+	0x01BC2DF0 LDR X23, [X23 + 0xB68]
+	0x01BC2DF4 LDR X20, [X8 + 0x10]
+	0x01BC2DF8 MOV X0, X20
+	0x01BC2DFC MOV X1, X19
+	0x01BC2E00 MOV X2, X31
+	0x01BC2E04 BL 0x12DB724
+	0x01BC2E08 MOV X21, X0
+	0x01BC2E0C CBZ X0, 0x1BC2E20
+	0x01BC2E10 LDR X1, [X23]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X9, [X0]
+	005 Move X8, [X0+48]
+	006 Move X20, X1
+	007 Move W2, 1
+	008 Move X19, X0
+	009 Move X10, [X9+568]
+	010 Move X3, [X9+576]
+	011 Move X1, X8
+	012 NotImplemented "Instruction BLR not yet implemented."
+	013 Compare X20, 0
+	014 JumpIfEqual {28}
+	015 Move X0, X20
+	016 Move X1, X31
+	017 Call VisualElement.get_panel, X0
+	018 Compare X0, 0
+	019 JumpIfEqual {23}
+	020 Move X20, X31
+	021 Move [X19+56], X31
+	022 Move [X19+40], W31
+	023 Move [X19+48], X20
+	024 Move X20, [X31+16]
+	025 Move X19, [X31+24]
+	026 Move X30, [X31+32]
+	027 Return 
+	028 Call 0xD21814
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x01BC2F60 LDRB W8, [X21 + 0xEEB]
+	0x01BC2F64 LDR X20, [X20 + 0x648]
+	0x01BC2F68 TBNZ X8, 0x0, 0x1BC2F80
+
+ISIL:
+	001 Move X1, X31
+	002 Move [X0+40], W31
+	003 Call Object..ctor, X0
+	004 Return 
+

@@ -1,0 +1,105 @@
+Type: Unity.Services.Core.UnityServicesBuilder+CreationDelegate
+
+Method: System.Void .ctor(System.Object object, System.IntPtr method)
+
+Disassembly:
+	0x0199DFEC LDR V0, [X31 + 0x2]
+	0x0199DFF0 STR X8, [X31 + 0x50]
+	0x0199DFF4 ADD X8, X31, 0x40
+	0x0199DFF8 STP X31, X8, [X31 + 0x20]
+	0x0199DFFC STR V0, [X31 + 0x4]
+	0x0199E000 ADRP X8, 0x487000
+	0x0199E004 LDR X8, [X8 + 0x858]
+	0x0199E008 LDR X1, [X8]
+	0x0199E00C ADD X0, X31, 0x40
+	0x0199E010 BL 0xFD90CC
+	0x0199E014 TBZ X0, 0x0, 0x199E2BC
+	0x0199E018 ADRP X8, 0x487000
+	0x0199E01C LDR X8, [X8 + 0x860]
+	0x0199E020 LDR X24, [X8]
+	0x0199E024 LDR X0, [X24 + 0x20]
+	0x0199E028 ADD X8, X0, 0x135
+	0x0199E02C LDRH W9, [X8]
+	0x0199E030 TBNZ X9, 0x0, 0x199E04C
+	0x0199E034 BL 0xD54BD8
+	0x0199E038 MOV X8, X0
+	0x0199E03C LDR X0, [X24 + 0x20]
+	0x0199E040 ADD X9, X0, 0x135
+	0x0199E044 LDRH W9, [X9]
+	0x0199E048 B 0x199E050
+	0x0199E04C MOV X8, X0
+	0x0199E050 LDR X8, [X8 + 0xC0]
+	0x0199E054 LDR X8, [X8 + 0x10]
+	0x0199E058 LDR W24, [X8 + 0xFC]
+	0x0199E05C TBNZ X9, 0x0, 0x199E064
+	0x0199E060 BL 0xD54BD8
+	0x0199E064 LDR X8, [X0 + 0xC0]
+	0x0199E068 LDR X8, [X8 + 0x8]
+	0x0199E06C LDR X8, [X8 + 0x80]
+	0x0199E070 ADD X0, X31, 0x40
+	0x0199E074 ADD X1, X8, 0x60
+	0x0199E078 BL 0xD1D5D8
+	0x0199E07C MOV X1, X0
+	0x0199E080 ADD X0, X31, 0x6C
+	0x0199E084 MOV X2, X24
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X8, [X2+8]
+	006 Move X19, X0
+	007 Move [X0+32], X1
+	008 Move [X0+40], X2
+	009 Move W21, [X2+82]
+	010 Move [X0+64], X0
+	011 Move X20, X1
+	012 Move [X0+16], X8
+	013 Move X0, X2
+	014 Call 0xD21670
+	015 Move TEMP, X0
+	016 And TEMP, TEMP, 1
+	017 Compare TEMP, 1
+	018 JumpIfNotEqual {21}
+	019 NotImplemented "Instruction CMP not yet implemented."
+	020 Add X8, X8, 3116
+	021 Compare W21, 0
+	022 Invalid "Jump target not found in method."
+	023 Compare X20, 0
+	024 Invalid "Jump target not found in method."
+	025 Move X8, [X19+16]
+	026 Move X9, [X19+32]
+	027 Move [X19+24], X8
+	028 Move [X19+64], X9
+	029 Add X8, X8, 3088
+	030 Move [X19+24], X8
+	031 Add X8, X8, 3008
+	032 Move [X19+56], X8
+	033 Move X20, [X31+16]
+	034 Move X19, [X31+24]
+	035 Move X30, [X31+32]
+	036 Move X21, [X31+40]
+	037 Return 
+	038 Add X1, X1, 2348
+	039 Move X0, X31
+	040 Call 0xD21830
+	041 Move X1, X31
+	042 Call 0xD216D8
+
+Method: Unity.Services.Core.IUnityServices Invoke(System.String servicesId)
+
+Disassembly:
+	0x0199E088 BL 0x1D185E0
+	0x0199E08C ADRP X8, 0x480000
+	0x0199E090 LDR W27, [X31 + 0x6C]
+	0x0199E094 LDR X8, [X8 + 0x370]
+	0x0199E098 STR W27, [X31 + 0x1C]
+
+ISIL:
+	001 Move X8, [X0+64]
+	002 Move X2, [X0+40]
+	003 Move X3, [X0+24]
+	004 Move X0, X8
+	005 CallNoReturn X3
+

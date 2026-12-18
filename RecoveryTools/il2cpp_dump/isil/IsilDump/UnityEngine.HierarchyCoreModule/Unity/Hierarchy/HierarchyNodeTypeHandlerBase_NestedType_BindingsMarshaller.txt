@@ -1,0 +1,19 @@
+Type: Unity.Hierarchy.HierarchyNodeTypeHandlerBase+BindingsMarshaller
+
+Method: System.IntPtr ConvertToNative(Unity.Hierarchy.HierarchyNodeTypeHandlerBase handler)
+
+Disassembly:
+	0x01A78A84 MOV X0, X19
+	0x01A78A88 LDP X20, X19, [X31 + 0x10]
+	0x01A78A8C LDR X30, [X31], #0x20
+	0x01A78A90 BR X1
+	0x01A78A94 SUB X31, X31, 0x50
+
+ISIL:
+	001 Compare X0, 0
+	002 JumpIfEqual {5}
+	003 Move X0, [X0+16]
+	004 Return X0
+	005 Move [X31-16], X30
+	006 Call 0xD21814
+

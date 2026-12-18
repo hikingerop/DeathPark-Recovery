@@ -1,0 +1,122 @@
+Type: UnityEngine.UIElements.Internal.MultiColumnCollectionHeader+<>c__DisplayClass67_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x01C19A24 ADRP X0, 0x257000
+	0x01C19A28 LDR X0, [X0 + 0x258]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Void <OnContextualMenuManipulator>b__1(UnityEngine.UIElements.DropdownMenuAction a)
+
+Disassembly:
+	0x01C1B7A0 BL 0x1C22280
+	0x01C1B7A4 TBNZ X0, 0x0, 0x1C1BAE8
+	0x01C1B7A8 MOV X0, X19
+	0x01C1B7AC BL 0x1C1B3C4
+	0x01C1B7B0 MOV W21, W0
+	0x01C1B7B4 MOV X0, X19
+	0x01C1B7B8 BL 0x1C21328
+	0x01C1B7BC ADRP X25, 0x20A000
+	0x01C1B7C0 MOV X0, X22
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {10}
+	004 Move W8, [X0+64]
+	005 Move X2, X31
+	006 NotImplemented "Instruction CMP not yet implemented."
+	007 NotImplemented "Instruction CSET not yet implemented."
+	008 Call Column.set_visible, X0, X1
+	009 Return 
+	010 Move [X31-16], X30
+	011 Call 0xD21814
+
+Method: UnityEngine.UIElements.DropdownMenuAction+Status <OnContextualMenuManipulator>b__2(UnityEngine.UIElements.DropdownMenuAction a)
+
+Disassembly:
+	0x01C1B7C4 LDR X25, [X25 + 0x358]
+	0x01C1B7C8 LDR X1, [X25]
+	0x01C1B7CC BL 0xD1D6EC
+	0x01C1B7D0 CBZ X0, 0x1C1B8BC
+	0x01C1B7D4 MOV X23, X0
+	0x01C1B7D8 LDR X0, [X19 + 0x550]
+	0x01C1B7DC CBZ X0, 0x1C1BB10
+	0x01C1B7E0 BL 0x1C22610
+	0x01C1B7E4 LDR X8, [X23]
+	0x01C1B7E8 LDR X1, [X25]
+	0x01C1B7EC MOV W24, W0
+	0x01C1B7F0 LDRH W9, [X8 + 0x12E]
+	0x01C1B7F4 CBZ X9, 0x1C1B818
+	0x01C1B7F8 LDR X10, [X8 + 0xB0]
+	0x01C1B7FC ADD X10, X10, 0x8
+	0x01C1B800 LDUR X11, [X10 - 0x8]
+	0x01C1B804 CMP X11, X1
+	0x01C1B808 B.EQ 0x1C1B828
+	0x01C1B80C SUBS X9, X9, 0x1
+	0x01C1B810 ADD X10, X10, 0x10
+	0x01C1B814 B.NE 0x1C1B800
+	0x01C1B818 MOV X0, X23
+	0x01C1B81C MOVZ W2, 0x1
+	0x01C1B820 BL 0xD54F0C
+	0x01C1B824 B 0x1C1B838
+	0x01C1B828 LDR W9, [X10]
+	0x01C1B82C ADD W9, W9, 0x1
+	0x01C1B830 ADD X8, X8, W9, 0x4, SXTW
+	0x01C1B834 ADD X0, X8, 0x138
+	0x01C1B838 LDP X8, X1, [X0]
+	0x01C1B83C MOV X0, X23
+	0x01C1B840 BLR X8
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X8, [X0+16]
+	004 Compare X8, 0
+	005 JumpIfEqual {45}
+	006 Move X19, X0
+	007 Move X0, [X8+16]
+	008 Move X1, X31
+	009 Call String.IsNullOrEmpty, X0
+	010 Move TEMP, X0
+	011 And TEMP, TEMP, 1
+	012 Compare TEMP, 1
+	013 JumpIfEqual {31}
+	014 Move X8, [X19+24]
+	015 Compare X8, 0
+	016 JumpIfEqual {45}
+	017 Move X8, [X8+1280]
+	018 Compare X8, 0
+	019 JumpIfEqual {45}
+	020 Move X9, [X19+16]
+	021 Compare X9, 0
+	022 JumpIfEqual {45}
+	023 Move X0, [X8+56]
+	024 Move X1, [X9+16]
+	025 Move X2, X31
+	026 Call String.op_Equality, X0, X1
+	027 Move TEMP, X0
+	028 And TEMP, TEMP, 1
+	029 Compare TEMP, 1
+	030 JumpIfEqual {41}
+	031 Move X8, [X19+16]
+	032 Compare X8, 0
+	033 JumpIfEqual {45}
+	034 Move W9, [X8+98]
+	035 Compare W9, 0
+	036 JumpIfEqual {41}
+	037 Move W8, [X8+64]
+	038 NotImplemented "Instruction CMP not yet implemented."
+	039 Move W8, 4
+	040 NotImplemented "Instruction CSINC not yet implemented."
+	041 Move W0, 2
+	042 Move X30, [X31+16]
+	043 Move X19, [X31+24]
+	044 Return X0
+	045 Call 0xD21814
+

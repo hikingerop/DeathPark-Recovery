@@ -1,0 +1,82 @@
+Type: System.Linq.Expressions.Interpreter.DecrementInstruction+DecrementUInt16
+
+Method: System.Int32 Run(System.Linq.Expressions.Interpreter.InterpretedFrame frame)
+
+Disassembly:
+	0x013E6278 ADRP X0, 0xA56000
+	0x013E627C LDR X0, [X0 + 0x5E0]
+	0x013E6280 BL 0xD1D5B4
+	0x013E6284 MOVZ W8, 0x1
+	0x013E6288 STRB W8, [X19 + 0xD1D]
+	0x013E628C LDR X0, [X20]
+	0x013E6290 LDP X20, X19, [X31 + 0x10]
+	0x013E6294 LDR X30, [X31], #0x20
+	0x013E6298 RET
+	0x013E629C STR X30, [X31 - 0x20]!
+	0x013E62A0 STP X20, X19, [X31 + 0x10]
+	0x013E62A4 MOV X19, X1
+	0x013E62A8 MOV X1, X31
+	0x013E62AC MOV X20, X0
+	0x013E62B0 BL 0x12D8828
+	0x013E62B4 STR X19, [X20 + 0x10]
+	0x013E62B8 LDP X20, X19, [X31 + 0x10]
+	0x013E62BC LDR X30, [X31], #0x20
+	0x013E62C0 RET
+	0x013E62C4 STR X30, [X31 - 0x30]!
+	0x013E62C8 STP X22, X21, [X31 + 0x10]
+	0x013E62CC STP X20, X19, [X31 + 0x20]
+	0x013E62D0 ADRP X22, 0xC72000
+	0x013E62D4 ADRP X21, 0xA40000
+	0x013E62D8 MOV W20, W1
+	0x013E62DC LDRB W8, [X22 + 0xD1E]
+	0x013E62E0 LDR X21, [X21 + 0x350]
+	0x013E62E4 MOV X19, X0
+	0x013E62E8 TBNZ X8, 0x0, 0x13E63A8
+	0x013E62EC ADRP X0, 0xA56000
+	0x013E62F0 LDR X0, [X0 + 0x5E8]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Compare X1, 0
+	004 JumpIfEqual {31}
+	005 Move X19, X1
+	006 Move X0, X1
+	007 Move X1, X31
+	008 Call InterpretedFrame.Pop, X0
+	009 Compare X0, 0
+	010 JumpIfEqual {23}
+	011 Move X8, [0xA3C370]
+	012 Move X1, [X8+64]
+	013 Move X8, [X0]
+	014 Move X8, [X8+64]
+	015 Move X9, [X1+64]
+	016 NotImplemented "Instruction CMP not yet implemented."
+	017 Call 0xD216F4
+	018 NotImplemented "Instruction LDRH not yet implemented."
+	019 Move X0, X19
+	020 Move X2, X31
+	021 Subtract W1, W8, 1
+	022 Call InterpretedFrame.Push, X0, X1
+	023 Move X0, X19
+	024 Move X1, X31
+	025 Move X2, X31
+	026 Call InterpretedFrame.Push, X0, X1
+	027 Move W0, 1
+	028 Move X30, [X31+16]
+	029 Move X19, [X31+24]
+	030 Return X0
+	031 Call 0xD21814
+	032 Call 0xD21B94
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x013E60C4 CBZ X0, 0x13E60CC
+	0x013E60C8 RET
+
+ISIL:
+	001 Move X1, X31
+	002 Call Instruction..ctor, X0
+	003 Return 
+

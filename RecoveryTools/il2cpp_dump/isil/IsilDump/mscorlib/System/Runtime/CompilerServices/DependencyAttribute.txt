@@ -1,0 +1,36 @@
+Type: System.Runtime.CompilerServices.DependencyAttribute
+
+Method: System.Void .ctor(System.String dependentAssemblyArgument, System.Runtime.CompilerServices.LoadHint loadHintArgument)
+
+Disassembly:
+	0x011E0F78 BLR X9
+	0x011E0F7C STR X0, [X31 + 0x18]
+	0x011E0F80 ADD X8, X31, 0x28
+	0x011E0F84 LDR X0, [X20 + 0x10]
+	0x011E0F88 STP X31, X8, [X31]
+	0x011E0F8C ADD X8, X31, 0x18
+	0x011E0F90 STR X8, [X31 + 0x10]
+	0x011E0F94 CBZ X0, 0x11E11B0
+	0x011E0F98 LDR X8, [X0]
+	0x011E0F9C LDP X9, X1, [X8 + 0x188]
+	0x011E0FA0 BLR X9
+	0x011E0FA4 LDR X8, [X31 + 0x28]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X20, X1
+	006 Move X1, X31
+	007 Move W19, W2
+	008 Move X21, X0
+	009 Call Attribute..ctor, X0
+	010 Move [X21+16], X20
+	011 Move [X21+24], W19
+	012 Move X20, [X31+16]
+	013 Move X19, [X31+24]
+	014 Move X30, [X31+32]
+	015 Move X21, [X31+40]
+	016 Return 
+

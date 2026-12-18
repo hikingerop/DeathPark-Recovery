@@ -1,0 +1,127 @@
+Type: UnityEngine.Playables.FrameData
+
+Method: System.Boolean HasFlags(UnityEngine.Playables.FrameData+Flags flag)
+
+Disassembly:
+	0x01A4CF2C MOV X19, X0
+	0x01A4CF30 LDR X1, [X20 + 0xA70]
+	0x01A4CF34 CBNZ X1, 0x1A4CF4C
+	0x01A4CF38 ADRP X0, 0xFFFFFFFFFEC08000
+
+ISIL:
+	001 Move W8, [X0+40]
+	002 NotImplemented "Instruction BICS not yet implemented."
+	003 NotImplemented "Instruction CSET not yet implemented."
+	004 Return X0
+
+Method: System.Single get_deltaTime()
+
+Disassembly:
+	0x01A4CF3C ADD X0, X0, 0xD4E
+	0x01A4CF40 BL 0xD1D578
+	0x01A4CF44 MOV X1, X0
+
+ISIL:
+	001 Move D0, [X0+8]
+	002 NotImplemented "Instruction INVALID not yet implemented."
+	003 Return V0
+
+Method: System.Single get_effectiveSpeed()
+
+Disassembly:
+	0x01A4CF48 STR X0, [X20 + 0xA70]
+	0x01A4CF4C MOV X0, X19
+
+ISIL:
+	001 Move S0, [X0+36]
+	002 Return V0
+
+Method: UnityEngine.Playables.FrameData+EvaluationType get_evaluationType()
+
+Disassembly:
+	0x01A4CF50 LDP X20, X19, [X31 + 0x10]
+	0x01A4CF54 LDR X30, [X31], #0x20
+	0x01A4CF58 BR X1
+	0x01A4CF5C STR X30, [X31 - 0x20]!
+
+ISIL:
+	001 Move W8, [X0+40]
+	002 Move W9, 1
+	003 NotImplemented "Instruction BIC not yet implemented."
+	004 Return X0
+
+Method: System.Boolean get_seekOccurred()
+
+Disassembly:
+	0x01A4CF60 STP X20, X19, [X31 + 0x10]
+	0x01A4CF64 ADRP X20, 0x612000
+	0x01A4CF68 MOV X19, X0
+
+ISIL:
+	001 Move W8, [X0+40]
+	002 Move W0, W8
+	003 ShiftRight W0, 1
+	004 And W0, W0, 1
+	005 Return X0
+
+Method: System.Boolean get_timeLooped()
+
+Disassembly:
+	0x01A4CF6C LDR X1, [X20 + 0xA78]
+	0x01A4CF70 CBNZ X1, 0x1A4CF88
+	0x01A4CF74 ADRP X0, 0xFFFFFFFFFEC0D000
+
+ISIL:
+	001 Move W8, [X0+40]
+	002 Move W0, W8
+	003 ShiftRight W0, 2
+	004 And W0, W0, 3
+	005 Return X0
+
+Method: System.Boolean get_timeHeld()
+
+Disassembly:
+	0x01A4CF78 ADD X0, X0, 0x3DD
+	0x01A4CF7C BL 0xD1D578
+	0x01A4CF80 MOV X1, X0
+
+ISIL:
+	001 Move W8, [X0+40]
+	002 Move W0, W8
+	003 ShiftRight W0, 3
+	004 And W0, W0, 7
+	005 Return X0
+
+Method: UnityEngine.Playables.PlayableOutput get_output()
+
+Disassembly:
+	0x01A4CF84 STR X0, [X20 + 0xA78]
+	0x01A4CF88 MOV X0, X19
+	0x01A4CF8C LDP X20, X19, [X31 + 0x10]
+
+ISIL:
+	001 Move X8, [X0+48]
+	002 Move X1, [X0+56]
+	003 Move X0, X8
+	004 Return X0
+
+Method: UnityEngine.Playables.PlayState get_effectivePlayState()
+
+Disassembly:
+	0x01A4CF90 LDR X30, [X31], #0x20
+	0x01A4CF94 BR X1
+	0x01A4CF98 STR X30, [X31 - 0x20]!
+	0x01A4CF9C STP X20, X19, [X31 + 0x10]
+	0x01A4CFA0 ADRP X20, 0x612000
+	0x01A4CFA4 MOV X19, X0
+
+ISIL:
+	001 Move W9, [X0+40]
+	002 Move W8, 2
+	003 Move W10, W9
+	004 ShiftRight W10, 5
+	005 And W10, W10, 31
+	006 And W31, W9, 16
+	007 NotImplemented "Instruction CSEL not yet implemented."
+	008 Return X0
+

@@ -1,0 +1,228 @@
+Type: System.ComponentModel.ListChangedEventArgs
+
+Method: System.Void .ctor(System.ComponentModel.ListChangedType listChangedType, System.Int32 newIndex)
+
+Disassembly:
+	0x017248DC LDRB W10, [X8 + 0x130]
+	0x017248E0 LDRB W9, [X1 + 0x130]
+
+ISIL:
+	001 Move TEMP, 0
+	002 Not TEMP
+	003 Move W3, TEMP
+
+Method: System.Void .ctor(System.ComponentModel.ListChangedType listChangedType, System.Int32 newIndex, System.ComponentModel.PropertyDescriptor propDesc)
+
+Disassembly:
+	0x01724964 LDRB W8, [X21 + 0x3A]
+	0x01724968 CBNZ W8, 0x1724A90
+	0x0172496C LDR W8, [X21 + 0x48]
+	0x01724970 CMP W8, W20
+	0x01724974 B.LE 0x1724AB0
+	0x01724978 ADRP X22, 0x728000
+	0x0172497C LDR X22, [X22 + 0xC20]
+	0x01724980 CBZ X19, 0x17249B0
+	0x01724984 LDR X8, [X22]
+	0x01724988 LDR X9, [X19]
+	0x0172498C LDRB W11, [X9 + 0x130]
+	0x01724990 LDRB W10, [X8 + 0x130]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X19, X3
+	006 Move TEMP, 0
+	007 Not TEMP
+	008 Move W3, TEMP
+	009 Move W20, W2
+	010 Move X21, X0
+	011 Call ListChangedEventArgs..ctor, X0, X1, X2, X3
+	012 Move [X21+32], X19
+	013 Move [X21+24], W20
+	014 Move X20, [X31+16]
+	015 Move X19, [X31+24]
+	016 Move X30, [X31+32]
+	017 Move X21, [X31+40]
+	018 Return 
+
+Method: System.Void .ctor(System.ComponentModel.ListChangedType listChangedType, System.ComponentModel.PropertyDescriptor propDesc)
+
+Disassembly:
+	0x01724994 CMP W11, W10
+	0x01724998 B.CC 0x1724A5C
+	0x0172499C LDR X9, [X9 + 0xC8]
+	0x017249A0 ADD X9, X9, X10, 0x3, LSL
+	0x017249A4 LDUR X9, [X9 - 0x8]
+	0x017249A8 CMP X9, X8
+	0x017249AC B.NE 0x1724A5C
+	0x017249B0 MOV X0, X21
+	0x017249B4 BL 0x1722F90
+	0x017249B8 LDR X21, [X21 + 0x20]
+	0x017249BC CBZ X21, 0x1724AE4
+	0x017249C0 CBZ X19, 0x1724A30
+	0x017249C4 LDR X1, [X22]
+	0x017249C8 LDR X8, [X19]
+	0x017249CC LDRB W10, [X8 + 0x130]
+	0x017249D0 LDRB W9, [X1 + 0x130]
+	0x017249D4 CMP W10, W9
+	0x017249D8 B.CC 0x1724A54
+	0x017249DC LDR X8, [X8 + 0xC8]
+	0x017249E0 ADD X8, X8, X9, 0x3, LSL
+	0x017249E4 LDUR X8, [X8 - 0x8]
+	0x017249E8 CMP X8, X1
+	0x017249EC B.NE 0x1724A54
+	0x017249F0 LDR X8, [X21]
+	0x017249F4 MOV X0, X19
+	0x017249F8 LDR X1, [X8 + 0x40]
+	0x017249FC BL 0xD1D6EC
+	0x01724A00 CBZ X0, 0x1724AEC
+	0x01724A04 LDR X1, [X22]
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31-40], X23
+	003 Move [X31+16], X22
+	004 Move [X31+24], X21
+	005 Move [X31+32], X20
+	006 Move [X31+40], X19
+	007 Move X19, X2
+	008 Move W8, [0x93A635]
+	009 Move X23, [0x6FEDD8]
+	010 Move W20, W1
+	011 Move X21, X0
+	012 Move TEMP, X8
+	013 And TEMP, TEMP, 1
+	014 Compare TEMP, 1
+	015 JumpIfEqual {20}
+	016 Move X0, [0x6FEDD8]
+	017 Call 0xD215B4
+	018 Move W8, 1
+	019 Move [X22+1589], W8
+	020 Move X0, [X23]
+	021 Move W8, [X0+228]
+	022 Compare W8, 0
+	023 JumpIfNotEqual {25}
+	024 Call 0xD216E8
+	025 Move X0, X21
+	026 Move X1, X31
+	027 Call EventArgs..ctor, X0
+	028 Move [X21+16], W20
+	029 Move [X21+32], X19
+	030 Move X20, [X31+32]
+	031 Move X19, [X31+40]
+	032 Move X22, [X31+16]
+	033 Move X21, [X31+24]
+	034 Move X30, [X31+48]
+	035 Move X23, [X31+56]
+	036 Return 
+
+Method: System.Void .ctor(System.ComponentModel.ListChangedType listChangedType, System.Int32 newIndex, System.Int32 oldIndex)
+
+Disassembly:
+	0x017248E4 CMP W10, W9
+	0x017248E8 B.CC 0x1724914
+	0x017248EC LDR X8, [X8 + 0xC8]
+	0x017248F0 ADD X8, X8, X9, 0x3, LSL
+	0x017248F4 LDUR X8, [X8 - 0x8]
+	0x017248F8 CMP X8, X1
+	0x017248FC B.NE 0x1724914
+	0x01724900 MOV X0, X20
+	0x01724904 MOV X1, X19
+	0x01724908 LDP X20, X19, [X31 + 0x10]
+	0x0172490C LDP X30, X21, [X31], #0x20
+	0x01724910 B 0x1723B90
+	0x01724914 MOV X0, X19
+	0x01724918 BL 0xD1DB94
+	0x0172491C LDR X8, [X0]
+	0x01724920 LDR X2, [X8 + 0x320]
+	0x01724924 LDR X3, [X8 + 0x318]
+	0x01724928 BR X3
+	0x0172492C STR X30, [X31 - 0x30]!
+	0x01724930 STP X22, X21, [X31 + 0x10]
+	0x01724934 STP X20, X19, [X31 + 0x20]
+	0x01724938 ADRP X22, 0x936000
+	0x0172493C MOV X19, X2
+	0x01724940 MOV W20, W1
+	0x01724944 LDRB W8, [X22 + 0x65A]
+	0x01724948 MOV X21, X0
+	0x0172494C TBNZ X8, 0x0, 0x1724964
+	0x01724950 ADRP X0, 0x728000
+	0x01724954 LDR X0, [X0 + 0xC20]
+	0x01724958 BL 0xD1D5B4
+	0x0172495C MOVZ W8, 0x1
+	0x01724960 STRB W8, [X22 + 0x65A]
+
+ISIL:
+	001 Move [X31-64], X30
+	002 Move [X31+16], X24
+	003 Move [X31+24], X23
+	004 Move [X31+32], X22
+	005 Move [X31+40], X21
+	006 Move [X31+48], X20
+	007 Move [X31+56], X19
+	008 Move W19, W3
+	009 Move W8, [0x93A636]
+	010 Move X24, [0x6FEDD8]
+	011 Move W20, W2
+	012 Move W21, W1
+	013 Move X22, X0
+	014 Move TEMP, X8
+	015 And TEMP, TEMP, 1
+	016 Compare TEMP, 1
+	017 JumpIfEqual {22}
+	018 Move X0, [0x6FEDD8]
+	019 Call 0xD215B4
+	020 Move W8, 1
+	021 Move [X23+1590], W8
+	022 Move X0, [X24]
+	023 Move W8, [X0+228]
+	024 Compare W8, 0
+	025 JumpIfNotEqual {27}
+	026 Call 0xD216E8
+	027 Move X0, X22
+	028 Move X1, X31
+	029 Call EventArgs..ctor, X0
+	030 Move [X22+16], W21
+	031 Move [X22+20], W20
+	032 Move X24, [X31+16]
+	033 Move X23, [X31+24]
+	034 Move [X22+24], W19
+	035 Move X20, [X31+48]
+	036 Move X19, [X31+56]
+	037 Move X22, [X31+32]
+	038 Move X21, [X31+40]
+	039 Move X30, [X31+64]
+	040 Return 
+
+Method: System.ComponentModel.ListChangedType get_ListChangedType()
+
+Disassembly:
+	0x01724A08 LDR X8, [X19]
+	0x01724A0C LDRB W10, [X8 + 0x130]
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+
+Method: System.Int32 get_NewIndex()
+
+Disassembly:
+	0x01724A10 LDRB W9, [X1 + 0x130]
+	0x01724A14 CMP W10, W9
+
+ISIL:
+	001 Move W0, [X0+20]
+	002 Return X0
+
+Method: System.Int32 get_OldIndex()
+
+Disassembly:
+	0x01724A18 B.CC 0x1724A54
+	0x01724A1C LDR X8, [X8 + 0xC8]
+
+ISIL:
+	001 Move W0, [X0+24]
+	002 Return X0
+

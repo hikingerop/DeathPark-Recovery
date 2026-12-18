@@ -1,0 +1,71 @@
+Type: UnityEngine.UIElements.DefaultEventSystem+InputForUIProcessor+<>c__DisplayClass14_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x01C76038 BL 0x1C1CA68
+	0x01C7603C TBZ X0, 0x0, 0x1C76054
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: UnityEngine.UIElements.EventBase <ProcessIMECompositionEvent>b__0(System.Int32 _)
+
+Disassembly:
+	0x01C76618 BLR X9
+	0x01C7661C B 0x1C76500
+	0x01C76620 MOV X21, X31
+	0x01C76624 MOVZ W24, 0x5
+	0x01C76628 ADD X8, X31, 0x20
+	0x01C7662C ADD X25, X31, 0x18
+	0x01C76630 LDR X0, [X8]
+	0x01C76634 LDR X1, [X23]
+	0x01C76638 BL 0xD1D6EC
+	0x01C7663C STR X0, [X25]
+	0x01C76640 CBZ X0, 0x1C766A0
+	0x01C76644 LDR X8, [X0]
+	0x01C76648 LDR X1, [X23]
+	0x01C7664C MOV X22, X0
+	0x01C76650 LDRH W9, [X8 + 0x12E]
+	0x01C76654 CBZ X9, 0x1C76678
+	0x01C76658 LDR X10, [X8 + 0xB0]
+	0x01C7665C ADD X10, X10, 0x8
+	0x01C76660 LDUR X11, [X10 - 0x8]
+	0x01C76664 CMP X11, X1
+	0x01C76668 B.EQ 0x1C76688
+	0x01C7666C SUBS X9, X9, 0x1
+	0x01C76670 ADD X10, X10, 0x10
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X19, X0
+	006 Move W8, [0x3EF65E]
+	007 Move X20, [0x1FF2D0]
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x1FF2D0]
+	013 Call 0xD215B4
+	014 Move W8, 1
+	015 Move [X21+1630], W8
+	016 Move X0, [X20]
+	017 Move X19, [X19+16]
+	018 Move W8, [X0+228]
+	019 Compare W8, 0
+	020 JumpIfNotEqual {22}
+	021 Call 0xD216E8
+	022 Move X0, X19
+	023 Move X20, [X31+16]
+	024 Move X19, [X31+24]
+	025 Move X1, X31
+	026 Move X30, [X31+32]
+	027 Move X21, [X31+40]
+	028 Call IMEEvent.GetPooled, X0
+	029 Return X0
+

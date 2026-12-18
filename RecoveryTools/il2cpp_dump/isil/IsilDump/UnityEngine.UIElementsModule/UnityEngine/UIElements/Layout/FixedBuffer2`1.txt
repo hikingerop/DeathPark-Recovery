@@ -1,0 +1,88 @@
+Type: UnityEngine.UIElements.Layout.FixedBuffer2`1
+
+Method: T get_Item(System.Int32 index)
+
+Disassembly:
+	0x00FF1CD4 LDR X8, [X27 + 0xC0]
+	0x00FF1CD8 MOV X1, X22
+	0x00FF1CDC LDR X0, [X8]
+	0x00FF1CE0 BL 0xD1D7C4
+	0x00FF1CE4 TBZ X25, 0x0, 0xFF1D40
+	0x00FF1CE8 TBZ X0, 0x0, 0xFF1D48
+	0x00FF1CEC LDR X25, [X20 + 0x20]
+	0x00FF1CF0 MOV X0, X22
+	0x00FF1CF4 MOV X2, X24
+	0x00FF1CF8 LDR X8, [X25 + 0xC0]
+	0x00FF1CFC LDR X8, [X8]
+	0x00FF1D00 LDR W8, [X8 + 0x28]
+	0x00FF1D04 CMP W8, 0x0
+	0x00FF1D08 SUB X8, X29, 0x28
+	0x00FF1D0C CSEL X1, X23, X8, LT
+	0x00FF1D10 BL 0x1D185E0
+	0x00FF1D14 LDR X9, [X25 + 0xC0]
+	0x00FF1D18 LDR X8, [X9]
+	0x00FF1D1C ADD X10, X8, 0x135
+	0x00FF1D20 LDRH W10, [X10]
+	0x00FF1D24 TBNZ X10, 0x0, 0xFF1D50
+	0x00FF1D28 MOV X0, X8
+	0x00FF1D2C BL 0xD54BD8
+	0x00FF1D30 LDR X8, [X20 + 0x20]
+	0x00FF1D34 LDR X9, [X8 + 0xC0]
+	0x00FF1D38 LDR X8, [X9]
+	0x00FF1D3C B 0xFF1D54
+	0x00FF1D40 SBFM W0, W0, 0x0, 0x0
+	0x00FF1D44 B 0xFF1D88
+	0x00FF1D48 MOVZ W0, 0x1
+	0x00FF1D4C B 0xFF1D88
+	0x00FF1D50 MOV X0, X8
+	0x00FF1D54 LDR W8, [X8 + 0x28]
+	0x00FF1D58 LDR X1, [X9 + 0x10]
+	0x00FF1D5C SUB X9, X29, 0x20
+	0x00FF1D60 CMP W8, 0x0
+	0x00FF1D64 CSEL X3, X19, X9, LT
+	0x00FF1D68 TBNZ X8, 0x1F, 0xFF1D70
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X8, [X2+32]
+	006 Move X19, X2
+	007 Move W20, W1
+	008 Move X21, X0
+	009 Add X9, X8, 309
+	010 NotImplemented "Instruction LDRH not yet implemented."
+	011 Move TEMP, X9
+	012 And TEMP, TEMP, 1
+	013 Compare TEMP, 1
+	014 JumpIfEqual {18}
+	015 Move X0, X8
+	016 Call 0xD58BD8
+	017 Move X8, X0
+	018 NotImplemented "Instruction CMP not yet implemented."
+	019 Move X8, [X8+192]
+	020 Move W9, W20
+	021 Move X20, [X31+16]
+	022 Move X19, [X31+24]
+	023 Move X8, [X8]
+	024 NotImplemented "Instruction LDRSW not yet implemented."
+	025 NotImplemented "Instruction NOP not yet implemented."
+	026 NotImplemented "Instruction MADD not yet implemented."
+	027 Move X30, [X31+32]
+	028 Move X21, [X31+40]
+	029 Return X0
+	030 Move X0, [0xE37730]
+	031 Call 0xD215C8
+	032 Call 0xD21804
+	033 Move X20, X0
+	034 Move X0, [0xE36AD0]
+	035 Call 0xD215C8
+	036 Move X1, X0
+	037 Move X0, X20
+	038 Move X2, X31
+	039 Call IndexOutOfRangeException..ctor, X0, X1
+	040 Move X0, X20
+	041 Move X1, X19
+	042 Call 0xD216D8
+

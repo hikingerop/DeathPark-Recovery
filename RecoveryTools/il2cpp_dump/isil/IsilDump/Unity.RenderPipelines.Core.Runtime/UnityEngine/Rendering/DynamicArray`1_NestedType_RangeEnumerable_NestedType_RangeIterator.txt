@@ -1,0 +1,108 @@
+Type: UnityEngine.Rendering.DynamicArray`1+RangeEnumerable+RangeIterator
+
+Method: System.Void .ctor(UnityEngine.Rendering.DynamicArray`1<T> setOwner, System.Int32 first, System.Int32 numItems)
+
+Disassembly:
+	0x010415B4 LDR X19, [X0 + 0x10]
+	0x010415B8 MOV X0, X20
+	0x010415BC BL 0x1D185E0
+	0x010415C0 CBZ X19, 0x1041678
+	0x010415C4 LDR X1, [X22 + 0x90]
+	0x010415C8 ADD X8, X1, 0x135
+
+ISIL:
+	001 Subtract W8, W2, 1
+	002 Add W9, W3, W2
+	003 Move [X0], X1
+	004 Move [X0+8], W8
+	005 Move [X0+12], W2
+	006 Move [X0+16], W9
+	007 Return 
+
+Method: T get_Current()
+
+Disassembly:
+	0x010415CC LDRH W8, [X8]
+	0x010415D0 TBNZ X8, 0x0, 0x10415E0
+	0x010415D4 MOV X0, X1
+	0x010415D8 BL 0xD54BD8
+	0x010415DC MOV X1, X0
+	0x010415E0 LDR X8, [X19]
+	0x010415E4 LDRH W9, [X8 + 0x12E]
+	0x010415E8 CBZ X9, 0x104160C
+	0x010415EC LDR X10, [X8 + 0xB0]
+	0x010415F0 ADD X10, X10, 0x8
+	0x010415F4 LDUR X11, [X10 - 0x8]
+	0x010415F8 CMP X11, X1
+	0x010415FC B.EQ 0x104161C
+	0x01041600 SUBS X9, X9, 0x1
+	0x01041604 ADD X10, X10, 0x10
+	0x01041608 B.NE 0x10415F4
+	0x0104160C MOV X0, X19
+	0x01041610 MOVZ W2, 0x4
+	0x01041614 BL 0xD54F0C
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, [X0]
+	005 Compare X19, 0
+	006 JumpIfEqual {26}
+	007 Move X8, X0
+	008 Move X0, [X1+32]
+	009 Move W20, [X8+8]
+	010 Add X9, X0, 309
+	011 NotImplemented "Instruction LDRH not yet implemented."
+	012 Move TEMP, X9
+	013 And TEMP, TEMP, 1
+	014 Compare TEMP, 1
+	015 JumpIfEqual {17}
+	016 Call 0xD58BD8
+	017 Move X8, [X0+192]
+	018 Move X0, X19
+	019 Move W1, W20
+	020 Move X20, [X31+16]
+	021 Move X19, [X31+24]
+	022 Move X2, [X8+16]
+	023 Move X30, [X31+32]
+	024 Call 0xFCEF08, X0, X1
+	025 Return X0
+	026 Call 0xD21814
+
+Method: System.Boolean MoveNext()
+
+Disassembly:
+	0x01041618 B 0x104162C
+	0x0104161C LDR W9, [X10]
+	0x01041620 ADD W9, W9, 0x4
+	0x01041624 ADD X8, X8, W9, 0x4, SXTW
+	0x01041628 ADD X0, X8, 0x138
+	0x0104162C LDR X1, [X0 + 0x8]
+	0x01041630 SUB X3, X29, 0x18
+	0x01041634 SUB X4, X29, 0xC
+
+ISIL:
+	001 Move W9, [X0+8]
+	002 Move W10, [X0+16]
+	003 Move X8, X0
+	004 Add W9, W9, 1
+	005 NotImplemented "Instruction CMP not yet implemented."
+	006 Move [X8+8], W9
+	007 NotImplemented "Instruction CSET not yet implemented."
+	008 Return X0
+
+Method: System.Void Reset()
+
+Disassembly:
+	0x01041638 MOV X2, X19
+	0x0104163C STUR X20, [X29 - 0x18]
+	0x01041640 LDP X0, X8, [X1 + 0x8]
+	0x01041644 BLR X8
+
+ISIL:
+	001 Move W8, [X0+12]
+	002 Subtract W8, W8, 1
+	003 Move [X0+8], W8
+	004 Return 
+

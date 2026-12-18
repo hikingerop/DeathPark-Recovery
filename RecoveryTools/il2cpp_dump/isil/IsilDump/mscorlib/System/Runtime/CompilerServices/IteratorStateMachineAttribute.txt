@@ -1,0 +1,30 @@
+Type: System.Runtime.CompilerServices.IteratorStateMachineAttribute
+
+Method: System.Void .ctor(System.Type stateMachineType)
+
+Disassembly:
+	0x011DE660 BL 0xD1D5C8
+	0x011DE664 MOV X1, X21
+	0x011DE668 B 0x11DE75C
+	0x011DE66C CMP W20, 0x2
+	0x011DE670 B.CS 0x11DE6BC
+	0x011DE674 CMP W20, 0x1
+	0x011DE678 B.NE 0x11DE6A4
+	0x011DE67C LDR X0, [X19 + 0x10]
+	0x011DE680 CBZ X0, 0x11DE6D4
+	0x011DE684 LDR X8, [X0]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Attribute..ctor, X0
+	008 Move [X20+16], X19
+	009 Move X20, [X31+16]
+	010 Move X19, [X31+24]
+	011 Move X30, [X31+32]
+	012 Return 
+

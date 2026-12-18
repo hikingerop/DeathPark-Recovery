@@ -1,0 +1,40 @@
+Type: UnityEngine.UIElements.DropdownMenuSeparator
+
+Method: System.String get_subMenuPath()
+
+Disassembly:
+	0x01C84538 LDRB W8, [X22 + 0x79C]
+	0x01C8453C MOV X20, X2
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Void .ctor(System.String subMenuPath)
+
+Disassembly:
+	0x01C84540 MOV X19, X1
+	0x01C84544 MOV X21, X0
+	0x01C84548 TBNZ X8, 0x0, 0x1C84578
+	0x01C8454C ADRP X0, 0x19B000
+	0x01C84550 LDR X0, [X0 + 0x6D8]
+	0x01C84554 BL 0xD1D5B4
+	0x01C84558 ADRP X0, 0x1EF000
+	0x01C8455C LDR X0, [X0 + 0x148]
+	0x01C84560 BL 0xD1D5B4
+	0x01C84564 ADRP X0, 0x1EF000
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Object..ctor, X0
+	008 Move [X20+16], X19
+	009 Move X20, [X31+16]
+	010 Move X19, [X31+24]
+	011 Move X30, [X31+32]
+	012 Return 
+

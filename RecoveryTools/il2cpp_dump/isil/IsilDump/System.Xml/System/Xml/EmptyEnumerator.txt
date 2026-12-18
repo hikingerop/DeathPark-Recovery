@@ -1,0 +1,79 @@
+Type: System.Xml.EmptyEnumerator
+
+Method: System.Boolean System.Collections.IEnumerator.MoveNext()
+
+Disassembly:
+	0x01647654 ADRP X0, 0x7FF000
+	0x01647658 LDR X0, [X0 + 0xF20]
+
+ISIL:
+	001 Move W0, W31
+	002 Return X0
+
+Method: System.Void System.Collections.IEnumerator.Reset()
+
+Disassembly:
+	0x0164765C BL 0xD1D5B4
+
+ISIL:
+	001 Return 
+
+Method: System.Object System.Collections.IEnumerator.get_Current()
+
+Disassembly:
+	0x01647660 ADRP X0, 0x7FC000
+	0x01647664 LDR X0, [X0 + 0xA78]
+	0x01647668 BL 0xD1D5B4
+	0x0164766C ADRP X0, 0x7DB000
+	0x01647670 LDR X0, [X0 + 0xBC0]
+	0x01647674 BL 0xD1D5B4
+	0x01647678 MOVZ W8, 0x1
+	0x0164767C STRB W8, [X20 + 0xF2F]
+	0x01647680 MOV X0, X19
+	0x01647684 MOVZ W1, 0x1
+	0x01647688 STR X31, [X31 + 0x18]
+	0x0164768C STR X31, [X31 + 0x8]
+	0x01647690 BL 0x1645880
+	0x01647694 CMP W0, 0x18
+	0x01647698 B.EQ 0x16476C0
+	0x0164769C CMP W0, 0x26
+	0x016476A0 B.NE 0x1647958
+	0x016476A4 MOV X0, X19
+	0x016476A8 MOVZ W1, 0x1
+	0x016476AC MOVZ W21, 0x1
+	0x016476B0 BL 0x1645880
+	0x016476B4 CMP W0, 0x18
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X0, [0x7F1380]
+	005 Call 0xD215C8
+	006 Move X1, X31
+	007 Call Res.GetString, X0
+	008 Move X19, X0
+	009 Move X0, [0x7E10E0]
+	010 Call 0xD215C8
+	011 Call 0xD21804
+	012 Move X1, X19
+	013 Move X2, X31
+	014 Move X20, X0
+	015 Call InvalidOperationException..ctor, X0, X1
+	016 Move X0, [0x803E18]
+	017 Call 0xD215C8
+	018 Move X1, X0
+	019 Move X0, X20
+	020 Call 0xD216D8
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x016476B8 B.EQ 0x16476C4
+	0x016476BC B 0x1647958
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

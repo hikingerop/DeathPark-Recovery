@@ -1,0 +1,49 @@
+Type: Mono.Globalization.Unicode.TailoringInfo
+
+Method: System.Void .ctor(System.Int32 lcid, System.Int32 tailoringIndex, System.Int32 tailoringCount, System.Boolean frenchSort)
+
+Disassembly:
+	0x0112E894 MOVK W9, 0x81020000
+	0x0112E898 MOV W3, W31
+	0x0112E89C SMADDL X9, X8, X9, X31
+	0x0112E8A0 UBFM X9, X9, 0x20, 0x3F
+	0x0112E8A4 ADD W9, W9, W8
+	0x0112E8A8 SBFM W10, W9, 0x7, 0x1F
+	0x0112E8AC ADD W9, W10, W9, 0x1F, LSR
+	0x0112E8B0 ADD W8, W8, W9, 0x1, LSL
+	0x0112E8B4 SUB W1, W9, 0x1B
+	0x0112E8B8 ADD W2, W8, 0x2
+	0x0112E8BC MOV W4, W31
+	0x0112E8C0 B 0x112EA14
+	0x0112E8C4 CBZ X19, 0x112EB4C
+	0x0112E8C8 MOVN W8, 0x33FF
+	0x0112E8CC MOVZ W10, 0x8103
+	0x0112E8D0 MOV X0, X19
+	0x0112E8D4 ADD W8, W21, W8
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31-40], X23
+	003 Move [X31+16], X22
+	004 Move [X31+24], X21
+	005 Move [X31+32], X20
+	006 Move [X31+40], X19
+	007 Move W22, W1
+	008 Move X1, X31
+	009 Move W19, W4
+	010 Move W20, W3
+	011 Move W21, W2
+	012 Move X23, X0
+	013 Call Object..ctor, X0
+	014 Move [X23+16], W22
+	015 Move [X23+20], W21
+	016 Move X22, [X31+16]
+	017 Move X21, [X31+24]
+	018 Move [X23+24], W20
+	019 Move [X23+28], W19
+	020 Move X20, [X31+32]
+	021 Move X19, [X31+40]
+	022 Move X30, [X31+48]
+	023 Move X23, [X31+56]
+	024 Return 
+

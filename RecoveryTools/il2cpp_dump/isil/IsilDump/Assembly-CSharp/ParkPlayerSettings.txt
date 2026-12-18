@@ -1,0 +1,52 @@
+Type: ParkPlayerSettings
+
+Method: System.Void .ctor(LocationType settingsType)
+
+Disassembly:
+	0x00E88B4C MOV X20, X1
+	0x00E88B50 LDRB W8, [X21 + 0x534]
+	0x00E88B54 LDR X22, [X22 + 0xA10]
+	0x00E88B58 MOV X19, X0
+	0x00E88B5C TBNZ X8, 0x0, 0xE88B74
+	0x00E88B60 ADRP X0, 0xF95000
+	0x00E88B64 LDR X0, [X0 + 0xA10]
+	0x00E88B68 BL 0xD1D5B4
+	0x00E88B6C MOVZ W8, 0x1
+	0x00E88B70 STRB W8, [X21 + 0x534]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W19, W1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Object..ctor, X0
+	008 Move [X20+16], W19
+	009 Move X20, [X31+16]
+	010 Move X19, [X31+24]
+	011 Move X30, [X31+32]
+	012 Return 
+
+Method: System.Single get_LookDistance()
+
+Disassembly:
+	0x00E88B74 LDR X0, [X22]
+	0x00E88B78 LDR X21, [X19 + 0x80]
+
+ISIL:
+	001 Move S0, 20
+	002 Return V0
+
+Method: System.Single get_HearbeatDistance()
+
+Disassembly:
+	0x00E88B7C LDR W8, [X0 + 0xE4]
+	0x00E88B80 CBNZ W8, 0xE88B88
+	0x00E88B84 BL 0xD1D6E8
+
+ISIL:
+	001 Move W8, 0x420C0000
+	002 Move S0, W8
+	003 Return V0
+

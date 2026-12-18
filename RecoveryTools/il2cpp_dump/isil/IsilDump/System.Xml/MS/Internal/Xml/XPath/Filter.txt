@@ -1,0 +1,55 @@
+Type: MS.Internal.Xml.XPath.Filter
+
+Method: System.Void .ctor(MS.Internal.Xml.XPath.AstNode input, MS.Internal.Xml.XPath.AstNode condition)
+
+Disassembly:
+	0x01604758 RET
+	0x0160475C CMP W24, W22
+	0x01604760 B.NE 0x160476C
+	0x01604764 MOV W0, W31
+	0x01604768 B 0x1604744
+	0x0160476C CBZ X21, 0x16047CC
+	0x01604770 LDR X8, [X21 + 0x18]
+	0x01604774 ADD X25, X21, 0x20
+	0x01604778 MOVZ W26, 0x8F
+	0x0160477C CMP W24, W8
+	0x01604780 B.CS 0x16047C8
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X20, X1
+	006 Move X1, X31
+	007 Move X19, X2
+	008 Move X21, X0
+	009 Call Object..ctor, X0
+	010 Move [X21+16], X20
+	011 Move [X21+24], X19
+	012 Move X20, [X31+16]
+	013 Move X19, [X31+24]
+	014 Move X30, [X31+32]
+	015 Move X21, [X31+40]
+	016 Return 
+
+Method: MS.Internal.Xml.XPath.AstNode+AstType get_Type()
+
+Disassembly:
+	0x01604784 SXTW X8, W24
+	0x01604788 ADD X23, X25, X8, 0x5, LSL
+
+ISIL:
+	001 Move W0, 2
+	002 Return X0
+
+Method: System.Xml.XPath.XPathResultType get_ReturnType()
+
+Disassembly:
+	0x0160478C MOV X0, X23
+	0x01604790 BL 0x1605154
+
+ISIL:
+	001 Move W0, 3
+	002 Return X0
+

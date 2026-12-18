@@ -1,0 +1,48 @@
+Type: RuStore.PayClient.PurchaseEventListener+<>c__DisplayClass8_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x013A3528 BL 0xD1D5B4
+	0x013A352C ADRP X0, 0xA97000
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Void <onPaymentFailed>b__0()
+
+Disassembly:
+	0x013A3860 BL 0x12D8828
+	0x013A3864 STP X19, X20, [X24 + 0x10]
+	0x013A3868 MOV X0, X24
+	0x013A386C STR X21, [X24 + 0x20]
+	0x013A3870 LDP X20, X19, [X31 + 0x80]
+	0x013A3874 STR W25, [X24 + 0x28]
+	0x013A3878 LDP X26, X25, [X31 + 0x50]
+	0x013A387C STR X22, [X24 + 0x30]
+	0x013A3880 LDP X22, X21, [X31 + 0x70]
+	0x013A3884 STR W27, [X24 + 0x38]
+	0x013A3888 LDP X29, X30, [X31 + 0x30]
+	0x013A388C STR X23, [X24 + 0x40]
+	0x013A3890 STRB W28, [X24 + 0x48]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X8, [X0+16]
+	003 Compare X8, 0
+	004 JumpIfEqual {16}
+	005 Move X9, [X8+40]
+	006 Compare X9, 0
+	007 JumpIfEqual {16}
+	008 Move X8, [X9+64]
+	009 Move X1, [X0+24]
+	010 Move X2, [X0+32]
+	011 Move X3, [X9+40]
+	012 Move X4, [X9+24]
+	013 Move X0, X8
+	014 Move X30, [X31+16]
+	015 CallNoReturn X4
+	016 Call 0xD21814
+

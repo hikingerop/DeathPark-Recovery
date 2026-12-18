@@ -1,0 +1,41 @@
+Type: System.Data.Index+<>c__DisplayClass86_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x014A4C04 ADRP X0, 0x99B000
+	0x014A4C08 LDR X0, [X0 + 0x178]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Void <MaintainDataView>b__0(System.Data.DataViewListener listener, System.ComponentModel.ListChangedType type, System.Data.DataRow row, System.Boolean track)
+
+Disassembly:
+	0x014A5434 MOV X0, X19
+	0x014A5438 BL 0xD1D6D8
+	0x014A543C BL 0xD1D81C
+	0x014A5440 STR X30, [X31 - 0x30]!
+	0x014A5444 STP X22, X21, [X31 + 0x10]
+	0x014A5448 STP X20, X19, [X31 + 0x20]
+	0x014A544C ADRP X21, 0xBB4000
+	0x014A5450 ADRP X22, 0x99C000
+	0x014A5454 ADRP X20, 0x99A000
+	0x014A5458 LDRB W8, [X21 + 0x36C]
+
+ISIL:
+	001 Compare X1, 0
+	002 JumpIfEqual {11}
+	003 Move W8, [X0+16]
+	004 Move X2, X3
+	005 And W3, W4, 1
+	006 Move X0, X1
+	007 Move X4, X31
+	008 Move W1, W8
+	009 Call DataViewListener.MaintainDataView, X0, X1, X2, X3
+	010 Return 
+	011 Move [X31-16], X30
+	012 Call 0xD21814
+

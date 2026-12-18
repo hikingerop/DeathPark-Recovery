@@ -1,0 +1,121 @@
+Type: System.Dynamic.UnaryOperationBinder
+
+Method: System.Dynamic.DynamicMetaObject FallbackUnaryOperation(System.Dynamic.DynamicMetaObject target)
+
+Disassembly:
+	0x014214B4 BLR X9
+	0x014214B8 LDR X8, [X24]
+	0x014214BC MOV X21, X0
+	0x014214C0 LDR W9, [X8 + 0xE4]
+
+ISIL:
+	001 Move X8, [X0]
+	002 Move X2, X31
+	003 Move X4, [X8+456]
+	004 Move X3, [X8+464]
+	005 CallNoReturn X4
+
+Method: System.Dynamic.DynamicMetaObject FallbackUnaryOperation(System.Dynamic.DynamicMetaObject target, System.Dynamic.DynamicMetaObject errorSuggestion)
+
+Disassembly:
+	
+
+ISIL:
+No ISIL was generated
+Method: System.Dynamic.DynamicMetaObject Bind(System.Dynamic.DynamicMetaObject target, System.Dynamic.DynamicMetaObject[] args)
+
+Disassembly:
+	0x014214C4 CBNZ W9, 0x14214D0
+	0x014214C8 MOV X0, X8
+	0x014214CC BL 0xD1D6E8
+	0x014214D0 MOV X0, X21
+	0x014214D4 MOV X1, X20
+	0x014214D8 BL 0x141C508
+	0x014214DC TBNZ X0, 0x0, 0x14217DC
+	0x014214E0 CBZ X20, 0x14217E4
+	0x014214E4 MOV X0, X20
+	0x014214E8 MOV X1, X31
+	0x014214EC BL 0x12B0C20
+	0x014214F0 TBZ X0, 0x0, 0x1421564
+	0x014214F4 MOV X0, X19
+	0x014214F8 MOV X1, X31
+	0x014214FC BL 0x11E4F20
+	0x01421500 CBZ X0, 0x14217E4
+	0x01421504 LDR X8, [X0]
+	0x01421508 LDR X9, [X8 + 0x978]
+	0x0142150C LDR X1, [X8 + 0x980]
+	0x01421510 BLR X9
+	0x01421514 CBZ X0, 0x14217E4
+	0x01421518 LDR X8, [X0]
+	0x0142151C ADRP X10, 0xA17000
+	0x01421520 MOV X21, X0
+	0x01421524 LDRH W9, [X8 + 0x12E]
+	0x01421528 LDR X10, [X10 + 0x7D8]
+	0x0142152C LDR X1, [X10]
+	0x01421530 CBZ X9, 0x1421554
+	0x01421534 LDR X10, [X8 + 0xB0]
+	0x01421538 ADD X10, X10, 0x8
+	0x0142153C LDUR X11, [X10 - 0x8]
+	0x01421540 CMP X11, X1
+	0x01421544 B.EQ 0x142156C
+	0x01421548 SUBS X9, X9, 0x1
+	0x0142154C ADD X10, X10, 0x10
+	0x01421550 B.NE 0x142153C
+	0x01421554 MOV X0, X21
+	0x01421558 MOV W2, W31
+	0x0142155C BL 0xD54F0C
+	0x01421560 B 0x1421578
+	0x01421564 MOV X21, X23
+	0x01421568 B 0x1421740
+	0x0142156C LDRSW X9, [X10]
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31-40], X23
+	003 Move [X31+16], X22
+	004 Move [X31+24], X21
+	005 Move [X31+32], X20
+	006 Move [X31+40], X19
+	007 Move X21, X2
+	008 Move W8, [0xC3BEFF]
+	009 Move X23, [0xA18A00]
+	010 Move X19, X1
+	011 Move X20, X0
+	012 Move TEMP, X8
+	013 And TEMP, TEMP, 1
+	014 Compare TEMP, 1
+	015 Invalid "Jump target not found in method."
+	016 Move X0, [0xA18A00]
+	017 Call 0xD215B4
+	018 Move X0, [0xA09430]
+	019 Call 0xD215B4
+	020 Move W8, 1
+	021 Move [X22+3839], W8
+	022 Move X0, X19
+	023 Move X22, [0xA09430]
+	024 Move X1, [X23]
+	025 Call ContractUtils.RequiresNotNull, X0, X1
+	026 Compare X21, 0
+	027 JumpIfEqual {31}
+	028 Move W8, [X21+24]
+	029 NotImplemented "Instruction CMP not yet implemented."
+	030 NotImplemented "Instruction CSET not yet implemented."
+	031 Move W0, 1
+	032 Move X1, [X22]
+	033 Call ContractUtils.Requires, X0, X1
+	034 Compare X19, 0
+	035 JumpIfEqual {48}
+	036 Move X8, [X19]
+	037 Move X0, X19
+	038 Move X1, X20
+	039 Move X20, [X31+32]
+	040 Move X19, [X31+40]
+	041 Move X22, [X31+16]
+	042 Move X21, [X31+24]
+	043 Move X2, [X8+544]
+	044 Move X3, [X8+536]
+	045 Move X30, [X31+48]
+	046 Move X23, [X31+56]
+	047 CallNoReturn X3
+	048 Call 0xD21814
+

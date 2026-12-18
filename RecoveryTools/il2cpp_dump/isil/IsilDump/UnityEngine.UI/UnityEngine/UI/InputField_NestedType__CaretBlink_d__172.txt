@@ -1,0 +1,232 @@
+Type: UnityEngine.UI.InputField+<CaretBlink>d__172
+
+Method: System.Void .ctor(System.Int32 <>1__state)
+
+Disassembly:
+	0x01CDFDC0 B.GE 0x1CDFE60
+	0x01CDFDC4 MOV X0, X19
+	0x01CDFDC8 BL 0x1CD9D40
+	0x01CDFDCC ADRP X8, 0x195000
+	0x01CDFDD0 MOV X20, X0
+	0x01CDFDD4 LDR X8, [X8 + 0xF58]
+	0x01CDFDD8 LDR X8, [X8]
+	0x01CDFDDC LDR W9, [X8 + 0xE4]
+	0x01CDFDE0 CBNZ W9, 0x1CDFDEC
+	0x01CDFDE4 MOV X0, X8
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W19, W1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Object..ctor, X0
+	008 Move [X20+16], W19
+	009 Move X20, [X31+16]
+	010 Move X19, [X31+24]
+	011 Move X30, [X31+32]
+	012 Return 
+
+Method: System.Void System.IDisposable.Dispose()
+
+Disassembly:
+	0x01CE6FEC BL 0xD1D804
+
+ISIL:
+	001 Return 
+
+Method: System.Boolean MoveNext()
+
+Disassembly:
+	0x01CE6FF0 MOV X19, X0
+	0x01CE6FF4 ADRP X0, 0x17B000
+	0x01CE6FF8 LDR X0, [X0 + 0xE80]
+	0x01CE6FFC BL 0xD1D5C8
+	0x01CE7000 MOV X1, X0
+	0x01CE7004 MOV X0, X19
+	0x01CE7008 MOV X2, X31
+	0x01CE700C BL 0x1292C24
+	0x01CE7010 ADRP X0, 0x17A000
+	0x01CE7014 LDR X0, [X0 + 0xE88]
+	0x01CE7018 BL 0xD1D5C8
+	0x01CE701C MOV X1, X0
+	0x01CE7020 MOV X0, X19
+	0x01CE7024 BL 0xD1D6D8
+	0x01CE7028 MOVZ W8, 0x5556
+	0x01CE702C LDR W9, [X0 + 0x28]
+	0x01CE7030 CMP W1, 0x0
+	0x01CE7034 MOVK W8, 0x55550000
+	0x01CE7038 SMADDL X8, X9, X8, X31
+	0x01CE703C UBFM X10, X8, 0x3F, 0x3F
+	0x01CE7040 UBFM X8, X8, 0x20, 0x3F
+	0x01CE7044 ADD W11, W8, W10
+	0x01CE7048 ADD W8, W8, W10
+	0x01CE704C ADD W11, W11, W11, 0x1, LSL
+	0x01CE7050 SUB W9, W9, W11
+	0x01CE7054 CSEL W8, W8, W9, NE
+	0x01CE7058 SCVTF S0, W8, 0x1
+	0x01CE705C RET
+	0x01CE7060 SUB X31, X31, 0x60
+	0x01CE7064 STR D10, [X31 + 0x10]
+	0x01CE7068 STP D9, D8, [X31 + 0x20]
+	0x01CE706C STP X30, X23, [X31 + 0x30]
+	0x01CE7070 STP X22, X21, [X31 + 0x40]
+	0x01CE7074 STP X20, X19, [X31 + 0x50]
+	0x01CE7078 FMOV S8, S2
+	0x01CE707C FMOV S10, S1
+	0x01CE7080 ADRP X23, 0x37A000
+	0x01CE7084 FMOV S9, S0
+	0x01CE7088 ADRP X22, 0x136000
+	0x01CE708C LDRB W8, [X23 + 0xDA7]
+	0x01CE7090 LDR X22, [X22 + 0xA10]
+	0x01CE7094 MOV W20, W2
+	0x01CE7098 MOV X19, X1
+	0x01CE709C MOV X21, X0
+	0x01CE70A0 TBNZ X8, 0x0, 0x1CE70B8
+	0x01CE70A4 ADRP X0, 0x136000
+	0x01CE70A8 LDR X0, [X0 + 0xA10]
+	0x01CE70AC BL 0xD1D5B4
+	0x01CE70B0 MOVZ W8, 0x1
+	0x01CE70B4 STRB W8, [X23 + 0xDA7]
+	0x01CE70B8 LDR X0, [X22]
+	0x01CE70BC STR X31, [X31 + 0x18]
+	0x01CE70C0 STR X31, [X31 + 0x8]
+	0x01CE70C4 LDR W8, [X0 + 0xE4]
+	0x01CE70C8 CBNZ W8, 0x1CE70D0
+	0x01CE70CC BL 0xD1D6E8
+	0x01CE70D0 MOV X0, X19
+	0x01CE70D4 MOV X1, X31
+	0x01CE70D8 MOV X2, X31
+	0x01CE70DC BL 0x1A33320
+	0x01CE70E0 TBZ X0, 0x0, 0x1CE7100
+	0x01CE70E4 LDP X20, X19, [X31 + 0x50]
+	0x01CE70E8 LDR D10, [X31 + 0x10]
+	0x01CE70EC LDP X22, X21, [X31 + 0x40]
+	0x01CE70F0 LDP X30, X23, [X31 + 0x30]
+
+ISIL:
+	001 Move [X31-48], D8
+	002 Move [X31+16], X30
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move W8, [X0+16]
+	007 Move X20, [X0+32]
+	008 Move X19, X0
+	009 Subtract W9, W8, 1
+	010 NotImplemented "Instruction CMP not yet implemented."
+	011 Move TEMP, 0
+	012 Not TEMP
+	013 Move W8, TEMP
+	014 Move [X19+16], W8
+	015 Compare X20, 0
+	016 JumpIfEqual {70}
+	017 Move W8, [X20+464]
+	018 Compare W8, 0
+	019 JumpIfEqual {61}
+	020 Move S0, [X20+392]
+	021 NotImplemented "Instruction FCMP not yet implemented."
+	022 Move S1, 1
+	023 Move X0, X31
+	024 NotImplemented "Instruction FDIV not yet implemented."
+	025 Call Time.get_unscaledTime
+	026 Move S1, [X20+480]
+	027 Subtract S0, S0, S1
+	028 Move S1, S8
+	029 Call 0x1D1C8A0
+	030 Move S1, 0.5
+	031 Move W9, [X20+468]
+	032 Multiply S1, S8, S1
+	033 NotImplemented "Instruction FCMP not yet implemented."
+	034 NotImplemented "Instruction CSET not yet implemented."
+	035 NotImplemented "Instruction CMP not yet implemented."
+	036 Move X0, X20
+	037 Move [X20+468], W8
+	038 Call InputField.get_caretPositionInternal, X0
+	039 Move W21, W0
+	040 Move X0, X20
+	041 Call InputField.get_caretSelectPositionInternal, X0
+	042 NotImplemented "Instruction CMP not yet implemented."
+	043 Move X0, X20
+	044 Call InputField.MarkGeometryAsDirty, X0
+	045 Move W8, 2
+	046 Move [X19+24], X31
+	047 Move W0, 1
+	048 Move [X19+16], W8
+	049 Compare W8, 0
+	050 JumpIfNotEqual {63}
+	051 Move TEMP, 0
+	052 Not TEMP
+	053 Move W8, TEMP
+	054 Move [X19+16], W8
+	055 Compare X20, 0
+	056 JumpIfEqual {70}
+	057 Move W0, 1
+	058 Move [X19+24], X31
+	059 Move [X20+468], W0
+	060 Move [X19+16], W0
+	061 Move W0, W31
+	062 Move [X20+472], X31
+	063 Move W0, W31
+	064 Move X20, [X31+32]
+	065 Move X19, [X31+40]
+	066 Move X30, [X31+16]
+	067 Move X21, [X31+24]
+	068 Move V8, [X31+48]
+	069 Return X0
+	070 Call 0xD21814
+
+Method: System.Object System.Collections.Generic.IEnumerator<System.Object>.get_Current()
+
+Disassembly:
+	0x01CE70F4 LDP D9, D8, [X31 + 0x20]
+	0x01CE70F8 ADD X31, X31, 0x60
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Void System.Collections.IEnumerator.Reset()
+
+Disassembly:
+	0x01CE70FC RET
+	0x01CE7100 CMP W20, 0x0
+	0x01CE7104 MOVZ W8, 0x2F04
+	0x01CE7108 MOVZ W9, 0x1F02
+	0x01CE710C CSEL W3, W9, W8, EQ
+	0x01CE7110 ADD X0, X21, 0x38
+	0x01CE7114 MOV X1, X21
+	0x01CE7118 MOV X2, X19
+	0x01CE711C MOV X4, X31
+	0x01CE7120 BL 0x1A3E26C
+	0x01CE7124 ADRP X21, 0x36F000
+	0x01CE7128 LDRB W8, [X21 + 0x3D7]
+	0x01CE712C CBNZ W8, 0x1CE7144
+	0x01CE7130 ADRP X0, 0x138000
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X0, [0x13A9F0]
+	004 Call 0xD215C8
+	005 Call 0xD21804
+	006 Move X1, X31
+	007 Move X19, X0
+	008 Call NotSupportedException..ctor, X0
+	009 Move X0, [0x191FD8]
+	010 Call 0xD215C8
+	011 Move X1, X0
+	012 Move X0, X19
+	013 Call 0xD216D8
+
+Method: System.Object System.Collections.IEnumerator.get_Current()
+
+Disassembly:
+	0x01CE7134 LDR X0, [X0 + 0xDE8]
+	0x01CE7138 BL 0xD1D5B4
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+

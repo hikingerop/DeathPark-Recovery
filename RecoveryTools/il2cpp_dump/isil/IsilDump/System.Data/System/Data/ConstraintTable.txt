@@ -1,0 +1,35 @@
+Type: System.Data.ConstraintTable
+
+Method: System.Void .ctor(System.Data.DataTable t, System.Xml.Schema.XmlSchemaIdentityConstraint c)
+
+Disassembly:
+	0x014ADDB8 LDR X1, [X27]
+	0x014ADDBC LDRH W9, [X8 + 0x12E]
+	0x014ADDC0 CBZ X9, 0x14ADDE4
+	0x014ADDC4 LDR X10, [X8 + 0xB0]
+	0x014ADDC8 ADD X10, X10, 0x8
+	0x014ADDCC LDUR X11, [X10 - 0x8]
+	0x014ADDD0 CMP X11, X1
+	0x014ADDD4 B.EQ 0x14ADDF4
+	0x014ADDD8 SUBS X9, X9, 0x1
+	0x014ADDDC ADD X10, X10, 0x10
+	0x014ADDE0 B.NE 0x14ADDCC
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X20, X1
+	006 Move X1, X31
+	007 Move X19, X2
+	008 Move X21, X0
+	009 Call Object..ctor, X0
+	010 Move [X21+16], X20
+	011 Move [X21+24], X19
+	012 Move X20, [X31+16]
+	013 Move X19, [X31+24]
+	014 Move X30, [X31+32]
+	015 Move X21, [X31+40]
+	016 Return 
+

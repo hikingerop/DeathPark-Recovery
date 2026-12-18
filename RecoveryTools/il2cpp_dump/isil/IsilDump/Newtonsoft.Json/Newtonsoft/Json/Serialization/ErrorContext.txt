@@ -1,0 +1,88 @@
+Type: Newtonsoft.Json.Serialization.ErrorContext
+
+Method: System.Void .ctor(System.Object originalObject, System.Object member, System.String path, System.Exception error)
+
+Disassembly:
+	0x01358010 LDR X8, [X8 + 0xC8]
+	0x01358014 ADD X8, X8, X9, 0x3, LSL
+	0x01358018 LDUR X8, [X8 - 0x8]
+	0x0135801C CMP X8, X1
+	0x01358020 B.NE 0x1358050
+	0x01358024 ADRP X21, 0xAE0000
+	0x01358028 MOV X0, X20
+	0x0135802C MOV X1, X19
+	0x01358030 LDR X21, [X21 + 0xE30]
+	0x01358034 MOV X2, X31
+	0x01358038 BL 0x133EA24
+	0x0135803C MOV X0, X20
+	0x01358040 LDP X20, X19, [X31 + 0x10]
+	0x01358044 LDR X1, [X21]
+	0x01358048 LDP X30, X21, [X31], #0x20
+	0x0135804C B 0xFA1E64
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31-40], X23
+	003 Move [X31+16], X22
+	004 Move [X31+24], X21
+	005 Move [X31+32], X20
+	006 Move [X31+40], X19
+	007 Move X22, X1
+	008 Move X1, X31
+	009 Move X19, X4
+	010 Move X20, X3
+	011 Move X21, X2
+	012 Move X23, X0
+	013 Call Object..ctor, X0
+	014 Move [X23+24], X19
+	015 Move [X23+32], X22
+	016 Move [X23+40], X21
+	017 Move [X23+48], X20
+	018 Move X20, [X31+32]
+	019 Move X19, [X31+40]
+	020 Move X22, [X31+16]
+	021 Move X21, [X31+24]
+	022 Move X30, [X31+48]
+	023 Move X23, [X31+56]
+	024 Return 
+
+Method: System.Boolean get_Traced()
+
+Disassembly:
+	0x01358050 MOV X0, X19
+	0x01358054 BL 0xD1DB94
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+
+Method: System.Void set_Traced(System.Boolean value)
+
+Disassembly:
+	0x01358058 STP X29, X30, [X31 - 0x60]!
+	0x0135805C STP X28, X27, [X31 + 0x10]
+
+ISIL:
+	001 Move [X0+16], W1
+	002 Return 
+
+Method: System.Exception get_Error()
+
+Disassembly:
+	0x01358060 STP X26, X25, [X31 + 0x20]
+	0x01358064 STP X24, X23, [X31 + 0x30]
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Boolean get_Handled()
+
+Disassembly:
+	0x01358068 STP X22, X21, [X31 + 0x40]
+	0x0135806C STP X20, X19, [X31 + 0x50]
+
+ISIL:
+	001 Move W0, [X0+56]
+	002 Return X0
+

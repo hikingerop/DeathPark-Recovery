@@ -1,0 +1,38 @@
+Type: System.Linq.Expressions.InstanceMethodCallExpression
+
+Method: System.Void .ctor(System.Reflection.MethodInfo method, System.Linq.Expressions.Expression instance)
+
+Disassembly:
+	0x013DACF0 LDR X9, [X8 + 0xB8]
+	0x013DACF4 LDR X8, [X9 + 0x30]
+	0x013DACF8 STR X0, [X9 + 0xC0]
+	0x013DACFC MOV X0, X8
+	0x013DAD00 BL 0x13BE448
+	0x013DAD04 LDR X8, [X21]
+	0x013DAD08 LDR X8, [X8 + 0xB8]
+	0x013DAD0C STR X0, [X8 + 0xC8]
+	0x013DAD10 MOV X0, X31
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X2
+	005 Move X20, X0
+	006 Call MethodCallExpression..ctor, X0, X1
+	007 Move [X20+24], X19
+	008 Move X20, [X31+16]
+	009 Move X19, [X31+24]
+	010 Move X30, [X31+32]
+	011 Return 
+
+Method: System.Linq.Expressions.Expression GetInstance()
+
+Disassembly:
+	0x013DAD14 BL 0x13BE3C0
+	0x013DAD18 LDR X8, [X21]
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+

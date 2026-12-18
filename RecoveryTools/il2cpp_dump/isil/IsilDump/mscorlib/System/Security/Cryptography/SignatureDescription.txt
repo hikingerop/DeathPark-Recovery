@@ -1,0 +1,53 @@
+Type: System.Security.Cryptography.SignatureDescription
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x01180028 LDR X8, [X8 + 0x780]
+	0x0118002C LDR X1, [X8]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Void set_KeyAlgorithm(System.String value)
+
+Disassembly:
+	0x01180030 MOV X0, X21
+	0x01180034 MOV X2, X31
+
+ISIL:
+	001 Move [X0+16], X1
+	002 Return 
+
+Method: System.Void set_DigestAlgorithm(System.String value)
+
+Disassembly:
+	0x01180038 BL 0x1142EA4
+	0x0118003C MOV X21, X31
+
+ISIL:
+	001 Move [X0+24], X1
+	002 Return 
+
+Method: System.Void set_FormatterAlgorithm(System.String value)
+
+Disassembly:
+	0x01180040 TBZ X0, 0x0, 0x117F55C
+	0x01180044 ADRP X8, 0xCAC000
+
+ISIL:
+	001 Move [X0+32], X1
+	002 Return 
+
+Method: System.Void set_DeformatterAlgorithm(System.String value)
+
+Disassembly:
+	0x01180048 LDR X8, [X8 + 0x530]
+	0x0118004C LDR X0, [X8]
+
+ISIL:
+	001 Move [X0+40], X1
+	002 Return 
+

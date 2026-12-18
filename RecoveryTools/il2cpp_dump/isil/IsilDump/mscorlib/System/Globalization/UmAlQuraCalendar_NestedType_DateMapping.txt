@@ -1,0 +1,42 @@
+Type: System.Globalization.UmAlQuraCalendar+DateMapping
+
+Method: System.Void .ctor(System.Int32 MonthsLengthFlags, System.Int32 GYear, System.Int32 GMonth, System.Int32 GDay)
+
+Disassembly:
+	0x01237BD0 LDR X9, [X9]
+	0x01237BD4 STR X10, [X0 + 0x8A8]
+	0x01237BD8 STR X9, [X0 + 0x8A0]
+	0x01237BDC B.EQ 0x123AB84
+	0x01237BE0 ADRP X9, 0xBFA000
+	0x01237BE4 MOVZ W10, 0x4F36
+	0x01237BE8 CMP W8, 0x8A
+	0x01237BEC LDR X9, [X9 + 0x730]
+	0x01237BF0 LDR X9, [X9]
+	0x01237BF4 STR X10, [X0 + 0x8B8]
+	0x01237BF8 STR X9, [X0 + 0x8B0]
+	0x01237BFC B.LS 0x123AB84
+	0x01237C00 ADRP X9, 0xBFA000
+	0x01237C04 MOVZ W10, 0x51A9
+	0x01237C08 CMP W8, 0x8B
+	0x01237C0C LDR X9, [X9 + 0x7A8]
+
+ISIL:
+	001 Subtract X31, X31, 32
+	002 Move [X31+16], X30
+	003 Move [X31+24], X19
+	004 Move X19, X0
+	005 Move [X0], W1
+	006 Add X0, X31, 8
+	007 Move W1, W2
+	008 Move W2, W3
+	009 Move W3, W4
+	010 Move X4, X31
+	011 Move [X31+8], X31
+	012 Call DateTime..ctor, X0, X1, X2, X3
+	013 Move X8, [X31+8]
+	014 Move [X19+8], X8
+	015 Move X30, [X31+16]
+	016 Move X19, [X31+24]
+	017 Add X31, X31, 32
+	018 Return 
+

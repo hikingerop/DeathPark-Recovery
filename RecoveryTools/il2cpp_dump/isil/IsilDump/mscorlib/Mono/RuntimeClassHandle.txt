@@ -1,0 +1,231 @@
+Type: Mono.RuntimeClassHandle
+
+Method: System.Void .ctor(Mono.RuntimeStructs+MonoClass* value)
+
+Disassembly:
+	0x0112BAE0 B.CS 0x112BB10
+	0x0112BAE4 ANDS W31, W9, 0x1
+
+ISIL:
+	001 Move [X0], X1
+	002 Return 
+
+Method: System.Void .ctor(System.IntPtr ptr)
+
+Disassembly:
+	0x0112BAE8 B 0x112BB38
+	0x0112BAEC MOVN W8, 0x30ED
+	0x0112BAF0 ADD W8, W0, W8
+	0x0112BAF4 AND W9, W8, 0xFFFF
+	0x0112BAF8 CMP W9, 0x9
+	0x0112BAFC B.CS 0x112BA64
+	0x0112BB00 MOVZ W9, 0x181
+	0x0112BB04 LSRV W8, W9, W8
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X0
+	004 Move X0, X1
+	005 Move X1, X31
+	006 Call IntPtr.op_Explicit, X0
+	007 Move [X19], X0
+	008 Move X30, [X31+16]
+	009 Move X19, [X31+24]
+	010 Return 
+
+Method: Mono.RuntimeStructs+MonoClass* get_Value()
+
+Disassembly:
+	0x0112BB08 AND W0, W8, 0x1
+	0x0112BB0C RET
+
+ISIL:
+	001 Move X0, [X0]
+	002 Return X0
+
+Method: System.Boolean Equals(System.Object obj)
+
+Disassembly:
+	0x0112BB10 MOVZ W9, 0x308E
+	0x0112BB14 CMP W9, W0, UXTH
+	0x0112BB18 B.NE 0x112BB24
+	0x0112BB1C MOVZ W0, 0x1
+	0x0112BB20 RET
+	0x0112BB24 MOVN W9, 0x30A0
+	0x0112BB28 ADD W8, W8, W9
+	0x0112BB2C CMP W8, 0x9
+	0x0112BB30 B.CS 0x112BA64
+	0x0112BB34 ANDS W31, W8, 0x1
+	0x0112BB38 CSET W0, EQ
+	0x0112BB3C RET
+	0x0112BB40 STR X30, [X31 - 0x20]!
+	0x0112BB44 STP X20, X19, [X31 + 0x10]
+	0x0112BB48 ADRP X20, 0xF2C000
+	0x0112BB4C ADRP X19, 0xCFF000
+	0x0112BB50 LDRB W8, [X20 + 0x3E8]
+	0x0112BB54 LDR X19, [X19 + 0xAD8]
+	0x0112BB58 TBNZ X8, 0x0, 0x112BB70
+	0x0112BB5C ADRP X0, 0xCFF000
+	0x0112BB60 LDR X0, [X0 + 0xAD8]
+	0x0112BB64 BL 0xD1D5B4
+	0x0112BB68 MOVZ W8, 0x1
+	0x0112BB6C STRB W8, [X20 + 0x3E8]
+	0x0112BB70 LDR X0, [X19]
+	0x0112BB74 LDR W8, [X0 + 0xE4]
+	0x0112BB78 CBNZ W8, 0x112BB84
+	0x0112BB7C BL 0xD1D6E8
+	0x0112BB80 LDR X0, [X19]
+	0x0112BB84 LDR X8, [X0 + 0xB8]
+	0x0112BB88 LDP X20, X19, [X31 + 0x10]
+	0x0112BB8C LDRB W0, [X8 + 0x90]
+	0x0112BB90 LDR X30, [X31], #0x20
+	0x0112BB94 RET
+	0x0112BB98 SUB X31, X31, 0x30
+	0x0112BB9C STP X30, X21, [X31 + 0x10]
+	0x0112BBA0 STP X20, X19, [X31 + 0x20]
+	0x0112BBA4 ADRP X21, 0xF2C000
+	0x0112BBA8 ADRP X20, 0xCFF000
+	0x0112BBAC MOV X19, X0
+	0x0112BBB0 LDRB W8, [X21 + 0x3E9]
+	0x0112BBB4 LDR X20, [X20 + 0xB90]
+	0x0112BBB8 TBNZ X8, 0x0, 0x112BBDC
+	0x0112BBBC ADRP X0, 0xCFF000
+	0x0112BBC0 LDR X0, [X0 + 0xB90]
+	0x0112BBC4 BL 0xD1D5B4
+	0x0112BBC8 ADRP X0, 0xCFF000
+	0x0112BBCC LDR X0, [X0 + 0xB98]
+	0x0112BBD0 BL 0xD1D5B4
+	0x0112BBD4 MOVZ W8, 0x1
+	0x0112BBD8 STRB W8, [X21 + 0x3E9]
+	0x0112BBDC LDR X0, [X20]
+	0x0112BBE0 STR W31, [X31 + 0xC]
+	0x0112BBE4 STR X31, [X31]
+	0x0112BBE8 BL 0xD1D5A0
+	0x0112BBEC CBZ X0, 0x112BC4C
+	0x0112BBF0 ADRP X8, 0xCFF000
+	0x0112BBF4 LDR X8, [X8 + 0xB98]
+	0x0112BBF8 LDR X1, [X8]
+	0x0112BBFC LDR X8, [X0]
+	0x0112BC00 LDRB W10, [X8 + 0x130]
+	0x0112BC04 LDRB W9, [X1 + 0x130]
+
+ISIL:
+	001 Subtract X31, X31, 64
+	002 Move [X31+16], X30
+	003 Move [X31+24], X23
+	004 Move [X31+32], X22
+	005 Move [X31+40], X21
+	006 Move [X31+48], X20
+	007 Move [X31+56], X19
+	008 Move X19, X1
+	009 Move X20, X0
+	010 Move W8, [0xF303C0]
+	011 Move TEMP, X8
+	012 And TEMP, TEMP, 1
+	013 Compare TEMP, 1
+	014 JumpIfEqual {19}
+	015 Move X0, [0xD03970]
+	016 Call 0xD215B4
+	017 Move W8, 1
+	018 Move [X21+960], W8
+	019 Compare X19, 0
+	020 JumpIfEqual {49}
+	021 Add X1, X31, 8
+	022 Move X23, [0xD03970]
+	023 Move X8, [X20]
+	024 Move X0, [X23]
+	025 Move [X31+8], X8
+	026 Call 0xD216F0
+	027 Move X1, X31
+	028 Call "il2cpp_vm_object_is_inst", X0
+	029 Move X21, X0
+	030 Move X0, X19
+	031 Move X1, X31
+	032 Call "il2cpp_vm_object_is_inst", X0
+	033 Move X22, X0
+	034 Move X8, [0xCF7370]
+	035 Move X8, [X8+224]
+	036 Move W9, [X8+228]
+	037 Compare W9, 0
+	038 JumpIfNotEqual {41}
+	039 Move X0, X8
+	040 Call 0xD216E8
+	041 Move X0, X21
+	042 Move X1, X22
+	043 Move X2, X31
+	044 Call Type.op_Inequality, X0, X1
+	045 Move TEMP, X0
+	046 And TEMP, TEMP, 1
+	047 Compare TEMP, 1
+	048 JumpIfNotEqual {50}
+	049 Move W0, W31
+	050 Move X1, [X23]
+	051 Move X8, [X19]
+	052 Move X8, [X8+64]
+	053 Move X9, [X1+64]
+	054 NotImplemented "Instruction CMP not yet implemented."
+	055 Move X20, [X20]
+	056 Move X0, X19
+	057 Call 0xD216F4
+	058 Move X8, [X0]
+	059 NotImplemented "Instruction CMP not yet implemented."
+	060 NotImplemented "Instruction CSET not yet implemented."
+	061 Move X20, [X31+48]
+	062 Move X19, [X31+56]
+	063 Move X22, [X31+32]
+	064 Move X21, [X31+40]
+	065 Move X30, [X31+16]
+	066 Move X23, [X31+24]
+	067 Add X31, X31, 64
+	068 Return X0
+	069 Move X0, X19
+	070 Call 0xD21B94
+
+Method: System.Int32 GetHashCode()
+
+Disassembly:
+	0x0112BC08 CMP W10, W9
+	0x0112BC0C B.CC 0x112BC48
+	0x0112BC10 LDR X8, [X8 + 0xC8]
+	0x0112BC14 ADD X8, X8, X9, 0x3, LSL
+	0x0112BC18 LDUR X8, [X8 - 0x8]
+	0x0112BC1C CMP X8, X1
+	0x0112BC20 B.NE 0x112BC48
+	0x0112BC24 ADD X2, X31, 0xC
+	0x0112BC28 ADD X3, X31, 0x0
+	0x0112BC2C MOV X1, X19
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X31
+	003 Move X0, [X0]
+	004 Move X1, X31
+	005 Call IntPtr.op_Explicit, X0
+	006 Move [X31+8], X0
+	007 Add X0, X31, 8
+	008 Move X1, X31
+	009 Call IntPtr.GetHashCode, X0
+	010 Move X30, [X31+16]
+	011 Return X0
+
+Method: System.IntPtr GetTypeFromClass(Mono.RuntimeStructs+MonoClass* klass)
+
+Disassembly:
+	0x0112BC30 MOV X4, X31
+
+ISIL:
+	001 Call 0xD27034
+	002 Return X0
+
+Method: System.RuntimeTypeHandle GetTypeHandle()
+
+Disassembly:
+	0x0112BC34 BL 0x11EFEE8
+	0x0112BC38 LDP X20, X19, [X31 + 0x20]
+
+ISIL:
+	001 Move X0, [X0]
+	002 Call 0xD27034
+	003 Return X0
+

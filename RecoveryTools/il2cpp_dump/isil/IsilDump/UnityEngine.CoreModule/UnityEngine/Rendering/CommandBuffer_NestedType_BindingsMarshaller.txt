@@ -1,0 +1,19 @@
+Type: UnityEngine.Rendering.CommandBuffer+BindingsMarshaller
+
+Method: System.IntPtr ConvertToNative(UnityEngine.Rendering.CommandBuffer commandBuffer)
+
+Disassembly:
+	0x01A64344 CMP W8, W9
+	0x01A64348 CSET W0, EQ
+	0x01A6434C B 0x1A64354
+	0x01A64350 MOV W0, W31
+	0x01A64354 LDP X20, X19, [X31 + 0x20]
+
+ISIL:
+	001 Compare X0, 0
+	002 JumpIfEqual {5}
+	003 Move X0, [X0+16]
+	004 Return X0
+	005 Move [X31-16], X30
+	006 Call 0xD21814
+

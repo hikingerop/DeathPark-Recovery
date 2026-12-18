@@ -1,0 +1,342 @@
+Type: Unity.Collections.AllocatorManager+AllocatorHandle
+
+Method: Unity.Collections.AllocatorManager+TableEntry get_TableEntry()
+
+Disassembly:
+	0x017ACC78 LDR X0, [X0 + 0x150]
+	0x017ACC7C BL 0xD1D5B4
+	0x017ACC80 ADRP X0, 0x6A4000
+	0x017ACC84 LDR X0, [X0 + 0x158]
+	0x017ACC88 BL 0xD1D5B4
+	0x017ACC8C MOVZ W8, 0x1
+	0x017ACC90 STRB W8, [X20 + 0xAA7]
+	0x017ACC94 LDR X0, [X21]
+	0x017ACC98 BL 0xD1D804
+	0x017ACC9C MOV X20, X0
+	0x017ACCA0 BL 0x17AC8AC
+	0x017ACCA4 CBZ X20, 0x17ACE70
+	0x017ACCA8 ADRP X21, 0x6A4000
+	0x017ACCAC MOVZ W8, 0x1
+	0x017ACCB0 LDR X21, [X21 + 0x158]
+	0x017ACCB4 STR W8, [X20 + 0x14]
+	0x017ACCB8 STR X20, [X19 + 0x30]
+	0x017ACCBC LDR X0, [X21]
+	0x017ACCC0 BL 0xD1D804
+	0x017ACCC4 MOV X1, X31
+	0x017ACCC8 MOV X20, X0
+	0x017ACCCC BL 0x17BFAC8
+	0x017ACCD0 CBZ X20, 0x17ACE70
+	0x017ACCD4 ADRP X8, 0x6A4000
+	0x017ACCD8 LDR X8, [X8 + 0x150]
+	0x017ACCDC STR W31, [X20 + 0x14]
+	0x017ACCE0 STR X20, [X19 + 0x38]
+	0x017ACCE4 LDR X0, [X8]
+	0x017ACCE8 BL 0xD1D804
+	0x017ACCEC MOV X1, X31
+	0x017ACCF0 MOV X20, X0
+	0x017ACCF4 BL 0x17BFC1C
+	0x017ACCF8 CBZ X20, 0x17ACE70
+	0x017ACCFC ADRP X9, 0x6A4000
+	0x017ACD00 ADRP X8, 0xFFFFFFFFFEE7C000
+	0x017ACD04 LDR X9, [X9 + 0x148]
+	0x017ACD08 LDR V0, [X8 + 0x80]
+	0x017ACD0C LDR X0, [X9]
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move X19, X0
+	007 Move W8, [0x8B2A6E]
+	008 Move X20, [0x6A7F50]
+	009 Move TEMP, X8
+	010 And TEMP, TEMP, 1
+	011 Compare TEMP, 1
+	012 JumpIfEqual {21}
+	013 Move X0, [0x6A7F58]
+	014 Call 0xD215B4
+	015 Move X0, [0x6A7F60]
+	016 Call 0xD215B4
+	017 Move X0, [0x6A7F50]
+	018 Call 0xD215B4
+	019 Move W8, 1
+	020 Move [X21+2670], W8
+	021 Move X0, [X20]
+	022 Move X22, [0x6A7F60]
+	023 Move W8, [X0+228]
+	024 Move X21, [0x6A7F58]
+	025 Compare W8, 0
+	026 JumpIfNotEqual {29}
+	027 Call 0xD216E8
+	028 Move X0, [X20]
+	029 Move X0, [X0+184]
+	030 Move X1, [X22]
+	031 Call 0x10518AC, X0
+	032 NotImplemented "Instruction LDRH not yet implemented."
+	033 Move X2, [X21]
+	034 Move X20, [X31+32]
+	035 Move X19, [X31+40]
+	036 Move X22, [X31+16]
+	037 Move X21, [X31+24]
+	038 Move X30, [X31+48]
+	039 Call 0xF89B60, X0, X1
+	040 Return X0
+
+Method: System.Void Rewind()
+
+Disassembly:
+	0x017AD228 ADRP X22, 0x674000
+
+ISIL:
+	001 Return 
+
+Method: Unity.Collections.AllocatorManager+AllocatorHandle op_Implicit(Unity.Collections.Allocator a)
+
+Disassembly:
+	0x017ACFA4 SUB X31, X31, 0x80
+	0x017ACFA8 STR X30, [X31 + 0x50]
+
+ISIL:
+	001 And W0, W0, 0xFFFF
+	002 Return X0
+
+Method: System.Int32 get_Value()
+
+Disassembly:
+	0x017AD22C ADRP X23, 0x6A3000
+	0x017AD230 MOVK W8, 0x3F070000
+
+ISIL:
+	001 NotImplemented "Instruction LDRH not yet implemented."
+	002 Return X0
+
+Method: System.Int32 Try(ref Unity.Collections.AllocatorManager+Block block)
+
+Disassembly:
+	0x017AD234 LDR X22, [X22 + 0xDB8]
+	0x017AD238 LDR X23, [X23 + 0x180]
+	0x017AD23C STR W8, [X0 + 0x4C]
+	0x017AD240 LDR X8, [X21]
+	0x017AD244 MOVZ W1, 0xC
+	0x017AD248 STR X0, [X19 + 0x10]
+	0x017AD24C MOV X0, X8
+	0x017AD250 BL 0xD1D658
+	0x017AD254 LDR X8, [X21]
+	0x017AD258 STR X0, [X19 + 0x18]
+	0x017AD25C MOVZ W1, 0xC
+	0x017AD260 MOV X0, X8
+	0x017AD264 BL 0xD1D658
+	0x017AD268 LDR X8, [X22]
+	0x017AD26C STR X0, [X19 + 0x20]
+	0x017AD270 MOVZ W1, 0x7
+	0x017AD274 MOV X0, X8
+	0x017AD278 BL 0xD1D658
+	0x017AD27C LDR X8, [X22]
+	0x017AD280 STR X0, [X19 + 0x28]
+	0x017AD284 MOVZ W1, 0x7
+	0x017AD288 MOV X0, X8
+	0x017AD28C BL 0xD1D658
+	0x017AD290 LDR X8, [X22]
+	0x017AD294 STR X0, [X19 + 0x30]
+	0x017AD298 MOVZ W1, 0x7
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move X19, X1
+	007 Move W8, [0x8B1A6F]
+	008 Move X21, [0x67BE18]
+	009 Move X20, X0
+	010 Move TEMP, X8
+	011 And TEMP, TEMP, 1
+	012 Compare TEMP, 1
+	013 JumpIfEqual {18}
+	014 Move X0, [0x67BE18]
+	015 Call 0xD215B4
+	016 Move W8, 1
+	017 Move [X22+2671], W8
+	018 Move W8, [X20]
+	019 Move X0, [X21]
+	020 Move [X19+12], W8
+	021 Move W8, [X0+228]
+	022 Compare W8, 0
+	023 JumpIfNotEqual {25}
+	024 Call 0xD216E8
+	025 Move X0, X19
+	026 Move X20, [X31+32]
+	027 Move X19, [X31+40]
+	028 Move X22, [X31+16]
+	029 Move X21, [X31+24]
+	030 Move X30, [X31+48]
+	031 Call AllocatorManager.Try, X0
+	032 Return X0
+
+Method: Unity.Collections.AllocatorManager+AllocatorHandle get_Handle()
+
+Disassembly:
+	0x017ACE1C MOV X20, X0
+	0x017ACE20 BL 0x17BFAC8
+
+ISIL:
+	001 Move W0, [X0]
+	002 Return X0
+
+Method: Unity.Collections.Allocator get_ToAllocator()
+
+Disassembly:
+	0x017AD29C MOV X0, X8
+	0x017AD2A0 BL 0xD1D658
+
+ISIL:
+	001 Move W0, [X0]
+	002 Return X0
+
+Method: System.Void Dispose()
+
+Disassembly:
+	0x017AD2A4 LDR X8, [X22]
+	0x017AD2A8 STR X0, [X19 + 0x38]
+	0x017AD2AC MOVZ W1, 0x7
+	0x017AD2B0 MOV X0, X8
+	0x017AD2B4 BL 0xD1D658
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Call AllocatorHandle.get_TableEntry, X0
+	003 Move [X0], X31
+	004 Move [X0+8], X31
+	005 Move X30, [X31+16]
+	006 Return 
+
+Method: System.Boolean Equals(System.Object obj)
+
+Disassembly:
+	0x017AD2B8 LDR X8, [X23]
+	0x017AD2BC STR X0, [X19 + 0x40]
+	0x017AD2C0 MOVZ W1, 0x2
+	0x017AD2C4 MOV X0, X8
+	0x017AD2C8 BL 0xD1D658
+	0x017AD2CC MOV X21, X0
+	0x017AD2D0 ADD X8, X31, 0x28
+	0x017AD2D4 MOVZ W0, 0xA
+	0x017AD2D8 MOV X1, X31
+	0x017AD2DC BL 0x1A4DB48
+	0x017AD2E0 CBZ X21, 0x17AD448
+	0x017AD2E4 LDR W8, [X21 + 0x18]
+	0x017AD2E8 CBZ W8, 0x17AD444
+	0x017AD2EC LDR X8, [X31 + 0x48]
+	0x017AD2F0 LDUR V0, [X31 + 0x38]
+	0x017AD2F4 MOVZ W0, 0x2
+	0x017AD2F8 LDUR V1, [X31 + 0x28]
+	0x017AD2FC MOV X1, X31
+	0x017AD300 STR X8, [X21 + 0x40]
+	0x017AD304 ADD X8, X31, 0x0
+	0x017AD308 STP V1, V0, [X21 + 0x20]
+	0x017AD30C BL 0x1A4DB48
+	0x017AD310 LDR W8, [X21 + 0x18]
+	0x017AD314 ANDS W31, W8, 0xFFFFFFFE
+	0x017AD318 B.EQ 0x17AD444
+	0x017AD31C LDP V1, V0, [X31]
+	0x017AD320 ADRP X22, 0x678000
+	0x017AD324 LDR X8, [X31 + 0x20]
+	0x017AD328 MOV X0, X19
+	0x017AD32C MOV X1, X31
+	0x017AD330 STR X8, [X21 + 0x68]
+	0x017AD334 STUR V0, [X21 + 0x58]
+	0x017AD338 LDR X22, [X22 + 0x110]
+	0x017AD33C STUR V1, [X21 + 0x48]
+	0x017AD340 STR X21, [X19 + 0x78]
+	0x017AD344 BL 0x12D8828
+	0x017AD348 ADRP X8, 0xFFFFFFFFFEE7C000
+	0x017AD34C LDR X0, [X22]
+	0x017AD350 STR X20, [X19 + 0x48]
+	0x017AD354 LDR D0, [X8 + 0x720]
+	0x017AD358 STR D0, [X19 + 0x68]
+	0x017AD35C LDR W8, [X0 + 0xE4]
+	0x017AD360 CBNZ W8, 0x17AD368
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X19, X1
+	006 Move X20, X0
+	007 Move W8, [0x8B1A70]
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {18}
+	012 Move X0, [0x6A6F80]
+	013 Call 0xD215B4
+	014 Move X0, [0x6A6F88]
+	015 Call 0xD215B4
+	016 Move W8, 1
+	017 Move [X21+2672], W8
+	018 Compare X19, 0
+	019 JumpIfEqual {27}
+	020 Move X8, [0x6A6F80]
+	021 Move X9, [X8]
+	022 Move X8, [X19]
+	023 NotImplemented "Instruction CMP not yet implemented."
+	024 Move X9, [0x6A6F88]
+	025 Move X9, [X9]
+	026 NotImplemented "Instruction CMP not yet implemented."
+	027 Move W0, W31
+	028 NotImplemented "Instruction LDRH not yet implemented."
+	029 Move X0, X19
+	030 Call 0xD216F4
+	031 NotImplemented "Instruction LDRH not yet implemented."
+	032 Move W20, [X20]
+	033 Move X0, X19
+	034 Call 0xD216F4
+	035 Move W8, [X0]
+	036 NotImplemented "Instruction CMP not yet implemented."
+	037 NotImplemented "Instruction CSET not yet implemented."
+	038 Move X20, [X31+16]
+	039 Move X19, [X31+24]
+	040 Move X30, [X31+32]
+	041 Move X21, [X31+40]
+	042 Return X0
+
+Method: System.Boolean Equals(Unity.Collections.AllocatorManager+AllocatorHandle other)
+
+Disassembly:
+	0x017AD364 BL 0xD1D6E8
+	0x017AD368 MOVZ W0, 0x10
+	0x017AD36C MOV W1, W31
+	0x017AD370 MOV X2, X31
+
+ISIL:
+	001 NotImplemented "Instruction LDRH not yet implemented."
+	002 NotImplemented "Instruction CMP not yet implemented."
+	003 NotImplemented "Instruction CSET not yet implemented."
+	004 Return X0
+
+Method: System.Int32 GetHashCode()
+
+Disassembly:
+	0x017AD374 BL 0x1A6FF88
+	0x017AD378 MOVZ W1, 0x400
+
+ISIL:
+	001 NotImplemented "Instruction LDRH not yet implemented."
+	002 Return X0
+
+Method: System.Int32 CompareTo(Unity.Collections.AllocatorManager+AllocatorHandle other)
+
+Disassembly:
+	0x017AD37C MOV X2, X31
+	0x017AD380 BL 0x1A3C308
+	0x017AD384 TBNZ X0, 0x0, 0x17AD3C4
+
+ISIL:
+	001 NotImplemented "Instruction LDRH not yet implemented."
+	002 Subtract W0, W8, W1
+	003 Return X0
+

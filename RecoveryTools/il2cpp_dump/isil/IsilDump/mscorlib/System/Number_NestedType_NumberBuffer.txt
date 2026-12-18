@@ -1,0 +1,38 @@
+Type: System.Number+NumberBuffer
+
+Method: System.Boolean get_sign()
+
+Disassembly:
+	0x012AA9E8 STR X30, [X31 - 0x50]!
+	0x012AA9EC STP X26, X25, [X31 + 0x10]
+	0x012AA9F0 STP X24, X23, [X31 + 0x20]
+	0x012AA9F4 STP X22, X21, [X31 + 0x30]
+
+ISIL:
+	001 Move W8, [X0+8]
+	002 NotImplemented "Instruction CMP not yet implemented."
+	003 NotImplemented "Instruction CSET not yet implemented."
+	004 Return X0
+
+Method: System.Void set_sign(System.Boolean value)
+
+Disassembly:
+	0x012AA9F8 STP X20, X19, [X31 + 0x40]
+	0x012AA9FC ADRP X25, 0xDAE000
+	0x012AAA00 ADRP X24, 0xB86000
+
+ISIL:
+	001 And W8, W1, 1
+	002 Move [X0+8], W8
+	003 Return 
+
+Method: System.Char* get_digits()
+
+Disassembly:
+	0x012AAA04 MOV X19, X4
+	0x012AAA08 LDRB W8, [X25 + 0x142]
+
+ISIL:
+	001 Add X0, X0, 12
+	002 Return X0
+

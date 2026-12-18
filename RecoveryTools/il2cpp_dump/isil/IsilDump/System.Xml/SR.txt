@@ -1,0 +1,81 @@
+Type: SR
+
+Method: System.String GetString(System.String name, System.Object[] args)
+
+Disassembly:
+	0x01537464 CBZ X26, 0x1537768
+	0x01537468 ADRP X8, 0x8F6000
+	0x0153746C MOV X0, X26
+	0x01537470 LDR X8, [X8 + 0x1A0]
+	0x01537474 LDR X9, [X26]
+	0x01537478 LDR X1, [X8]
+	0x0153747C LDP X8, X2, [X9 + 0x198]
+	0x01537480 BLR X8
+	0x01537484 LDR X8, [X20 + 0x60]
+	0x01537488 STR X0, [X20 + 0x70]
+	0x0153748C CBZ X8, 0x1537768
+	0x01537490 ADRP X9, 0x903000
+	0x01537494 MOV X0, X8
+	0x01537498 MOV X27, X22
+	0x0153749C LDR X9, [X9 + 0x438]
+	0x015374A0 LDR X10, [X8]
+	0x015374A4 MOV X22, X23
+	0x015374A8 MOV W23, W21
+	0x015374AC LDR X1, [X9]
+	0x015374B0 LDP X9, X2, [X10 + 0x198]
+	0x015374B4 BLR X9
+	0x015374B8 LDR X8, [X20 + 0x60]
+	0x015374BC STR X0, [X20 + 0x78]
+	0x015374C0 CBZ X8, 0x1537768
+	0x015374C4 ADRP X9, 0x903000
+	0x015374C8 ADRP X29, 0x90B000
+	0x015374CC ADRP X21, 0x90B000
+	0x015374D0 ADRP X24, 0x8EA000
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move X19, X1
+	007 Move W8, [0xB267FF]
+	008 Move X22, [0x8EDE80]
+	009 Move X20, X0
+	010 Move TEMP, X8
+	011 And TEMP, TEMP, 1
+	012 Compare TEMP, 1
+	013 JumpIfEqual {18}
+	014 Move X0, [0x8EDE80]
+	015 Call 0xD215B4
+	016 Move W8, 1
+	017 Move [X21+2047], W8
+	018 Move X0, [X22]
+	019 Move W8, [X0+228]
+	020 Compare W8, 0
+	021 JumpIfNotEqual {23}
+	022 Call 0xD216E8
+	023 Move X0, X31
+	024 Call CultureInfo.get_InvariantCulture
+	025 Move X1, X20
+	026 Move X2, X19
+	027 Move X3, X31
+	028 Move X20, [X31+32]
+	029 Move X19, [X31+40]
+	030 Move X22, [X31+16]
+	031 Move X21, [X31+24]
+	032 Move X30, [X31+48]
+	033 Call String.Format, X0, X1, X2
+	034 Return X0
+
+Method: System.String GetString(System.Globalization.CultureInfo culture, System.String name, System.Object[] args)
+
+Disassembly:
+	0x015374D4 ADRP X28, 0x90B000
+	0x015374D8 ADRP X26, 0x90B000
+
+ISIL:
+	001 Move X3, X31
+	002 Call String.Format, X0, X1, X2
+	003 Return X0
+

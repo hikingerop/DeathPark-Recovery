@@ -1,0 +1,45 @@
+Type: InteractBase+<>c__DisplayClass16_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x00E56580 LDR X0, [X0 + 0xE90]
+	0x00E56584 BL 0xD1D5B4
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <Interact>b__0(InventoryCell x)
+
+Disassembly:
+	0x00E56758 CBNZ W8, 0xE56760
+	0x00E5675C BL 0xD1D6E8
+	0x00E56760 MOV X0, X22
+	0x00E56764 MOV X1, X31
+	0x00E56768 MOV X2, X31
+	0x00E5676C BL 0x1A33320
+	0x00E56770 TBZ X0, 0x0, 0xE5678C
+	0x00E56774 ADRP X8, 0xFC9000
+	0x00E56778 MOV X0, X21
+	0x00E5677C LDR X8, [X8 + 0xE90]
+	0x00E56780 LDR X1, [X8]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X1, 0
+	003 JumpIfEqual {15}
+	004 Move X8, [X0+16]
+	005 Compare X8, 0
+	006 JumpIfEqual {15}
+	007 Move X0, [X1+24]
+	008 Compare X0, 0
+	009 JumpIfEqual {15}
+	010 Move X1, [X8+24]
+	011 Move X2, X31
+	012 Move X30, [X31+16]
+	013 Call String.Contains, X0, X1
+	014 Return X0
+	015 Call 0xD21814
+

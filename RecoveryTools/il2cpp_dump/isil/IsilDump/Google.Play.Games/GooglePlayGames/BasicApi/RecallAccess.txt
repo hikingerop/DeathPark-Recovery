@@ -1,0 +1,50 @@
+Type: GooglePlayGames.BasicApi.RecallAccess
+
+Method: System.Void .ctor(System.String sessionId)
+
+Disassembly:
+	0x010F68FC LDR X2, [X8 + 0x310]
+	0x010F6900 LDR X3, [X8 + 0x308]
+	0x010F6904 LDP X30, X19, [X31], #0x10
+	0x010F6908 BR X3
+	0x010F690C ADRP X0, 0xD2D000
+	0x010F6910 LDR X0, [X0 + 0xB50]
+	0x010F6914 BL 0xD1D5C8
+	0x010F6918 BL 0xD1D804
+	0x010F691C MOV X19, X0
+	0x010F6920 ADRP X0, 0xD2B000
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Object..ctor, X0
+	008 Move [X20+16], X19
+	009 Move X20, [X31+16]
+	010 Move X19, [X31+24]
+	011 Move X30, [X31+32]
+	012 Return 
+
+Method: System.String get_sessionId()
+
+Disassembly:
+	0x010F6924 LDR X0, [X0 + 0x10]
+	0x010F6928 BL 0xD1D5C8
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Void set_sessionId(System.String value)
+
+Disassembly:
+	0x010F692C MOV X1, X0
+	0x010F6930 MOV X0, X19
+
+ISIL:
+	001 Move [X0+16], X1
+	002 Return 
+

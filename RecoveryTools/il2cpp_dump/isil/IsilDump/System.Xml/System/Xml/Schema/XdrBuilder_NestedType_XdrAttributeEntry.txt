@@ -1,0 +1,100 @@
+Type: System.Xml.Schema.XdrBuilder+XdrAttributeEntry
+
+Method: System.Void .ctor(System.Xml.Schema.SchemaNames+Token a, System.Xml.XmlTokenizedType ttype, System.Xml.Schema.XdrBuilder+XdrBuildFunction build)
+
+Disassembly:
+	0x015B3598 LDR X20, [X20 + 0xB08]
+	0x015B359C MOV X19, X0
+	0x015B35A0 TBNZ X8, 0x0, 0x15B35D0
+	0x015B35A4 ADRP X0, 0x891000
+	0x015B35A8 LDR X0, [X0 + 0xB08]
+	0x015B35AC BL 0xD1D5B4
+	0x015B35B0 ADRP X0, 0x870000
+	0x015B35B4 LDR X0, [X0 + 0xB70]
+	0x015B35B8 BL 0xD1D5B4
+	0x015B35BC ADRP X0, 0x870000
+	0x015B35C0 LDR X0, [X0 + 0xB78]
+	0x015B35C4 BL 0xD1D5B4
+	0x015B35C8 MOVZ W8, 0x1
+	0x015B35CC STRB W8, [X21 + 0xABA]
+	0x015B35D0 LDR X0, [X22]
+	0x015B35D4 BL 0xD1D804
+	0x015B35D8 LDR X2, [X20]
+	0x015B35DC MOVZ W1, 0x1
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move W21, W1
+	007 Move X1, X31
+	008 Move X19, X3
+	009 Move W20, W2
+	010 Move X22, X0
+	011 Call Object..ctor, X0
+	012 Move W0, W20
+	013 Move [X22+16], W21
+	014 Call XmlSchemaDatatype.FromXmlTokenizedType, X0
+	015 Move [X22+20], W31
+	016 Move [X22+24], X0
+	017 Move [X22+32], X19
+	018 Move X20, [X31+32]
+	019 Move X19, [X31+40]
+	020 Move X22, [X31+16]
+	021 Move X21, [X31+24]
+	022 Move X30, [X31+48]
+	023 Return 
+
+Method: System.Void .ctor(System.Xml.Schema.SchemaNames+Token a, System.Xml.XmlTokenizedType ttype, System.Int32 schemaFlags, System.Xml.Schema.XdrBuilder+XdrBuildFunction build)
+
+Disassembly:
+	0x015B35E0 MOV X20, X0
+	0x015B35E4 BL 0xFC3130
+	0x015B35E8 CBZ X20, 0x15B3618
+	0x015B35EC ADRP X8, 0x870000
+	0x015B35F0 MOV X0, X20
+	0x015B35F4 LDR X8, [X8 + 0xB70]
+	0x015B35F8 LDP X1, X2, [X19 + 0x10]
+	0x015B35FC LDR X3, [X8]
+	0x015B3600 BL 0xFC3F20
+	0x015B3604 MOV X0, X20
+	0x015B3608 LDP X20, X19, [X31 + 0x20]
+	0x015B360C LDP X22, X21, [X31 + 0x10]
+	0x015B3610 LDR X30, [X31], #0x30
+	0x015B3614 RET
+	0x015B3618 BL 0xD1D814
+	0x015B361C STP X30, X23, [X31 - 0x30]!
+	0x015B3620 STP X22, X21, [X31 + 0x10]
+	0x015B3624 STP X20, X19, [X31 + 0x20]
+	0x015B3628 ADRP X20, 0xAA6000
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31-40], X23
+	003 Move [X31+16], X22
+	004 Move [X31+24], X21
+	005 Move [X31+32], X20
+	006 Move [X31+40], X19
+	007 Move W22, W1
+	008 Move X1, X31
+	009 Move X19, X4
+	010 Move W20, W3
+	011 Move W21, W2
+	012 Move X23, X0
+	013 Call Object..ctor, X0
+	014 Move W0, W21
+	015 Move [X23+16], W22
+	016 Call XmlSchemaDatatype.FromXmlTokenizedType, X0
+	017 Move [X23+20], W20
+	018 Move X22, [X31+16]
+	019 Move X21, [X31+24]
+	020 Move [X23+24], X0
+	021 Move [X23+32], X19
+	022 Move X20, [X31+32]
+	023 Move X19, [X31+40]
+	024 Move X30, [X31+48]
+	025 Move X23, [X31+56]
+	026 Return 
+

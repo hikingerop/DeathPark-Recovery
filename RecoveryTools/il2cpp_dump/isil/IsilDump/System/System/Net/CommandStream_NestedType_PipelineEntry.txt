@@ -1,0 +1,78 @@
+Type: System.Net.CommandStream+PipelineEntry
+
+Method: System.Void .ctor(System.String command)
+
+Disassembly:
+	0x0175672C STRH W8, [X1 + 0x20]
+	0x01756730 CBZ X20, 0x175679C
+	0x01756734 MOV X0, X20
+	0x01756738 MOV X2, X31
+	0x0175673C BL 0x11473B0
+	0x01756740 CBZ X0, 0x175679C
+	0x01756744 LDR X8, [X0 + 0x18]
+	0x01756748 CMP W8, 0x3
+	0x0175674C B.LE 0x17567A0
+	0x01756750 ANDS X31, X8, 0xFFFFFFFF
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Object..ctor, X0
+	008 Move [X20+16], X19
+	009 Move X20, [X31+16]
+	010 Move X19, [X31+24]
+	011 Move X30, [X31+32]
+	012 Return 
+
+Method: System.Void .ctor(System.String command, System.Net.CommandStream+PipelineEntryFlags flags)
+
+Disassembly:
+	0x01756754 B.EQ 0x17567F4
+	0x01756758 ADRP X20, 0x6CA000
+	0x0175675C LDR X20, [X20 + 0xCA8]
+	0x01756760 LDR X19, [X0 + 0x38]
+	0x01756764 MOV X0, X31
+	0x01756768 BL 0x1213684
+	0x0175676C LDR X8, [X20]
+	0x01756770 MOV X20, X0
+	0x01756774 LDR W9, [X8 + 0xE4]
+	0x01756778 CBNZ W9, 0x1756784
+	0x0175677C MOV X0, X8
+	0x01756780 BL 0xD1D6E8
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X20, X1
+	006 Move X1, X31
+	007 Move W19, W2
+	008 Move X21, X0
+	009 Call Object..ctor, X0
+	010 Move [X21+16], X20
+	011 Move [X21+24], W19
+	012 Move X20, [X31+16]
+	013 Move X19, [X31+24]
+	014 Move X30, [X31+32]
+	015 Move X21, [X31+40]
+	016 Return 
+
+Method: System.Boolean HasFlag(System.Net.CommandStream+PipelineEntryFlags flags)
+
+Disassembly:
+	0x017553BC LDR X8, [X20]
+	0x017553C0 MOV X0, X20
+	0x017553C4 MOV X1, X22
+	0x017553C8 LDR X9, [X8 + 0x308]
+
+ISIL:
+	001 Move W8, [X0+24]
+	002 And W31, W8, W1
+	003 NotImplemented "Instruction CSET not yet implemented."
+	004 Return X0
+

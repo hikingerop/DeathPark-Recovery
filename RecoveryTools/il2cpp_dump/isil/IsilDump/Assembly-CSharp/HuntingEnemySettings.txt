@@ -1,0 +1,160 @@
+Type: HuntingEnemySettings
+
+Method: System.Void .ctor(EnemySettings settings)
+
+Disassembly:
+	0x00E888B0 RET
+	0x00E888B4 STP D9, D8, [X31 - 0x30]!
+	0x00E888B8 STR X30, [X31 + 0x10]
+	0x00E888BC STP X20, X19, [X31 + 0x20]
+	0x00E888C0 FMOV S1, 1
+	0x00E888C4 MOVI D2, 0x0
+	0x00E888C8 ADRP X20, 0x11CE000
+	0x00E888CC LDRB W8, [X20 + 0x5B4]
+	0x00E888D0 LDR S9, [X0 + 0x60]
+	0x00E888D4 MOV X19, X0
+	0x00E888D8 FCMP S0, S1
+	0x00E888DC FCSEL S1, S1, S0, GT
+	0x00E888E0 FCMP S0, 0x0
+	0x00E888E4 FCSEL S8, S2, S1, MI
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Compare X1, 0
+	006 JumpIfEqual {19}
+	007 Move X19, X1
+	008 Move W21, [X1+16]
+	009 Move X1, X31
+	010 Move X20, X0
+	011 Call Object..ctor, X0
+	012 Move [X20+16], W21
+	013 Move [X20+24], X19
+	014 Move X20, [X31+16]
+	015 Move X19, [X31+24]
+	016 Move X30, [X31+32]
+	017 Move X21, [X31+40]
+	018 Return 
+	019 Call 0xD21814
+
+Method: System.Single get_LookDistance()
+
+Disassembly:
+	0x00E888E8 CBNZ W8, 0xE88900
+	0x00E888EC ADRP X0, 0xF99000
+	0x00E888F0 LDR X0, [X0 + 0x9D8]
+	0x00E888F4 BL 0xD1D5B4
+	0x00E888F8 MOVZ W8, 0x1
+	0x00E888FC STRB W8, [X20 + 0x5B4]
+	0x00E88900 FABS S0, S9
+	0x00E88904 FABS S1, S8
+	0x00E88908 ADRP X8, 0xF99000
+	0x00E8890C LDR X8, [X8 + 0x9D8]
+	0x00E88910 ADRP X9, 0xFFFFFFFFFF7A0000
+	0x00E88914 LDR S3, [X9 + 0x2A4]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+24]
+	003 Compare X0, 0
+	004 JumpIfEqual {13}
+	005 Move X8, [X0]
+	006 Move X9, [X8+376]
+	007 Move X1, [X8+384]
+	008 NotImplemented "Instruction BLR not yet implemented."
+	009 Move S1, [8765004]
+	010 Multiply S0, S0, S1
+	011 Move X30, [X31+16]
+	012 Return V0
+	013 Call 0xD21814
+
+Method: System.Single get_LookAngle()
+
+Disassembly:
+	0x00E88918 LDR X8, [X8]
+	0x00E8891C FCMP S0, S1
+	0x00E88920 LDR X8, [X8 + 0xB8]
+	0x00E88924 FCSEL S0, S0, S1, GT
+	0x00E88928 FMOV S1, 8
+	0x00E8892C LDR S2, [X8]
+	0x00E88930 FMUL S1, S2, S1
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Compare X0, 0
+	003 JumpIfEqual {8}
+	004 Move X8, [X0]
+	005 Move X2, [X8+392]
+	006 Move X1, [X8+400]
+	007 CallNoReturn X2
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+
+Method: System.Single get_StepsDistance()
+
+Disassembly:
+	0x00E88934 FMUL S0, S0, S3
+	0x00E88938 FCMP S0, S1
+	0x00E8893C FCSEL S0, S0, S1, GT
+	0x00E88940 FABD S1, S8, S8
+	0x00E88944 FCMP S1, S0
+	0x00E88948 B.PL 0xE8895C
+	0x00E8894C LDP X20, X19, [X31 + 0x20]
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Compare X0, 0
+	003 JumpIfEqual {8}
+	004 Move X8, [X0]
+	005 Move X2, [X8+408]
+	006 Move X1, [X8+416]
+	007 CallNoReturn X2
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+
+Method: System.Single get_SpeedPatrol()
+
+Disassembly:
+	0x00E88950 LDR X30, [X31 + 0x10]
+	0x00E88954 LDP D9, D8, [X31], #0x30
+	0x00E88958 RET
+	0x00E8895C LDR X8, [X19]
+	0x00E88960 MOV X0, X19
+	0x00E88964 STR S8, [X19 + 0x60]
+	0x00E88968 LDP X20, X19, [X31 + 0x20]
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Compare X0, 0
+	003 JumpIfEqual {8}
+	004 Move X8, [X0]
+	005 Move X2, [X8+424]
+	006 Move X1, [X8+432]
+	007 CallNoReturn X2
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+
+Method: System.Single get_SpeedHunting()
+
+Disassembly:
+	0x00E8896C LDR X30, [X31 + 0x10]
+	0x00E88970 LDR X1, [X8 + 0x360]
+	0x00E88974 LDR X2, [X8 + 0x358]
+	0x00E88978 LDP D9, D8, [X31], #0x30
+	0x00E8897C BR X2
+	0x00E88980 LDR S0, [X0 + 0x64]
+	0x00E88984 RET
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Compare X0, 0
+	003 JumpIfEqual {8}
+	004 Move X8, [X0]
+	005 Move X2, [X8+440]
+	006 Move X1, [X8+448]
+	007 CallNoReturn X2
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+

@@ -1,0 +1,105 @@
+Type: UnityEngine.UIElements.Layout.InvokeMeasureFunctionDelegate
+
+Method: System.Void .ctor(System.Object object, System.IntPtr method)
+
+Disassembly:
+	0x01BF5EF8 TBNZ X8, 0x0, 0x1BF5F1C
+	0x01BF5EFC ADRP X0, 0x275000
+	0x01BF5F00 LDR X0, [X0 + 0x248]
+	0x01BF5F04 BL 0xD1D5B4
+	0x01BF5F08 ADRP X0, 0x279000
+	0x01BF5F0C LDR X0, [X0 + 0xE68]
+	0x01BF5F10 BL 0xD1D5B4
+	0x01BF5F14 MOVZ W8, 0x1
+	0x01BF5F18 STRB W8, [X20 + 0x1BB]
+	0x01BF5F1C LDR X0, [X19]
+	0x01BF5F20 ADRP X20, 0x279000
+	0x01BF5F24 LDR W8, [X0 + 0xE4]
+	0x01BF5F28 LDR X20, [X20 + 0xE68]
+	0x01BF5F2C CBNZ W8, 0x1BF5F38
+	0x01BF5F30 BL 0xD1D6E8
+	0x01BF5F34 LDR X0, [X19]
+	0x01BF5F38 LDR X8, [X0 + 0xB8]
+	0x01BF5F3C LDR X1, [X20]
+	0x01BF5F40 ADD X0, X8, 0x28
+	0x01BF5F44 BL 0x105E53C
+	0x01BF5F48 LDP X20, X19, [X31 + 0x10]
+	0x01BF5F4C LDR W0, [X0 + 0xC8]
+	0x01BF5F50 LDR X30, [X31], #0x20
+	0x01BF5F54 RET
+	0x01BF5F58 STR X30, [X31 - 0x20]!
+	0x01BF5F5C STP X20, X19, [X31 + 0x10]
+	0x01BF5F60 ADRP X20, 0x46C000
+	0x01BF5F64 ADRP X19, 0x275000
+	0x01BF5F68 LDRB W8, [X20 + 0x1BC]
+	0x01BF5F6C LDR X19, [X19 + 0x248]
+	0x01BF5F70 TBNZ X8, 0x0, 0x1BF5F94
+	0x01BF5F74 ADRP X0, 0x275000
+	0x01BF5F78 LDR X0, [X0 + 0x248]
+	0x01BF5F7C BL 0xD1D5B4
+	0x01BF5F80 ADRP X0, 0x279000
+	0x01BF5F84 LDR X0, [X0 + 0xE60]
+	0x01BF5F88 BL 0xD1D5B4
+	0x01BF5F8C MOVZ W8, 0x1
+	0x01BF5F90 STRB W8, [X20 + 0x1BC]
+	0x01BF5F94 LDR X0, [X19]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X8, [X2+8]
+	006 Move X19, X0
+	007 Move [X0+32], X1
+	008 Move [X0+40], X2
+	009 Move W21, [X2+82]
+	010 Move [X0+64], X0
+	011 Move X20, X1
+	012 Move [X0+16], X8
+	013 Move X0, X2
+	014 Call 0xD21670
+	015 Move TEMP, X0
+	016 And TEMP, TEMP, 1
+	017 Compare TEMP, 1
+	018 JumpIfNotEqual {21}
+	019 NotImplemented "Instruction CMP not yet implemented."
+	020 Add X8, X8, 2400
+	021 NotImplemented "Instruction CMP not yet implemented."
+	022 Add X8, X8, 2368
+	023 Move [X19+24], X8
+	024 Compare X20, 0
+	025 Invalid "Jump target not found in method."
+	026 Move X8, [X19+16]
+	027 Move X9, [X19+32]
+	028 Move [X19+24], X8
+	029 Move [X19+64], X9
+	030 Add X8, X8, 2224
+	031 Move [X19+56], X8
+	032 Move X20, [X31+16]
+	033 Move X19, [X31+24]
+	034 Move X30, [X31+32]
+	035 Move X21, [X31+40]
+	036 Return 
+	037 Add X1, X1, 2348
+	038 Move X0, X31
+	039 Call 0xD21830
+	040 Move X1, X31
+	041 Call 0xD216D8
+
+Method: System.Void Invoke(ref UnityEngine.UIElements.Layout.LayoutNode node, System.Single width, UnityEngine.UIElements.Layout.LayoutMeasureMode widthMode, System.Single height, UnityEngine.UIElements.Layout.LayoutMeasureMode heightMode, ref System.IntPtr exception, out UnityEngine.UIElements.Layout.LayoutSize result)
+
+Disassembly:
+	0x01BF5F98 ADRP X20, 0x279000
+	0x01BF5F9C LDR W8, [X0 + 0xE4]
+	0x01BF5FA0 LDR X20, [X20 + 0xE60]
+	0x01BF5FA4 CBNZ W8, 0x1BF5FB0
+	0x01BF5FA8 BL 0xD1D6E8
+
+ISIL:
+	001 Move X8, [X0+64]
+	002 Move X7, [X0+24]
+	003 Move X6, [X0+40]
+	004 Move X0, X8
+	005 CallNoReturn X7
+

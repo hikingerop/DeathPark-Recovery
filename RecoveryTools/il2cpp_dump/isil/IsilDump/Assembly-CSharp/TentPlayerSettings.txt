@@ -1,0 +1,42 @@
+Type: TentPlayerSettings
+
+Method: System.Void .ctor(LocationType settingsType)
+
+Disassembly:
+	0x00E88C40 LDRB W9, [X0 + 0x8C]
+	0x00E88C44 AND W8, W1, 0x1
+	0x00E88C48 CMP W9, W8
+	0x00E88C4C B.NE 0xE88C54
+	0x00E88C50 RET
+	0x00E88C54 LDR X9, [X0]
+	0x00E88C58 STRB W8, [X0 + 0x8C]
+	0x00E88C5C LDR X1, [X9 + 0x2D0]
+	0x00E88C60 LDR X2, [X9 + 0x2C8]
+	0x00E88C64 BR X2
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W19, W1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Object..ctor, X0
+	008 Move [X20+16], W19
+	009 Move X20, [X31+16]
+	010 Move X19, [X31+24]
+	011 Move X30, [X31+32]
+	012 Return 
+
+Method: System.Single get_LookDistance()
+
+Disassembly:
+	0x00E88C68 LDR W0, [X0 + 0x78]
+	0x00E88C6C RET
+	0x00E88C70 STR X30, [X31 - 0x10]!
+
+ISIL:
+	001 Move W8, 0x42480000
+	002 Move S0, W8
+	003 Return V0
+

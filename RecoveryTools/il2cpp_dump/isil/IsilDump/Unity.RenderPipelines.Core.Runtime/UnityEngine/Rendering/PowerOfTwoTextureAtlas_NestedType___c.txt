@@ -1,0 +1,111 @@
+Type: UnityEngine.Rendering.PowerOfTwoTextureAtlas+<>c
+
+Method: System.Void .cctor()
+
+Disassembly:
+	0x0193D088 BL 0x194D228
+	0x0193D08C MOV X1, X0
+	0x0193D090 MOV X0, X21
+	0x0193D094 MOV X2, X31
+	0x0193D098 BL 0x1A3718C
+	0x0193D09C MOV X0, X21
+	0x0193D0A0 MOV X1, X31
+	0x0193D0A4 BL 0x1A195E0
+	0x0193D0A8 LDP X24, X8, [X31 + 0x28]
+	0x0193D0AC ADD X23, X23, 0x1
+	0x0193D0B0 LDR X19, [X31 + 0x20]
+	0x0193D0B4 CMP W8, W23
+	0x0193D0B8 B.NE 0x193CEF4
+	0x0193D0BC LDP X20, X19, [X31 + 0x90]
+	0x0193D0C0 LDP X22, X21, [X31 + 0x80]
+	0x0193D0C4 LDP X24, X23, [X31 + 0x70]
+	0x0193D0C8 LDP X26, X25, [X31 + 0x60]
+	0x0193D0CC LDP X28, X27, [X31 + 0x50]
+	0x0193D0D0 LDP X29, X30, [X31 + 0x40]
+	0x0193D0D4 ADD X31, X31, 0xA0
+	0x0193D0D8 RET
+	0x0193D0DC BL 0xD1D814
+	0x0193D0E0 BL 0xD1D81C
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W8, [0x7225C3]
+	005 Move X20, [0x523B70]
+	006 Move TEMP, X8
+	007 And TEMP, TEMP, 1
+	008 Compare TEMP, 1
+	009 JumpIfEqual {14}
+	010 Move X0, [0x523B70]
+	011 Call 0xD215B4
+	012 Move W8, 1
+	013 Move [X19+1475], W8
+	014 Move X0, [X20]
+	015 Call 0xD21804
+	016 Move X1, X31
+	017 Move X19, X0
+	018 Call Object..ctor, X0
+	019 Move X8, [X20]
+	020 Move X8, [X8+184]
+	021 Move [X8], X19
+	022 Move X20, [X31+16]
+	023 Move X19, [X31+24]
+	024 Move X30, [X31+32]
+	025 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0193D0E4 SUB X31, X31, 0x90
+	0x0193D0E8 STP X29, X30, [X31 + 0x30]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Int32 <RelayoutEntries>b__23_0(System.ValueTuple`2<System.Int32, UnityEngine.Vector2Int> c1, System.ValueTuple`2<System.Int32, UnityEngine.Vector2Int> c2)
+
+Disassembly:
+	0x0193D0EC STP X28, X27, [X31 + 0x40]
+	0x0193D0F0 STP X26, X25, [X31 + 0x50]
+	0x0193D0F4 STP X24, X23, [X31 + 0x60]
+	0x0193D0F8 STP X22, X21, [X31 + 0x70]
+	0x0193D0FC STP X20, X19, [X31 + 0x80]
+	0x0193D100 ADRP X21, 0x71E000
+	0x0193D104 MOV X20, X1
+	0x0193D108 MOV X19, X0
+	0x0193D10C LDRB W8, [X21 + 0x5EF]
+	0x0193D110 TBNZ X8, 0x0, 0x193D128
+	0x0193D114 ADRP X0, 0x4E8000
+	0x0193D118 LDR X0, [X0 + 0x1D8]
+	0x0193D11C BL 0xD1D5B4
+	0x0193D120 MOVZ W8, 0x1
+	0x0193D124 STRB W8, [X21 + 0x5EF]
+	0x0193D128 CBZ X20, 0x193D36C
+	0x0193D12C LDR X1, [X19 + 0x60]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X8, X3
+	003 ShiftRight X8, 32
+	004 And X8, X8, 0x7FFFFFFF
+	005 Multiply W9, W4, W4
+	006 Add X0, X31, 12
+	007 NotImplemented "Instruction MADD not yet implemented."
+	008 Multiply W9, W2, W2
+	009 NotImplemented "Instruction SCVTF not yet implemented."
+	010 Move X8, X1
+	011 ShiftRight X8, 32
+	012 And X8, X8, 0x7FFFFFFF
+	013 Move X1, X31
+	014 NotImplemented "Instruction MADD not yet implemented."
+	015 NotImplemented "Instruction FSQRT not yet implemented."
+	016 NotImplemented "Instruction SCVTF not yet implemented."
+	017 Move [X31+12], S1
+	018 NotImplemented "Instruction FSQRT not yet implemented."
+	019 Call Single.CompareTo, X0, V0
+	020 Move X30, [X31+16]
+	021 Return X0
+

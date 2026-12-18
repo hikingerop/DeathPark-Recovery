@@ -1,0 +1,194 @@
+Type: UnityEngine.UIElements.TempMeshAllocator
+
+Method: System.Void Create(System.Runtime.InteropServices.GCHandle handle, out UnityEngine.UIElements.TempMeshAllocator allocator)
+
+Disassembly:
+	0x01CCAFBC LDR W25, [X31 + 0x38]
+	0x01CCAFC0 CBZ W25, 0x1CCB0F8
+
+ISIL:
+	001 Move [X1], X0
+	002 Return 
+
+Method: System.Void AllocateTempMesh(System.Int32 vertexCount, System.Int32 indexCount, out Unity.Collections.NativeSlice`1<UnityEngine.UIElements.Vertex> vertices, out Unity.Collections.NativeSlice`1<System.UInt16> indices)
+
+Disassembly:
+	0x01CC9EE8 RET
+	0x01CC9EEC STP X30, X21, [X31 - 0x20]!
+	0x01CC9EF0 STP X20, X19, [X31 + 0x10]
+	0x01CC9EF4 ADRP X20, 0x398000
+	0x01CC9EF8 ADRP X21, 0x154000
+	0x01CC9EFC MOV X19, X0
+	0x01CC9F00 LDRB W8, [X20 + 0xA92]
+	0x01CC9F04 LDR X21, [X21 + 0xA10]
+	0x01CC9F08 TBNZ X8, 0x0, 0x1CC9F2C
+	0x01CC9F0C ADRP X0, 0x154000
+	0x01CC9F10 LDR X0, [X0 + 0xA10]
+	0x01CC9F14 BL 0xD1D5B4
+	0x01CC9F18 ADRP X0, 0x156000
+	0x01CC9F1C LDR X0, [X0 + 0x6E8]
+	0x01CC9F20 BL 0xD1D5B4
+	0x01CC9F24 MOVZ W8, 0x1
+	0x01CC9F28 STRB W8, [X20 + 0xA92]
+	0x01CC9F2C LDR X0, [X21]
+	0x01CC9F30 LDR X20, [X19]
+	0x01CC9F34 LDR W8, [X0 + 0xE4]
+	0x01CC9F38 CBNZ W8, 0x1CC9F40
+	0x01CC9F3C BL 0xD1D6E8
+	0x01CC9F40 MOV X0, X20
+	0x01CC9F44 MOV X1, X31
+	0x01CC9F48 MOV X2, X31
+	0x01CC9F4C BL 0x1A31904
+	0x01CC9F50 TBZ X0, 0x0, 0x1CC9F70
+	0x01CC9F54 LDR X0, [X19]
+	0x01CC9F58 CBZ X0, 0x1CC9FA0
+	0x01CC9F5C LDR X8, [X0]
+	0x01CC9F60 LDP X20, X19, [X31 + 0x10]
+	0x01CC9F64 LDP X2, X1, [X8 + 0x168]
+	0x01CC9F68 LDP X30, X21, [X31], #0x20
+	0x01CC9F6C BR X2
+	0x01CC9F70 LDR X0, [X21]
+	0x01CC9F74 LDR X20, [X19 + 0x8]
+	0x01CC9F78 LDR W8, [X0 + 0xE4]
+	0x01CC9F7C CBNZ W8, 0x1CC9F84
+	0x01CC9F80 BL 0xD1D6E8
+	0x01CC9F84 MOV X0, X20
+	0x01CC9F88 MOV X1, X31
+	0x01CC9F8C MOV X2, X31
+	0x01CC9F90 BL 0x1A31904
+	0x01CC9F94 TBZ X0, 0x0, 0x1CC9FA4
+	0x01CC9F98 LDR X0, [X19 + 0x8]
+	0x01CC9F9C CBNZ X0, 0x1CC9F5C
+	0x01CC9FA0 BL 0xD1D814
+	0x01CC9FA4 LDR X0, [X21]
+	0x01CC9FA8 LDR X20, [X19 + 0x10]
+	0x01CC9FAC LDR W8, [X0 + 0xE4]
+	0x01CC9FB0 CBNZ W8, 0x1CC9FB8
+	0x01CC9FB4 BL 0xD1D6E8
+	0x01CC9FB8 MOV X0, X20
+	0x01CC9FBC MOV X1, X31
+	0x01CC9FC0 MOV X2, X31
+	0x01CC9FC4 BL 0x1A31904
+	0x01CC9FC8 TBZ X0, 0x0, 0x1CC9FD8
+	0x01CC9FCC LDR X0, [X19 + 0x10]
+	0x01CC9FD0 CBNZ X0, 0x1CC9F5C
+	0x01CC9FD4 B 0x1CC9FA0
+	0x01CC9FD8 LDR X0, [X21]
+	0x01CC9FDC LDR X20, [X19 + 0x18]
+	0x01CC9FE0 LDR W8, [X0 + 0xE4]
+	0x01CC9FE4 CBNZ W8, 0x1CC9FEC
+	0x01CC9FE8 BL 0xD1D6E8
+	0x01CC9FEC MOV X0, X20
+	0x01CC9FF0 MOV X1, X31
+	0x01CC9FF4 MOV X2, X31
+	0x01CC9FF8 BL 0x1A31904
+	0x01CC9FFC TBZ X0, 0x0, 0x1CCA00C
+	0x01CCA000 LDR X0, [X19 + 0x18]
+	0x01CCA004 CBNZ X0, 0x1CC9F5C
+	0x01CCA008 B 0x1CC9FA0
+	0x01CCA00C ADRP X8, 0x155000
+	0x01CCA010 LDR X8, [X8 + 0x6E8]
+	0x01CCA014 LDP X20, X19, [X31 + 0x10]
+	0x01CCA018 LDR X0, [X8]
+	0x01CCA01C LDP X30, X21, [X31], #0x20
+	0x01CCA020 RET
+	0x01CCA024 STP X29, X30, [X31 - 0x60]!
+	0x01CCA028 STP X28, X27, [X31 + 0x10]
+	0x01CCA02C STP X26, X25, [X31 + 0x20]
+	0x01CCA030 STP X24, X23, [X31 + 0x30]
+	0x01CCA034 STP X22, X21, [X31 + 0x40]
+	0x01CCA038 STP X20, X19, [X31 + 0x50]
+
+ISIL:
+	001 Move [X31-64], X30
+	002 Move [X31+16], X24
+	003 Move [X31+24], X23
+	004 Move [X31+32], X22
+	005 Move [X31+40], X21
+	006 Move [X31+48], X20
+	007 Move [X31+56], X19
+	008 Move X19, X4
+	009 Move X20, X3
+	010 Move W8, [0x39CA61]
+	011 Move W21, W2
+	012 Move W22, W1
+	013 Move X23, X0
+	014 Move TEMP, X8
+	015 And TEMP, TEMP, 1
+	016 Compare TEMP, 1
+	017 JumpIfEqual {24}
+	018 Move X0, [0x158A20]
+	019 Call 0xD215B4
+	020 Move X0, [0x1A9078]
+	021 Call 0xD215B4
+	022 Move W8, 1
+	023 Move [X24+2657], W8
+	024 Move X0, [X23]
+	025 Compare X0, 0
+	026 Invalid "Jump target not found in method."
+	027 Move X1, X31
+	028 Move TEMP, X0
+	029 And TEMP, TEMP, 1
+	030 Compare TEMP, 1
+	031 JumpIfEqual {34}
+	032 Call IntPtr.op_Explicit, X0
+	033 Move X0, [X0]
+	034 Call GCHandle.GetTarget, X0
+	035 Move X8, [0x158A20]
+	036 Compare X0, 0
+	037 JumpIfEqual {44}
+	038 Move X9, [0x1A9078]
+	039 Move X10, [X0]
+	040 Move X9, [X9]
+	041 Move W12, [X10+304]
+	042 Move W11, [X9+304]
+	043 NotImplemented "Instruction CMP not yet implemented."
+	044 Move X23, X31
+	045 Move X10, [X10+200]
+	046 Add X10, X10, X11
+	047 NotImplemented "Instruction LDUR not yet implemented."
+	048 NotImplemented "Instruction CMP not yet implemented."
+	049 NotImplemented "Instruction CSEL not yet implemented."
+	050 Move X0, [X8]
+	051 Move W8, [X0+228]
+	052 Compare W8, 0
+	053 JumpIfNotEqual {55}
+	054 Call 0xD216E8
+	055 NotImplemented "Instruction CMP not yet implemented."
+	056 Move X1, X31
+	057 NotImplemented "Instruction CSET not yet implemented."
+	058 Call Debug.Assert, X0
+	059 Compare X23, 0
+	060 JumpIfEqual {91}
+	061 Move X0, X23
+	062 Move W1, W22
+	063 Move W2, W21
+	064 Move X3, X20
+	065 Move X4, X19
+	066 Move X5, X31
+	067 Move X20, [X31+48]
+	068 Move X19, [X31+56]
+	069 Move X22, [X31+32]
+	070 Move X21, [X31+40]
+	071 Move X24, [X31+16]
+	072 Move X23, [X31+24]
+	073 Move X30, [X31+64]
+	074 Call TempMeshAllocatorImpl.AllocateTempMesh, X0, X1, X2, X3, X4
+	075 Return 
+	076 Move X0, [0x15F0E0]
+	077 Call 0xD215C8
+	078 Call 0xD21804
+	079 Move X19, X0
+	080 Move X0, [0x168740]
+	081 Call 0xD215C8
+	082 Move X1, X0
+	083 Move X0, X19
+	084 Move X2, X31
+	085 Call InvalidOperationException..ctor, X0, X1
+	086 Move X0, [0x168748]
+	087 Call 0xD215C8
+	088 Move X1, X0
+	089 Move X0, X19
+	090 Call 0xD216D8
+	091 Call 0xD21814
+

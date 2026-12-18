@@ -1,0 +1,49 @@
+Type: Newtonsoft.Json.Utilities.EnumInfo
+
+Method: System.Void .ctor(System.Boolean isFlags, System.UInt64[] values, System.String[] names, System.String[] resolvedNames)
+
+Disassembly:
+	0x01342D00 ADD X8, X8, X9, 0x4, LSL
+	0x01342D04 ADD X0, X8, 0x138
+	0x01342D08 LDP X8, X1, [X0]
+	0x01342D0C MOV X0, X20
+	0x01342D10 BLR X8
+	0x01342D14 LDR X8, [X22]
+	0x01342D18 LDR X8, [X8 + 0xB8]
+	0x01342D1C LDR X8, [X8 + 0x8]
+	0x01342D20 CBZ X8, 0x1343000
+	0x01342D24 LDR W9, [X8 + 0x18]
+	0x01342D28 CMP W9, W0, UXTH
+	0x01342D2C B.LS 0x1343008
+	0x01342D30 ADD X8, X8, W0, UXTH
+	0x01342D34 STRB W28, [X8 + 0x20]
+	0x01342D38 LDR X20, [X31 + 0x18]
+	0x01342D3C CBNZ X20, 0x1342C58
+	0x01342D40 BL 0xD1D814
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31-40], X23
+	003 Move [X31+16], X22
+	004 Move [X31+24], X21
+	005 Move [X31+32], X20
+	006 Move [X31+40], X19
+	007 Move W22, W1
+	008 Move X1, X31
+	009 Move X19, X4
+	010 Move X20, X3
+	011 Move X21, X2
+	012 Move X23, X0
+	013 Call Object..ctor, X0
+	014 Move [X23+16], W22
+	015 Move [X23+24], X21
+	016 Move [X23+32], X20
+	017 Move X22, [X31+16]
+	018 Move X21, [X31+24]
+	019 Move [X23+40], X19
+	020 Move X20, [X31+32]
+	021 Move X19, [X31+40]
+	022 Move X30, [X31+48]
+	023 Move X23, [X31+56]
+	024 Return 
+

@@ -1,0 +1,279 @@
+Type: UnityEngine.UI.CoroutineTween.FloatTween
+
+Method: System.Single get_startValue()
+
+Disassembly:
+	0x01D03B48 MOV X1, X0
+	0x01D03B4C MOV X2, X31
+
+ISIL:
+	001 Move S0, [X0+8]
+	002 Return V0
+
+Method: System.Void set_startValue(System.Single value)
+
+Disassembly:
+	0x01D03B50 LDR X8, [X8 + 0x898]
+	0x01D03B54 LDR X8, [X8]
+
+ISIL:
+	001 Move [X0+8], S0
+	002 Return 
+
+Method: System.Single get_targetValue()
+
+Disassembly:
+	0x01D03B58 MOV X0, X8
+	0x01D03B5C BL 0x113A614
+
+ISIL:
+	001 Move S0, [X0+12]
+	002 Return V0
+
+Method: System.Void set_targetValue(System.Single value)
+
+Disassembly:
+	0x01D03B60 MOV X1, X0
+	0x01D03B64 MOV X0, X20
+
+ISIL:
+	001 Move [X0+12], S0
+	002 Return 
+
+Method: System.Single get_duration()
+
+Disassembly:
+	0x01D03B68 MOV X2, X31
+	0x01D03B6C BL 0x114EEFC
+
+ISIL:
+	001 Move S0, [X0+16]
+	002 Return V0
+
+Method: System.Void set_duration(System.Single value)
+
+Disassembly:
+	0x01D03B70 LDR S0, [X19 + 0x15C]
+	0x01D03B74 ADD X0, X31, 0x18
+
+ISIL:
+	001 Move [X0+16], S0
+	002 Return 
+
+Method: System.Boolean get_ignoreTimeScale()
+
+Disassembly:
+	0x01D03B78 MOV X1, X31
+	0x01D03B7C STR S0, [X31 + 0x18]
+
+ISIL:
+	001 Move W0, [X0+20]
+	002 Return X0
+
+Method: System.Void set_ignoreTimeScale(System.Boolean value)
+
+Disassembly:
+	0x01D03B80 BL 0x12AA43C
+	0x01D03B84 ADRP X8, 0x172000
+
+ISIL:
+	001 Move [X0+20], W1
+	002 Return 
+
+Method: System.Void TweenValue(System.Single floatPercentage)
+
+Disassembly:
+	0x01D03B88 MOV X1, X0
+	0x01D03B8C MOV X2, X31
+	0x01D03B90 LDR X8, [X8 + 0x880]
+	0x01D03B94 LDR X8, [X8]
+	0x01D03B98 MOV X0, X8
+	0x01D03B9C BL 0x113A614
+	0x01D03BA0 MOV X1, X0
+	0x01D03BA4 MOV X0, X20
+	0x01D03BA8 MOV X2, X31
+	0x01D03BAC BL 0x114EEFC
+	0x01D03BB0 LDR D0, [X19 + 0x160]
+	0x01D03BB4 ADD X0, X31, 0x78
+	0x01D03BB8 MOV X1, X31
+	0x01D03BBC MOV X2, X31
+	0x01D03BC0 MOV X3, X31
+	0x01D03BC4 STR D0, [X31 + 0x78]
+	0x01D03BC8 BL 0x1807CB8
+	0x01D03BCC ADRP X8, 0x172000
+	0x01D03BD0 MOV X1, X0
+	0x01D03BD4 MOV X2, X31
+	0x01D03BD8 LDR X8, [X8 + 0x858]
+	0x01D03BDC LDR X8, [X8]
+	0x01D03BE0 MOV X0, X8
+	0x01D03BE4 BL 0x113A614
+	0x01D03BE8 MOV X1, X0
+	0x01D03BEC MOV X0, X20
+	0x01D03BF0 MOV X2, X31
+	0x01D03BF4 BL 0x114EEFC
+	0x01D03BF8 ADRP X8, 0x172000
+	0x01D03BFC MOVN X10, 0x0
+	0x01D03C00 ADD X0, X31, 0x0
+	0x01D03C04 LDR X8, [X8 + 0x810]
+	0x01D03C08 LDR W9, [X19 + 0x168]
+	0x01D03C0C MOV X1, X31
+	0x01D03C10 LDR X8, [X8]
+	0x01D03C14 STR W9, [X31 + 0x10]
+	0x01D03C18 STP X8, X10, [X31]
+
+ISIL:
+	001 Subtract X31, X31, 48
+	002 Move [X31+16], D8
+	003 Move [X31+24], X30
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move S8, S0
+	007 Move X19, X0
+	008 Move W8, [0x362EA6]
+	009 Move TEMP, X8
+	010 And TEMP, TEMP, 1
+	011 Compare TEMP, 1
+	012 JumpIfEqual {17}
+	013 Move X0, [0x176348]
+	014 Call 0xD215B4
+	015 Move W8, 1
+	016 Move [X20+3750], W8
+	017 Move X0, [X19]
+	018 Compare X0, 0
+	019 JumpIfEqual {36}
+	020 Move S0, 1
+	021 NotImplemented "Instruction MOVI not yet implemented."
+	022 Move S2, [X19+8]
+	023 Move S3, [X19+12]
+	024 Move X8, [0x176348]
+	025 Add X1, X31, 12
+	026 NotImplemented "Instruction FCMP not yet implemented."
+	027 Move X2, [X8]
+	028 NotImplemented "Instruction FCSEL not yet implemented."
+	029 NotImplemented "Instruction FCMP not yet implemented."
+	030 NotImplemented "Instruction FCSEL not yet implemented."
+	031 Subtract S1, S3, S2
+	032 Multiply S0, S0, S1
+	033 Add S0, S2, S0
+	034 Move [X31+12], S0
+	035 Call 0x10829C8, X0, X1
+	036 Move X20, [X31+32]
+	037 Move X19, [X31+40]
+	038 Move X30, [X31+24]
+	039 Move D8, [X31+16]
+	040 Add X31, X31, 48
+	041 Return 
+
+Method: System.Void AddOnChangedCallback(UnityEngine.Events.UnityAction`1<System.Single> callback)
+
+Disassembly:
+	0x01D03C2C LDR X8, [X8 + 0x828]
+	0x01D03C30 LDR X8, [X8]
+	0x01D03C34 MOV X0, X8
+	0x01D03C38 BL 0x113A614
+	0x01D03C3C MOV X1, X0
+	0x01D03C40 MOV X0, X20
+	0x01D03C44 MOV X2, X31
+	0x01D03C48 BL 0x114EEFC
+	0x01D03C4C LDR D0, [X22 + 0x68]
+	0x01D03C50 ADD X0, X31, 0x78
+	0x01D03C54 MOV X1, X31
+	0x01D03C58 MOV X2, X31
+	0x01D03C5C MOV X3, X31
+	0x01D03C60 STR D0, [X31 + 0x78]
+	0x01D03C64 BL 0x1807CB8
+	0x01D03C68 ADRP X8, 0x172000
+	0x01D03C6C MOV X1, X0
+	0x01D03C70 MOV X2, X31
+	0x01D03C74 LDR X8, [X8 + 0x890]
+	0x01D03C78 LDR X8, [X8]
+	0x01D03C7C MOV X0, X8
+	0x01D03C80 BL 0x113A614
+	0x01D03C84 MOV X1, X0
+	0x01D03C88 MOV X0, X20
+	0x01D03C8C MOV X2, X31
+	0x01D03C90 BL 0x114EEFC
+	0x01D03C94 LDR D0, [X22 + 0x70]
+	0x01D03C98 ADD X0, X31, 0x78
+	0x01D03C9C MOV X1, X31
+	0x01D03CA0 MOV X2, X31
+	0x01D03CA4 MOV X3, X31
+	0x01D03CA8 STR D0, [X31 + 0x78]
+	0x01D03CAC BL 0x1807CB8
+	0x01D03CB0 ADRP X8, 0x172000
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X19, X1
+	006 Move X20, X0
+	007 Move W8, [0x362EA7]
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {18}
+	012 Move X0, [0x176758]
+	013 Call 0xD215B4
+	014 Move X0, [0x122070]
+	015 Call 0xD215B4
+	016 Move W8, 1
+	017 Move [X21+3751], W8
+	018 Move X21, [X20]
+	019 Compare X21, 0
+	020 Invalid "Jump target not found in method."
+	021 Move X8, [0x176758]
+	022 Move X0, [X8]
+	023 Call 0xD21804
+	024 Move X21, X0
+	025 Call FloatTweenCallback..ctor, X0
+	026 Move [X20], X21
+	027 Compare X21, 0
+	028 JumpIfEqual {39}
+	029 Move X1, X19
+	030 Move X0, X21
+	031 Move X8, [0x122070]
+	032 Move X20, [X31+16]
+	033 Move X19, [X31+24]
+	034 Move X2, [X8]
+	035 Move X30, [X31+32]
+	036 Move X21, [X31+40]
+	037 Call 0x1082778, X0, X1
+	038 Return 
+	039 Call 0xD21814
+
+Method: System.Boolean GetIgnoreTimescale()
+
+Disassembly:
+	0x01D03CFC LDP X28, X27, [X31 + 0x90]
+	0x01D03D00 LDP X29, X30, [X31 + 0x80]
+
+ISIL:
+	001 Move W0, [X0+20]
+	002 Return X0
+
+Method: System.Single GetDuration()
+
+Disassembly:
+	0x01D03D04 ADD X31, X31, 0xE0
+	0x01D03D08 RET
+
+ISIL:
+	001 Move S0, [X0+16]
+	002 Return V0
+
+Method: System.Boolean ValidTarget()
+
+Disassembly:
+	0x01D03C1C BL 0x12CCEB0
+	0x01D03C20 ADRP X8, 0x172000
+	0x01D03C24 MOV X1, X0
+	0x01D03C28 MOV X2, X31
+
+ISIL:
+	001 Move X8, [X0]
+	002 NotImplemented "Instruction CMP not yet implemented."
+	003 NotImplemented "Instruction CSET not yet implemented."
+	004 Return X0
+

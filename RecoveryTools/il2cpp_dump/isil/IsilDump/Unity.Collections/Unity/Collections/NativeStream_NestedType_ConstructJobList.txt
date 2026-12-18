@@ -1,0 +1,22 @@
+Type: Unity.Collections.NativeStream+ConstructJobList
+
+Method: System.Void Execute()
+
+Disassembly:
+	0x017ADACC CBZ X20, 0x17ADB14
+	0x017ADAD0 LDR X0, [X21]
+	0x017ADAD4 MOVZ W8, 0x40000000
+	0x017ADAD8 STR X20, [X19 + 0x58]
+	0x017ADADC STR W8, [X20 + 0x14]
+	0x017ADAE0 BL 0xD1D804
+
+ISIL:
+	001 Move X8, [X0+32]
+	002 Compare X8, 0
+	003 JumpIfEqual {7}
+	004 Move W1, [X8+8]
+	005 Call UnsafeStream.AllocateForEach, X0, X1
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+

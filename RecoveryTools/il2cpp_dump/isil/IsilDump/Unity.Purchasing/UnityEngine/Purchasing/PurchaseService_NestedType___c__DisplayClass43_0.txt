@@ -1,0 +1,37 @@
+Type: UnityEngine.Purchasing.PurchaseService+<>c__DisplayClass43_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0188E118 B 0x188E154
+	0x0188E11C LDR X8, [X31 + 0x18]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <RemoveDeferredOrders>b__0(UnityEngine.Purchasing.DeferredOrder deferredOrder)
+
+Disassembly:
+	0x0188F9B0 MOVZ W8, 0x1
+	0x0188F9B4 STRB W8, [X21 + 0xFE5]
+	0x0188F9B8 LDR X0, [X22]
+	0x0188F9BC LDR W8, [X0 + 0xE4]
+	0x0188F9C0 CBNZ W8, 0x188F9C8
+	0x0188F9C4 BL 0xD1D6E8
+	0x0188F9C8 MOV X0, X20
+	0x0188F9CC MOV X1, X19
+
+ISIL:
+	001 Compare X1, 0
+	002 JumpIfEqual {9}
+	003 Move X8, [X1+16]
+	004 Move X1, [X0+16]
+	005 Move X2, X31
+	006 Move X0, X8
+	007 Call Object.Equals, X0, X1
+	008 Return X0
+	009 Move [X31-16], X30
+	010 Call 0xD21814
+

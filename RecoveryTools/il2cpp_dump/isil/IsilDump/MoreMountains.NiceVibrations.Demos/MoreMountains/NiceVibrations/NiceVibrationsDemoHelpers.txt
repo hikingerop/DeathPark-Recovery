@@ -1,0 +1,106 @@
+Type: MoreMountains.NiceVibrations.NiceVibrationsDemoHelpers
+
+Method: System.Single Round(System.Single value, System.Int32 digits)
+
+Disassembly:
+	0x0111D660 CMP W8, 0x46
+	0x0111D664 LDR X9, [X9 + 0x330]
+	0x0111D668 LDR X9, [X9]
+	0x0111D66C STR X9, [X0 + 0x248]
+	0x0111D670 B.LS 0x111EC38
+	0x0111D674 ADRP X9, 0xD0D000
+	0x0111D678 CMP W8, 0x47
+	0x0111D67C LDR X9, [X9 + 0x3A0]
+	0x0111D680 LDR X9, [X9]
+	0x0111D684 STR X9, [X0 + 0x250]
+	0x0111D688 B.EQ 0x111EC38
+	0x0111D68C ADRP X9, 0xD0D000
+	0x0111D690 CMP W8, 0x48
+	0x0111D694 LDR X9, [X9 + 0x340]
+	0x0111D698 LDR X9, [X9]
+	0x0111D69C STR X9, [X0 + 0x258]
+	0x0111D6A0 B.LS 0x111EC38
+	0x0111D6A4 ADRP X9, 0xD0D000
+	0x0111D6A8 CMP W8, 0x49
+	0x0111D6AC LDR X9, [X9 + 0x350]
+	0x0111D6B0 LDR X9, [X9]
+	0x0111D6B4 STR X9, [X0 + 0x260]
+	0x0111D6B8 B.EQ 0x111EC38
+	0x0111D6BC ADRP X9, 0xD0C000
+	0x0111D6C0 CMP W8, 0x4A
+	0x0111D6C4 LDR X9, [X9 + 0xFA8]
+	0x0111D6C8 LDR X9, [X9]
+	0x0111D6CC STR X9, [X0 + 0x268]
+	0x0111D6D0 B.LS 0x111EC38
+	0x0111D6D4 ADRP X9, 0xD0D000
+	0x0111D6D8 CMP W8, 0x4B
+	0x0111D6DC LDR X9, [X9 + 0x120]
+	0x0111D6E0 LDR X9, [X9]
+	0x0111D6E4 STR X9, [X0 + 0x270]
+	0x0111D6E8 B.EQ 0x111EC38
+	0x0111D6EC ADRP X9, 0xD0C000
+	0x0111D6F0 CMP W8, 0x4C
+	0x0111D6F4 LDR X9, [X9 + 0xE20]
+	0x0111D6F8 LDR X9, [X9]
+	0x0111D6FC STR X9, [X0 + 0x278]
+	0x0111D700 B.LS 0x111EC38
+
+ISIL:
+	001 Move [X31-32], D9
+	002 Move [X31-24], D8
+	003 Move [X31+16], X30
+	004 NotImplemented "Instruction SCVTF not yet implemented."
+	005 Move S9, S0
+	006 Move S0, 10
+	007 Call 0x1D1C690
+	008 Multiply S9, S0, S9
+	009 Move S8, S0
+	010 Add X0, X31, 24
+	011 NotImplemented "Instruction FCVT not yet implemented."
+	012 Call 0x1D1C5F0
+	013 NotImplemented "Instruction FCMP not yet implemented."
+	014 Move D1, -0.5
+	015 NotImplemented "Instruction FCMP not yet implemented."
+	016 Move D0, [X31+24]
+	017 Move S2, -1
+	018 Move D1, 0.5
+	019 NotImplemented "Instruction FCMP not yet implemented."
+	020 Move D0, [X31+24]
+	021 Move S2, 1
+	022 NotImplemented "Instruction INVALID not yet implemented."
+	023 NotImplemented "Instruction FCVTZS not yet implemented."
+	024 Add S0, S1, S2
+	025 And X31, X8, 1
+	026 NotImplemented "Instruction FCSEL not yet implemented."
+	027 Move S0, -0.5
+	028 Add S0, S9, S0
+	029 NotImplemented "Instruction FRINTP not yet implemented."
+	030 Move S0, 0.5
+	031 Add S0, S9, S0
+	032 NotImplemented "Instruction FRINTM not yet implemented."
+	033 Move X30, [X31+16]
+	034 NotImplemented "Instruction FDIV not yet implemented."
+	035 Move D9, [X31+32]
+	036 Move D8, [X31+40]
+	037 Return V0
+
+Method: System.Single Remap(System.Single x, System.Single A, System.Single B, System.Single C, System.Single D)
+
+Disassembly:
+	0x0111C9B4 BL 0xD1D5B4
+	0x0111C9B8 ADRP X0, 0xD0E000
+	0x0111C9BC LDR X0, [X0 + 0x218]
+	0x0111C9C0 BL 0xD1D5B4
+	0x0111C9C4 ADRP X0, 0xD0E000
+	0x0111C9C8 LDR X0, [X0 + 0x220]
+	0x0111C9CC BL 0xD1D5B4
+
+ISIL:
+	001 Subtract S2, S2, S1
+	002 Subtract S0, S0, S1
+	003 Subtract S1, S4, S3
+	004 NotImplemented "Instruction FDIV not yet implemented."
+	005 Multiply S0, S0, S1
+	006 Add S0, S0, S3
+	007 Return V0
+

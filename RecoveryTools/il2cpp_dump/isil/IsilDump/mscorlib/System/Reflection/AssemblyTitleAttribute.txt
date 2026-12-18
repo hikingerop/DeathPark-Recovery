@@ -1,0 +1,30 @@
+Type: System.Reflection.AssemblyTitleAttribute
+
+Method: System.Void .ctor(System.String title)
+
+Disassembly:
+	0x011E7878 LDR X8, [X8 + 0x9B8]
+	0x011E787C LDR X20, [X8]
+	0x011E7880 MOV X1, X20
+	0x011E7884 BL 0xD1D6EC
+	0x011E7888 CBZ X0, 0x11E789C
+	0x011E788C LDP X20, X19, [X31 + 0x10]
+	0x011E7890 LDR X30, [X31], #0x20
+	0x011E7894 RET
+	0x011E7898 BL 0xD1D814
+	0x011E789C MOV X0, X19
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Attribute..ctor, X0
+	008 Move [X20+16], X19
+	009 Move X20, [X31+16]
+	010 Move X19, [X31+24]
+	011 Move X30, [X31+32]
+	012 Return 
+

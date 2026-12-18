@@ -1,0 +1,30 @@
+Type: UnityEngine.WaitForSeconds
+
+Method: System.Void .ctor(System.Single seconds)
+
+Disassembly:
+	0x01A3DAE0 AND W0, W20, 0x1
+	0x01A3DAE4 STR S0, [X19]
+	0x01A3DAE8 LDP X20, X19, [X31 + 0x30]
+	0x01A3DAEC LDP X22, X21, [X31 + 0x20]
+	0x01A3DAF0 LDP X24, X23, [X31 + 0x10]
+	0x01A3DAF4 LDR X30, [X31], #0x40
+	0x01A3DAF8 RET
+	0x01A3DAFC STP X30, X23, [X31 - 0x30]!
+	0x01A3DB00 STP X22, X21, [X31 + 0x10]
+	0x01A3DB04 STP X20, X19, [X31 + 0x20]
+
+ISIL:
+	001 Move [X31-32], D8
+	002 Move [X31+16], X30
+	003 Move [X31+24], X19
+	004 Move X1, X31
+	005 Move S8, S0
+	006 Move X19, X0
+	007 Call Object..ctor, X0
+	008 Move [X19+16], S8
+	009 Move X30, [X31+16]
+	010 Move X19, [X31+24]
+	011 Move V8, [X31+32]
+	012 Return 
+

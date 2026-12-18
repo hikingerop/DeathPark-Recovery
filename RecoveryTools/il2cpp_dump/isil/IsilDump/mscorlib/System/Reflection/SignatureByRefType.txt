@@ -1,0 +1,160 @@
+Type: System.Reflection.SignatureByRefType
+
+Method: System.Void .ctor(System.Reflection.SignatureType elementType)
+
+Disassembly:
+	0x011EB464 LDRB W9, [X1 + 0x130]
+	0x011EB468 CMP W10, W9
+	0x011EB46C B.CC 0x11EB4A4
+	0x011EB470 LDR X8, [X8 + 0xC8]
+	0x011EB474 ADD X8, X8, X9, 0x3, LSL
+	0x011EB478 LDUR X8, [X8 - 0x8]
+	0x011EB47C CMP X8, X1
+	0x011EB480 B.NE 0x11EB4A4
+	0x011EB484 MOV X0, X19
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X1
+	005 Move X20, X0
+	006 Call SignatureType..ctor, X0
+	007 Move [X20+24], X19
+	008 Move X20, [X31+16]
+	009 Move X19, [X31+24]
+	010 Move X30, [X31+32]
+	011 Return 
+
+Method: System.Boolean IsArrayImpl()
+
+Disassembly:
+	0x011EB488 MOV X1, X31
+	0x011EB48C LDP X30, X19, [X31], #0x10
+
+ISIL:
+	001 Move W0, W31
+	002 Return X0
+
+Method: System.Boolean IsByRefImpl()
+
+Disassembly:
+	0x011EB490 B 0x12CCE94
+	0x011EB494 MOV X0, X19
+
+ISIL:
+	001 Move W0, 1
+	002 Return X0
+
+Method: System.Boolean IsPointerImpl()
+
+Disassembly:
+	0x011EB498 LDP X30, X19, [X31], #0x10
+	0x011EB49C RET
+
+ISIL:
+	001 Move W0, W31
+	002 Return X0
+
+Method: System.Boolean get_IsSZArray()
+
+Disassembly:
+	0x011EB4A0 BL 0xD1D814
+	0x011EB4A4 MOV X0, X19
+
+ISIL:
+	001 Move W0, W31
+	002 Return X0
+
+Method: System.Boolean get_IsVariableBoundArray()
+
+Disassembly:
+	0x011EB4A8 BL 0xD1DB94
+	0x011EB4AC LDR X0, [X0]
+
+ISIL:
+	001 Move W0, W31
+	002 Return X0
+
+Method: System.Int32 GetArrayRank()
+
+Disassembly:
+	0x011EB4B0 RET
+	0x011EB4B4 LDR X0, [X0 + 0x8]
+	0x011EB4B8 RET
+	0x011EB4BC SUB X31, X31, 0x40
+	0x011EB4C0 STR X30, [X31 + 0x10]
+	0x011EB4C4 STP X22, X21, [X31 + 0x20]
+	0x011EB4C8 STP X20, X19, [X31 + 0x30]
+	0x011EB4CC ADRP X22, 0xE6C000
+	0x011EB4D0 ADRP X21, 0xC44000
+	0x011EB4D4 MOV X19, X1
+	0x011EB4D8 LDRB W8, [X22 + 0xA16]
+	0x011EB4DC LDR X21, [X21 + 0x250]
+	0x011EB4E0 MOV X20, X0
+	0x011EB4E4 TBNZ X8, 0x0, 0x11EB4FC
+	0x011EB4E8 ADRP X0, 0xC44000
+	0x011EB4EC LDR X0, [X0 + 0x250]
+	0x011EB4F0 BL 0xD1D5B4
+	0x011EB4F4 MOVZ W8, 0x1
+	0x011EB4F8 STRB W8, [X22 + 0xA16]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X0, [0xC3C178]
+	004 Call 0xD215C8
+	005 Call 0xD21804
+	006 Move X19, X0
+	007 Move X0, [0xC48010]
+	008 Call 0xD215C8
+	009 Move X1, X0
+	010 Move X0, X19
+	011 Move X2, X31
+	012 Call ArgumentException..ctor, X0, X1
+	013 Move X0, [0xC48018]
+	014 Call 0xD215C8
+	015 Move X1, X0
+	016 Move X0, X19
+	017 Call 0xD216D8
+
+Method: System.String get_Suffix()
+
+Disassembly:
+	0x011EB4FC LDR V0, [X20]
+	0x011EB500 LDR X0, [X21]
+	0x011EB504 ADD X1, X31, 0x0
+	0x011EB508 STR V0, [X31]
+	0x011EB50C BL 0xD1D6F0
+	0x011EB510 CMP X0, X19
+	0x011EB514 LDP X20, X19, [X31 + 0x30]
+	0x011EB518 LDP X22, X21, [X31 + 0x20]
+	0x011EB51C CSET W0, EQ
+	0x011EB520 LDR X30, [X31 + 0x10]
+	0x011EB524 ADD X31, X31, 0x40
+	0x011EB528 RET
+	0x011EB52C SUB X31, X31, 0x30
+	0x011EB530 STP X30, X21, [X31 + 0x10]
+	0x011EB534 STP X20, X19, [X31 + 0x20]
+	0x011EB538 ADRP X21, 0xE6C000
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W8, [0xE709FA]
+	005 Move X20, [0xC44CF0]
+	006 Move TEMP, X8
+	007 And TEMP, TEMP, 1
+	008 Compare TEMP, 1
+	009 JumpIfEqual {14}
+	010 Move X0, [0xC44CF0]
+	011 Call 0xD215B4
+	012 Move W8, 1
+	013 Move [X19+2554], W8
+	014 Move X0, [X20]
+	015 Move X20, [X31+16]
+	016 Move X19, [X31+24]
+	017 Move X30, [X31+32]
+	018 Return X0
+

@@ -1,0 +1,109 @@
+Type: Unity.Collections.Memory+Unmanaged
+
+Method: System.Void* Allocate(System.Int64 size, System.Int32 align, Unity.Collections.AllocatorManager+AllocatorHandle allocator)
+
+Disassembly:
+	0x017ACFAC STP X22, X21, [X31 + 0x60]
+	0x017ACFB0 STP X20, X19, [X31 + 0x70]
+	0x017ACFB4 ADRP X21, 0x8AE000
+	0x017ACFB8 ADRP X22, 0x6A4000
+	0x017ACFBC MOV X19, X1
+	0x017ACFC0 LDRB W8, [X21 + 0xAF2]
+	0x017ACFC4 LDR X22, [X22 + 0x180]
+
+ISIL:
+	001 Move W5, W1
+	002 Move X4, X0
+	003 And X3, X2, 0
+	004 Move X0, X31
+	005 Move X1, X31
+	006 Move W2, 1
+	007 Call Array.Resize, X0, X1, X2, X3, X4, X5
+	008 Return X0
+
+Method: System.Void Free(System.Void* pointer, Unity.Collections.AllocatorManager+AllocatorHandle allocator)
+
+Disassembly:
+	0x017ACFC8 MOV X20, X0
+	0x017ACFCC TBNZ X8, 0x0, 0x17ACFFC
+	0x017ACFD0 ADRP X0, 0x675000
+	0x017ACFD4 LDR X0, [X0 + 0xDB8]
+	0x017ACFD8 BL 0xD1D5B4
+	0x017ACFDC ADRP X0, 0x6A4000
+	0x017ACFE0 LDR X0, [X0 + 0x180]
+	0x017ACFE4 BL 0xD1D5B4
+
+ISIL:
+	001 Compare X0, 0
+	002 JumpIfEqual {10}
+	003 And X3, X1, 0
+	004 Move W1, 1
+	005 Move X2, X31
+	006 Move W4, 1
+	007 Move W5, 1
+	008 Call Array.Resize, X0, X1, X2, X3, X4, X5
+	009 Return 
+	010 Return 
+
+Method: System.Void Free(T* pointer, Unity.Collections.AllocatorManager+AllocatorHandle allocator)
+
+Disassembly:
+	0x00F66420 MOV X1, X19
+	0x00F66424 LDP X20, X19, [X31 + 0x10]
+	0x00F66428 MOV X2, X31
+	0x00F6642C LDR X30, [X31], #0x20
+	0x00F66430 B 0x11DB698
+	0x00F66434 STR X30, [X31 - 0x20]!
+	0x00F66438 STP X20, X19, [X31 + 0x10]
+	0x00F6643C MOV X19, X0
+	0x00F66440 LDR X0, [X0 + 0x20]
+	0x00F66444 ADD X8, X0, 0x135
+	0x00F66448 LDRH W8, [X8]
+	0x00F6644C TBNZ X8, 0x0, 0xF66454
+	0x00F66450 BL 0xD54BD8
+	0x00F66454 LDR X8, [X0 + 0xC0]
+	0x00F66458 LDR X0, [X8]
+	0x00F6645C ADD X8, X0, 0x135
+	0x00F66460 LDRH W8, [X8]
+	0x00F66464 TBNZ X8, 0x0, 0xF6646C
+	0x00F66468 BL 0xD54BD8
+	0x00F6646C BL 0xD1D804
+	0x00F66470 LDR X8, [X19 + 0x20]
+	0x00F66474 MOV X20, X0
+	0x00F66478 ADD X9, X8, 0x135
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X8, [X2+56]
+	006 Move X21, X2
+	007 Move X19, X1
+	008 Move X20, X0
+	009 Compare X8, 0
+	010 JumpIfEqual {25}
+	011 Compare X20, 0
+	012 JumpIfEqual {29}
+	013 Move X8, [X21+56]
+	014 And X3, X19, 0
+	015 Move X0, X20
+	016 Move X20, [X31+16]
+	017 Move X19, [X31+24]
+	018 Move W1, 1
+	019 Move X4, [X8+8]
+	020 Move X2, X31
+	021 Move X30, [X31+32]
+	022 Move X21, [X31+40]
+	023 Call 0xF66920, X0, X1, X2, X3
+	024 Return 
+	025 Move X0, X21
+	026 Call 0xD58C34
+	027 Compare X20, 0
+	028 JumpIfNotEqual {13}
+	029 Move X20, [X31+16]
+	030 Move X19, [X31+24]
+	031 Move X30, [X31+32]
+	032 Move X21, [X31+40]
+	033 Return 
+

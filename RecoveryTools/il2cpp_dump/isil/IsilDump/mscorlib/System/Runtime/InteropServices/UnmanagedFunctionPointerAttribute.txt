@@ -1,0 +1,30 @@
+Type: System.Runtime.InteropServices.UnmanagedFunctionPointerAttribute
+
+Method: System.Void .ctor(System.Runtime.InteropServices.CallingConvention callingConvention)
+
+Disassembly:
+	0x011DB974 BL 0xD1D6D8
+	0x011DB978 BL 0xD1D814
+	0x011DB97C CMP W1, 0x1
+	0x011DB980 MOV X20, X0
+	0x011DB984 B.NE 0x11DB9D4
+	0x011DB988 MOV X0, X20
+	0x011DB98C BL 0x1D18610
+	0x011DB990 LDR X20, [X0]
+	0x011DB994 STR X20, [X31]
+	0x011DB998 BL 0x1D18620
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W19, W1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Attribute..ctor, X0
+	008 Move [X20+16], W19
+	009 Move X20, [X31+16]
+	010 Move X19, [X31+24]
+	011 Move X30, [X31+32]
+	012 Return 
+

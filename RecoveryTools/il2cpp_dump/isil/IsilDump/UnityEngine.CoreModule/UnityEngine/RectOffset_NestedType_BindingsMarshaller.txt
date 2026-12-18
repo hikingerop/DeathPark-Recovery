@@ -1,0 +1,19 @@
+Type: UnityEngine.RectOffset+BindingsMarshaller
+
+Method: System.IntPtr ConvertToNative(UnityEngine.RectOffset rectOffset)
+
+Disassembly:
+	0x01A04468 MOV W19, W0
+	0x01A0446C LDR X1, [X20 + 0x148]
+	0x01A04470 CBNZ X1, 0x1A04488
+	0x01A04474 ADRP X0, 0xFFFFFFFFFEC26000
+	0x01A04478 ADD X0, X0, 0x16C
+
+ISIL:
+	001 Compare X0, 0
+	002 JumpIfEqual {5}
+	003 Move X0, [X0+16]
+	004 Return X0
+	005 Move [X31-16], X30
+	006 Call 0xD21814
+

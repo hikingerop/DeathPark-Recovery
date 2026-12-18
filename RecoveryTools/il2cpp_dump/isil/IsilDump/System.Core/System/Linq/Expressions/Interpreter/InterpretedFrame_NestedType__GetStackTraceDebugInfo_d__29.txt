@@ -1,0 +1,323 @@
+Type: System.Linq.Expressions.Interpreter.InterpretedFrame+<GetStackTraceDebugInfo>d__29
+
+Method: System.Void .ctor(System.Int32 <>1__state)
+
+Disassembly:
+	0x013F3B3C MOV X0, X19
+	0x013F3B40 LDR X9, [X8 + 0x248]
+	0x013F3B44 LDR X1, [X8 + 0x250]
+	0x013F3B48 BLR X9
+	0x013F3B4C CMP W0, 0x1
+	0x013F3B50 B.LT 0x13F3BB0
+	0x013F3B54 MOV W21, W0
+	0x013F3B58 MOV W22, W31
+	0x013F3B5C LDR X8, [X19]
+	0x013F3B60 MOV X0, X19
+	0x013F3B64 MOV W1, W22
+	0x013F3B68 LDR X9, [X8 + 0x238]
+	0x013F3B6C LDR X2, [X8 + 0x240]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W19, W1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Object..ctor, X0
+	008 Move X0, X31
+	009 Move [X20+16], W19
+	010 Call Environment.get_CurrentManagedThreadId
+	011 Move [X20+40], W0
+	012 Move X20, [X31+16]
+	013 Move X19, [X31+24]
+	014 Move X30, [X31+32]
+	015 Return 
+
+Method: System.Void System.IDisposable.Dispose()
+
+Disassembly:
+	0x013F42E8 RET
+
+ISIL:
+	001 Return 
+
+Method: System.Boolean MoveNext()
+
+Disassembly:
+	0x013F42EC BL 0xD1D814
+	0x013F42F0 ADRP X0, 0xA48000
+	0x013F42F4 LDR X0, [X0 + 0xCB8]
+	0x013F42F8 BL 0xD1D5C8
+	0x013F42FC MOV X20, X0
+	0x013F4300 CBNZ X19, 0x13F430C
+	0x013F4304 MOV X1, X31
+	0x013F4308 B 0x13F4320
+	0x013F430C LDR X8, [X19]
+	0x013F4310 MOV X0, X19
+	0x013F4314 LDP X9, X1, [X8 + 0x168]
+	0x013F4318 BLR X9
+	0x013F431C MOV X1, X0
+	0x013F4320 MOV X0, X20
+	0x013F4324 MOV X2, X31
+	0x013F4328 BL 0x113A614
+	0x013F432C MOV X19, X0
+	0x013F4330 ADRP X0, 0xA30000
+	0x013F4334 LDR X0, [X0 + 0xE0]
+	0x013F4338 BL 0xD1D5C8
+	0x013F433C BL 0xD1D804
+	0x013F4340 MOV X1, X19
+	0x013F4344 MOV X2, X31
+	0x013F4348 MOV X20, X0
+	0x013F434C BL 0x12977C8
+	0x013F4350 ADRP X0, 0xA48000
+	0x013F4354 LDR X0, [X0 + 0xCC0]
+	0x013F4358 BL 0xD1D5C8
+	0x013F435C MOV X1, X0
+	0x013F4360 MOV X0, X20
+	0x013F4364 BL 0xD1D6D8
+	0x013F4368 STR X30, [X31 - 0x20]!
+	0x013F436C STP X20, X19, [X31 + 0x10]
+	0x013F4370 MOV X20, X0
+	0x013F4374 LDR X0, [X0 + 0x18]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W8, [X0+16]
+	005 Move X19, X0
+	006 NotImplemented "Instruction CMP not yet implemented."
+	007 Compare W8, 0
+	008 JumpIfNotEqual {39}
+	009 Move X0, [X19+48]
+	010 Move TEMP, 0
+	011 Not TEMP
+	012 Move W8, TEMP
+	013 Move [X19+16], W8
+	014 Move [X19+56], X0
+	015 Compare X0, 0
+	016 JumpIfNotEqual {28}
+	017 Move X8, [X19+56]
+	018 Move TEMP, 0
+	019 Not TEMP
+	020 Move W9, TEMP
+	021 Move [X19+16], W9
+	022 Compare X8, 0
+	023 JumpIfEqual {44}
+	024 Move X0, [X8+24]
+	025 Move [X19+56], X0
+	026 Compare X0, 0
+	027 JumpIfEqual {40}
+	028 Move X8, [X0+16]
+	029 Compare X8, 0
+	030 JumpIfEqual {44}
+	031 Move W1, [X0+76]
+	032 Move X20, [X8+80]
+	033 Call InterpretedFrame.GetDebugInfo, X0, X1
+	034 Move X8, X0
+	035 Move W0, 1
+	036 Move [X19+24], X20
+	037 Move [X19+32], X8
+	038 Move [X19+16], W0
+	039 Move W0, W31
+	040 Move X20, [X31+16]
+	041 Move X19, [X31+24]
+	042 Move X30, [X31+32]
+	043 Return X0
+	044 Call 0xD21814
+
+Method: System.Linq.Expressions.Interpreter.InterpretedFrameInfo System.Collections.Generic.IEnumerator<System.Linq.Expressions.Interpreter.InterpretedFrameInfo>.get_Current()
+
+Disassembly:
+	0x013F4380 ADD X2, X31, 0x8
+	0x013F4384 MOV X3, X31
+	0x013F4388 MOV X19, X1
+
+ISIL:
+	001 Move X8, [X0+24]
+	002 Move X1, [X0+32]
+	003 Move X0, X8
+	004 Return X0
+
+Method: System.Void System.Collections.IEnumerator.Reset()
+
+Disassembly:
+	0x013F438C BL 0x1406900
+	0x013F4390 TBZ X0, 0x0, 0x13F439C
+	0x013F4394 LDR X0, [X31 + 0x8]
+	0x013F4398 B 0x13F43AC
+	0x013F439C MOV X0, X20
+	0x013F43A0 MOV X1, X19
+	0x013F43A4 BL 0x13F4248
+	0x013F43A8 STR X0, [X31 + 0x8]
+	0x013F43AC LDP X20, X19, [X31 + 0x10]
+	0x013F43B0 LDR X30, [X31], #0x20
+	0x013F43B4 RET
+	0x013F43B8 BL 0xD1D814
+	0x013F43BC STR X30, [X31 - 0x20]!
+	0x013F43C0 STP X20, X19, [X31 + 0x10]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X0, [0xA2D9F0]
+	004 Call 0xD215C8
+	005 Call 0xD21804
+	006 Move X1, X31
+	007 Move X19, X0
+	008 Call NotSupportedException..ctor, X0
+	009 Move X0, [0xA4CB18]
+	010 Call 0xD215C8
+	011 Move X1, X0
+	012 Move X0, X19
+	013 Call 0xD216D8
+
+Method: System.Object System.Collections.IEnumerator.get_Current()
+
+Disassembly:
+	0x013F43C4 MOV X20, X1
+	0x013F43C8 MOV X19, X0
+	0x013F43CC BL 0x13F43FC
+	0x013F43D0 CBZ X20, 0x13F43F8
+	0x013F43D4 LDR X8, [X20]
+	0x013F43D8 MOV X0, X20
+	0x013F43DC LDP X9, X1, [X8 + 0x188]
+	0x013F43E0 BLR X9
+	0x013F43E4 MOV X1, X0
+	0x013F43E8 MOV X0, X19
+	0x013F43EC LDP X20, X19, [X31 + 0x10]
+	0x013F43F0 LDR X30, [X31], #0x20
+	0x013F43F4 B 0x13F447C
+	0x013F43F8 BL 0xD1D814
+	0x013F43FC STR X30, [X31 - 0x20]!
+	0x013F4400 STP X20, X19, [X31 + 0x10]
+	0x013F4404 MOV X20, X0
+	0x013F4408 BL 0x13F4368
+	0x013F440C CBZ X0, 0x13F4478
+	0x013F4410 MOV X1, X31
+	0x013F4414 MOV X19, X0
+	0x013F4418 BL 0x1400C64
+	0x013F441C TBZ X0, 0x0, 0x13F4438
+
+ISIL:
+	001 Subtract X31, X31, 48
+	002 Move [X31+16], X30
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move X19, X0
+	007 Move W8, [0xC68D82]
+	008 Move X20, [0xA4CB20]
+	009 Move TEMP, X8
+	010 And TEMP, TEMP, 1
+	011 Compare TEMP, 1
+	012 JumpIfEqual {17}
+	013 Move X0, [0xA4CB20]
+	014 Call 0xD215B4
+	015 Move W8, 1
+	016 Move [X21+3458], W8
+	017 NotImplemented "Instruction LDUR not yet implemented."
+	018 Move X0, [X20]
+	019 Add X1, X31, 0
+	020 Move [X31], V0
+	021 Call 0xD216F0
+	022 Move X20, [X31+32]
+	023 Move X19, [X31+40]
+	024 Move X30, [X31+16]
+	025 Move X21, [X31+24]
+	026 Add X31, X31, 48
+	027 Return X0
+
+Method: System.Collections.Generic.IEnumerator`1<System.Linq.Expressions.Interpreter.InterpretedFrameInfo> System.Collections.Generic.IEnumerable<System.Linq.Expressions.Interpreter.InterpretedFrameInfo>.GetEnumerator()
+
+Disassembly:
+	0x013F4420 LDR X0, [X20 + 0x10]
+	0x013F4424 CBZ X0, 0x13F4478
+	0x013F4428 LDR W1, [X19 + 0x10]
+	0x013F442C LDP X20, X19, [X31 + 0x10]
+	0x013F4430 LDR X30, [X31], #0x20
+	0x013F4434 B 0x13EB054
+	0x013F4438 MOV X0, X19
+	0x013F443C MOV X1, X31
+	0x013F4440 BL 0x1400C70
+	0x013F4444 MOV W8, W0
+	0x013F4448 LDR X0, [X20 + 0x10]
+	0x013F444C TBZ X8, 0x0, 0x13F4464
+	0x013F4450 CBZ X0, 0x13F4478
+	0x013F4454 LDR W1, [X19 + 0x10]
+	0x013F4458 LDP X20, X19, [X31 + 0x10]
+	0x013F445C LDR X30, [X31], #0x20
+	0x013F4460 B 0x13EAE1C
+	0x013F4464 CBZ X0, 0x13F4478
+	0x013F4468 LDR W1, [X19 + 0x10]
+	0x013F446C LDP X20, X19, [X31 + 0x10]
+	0x013F4470 LDR X30, [X31], #0x20
+	0x013F4474 B 0x13EAC40
+	0x013F4478 BL 0xD1D814
+	0x013F447C STP X30, X21, [X31 - 0x20]!
+	0x013F4480 STP X20, X19, [X31 + 0x10]
+	0x013F4484 ADRP X21, 0xC64000
+	0x013F4488 MOV X20, X1
+	0x013F448C MOV X19, X0
+	0x013F4490 LDRB W8, [X21 + 0xDA7]
+	0x013F4494 TBNZ X8, 0x0, 0x13F44AC
+	0x013F4498 ADRP X0, 0xA48000
+	0x013F449C LDR X0, [X0 + 0xCC8]
+	0x013F44A0 BL 0xD1D5B4
+	0x013F44A4 MOVZ W8, 0x1
+	0x013F44A8 STRB W8, [X21 + 0xDA7]
+	0x013F44AC MOV X1, X20
+	0x013F44B0 BL 0x13F4504
+	0x013F44B4 TBZ X0, 0x0, 0x13F44F4
+	0x013F44B8 ADRP X20, 0xA48000
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X0
+	005 Move W8, [0xC68D83]
+	006 Move TEMP, X8
+	007 And TEMP, TEMP, 1
+	008 Compare TEMP, 1
+	009 JumpIfEqual {14}
+	010 Move X0, [0xA4CAE8]
+	011 Call 0xD215B4
+	012 Move W8, 1
+	013 Move [X20+3459], W8
+	014 Move W8, [X19+16]
+	015 Add W31, W8, 2
+	016 Move W20, [X19+40]
+	017 Move X0, X31
+	018 Call Environment.get_CurrentManagedThreadId
+	019 NotImplemented "Instruction CMP not yet implemented."
+	020 Move [X19+16], W31
+	021 Move X8, [0xA4CAE8]
+	022 Move X0, [X8]
+	023 Call 0xD21804
+	024 Move X1, X31
+	025 Move X20, X0
+	026 Call Object..ctor, X0
+	027 Move X0, X31
+	028 Move [X20+16], W31
+	029 Call Environment.get_CurrentManagedThreadId
+	030 Move X8, [X19+48]
+	031 Move X19, X20
+	032 Move [X20+40], W0
+	033 Move [X20+48], X8
+	034 Move X0, X19
+	035 Move X20, [X31+16]
+	036 Move X19, [X31+24]
+	037 Move X30, [X31+32]
+	038 Return X0
+
+Method: System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator()
+
+Disassembly:
+	0x013F44BC LDR X20, [X20 + 0xCC8]
+
+ISIL:
+	001 Call <GetStackTraceDebugInfo>d__29.System.Collections.Generic.IEnumerable<System.Linq.Expressions.Interpreter.InterpretedFrameInfo>.GetEnumerator, X0
+	002 Return X0
+

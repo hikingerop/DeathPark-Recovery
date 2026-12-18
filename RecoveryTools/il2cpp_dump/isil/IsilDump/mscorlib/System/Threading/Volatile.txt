@@ -1,0 +1,140 @@
+Type: System.Threading.Volatile
+
+Method: System.Boolean Read(ref System.Boolean location)
+
+Disassembly:
+	0x0130B9EC MOV X24, X0
+	0x0130B9F0 BL 0x12D8828
+	0x0130B9F4 STR X23, [X24 + 0x10]
+	0x0130B9F8 BL 0xD1D630
+	0x0130B9FC MOV X0, X22
+	0x0130BA00 MOV X1, X24
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move W19, [X0]
+	004 Call 0xD21630
+	005 Move W0, W19
+	006 Move X30, [X31+16]
+	007 Move X19, [X31+24]
+	008 Return X0
+
+Method: System.Void Write(ref System.Boolean location, System.Boolean value)
+
+Disassembly:
+	0x0130BA04 MOV X2, X31
+	0x0130BA08 BL 0xD547CC
+	0x0130BA0C CBZ X0, 0x130BA1C
+	0x0130BA10 MOV X0, X24
+	0x0130BA14 MOV W1, W31
+	0x0130BA18 BL 0x130B8E4
+	0x0130BA1C ADD X8, X31, 0x1C
+	0x0130BA20 STR X21, [X31 + 0x28]
+	0x0130BA24 STP X31, X8, [X31]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W19, W1
+	005 Move X20, X0
+	006 Call 0xD21630
+	007 Move [X20], W19
+	008 Move X20, [X31+16]
+	009 Move X19, [X31+24]
+	010 Move X30, [X31+32]
+	011 Return 
+
+Method: System.Int32 Read(ref System.Int32 location)
+
+Disassembly:
+	0x0130BA28 ADD X8, X31, 0x28
+	0x0130BA2C STRB W31, [X31 + 0x1C]
+	0x0130BA30 STR X8, [X31 + 0x10]
+	0x0130BA34 ADD X1, X31, 0x1C
+	0x0130BA38 MOV X0, X21
+	0x0130BA3C MOV X2, X31
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move W19, [X0]
+	004 Call 0xD21630
+	005 Move W0, W19
+	006 Move X30, [X31+16]
+	007 Move X19, [X31+24]
+	008 Return X0
+
+Method: System.Void Write(ref System.Int32 location, System.Int32 value)
+
+Disassembly:
+	0x0130BA40 BL 0x12F851C
+	0x0130BA44 LDR X21, [X22]
+	0x0130BA48 BL 0xD1D630
+	0x0130BA4C CBZ X21, 0x130BAB4
+	0x0130BA50 TBZ X20, 0x0, 0x130BA64
+	0x0130BA54 MOV X0, X21
+	0x0130BA58 MOV X1, X19
+	0x0130BA5C BL 0x1312F98
+	0x0130BA60 B 0x130BA70
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W19, W1
+	005 Move X20, X0
+	006 Call 0xD21630
+	007 Move [X20], W19
+	008 Move X20, [X31+16]
+	009 Move X19, [X31+24]
+	010 Move X30, [X31+32]
+	011 Return 
+
+Method: T Read(ref T location)
+
+Disassembly:
+	0x00F63458 LDRH W9, [X9]
+	0x00F6345C TBZ X8, 0x0, 0xF63834
+	0x00F63460 TBNZ X9, 0x0, 0xF63468
+	0x00F63464 BL 0xD54BD8
+	0x00F63468 LDR X8, [X0 + 0xC0]
+	0x00F6346C LDR X0, [X8 + 0x8]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, [X0]
+	004 Call 0xD21630
+	005 Move X0, X19
+	006 Move X30, [X31+16]
+	007 Move X19, [X31+24]
+	008 Return X0
+
+Method: System.Void Write(ref T location, T value)
+
+Disassembly:
+	0x00F63470 ADD X8, X0, 0x135
+	0x00F63474 LDRH W8, [X8]
+	0x00F63478 TBNZ X8, 0x0, 0xF63480
+	0x00F6347C BL 0xD54BD8
+	0x00F63480 LDR W8, [X0 + 0xE4]
+	0x00F63484 CBNZ W8, 0xF6348C
+	0x00F63488 BL 0xD1D6E8
+	0x00F6348C LDR X0, [X26]
+	0x00F63490 ADD X8, X0, 0x135
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X1
+	005 Move X20, X0
+	006 Call 0xD21630
+	007 Move [X20], X19
+	008 Move X20, [X31+16]
+	009 Move X19, [X31+24]
+	010 Move X30, [X31+32]
+	011 Return 
+

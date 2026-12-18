@@ -1,0 +1,60 @@
+Type: System.Threading.OSSpecificSynchronizationContext+InvocationContext
+
+Method: System.Void .ctor(System.Threading.SendOrPostCallback d, System.Object state)
+
+Disassembly:
+	0x01304460 LDR X0, [X20]
+	0x01304464 LDR X8, [X0 + 0xB8]
+	0x01304468 LDR X0, [X8 + 0x8]
+	0x0130446C CBZ X0, 0x1304494
+	0x01304470 MOV X1, X19
+	0x01304474 LDP X20, X19, [X31 + 0x10]
+	0x01304478 MOV X2, X31
+	0x0130447C LDP X30, X21, [X31], #0x20
+	0x01304480 B 0x13021B0
+	0x01304484 LDP X20, X19, [X31 + 0x10]
+	0x01304488 MOV W0, W31
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X20, X1
+	006 Move X1, X31
+	007 Move X19, X2
+	008 Move X21, X0
+	009 Call Object..ctor, X0
+	010 Move [X21+16], X20
+	011 Move [X21+24], X19
+	012 Move X20, [X31+16]
+	013 Move X19, [X31+24]
+	014 Move X30, [X31+32]
+	015 Move X21, [X31+40]
+	016 Return 
+
+Method: System.Void Invoke()
+
+Disassembly:
+	0x01304490 RET
+	0x01304494 BL 0xD1D814
+	0x01304498 B 0xD4193C
+	0x0130449C B 0xD41270
+	0x013044A0 B 0xD4127C
+	0x013044A4 B 0xD1D56C
+	0x013044A8 STR X30, [X31 - 0x10]!
+	0x013044AC BL 0x13042E4
+	0x013044B0 LDR X30, [X31], #0x10
+
+ISIL:
+	001 Move X8, [X0+16]
+	002 Compare X8, 0
+	003 JumpIfEqual {9}
+	004 Move X1, [X0+24]
+	005 Move X0, [X8+64]
+	006 Move X2, [X8+40]
+	007 Move X3, [X8+24]
+	008 CallNoReturn X3
+	009 Move [X31-16], X30
+	010 Call 0xD21814
+

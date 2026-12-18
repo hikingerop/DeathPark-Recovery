@@ -1,0 +1,75 @@
+Type: RuStore.PayClient.Internal.ConfirmTwoStepPurchaseResponseListener
+
+Method: System.Void .ctor(System.Action`1<RuStore.RuStoreError> onFailure, System.Action onSuccess)
+
+Disassembly:
+	0x013A69E0 ADD X2, X31, 0x78
+	0x013A69E4 LDR X8, [X8 + 0xBB0]
+	0x013A69E8 LDR X3, [X20]
+	0x013A69EC MOV X0, X19
+	0x013A69F0 LDR X1, [X8]
+	0x013A69F4 BL 0xEF2BD8
+	0x013A69F8 LDR X0, [X31 + 0x78]
+	0x013A69FC CBZ X0, 0x13A6DCC
+	0x013A6A00 ADRP X23, 0xA94000
+	0x013A6A04 ADRP X24, 0xA94000
+	0x013A6A08 ADRP X8, 0xA94000
+	0x013A6A0C LDR X23, [X23 + 0xCD8]
+	0x013A6A10 LDR X24, [X24 + 0xB90]
+	0x013A6A14 LDR X1, [X21]
+	0x013A6A18 LDR X8, [X8 + 0x868]
+	0x013A6A1C ADD X2, X31, 0x78
+	0x013A6A20 LDR X3, [X8]
+	0x013A6A24 BL 0xEF2BD8
+	0x013A6A28 LDR X1, [X23]
+	0x013A6A2C LDR X3, [X20]
+	0x013A6A30 ADD X2, X31, 0x78
+	0x013A6A34 LDR X28, [X31 + 0x78]
+	0x013A6A38 MOV X0, X19
+	0x013A6A3C BL 0xEF2BD8
+	0x013A6A40 LDR X0, [X31 + 0x78]
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31-40], X23
+	003 Move [X31+16], X22
+	004 Move [X31+24], X21
+	005 Move [X31+32], X20
+	006 Move [X31+40], X19
+	007 Move X19, X2
+	008 Move W8, [0xCB69FD]
+	009 Move X23, [0xA98A38]
+	010 Move X20, X1
+	011 Move X21, X0
+	012 Move TEMP, X8
+	013 And TEMP, TEMP, 1
+	014 Compare TEMP, 1
+	015 JumpIfEqual {20}
+	016 Move X0, [0xA98A38]
+	017 Call 0xD215B4
+	018 Move W8, 1
+	019 Move [X22+2557], W8
+	020 Move X1, [X23]
+	021 Move X0, X21
+	022 Move X2, X20
+	023 Call ErrorListener..ctor, X0, X1, X2
+	024 Move [X21+40], X19
+	025 Move X20, [X31+32]
+	026 Move X19, [X31+40]
+	027 Move X22, [X31+16]
+	028 Move X21, [X31+24]
+	029 Move X30, [X31+48]
+	030 Move X23, [X31+56]
+	031 Return 
+
+Method: RuStore.RuStoreError ConvertError(UnityEngine.AndroidJavaObject errorObject)
+
+Disassembly:
+	0x013A7378 LDR X0, [X0 + 0x870]
+	0x013A737C BL 0xD1D5B4
+
+ISIL:
+	001 Move X0, X1
+	002 Call DataConverter.ConvertExceptionClasses, X0
+	003 Return X0
+

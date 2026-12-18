@@ -1,0 +1,160 @@
+Type: UnityEngine.AI.NavMeshBuildMarkup
+
+Method: System.Void set_overrideArea(System.Boolean value)
+
+Disassembly:
+	0x019D127C TBNZ X8, 0x0, 0x19D12A0
+	0x019D1280 ADRP X0, 0x48F000
+	0x019D1284 LDR X0, [X0 + 0xA50]
+
+ISIL:
+	001 And W8, W1, 1
+	002 Move [X0], W8
+	003 Return 
+
+Method: System.Void set_area(System.Int32 value)
+
+Disassembly:
+	0x019D1288 BL 0xD1D5B4
+	0x019D128C ADRP X0, 0x48F000
+
+ISIL:
+	001 Move [X0+4], W1
+	002 Return 
+
+Method: System.Void set_ignoreFromBuild(System.Boolean value)
+
+Disassembly:
+	0x019D1290 LDR X0, [X0 + 0xA58]
+	0x019D1294 BL 0xD1D5B4
+	0x019D1298 MOVZ W8, 0x1
+
+ISIL:
+	001 And W8, W1, 1
+	002 Move [X0+12], W8
+	003 Return 
+
+Method: System.Void set_overrideGenerateLinks(System.Boolean value)
+
+Disassembly:
+	0x019D129C STRB W8, [X21 + 0xD8A]
+	0x019D12A0 LDR X1, [X22]
+	0x019D12A4 LDR X2, [X23]
+
+ISIL:
+	001 And W8, W1, 1
+	002 Move [X0+16], W8
+	003 Return 
+
+Method: System.Void set_generateLinks(System.Boolean value)
+
+Disassembly:
+	0x019D12A8 MOV X0, X20
+	0x019D12AC BL 0x19D106C
+	0x019D12B0 MOV X1, X0
+
+ISIL:
+	001 And W8, W1, 1
+	002 Move [X0+20], W8
+	003 Return 
+
+Method: System.Void set_applyToChildren(System.Boolean value)
+
+Disassembly:
+	0x019D12B4 MOV X0, X20
+	0x019D12B8 MOV X2, X31
+	0x019D12BC MOV X3, X31
+	0x019D12C0 BL 0x19D12D8
+
+ISIL:
+	001 Move W8, 1
+	002 NotImplemented "Instruction BIC not yet implemented."
+	003 Move [X0+28], W8
+	004 Return 
+
+Method: System.Void set_root(UnityEngine.Transform value)
+
+Disassembly:
+	0x019D12C4 STRB W0, [X19]
+	0x019D12C8 LDP X20, X19, [X31 + 0x20]
+	0x019D12CC LDP X22, X21, [X31 + 0x10]
+	0x019D12D0 LDP X30, X23, [X31], #0x30
+	0x019D12D4 RET
+	0x019D12D8 SUB X31, X31, 0x20
+	0x019D12DC STP X30, X19, [X31 + 0x10]
+	0x019D12E0 STR X31, [X31]
+	0x019D12E4 BL 0x19D4328
+	0x019D12E8 MOV W19, W0
+	0x019D12EC BL 0x19D8B88
+	0x019D12F0 MOV W0, W19
+	0x019D12F4 LDP X30, X19, [X31 + 0x10]
+	0x019D12F8 ADD X31, X31, 0x20
+	0x019D12FC RET
+	0x019D1300 CMP W1, 0x1
+	0x019D1304 MOV X19, X0
+	0x019D1308 B.NE 0x19D1334
+	0x019D130C MOV X0, X19
+	0x019D1310 BL 0x1D18610
+	0x019D1314 LDR X19, [X0]
+	0x019D1318 STR X19, [X31]
+	0x019D131C BL 0x1D18620
+	0x019D1320 BL 0x19D8B88
+	0x019D1324 CBZ X19, 0x19D12F0
+	0x019D1328 MOV X0, X19
+	0x019D132C BL 0xD1D80C
+	0x019D1330 MOV X19, X0
+	0x019D1334 ADD X0, X31, 0x0
+	0x019D1338 BL 0xCF8DEC
+	0x019D133C MOV X0, X19
+	0x019D1340 BL 0xE09EDC
+	0x019D1344 BL 0xC44470
+	0x019D1348 STP X30, X23, [X31 - 0x30]!
+	0x019D134C STP X22, X21, [X31 + 0x10]
+	0x019D1350 STP X20, X19, [X31 + 0x20]
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move X20, X1
+	007 Move W8, [0x68ED58]
+	008 Move X22, [0x450A10]
+	009 Move X19, X0
+	010 Move TEMP, X8
+	011 And TEMP, TEMP, 1
+	012 Compare TEMP, 1
+	013 JumpIfEqual {18}
+	014 Move X0, [0x450A10]
+	015 Call 0xD215B4
+	016 Move W8, 1
+	017 Move [X21+3416], W8
+	018 Move X0, [X22]
+	019 Move W8, [X0+228]
+	020 Compare W8, 0
+	021 JumpIfNotEqual {23}
+	022 Call 0xD216E8
+	023 Move X0, X20
+	024 Move X1, X31
+	025 Move X2, X31
+	026 Call Object.op_Inequality, X0, X1
+	027 Move TEMP, X0
+	028 And TEMP, TEMP, 1
+	029 Compare TEMP, 1
+	030 JumpIfNotEqual {36}
+	031 Compare X20, 0
+	032 JumpIfEqual {44}
+	033 Move X0, X20
+	034 Move X1, X31
+	035 Call Object.GetInstanceID, X0
+	036 Move W0, W31
+	037 Move [X19+24], W0
+	038 Move X20, [X31+32]
+	039 Move X19, [X31+40]
+	040 Move X22, [X31+16]
+	041 Move X21, [X31+24]
+	042 Move X30, [X31+48]
+	043 Return 
+	044 Call 0xD21814
+

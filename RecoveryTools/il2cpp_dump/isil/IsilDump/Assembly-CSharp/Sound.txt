@@ -1,0 +1,26 @@
+Type: Sound
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x00E131F0 BL 0x12D8828
+	0x00E131F4 STR W31, [X20 + 0x10]
+	0x00E131F8 MOV X0, X20
+	0x00E131FC STR X19, [X20 + 0x20]
+	0x00E13200 LDP X20, X19, [X31 + 0x10]
+	0x00E13204 LDP X30, X21, [X31], #0x20
+	0x00E13208 RET
+	0x00E1320C STR X30, [X31 - 0x20]!
+	0x00E13210 STP X20, X19, [X31 + 0x10]
+
+ISIL:
+	001 Move V0, 0
+	002 Move X1, X31
+	003 Move D1, [8280712]
+	004 Move W8, 0x3F800000
+	005 Move [X0+60], W8
+	006 Move [X0+68], D1
+	007 Move [X0+48], D0
+	008 Call ScriptableObject..ctor, X0
+	009 Return 
+

@@ -1,0 +1,146 @@
+Type: UnityEngine.Bindings.ThrowHelper
+
+Method: System.Void ThrowArgumentNullException(System.Object obj, System.String parameterName)
+
+Disassembly:
+	0x01A3EAE8 STR X30, [X31 - 0x20]!
+	0x01A3EAEC STP X20, X19, [X31 + 0x10]
+	0x01A3EAF0 ADRP X19, 0x620000
+	0x01A3EAF4 MOV X20, X0
+	0x01A3EAF8 LDRB W8, [X19 + 0x543]
+	0x01A3EAFC TBNZ X8, 0x0, 0x1A3EB14
+	0x01A3EB00 ADRP X0, 0x424000
+	0x01A3EB04 LDR X0, [X0 + 0x5C0]
+	0x01A3EB08 BL 0xD1D5B4
+	0x01A3EB0C MOVZ W8, 0x1
+	0x01A3EB10 STRB W8, [X19 + 0x543]
+	0x01A3EB14 STR X31, [X31 + 0x8]
+	0x01A3EB18 CBZ X20, 0x1A3EB60
+	0x01A3EB1C LDR X19, [X20 + 0x10]
+	0x01A3EB20 CBZ X19, 0x1A3EB64
+	0x01A3EB24 ADRP X20, 0x620000
+	0x01A3EB28 LDR X8, [X20 + 0x598]
+	0x01A3EB2C CBNZ X8, 0x1A3EB44
+	0x01A3EB30 ADRP X0, 0xFFFFFFFFFEC0F000
+	0x01A3EB34 ADD X0, X0, 0xFAD
+	0x01A3EB38 BL 0xD1D578
+	0x01A3EB3C MOV X8, X0
+	0x01A3EB40 STR X0, [X20 + 0x598]
+	0x01A3EB44 ADD X1, X31, 0x8
+	0x01A3EB48 MOV X0, X19
+	0x01A3EB4C BLR X8
+	0x01A3EB50 LDP S0, S1, [X31 + 0x8]
+	0x01A3EB54 LDP X20, X19, [X31 + 0x10]
+	0x01A3EB58 LDR X30, [X31], #0x20
+	0x01A3EB5C RET
+	0x01A3EB60 BL 0xD1D814
+	0x01A3EB64 MOV X0, X20
+	0x01A3EB68 BL 0x1A3A2E4
+	0x01A3EB6C STP X30, X21, [X31 - 0x20]!
+	0x01A3EB70 STP X20, X19, [X31 + 0x10]
+	0x01A3EB74 ADRP X21, 0x620000
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X20, X0
+	005 Move X19, X1
+	006 Move X0, [0x3E3A10]
+	007 Call 0xD215C8
+	008 Compare X20, 0
+	009 Invalid "Jump target not found in method."
+	010 Move X8, [X20]
+	011 Move W9, [X0+304]
+	012 Move W10, [X8+304]
+	013 NotImplemented "Instruction CMP not yet implemented."
+	014 Move X8, [X8+200]
+	015 Add X8, X8, X9
+	016 NotImplemented "Instruction LDUR not yet implemented."
+	017 NotImplemented "Instruction CMP not yet implemented."
+	018 Move X0, X20
+	019 Move X1, X19
+	020 Move X2, X31
+	021 Call MarshalledUnityObject.TryThrowEditorNullExceptionObject, X0, X1
+	022 Move X0, [0x3E9B50]
+	023 Call 0xD215C8
+	024 Call 0xD21804
+	025 Move X1, X19
+	026 Move X2, X31
+	027 Move X20, X0
+	028 Call ArgumentNullException..ctor, X0, X1
+	029 Move X0, [0x4284E0]
+	030 Call 0xD215C8
+	031 Move X1, X0
+	032 Move X0, X20
+	033 Call 0xD216D8
+
+Method: System.Void ThrowNullReferenceException(System.Object obj)
+
+Disassembly:
+	0x01A3E2E4 LDR X1, [X22]
+	0x01A3E2E8 LDR X9, [X8]
+	0x01A3E2EC CMP X9, X1
+	0x01A3E2F0 B.NE 0x1A3E324
+	0x01A3E2F4 LDR X9, [X21]
+	0x01A3E2F8 MOV X1, X8
+	0x01A3E2FC MOV X2, X20
+	0x01A3E300 LDR X0, [X9 + 0xB8]
+	0x01A3E304 BL 0xD547CC
+	0x01A3E308 CMP X0, X20
+	0x01A3E30C MOV X20, X0
+	0x01A3E310 B.NE 0x1A3E2CC
+	0x01A3E314 LDP X20, X19, [X31 + 0x20]
+	0x01A3E318 LDP X22, X21, [X31 + 0x10]
+	0x01A3E31C LDR X30, [X31], #0x30
+	0x01A3E320 RET
+	0x01A3E324 MOV X0, X8
+	0x01A3E328 BL 0xD1DB94
+	0x01A3E32C STR X30, [X31 - 0x30]!
+	0x01A3E330 STP X22, X21, [X31 + 0x10]
+	0x01A3E334 STP X20, X19, [X31 + 0x20]
+	0x01A3E338 ADRP X20, 0x620000
+	0x01A3E33C ADRP X21, 0x3E3000
+	0x01A3E340 MOV X19, X0
+	0x01A3E344 LDRB W8, [X20 + 0x539]
+	0x01A3E348 LDR X21, [X21 + 0xA78]
+	0x01A3E34C TBNZ X8, 0x0, 0x1A3E370
+	0x01A3E350 ADRP X0, 0x424000
+	0x01A3E354 LDR X0, [X0 + 0x5B8]
+	0x01A3E358 BL 0xD1D5B4
+	0x01A3E35C ADRP X0, 0x3E3000
+	0x01A3E360 LDR X0, [X0 + 0xA78]
+	0x01A3E364 BL 0xD1D5B4
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X0
+	004 Move X0, [0x3E3A10]
+	005 Call 0xD215C8
+	006 Compare X19, 0
+	007 Invalid "Jump target not found in method."
+	008 Move X8, [X19]
+	009 Move W9, [X0+304]
+	010 Move W10, [X8+304]
+	011 NotImplemented "Instruction CMP not yet implemented."
+	012 Move X8, [X8+200]
+	013 Add X8, X8, X9
+	014 NotImplemented "Instruction LDUR not yet implemented."
+	015 NotImplemented "Instruction CMP not yet implemented."
+	016 Move X0, X19
+	017 Move X1, X31
+	018 Move X2, X31
+	019 Call MarshalledUnityObject.TryThrowEditorNullExceptionObject, X0, X1
+	020 Move X0, [0x3EA4C8]
+	021 Call 0xD215C8
+	022 Call 0xD21804
+	023 Move X1, X31
+	024 Move X19, X0
+	025 Call NullReferenceException..ctor, X0
+	026 Move X0, [0x4284C0]
+	027 Call 0xD215C8
+	028 Move X1, X0
+	029 Move X0, X19
+	030 Call 0xD216D8
+

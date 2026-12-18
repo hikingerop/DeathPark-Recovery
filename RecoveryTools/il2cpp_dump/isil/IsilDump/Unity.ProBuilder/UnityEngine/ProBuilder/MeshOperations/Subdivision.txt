@@ -1,0 +1,112 @@
+Type: UnityEngine.ProBuilder.MeshOperations.Subdivision
+
+Method: UnityEngine.ProBuilder.ActionResult Subdivide(UnityEngine.ProBuilder.ProBuilderMesh pb)
+
+Disassembly:
+	0x018760D0 LDR X23, [X23 + 0x4F8]
+	0x018760D4 LDR W8, [X0 + 0xE4]
+	0x018760D8 LDR X25, [X25 + 0x758]
+	0x018760DC CBNZ W8, 0x18760E4
+	0x018760E0 BL 0xD1D6E8
+	0x018760E4 MOV X0, X19
+	0x018760E8 MOV X1, X22
+	0x018760EC MOV W2, W31
+	0x018760F0 MOV X3, X31
+	0x018760F4 BL 0x183C3FC
+	0x018760F8 LDR X8, [X26]
+	0x018760FC MOV X22, X0
+	0x01876100 MOV X0, X8
+	0x01876104 BL 0xD1D804
+	0x01876108 LDR X2, [X23]
+	0x0187610C MOV X1, X21
+	0x01876110 MOV X3, X31
+	0x01876114 MOV X23, X0
+	0x01876118 BL 0xFF052C
+	0x0187611C LDR X3, [X25]
+	0x01876120 ADD X2, X31, 0x8
+	0x01876124 MOV X0, X22
+	0x01876128 MOV X1, X23
+	0x0187612C BL 0xF173C8
+	0x01876130 LDR X22, [X31 + 0x8]
+	0x01876134 CBZ X22, 0x1876218
+	0x01876138 LDR X8, [X21 + 0x10]
+	0x0187613C CBZ X8, 0x1876234
+	0x01876140 LDRB W9, [X8 + 0x4C]
+	0x01876144 LDR X1, [X21 + 0x18]
+	0x01876148 CBZ W9, 0x1876164
+	0x0187614C CBZ X1, 0x1876234
+	0x01876150 MOVZ W9, 0x1
+	0x01876154 MOVN W10, 0x0
+	0x01876158 STRB W9, [X1 + 0x4C]
+	0x0187615C STR W10, [X8 + 0x54]
+	0x01876160 B 0x1876170
+	0x01876164 MOVN W9, 0x0
+	0x01876168 STR W9, [X8 + 0x54]
+	0x0187616C CBZ X1, 0x1876234
+	0x01876170 MOVI D0, 0x0
+	0x01876174 MOVI D1, 0x0
+	0x01876178 MOVN W8, 0x0
+	0x0187617C MOVI D2, 0x0
+	0x01876180 MOV X0, X19
+	0x01876184 MOV X2, X31
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move X19, X0
+	007 Move W8, [0x7E8EE9]
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {20}
+	012 Move X0, [0x5E1AC8]
+	013 Call 0xD215B4
+	014 Move X0, [0x5E4350]
+	015 Call 0xD215B4
+	016 Move X0, [0x5E4358]
+	017 Call 0xD215B4
+	018 Move W8, 1
+	019 Move [X20+3817], W8
+	020 Compare X19, 0
+	021 JumpIfEqual {47}
+	022 Move X20, [0x5E1AC8]
+	023 Move X21, [0x5E4358]
+	024 Move X22, [0x5E4350]
+	025 Move X1, [X19+40]
+	026 Move X0, X19
+	027 Move X2, X31
+	028 Call ConnectElements.Connect, X0, X1
+	029 Move X8, [X20]
+	030 Move X19, X0
+	031 Move X0, X8
+	032 Call 0xD21804
+	033 NotImplemented "Instruction CMP not yet implemented."
+	034 Move X3, X31
+	035 Move X20, X0
+	036 NotImplemented "Instruction CSEL not yet implemented."
+	037 NotImplemented "Instruction CSET not yet implemented."
+	038 Move X2, [X8]
+	039 Call ActionResult..ctor, X0, X1, X2
+	040 Move X0, X20
+	041 Move X20, [X31+32]
+	042 Move X19, [X31+40]
+	043 Move X22, [X31+16]
+	044 Move X21, [X31+24]
+	045 Move X30, [X31+48]
+	046 Return X0
+	047 Call 0xD21814
+
+Method: UnityEngine.ProBuilder.Face[] Subdivide(UnityEngine.ProBuilder.ProBuilderMesh pb, System.Collections.Generic.IList`1<UnityEngine.ProBuilder.Face> faces)
+
+Disassembly:
+	0x01876188 STR W8, [X1 + 0x54]
+	0x0187618C BL 0x1819E9C
+
+ISIL:
+	001 Move X2, X31
+	002 Call ConnectElements.Connect, X0, X1
+	003 Return X0
+

@@ -1,0 +1,46 @@
+Type: UnityEngine.Purchasing.Telemetry.TelemetryMetricDefinition
+
+Method: UnityEngine.Purchasing.Telemetry.TelemetryMetricTypes get_MetricType()
+
+Disassembly:
+	0x0189F86C LDR W9, [X21 + 0x10]
+	0x0189F870 ADD W23, W23, 0x1
+
+ISIL:
+	001 Move W0, [X0]
+	002 Return X0
+
+Method: System.String get_MetricName()
+
+Disassembly:
+	0x0189F874 MOV W29, W8
+	0x0189F878 CMP W23, W9
+
+ISIL:
+	001 Move X0, [X0+8]
+	002 Return X0
+
+Method: System.Void .ctor(System.String metricName, UnityEngine.Purchasing.Telemetry.TelemetryMetricTypes metricType = 2)
+
+Disassembly:
+	0x0189F87C B.LT 0x189F7D8
+	0x0189F880 MOV X0, X31
+	0x0189F884 MOV X1, X22
+
+ISIL:
+	001 Move [X0+8], X1
+	002 Move [X0], W2
+	003 Return 
+
+Method: UnityEngine.Purchasing.Telemetry.TelemetryMetricDefinition op_Implicit(System.String name)
+
+Disassembly:
+	0x0189F888 MOV X2, X31
+	0x0189F88C BL 0x1141820
+	0x0189F890 CBZ X0, 0x189F8DC
+
+ISIL:
+	001 Move X1, X0
+	002 Move W0, 2
+	003 Return X0
+

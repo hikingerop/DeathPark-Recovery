@@ -1,0 +1,25 @@
+Type: UnityEngine.ControllerColliderHit
+
+Method: UnityEngine.Collider get_collider()
+
+Disassembly:
+	0x01AAC2C0 MOV X21, X2
+	0x01AAC2C4 MOV X22, X1
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: UnityEngine.Vector3 get_moveDirection()
+
+Disassembly:
+	0x01AAC2C8 STR X0, [X31 + 0x8]
+	0x01AAC2CC CBNZ X8, 0x1AAC2E4
+	0x01AAC2D0 ADRP X0, 0xFFFFFFFFFEB9F000
+
+ISIL:
+	001 Move S0, [X0+56]
+	002 Move S1, [X0+60]
+	003 Move S2, [X0+64]
+	004 Return X0
+

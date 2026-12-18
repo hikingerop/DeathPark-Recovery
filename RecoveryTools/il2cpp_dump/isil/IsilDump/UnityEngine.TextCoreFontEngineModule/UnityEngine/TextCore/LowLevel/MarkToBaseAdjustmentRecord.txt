@@ -1,0 +1,86 @@
+Type: UnityEngine.TextCore.LowLevel.MarkToBaseAdjustmentRecord
+
+Method: System.UInt32 get_baseGlyphID()
+
+Disassembly:
+	0x01ACF03C CBZ X0, 0x1ACF394
+	0x01ACF040 LDR W8, [X19 + 0x18]
+
+ISIL:
+	001 Move W0, [X0]
+	002 Return X0
+
+Method: System.Void set_baseGlyphID(System.UInt32 value)
+
+Disassembly:
+	0x01ACF044 CMP W8, 0x13
+	0x01ACF048 B.LS 0x1ACF3A0
+
+ISIL:
+	001 Move [X0], W1
+	002 Return 
+
+Method: UnityEngine.TextCore.LowLevel.GlyphAnchorPoint get_baseGlyphAnchorPoint()
+
+Disassembly:
+	0x01ACF04C STR X20, [X19 + 0xB8]
+	0x01ACF050 ADRP X20, 0x358000
+
+ISIL:
+	001 Move S0, [X0+4]
+	002 Move S1, [X0+8]
+	003 Return X0
+
+Method: System.Void set_baseGlyphAnchorPoint(UnityEngine.TextCore.LowLevel.GlyphAnchorPoint value)
+
+Disassembly:
+	0x01ACF054 LDR X20, [X20 + 0xF00]
+	0x01ACF058 LDR X0, [X21]
+
+ISIL:
+	001 Move [X0+4], S0
+	002 Move [X0+12], S1
+	003 Return 
+
+Method: System.UInt32 get_markGlyphID()
+
+Disassembly:
+	0x01ACF05C BL 0xD1D804
+	0x01ACF060 LDR X22, [X20]
+
+ISIL:
+	001 Move W0, [X0+12]
+	002 Return X0
+
+Method: System.Void set_markGlyphID(System.UInt32 value)
+
+Disassembly:
+	0x01ACF064 MOV X1, X31
+	0x01ACF068 MOV X20, X0
+
+ISIL:
+	001 Move [X0+12], W1
+	002 Return 
+
+Method: UnityEngine.TextCore.LowLevel.MarkPositionAdjustment get_markPositionAdjustment()
+
+Disassembly:
+	0x01ACF06C BL 0x12D8828
+	0x01ACF070 MOVZ W8, 0x14
+
+ISIL:
+	001 Move S0, [X0+16]
+	002 Move S1, [X0+20]
+	003 Return X0
+
+Method: System.Void set_markPositionAdjustment(UnityEngine.TextCore.LowLevel.MarkPositionAdjustment value)
+
+Disassembly:
+	0x01ACF074 STP X22, X31, [X20 + 0x18]
+	0x01ACF078 MOV X0, X20
+
+ISIL:
+	001 Move [X0+16], S0
+	002 Move [X0+24], S1
+	003 Return 
+

@@ -1,0 +1,40 @@
+Type: Unity.Hierarchy.HierarchyNodeTypeHandlerBaseEnumerable
+
+Method: System.Void .ctor(Unity.Hierarchy.Hierarchy hierarchy)
+
+Disassembly:
+	0x01A78C4C LDRB W8, [X25 + 0x552]
+	0x01A78C50 MOV X23, X3
+
+ISIL:
+	001 Move [X0], X1
+	002 Return 
+
+Method: Unity.Hierarchy.HierarchyNodeTypeHandlerBaseEnumerable+Enumerator GetEnumerator()
+
+Disassembly:
+	0x01A78C54 MOV X22, X2
+	0x01A78C58 MOV X24, X1
+	0x01A78C5C MOV X19, X0
+	0x01A78C60 TBNZ X8, 0x0, 0x1A78C78
+	0x01A78C64 ADRP X0, 0x3EB000
+	0x01A78C68 LDR X0, [X0 + 0x668]
+	0x01A78C6C BL 0xD1D5B4
+	0x01A78C70 MOVZ W8, 0x1
+	0x01A78C74 STRB W8, [X25 + 0x552]
+	0x01A78C78 MOV X0, X19
+
+ISIL:
+	001 Subtract X31, X31, 32
+	002 Move [X31+8], X31
+	003 Move [X31+16], X30
+	004 Move X1, [X0]
+	005 Add X0, X31, 0
+	006 Move [X31], X31
+	007 Call Enumerator..ctor, X0, X1
+	008 Move X0, [X31]
+	009 Move X1, [X31+8]
+	010 Move X30, [X31+16]
+	011 Add X31, X31, 32
+	012 Return X0
+

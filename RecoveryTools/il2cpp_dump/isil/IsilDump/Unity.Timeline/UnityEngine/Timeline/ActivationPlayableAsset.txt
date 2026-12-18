@@ -1,0 +1,89 @@
+Type: UnityEngine.Timeline.ActivationPlayableAsset
+
+Method: UnityEngine.Timeline.ClipCaps get_clipCaps()
+
+Disassembly:
+	0x019A8BDC ADD X2, X31, 0x60
+	0x019A8BE0 MOV X0, X22
+
+ISIL:
+	001 Move W0, W31
+	002 Return X0
+
+Method: UnityEngine.Playables.Playable CreatePlayable(UnityEngine.Playables.PlayableGraph graph, UnityEngine.GameObject go)
+
+Disassembly:
+	0x019A8BE4 MOV W1, W25
+	0x019A8BE8 BL 0x10121CC
+	0x019A8BEC LDR X0, [X31 + 0x60]
+	0x019A8BF0 CBZ X0, 0x19A8EE4
+	0x019A8BF4 BL 0x19A6F50
+	0x019A8BF8 TBZ X0, 0x0, 0x19A8C38
+	0x019A8BFC LDP X27, X23, [X31 + 0x40]
+	0x019A8C00 ADD X2, X31, 0x60
+	0x019A8C04 LDR X3, [X29]
+	0x019A8C08 MOV X0, X22
+	0x019A8C0C MOV W1, W25
+	0x019A8C10 BL 0x10121CC
+	0x019A8C14 MOV X2, X23
+	0x019A8C18 LDP X23, X5, [X31 + 0x8]
+	0x019A8C1C LDR X3, [X31 + 0x60]
+	0x019A8C20 MOV X0, X21
+	0x019A8C24 MOV X1, X27
+	0x019A8C28 MOV X4, X28
+	0x019A8C2C MOV W6, W26
+	0x019A8C30 BL 0x19A7C8C
+	0x019A8C34 B 0x19A8C64
+	0x019A8C38 LDR X3, [X29]
+	0x019A8C3C ADD X2, X31, 0x60
+	0x019A8C40 MOV X0, X22
+	0x019A8C44 MOV W1, W25
+	0x019A8C48 BL 0x10121CC
+	0x019A8C4C LDR X0, [X31 + 0x60]
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move X19, X2
+	007 Move W8, [0x6B7A80]
+	008 Move X21, [0x4817A0]
+	009 Move X20, X1
+	010 Move TEMP, X8
+	011 And TEMP, TEMP, 1
+	012 Compare TEMP, 1
+	013 JumpIfEqual {18}
+	014 Move X0, [0x4817A0]
+	015 Call 0xD215B4
+	016 Move W8, 1
+	017 Move [X22+2688], W8
+	018 Move X0, [X21]
+	019 Move W8, [X0+228]
+	020 Compare W8, 0
+	021 JumpIfNotEqual {23}
+	022 Call 0xD216E8
+	023 Move X0, X20
+	024 Move X1, X19
+	025 Move W2, W31
+	026 Move X20, [X31+32]
+	027 Move X19, [X31+40]
+	028 Move X3, X31
+	029 Move X22, [X31+16]
+	030 Move X21, [X31+24]
+	031 Move X30, [X31+48]
+	032 Call Playable.Create, X0, X1
+	033 Return X0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x019A8C50 CBZ X0, 0x19A8EE4
+	0x019A8C54 LDP X1, X2, [X31 + 0x40]
+
+ISIL:
+	001 Move X1, X31
+	002 Call PlayableAsset..ctor, X0
+	003 Return 
+

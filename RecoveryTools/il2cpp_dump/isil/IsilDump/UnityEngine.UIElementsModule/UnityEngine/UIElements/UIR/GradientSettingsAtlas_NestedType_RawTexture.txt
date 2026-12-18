@@ -1,0 +1,175 @@
+Type: UnityEngine.UIElements.UIR.GradientSettingsAtlas+RawTexture
+
+Method: System.Void WriteRawInt2Packed(System.Int32 v0, System.Int32 v1, System.Int32 destX, System.Int32 destY)
+
+Disassembly:
+	0x01BD254C CMP W28, W8
+	0x01BD2550 B.LT 0x1BD24DC
+	0x01BD2554 LDR S15, [X31 + 0x64]
+	0x01BD2558 FMOV S12, S9
+	0x01BD255C B 0x1BD217C
+	0x01BD2560 FMOV S0, -0.5
+	0x01BD2564 FADD S0, S9, S0
+	0x01BD2568 FRINTP S0, S0
+	0x01BD256C B 0x1BD257C
+	0x01BD2570 FMOV S0, 0.5
+	0x01BD2574 FADD S0, S9, S0
+	0x01BD2578 FRINTM S0, S0
+	0x01BD257C FABD S0, S0, S0
+	0x01BD2580 ADRP X8, 0xFFFFFFFFFEA56000
+	0x01BD2584 LDR S1, [X8 + 0x2FC]
+	0x01BD2588 FCMP S0, S1
+	0x01BD258C B.PL 0x1BD2300
+	0x01BD2590 FMOV S0, S13
+	0x01BD2594 ADRP X8, 0xFFFFFFFFFEA56000
+	0x01BD2598 LDR S1, [X31 + 0x30]
+	0x01BD259C LDR S2, [X8 + 0xEC]
+	0x01BD25A0 MOV X0, X31
+	0x01BD25A4 BL 0x1B1FFAC
+	0x01BD25A8 FMOV S13, S0
+	0x01BD25AC B 0x1BD2300
+	0x01BD25B0 ANDS X31, X10, 0xFFFFFFFF
+	0x01BD25B4 B.EQ 0x1BD2C20
+	0x01BD25B8 LDR X8, [X9 + 0x28]
+	0x01BD25BC LDR S8, [X31 + 0x70]
+	0x01BD25C0 LDR S14, [X31 + 0x68]
+	0x01BD25C4 CBZ X8, 0x1BD2C08
+	0x01BD25C8 LDR X9, [X9 + 0x20]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X8, [X0]
+	003 Compare X8, 0
+	004 JumpIfEqual {37}
+	005 Move W9, [X0+8]
+	006 Move W10, [X8+24]
+	007 NotImplemented "Instruction MADD not yet implemented."
+	008 NotImplemented "Instruction CMP not yet implemented."
+	009 Move W10, 0x8081
+	010 Add X8, X8, W9
+	011 NotImplemented "Instruction MOVK not yet implemented."
+	012 NotImplemented "Instruction SMADDL not yet implemented."
+	013 NotImplemented "Instruction SMADDL not yet implemented."
+	014 Move X11, X11
+	015 ShiftRight X11, 32
+	016 And X11, X11, 0x7FFFFFFF
+	017 Move X10, X10
+	018 ShiftRight X10, 32
+	019 And X10, X10, 0x7FFFFFFF
+	020 Add W11, W11, W2
+	021 NotImplemented "Instruction SBFM not yet implemented."
+	022 Add W10, W10, W1
+	023 Add W11, W12, W11
+	024 NotImplemented "Instruction SBFM not yet implemented."
+	025 Move W13, W11
+	026 ShiftRight W13, 16
+	027 And W13, W13, 127
+	028 Add W11, W11, W2
+	029 Add W10, W12, W10
+	030 Or W11, W13, W11
+	031 Add W12, W10, W1
+	032 NotImplemented "Instruction BFM not yet implemented."
+	033 NotImplemented "Instruction BFM not yet implemented."
+	034 Move [X8+32], W11
+	035 Move X30, [X31+16]
+	036 Return 
+	037 Call 0xD21814
+	038 Call 0xD2181C
+
+Method: System.Void WriteRawFloat4Packed(System.Single f0, System.Single f1, System.Single f2, System.Single f3, System.Int32 destX, System.Int32 destY)
+
+Disassembly:
+	0x01BD2494 B 0x1BD257C
+	0x01BD2498 MOV W8, W28
+	0x01BD249C LDR S1, [X31 + 0x28]
+	0x01BD24A0 ANDS W31, W22, 0x1
+	0x01BD24A4 SCVTF S0, W8
+	0x01BD24A8 SUB W8, W8, 0x1
+	0x01BD24AC ADD X9, X31, 0x5B4
+	0x01BD24B0 LDR S11, [X31 + 0x3C]
+	0x01BD24B4 STR W21, [X31 + 0x40]
+	0x01BD24B8 MOV W28, W31
+	0x01BD24BC FMUL S0, S1, S0
+	0x01BD24C0 SCVTF S1, W8
+	0x01BD24C4 ADD X8, X31, 0x5B0
+	0x01BD24C8 CSEL X21, X9, X8, NE
+	0x01BD24CC FSUB S0, S9, S0
+	0x01BD24D0 FDIV S0, S0, S1
+	0x01BD24D4 FCSEL S1, S14, S8, NE
+	0x01BD24D8 FADD S10, S1, S0
+	0x01BD24DC ADD W28, W28, 0x1
+	0x01BD24E0 LDR X8, [X19 + 0x18]
+	0x01BD24E4 STR S15, [X31 + 0x5B4]
+	0x01BD24E8 SCVTF S0, W28
+	0x01BD24EC STR S12, [X31 + 0x5B0]
+	0x01BD24F0 FMUL S0, S10, S0
+	0x01BD24F4 STR S0, [X21]
+	0x01BD24F8 CBZ X8, 0x1BD2C08
+	0x01BD24FC LDR W9, [X8 + 0x18]
+	0x01BD2500 CMP X25, X9
+	0x01BD2504 B.CS 0x1BD2C20
+	0x01BD2508 ADD X8, X8, X25, 0x3, LSL
+	0x01BD250C LDR X0, [X8 + 0x20]
+	0x01BD2510 CBZ X0, 0x1BD2C08
+	0x01BD2514 LDR S15, [X31 + 0x5B4]
+	0x01BD2518 LDR S12, [X31 + 0x5B0]
+	0x01BD251C ADRP X8, 0x29B000
+	0x01BD2520 STR S14, [X31 + 0x4B8]
+	0x01BD2524 ADD X1, X31, 0x4B0
+	0x01BD2528 STR S15, [X31 + 0x4B0]
+	0x01BD252C STR S12, [X31 + 0x4B4]
+	0x01BD2530 STR S8, [X31 + 0x4BC]
+	0x01BD2534 LDR X8, [X8 + 0xDF0]
+	0x01BD2538 LDR V0, [X31 + 0x5]
+	0x01BD253C LDR X2, [X8]
+	0x01BD2540 STR V0, [X24 + 0x8]
+	0x01BD2544 BL 0xE231F8
+	0x01BD2548 LDR W8, [X31 + 0x44]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X8, [X0]
+	003 Compare X8, 0
+	004 JumpIfEqual {44}
+	005 Move W9, [X0+8]
+	006 Move W10, [X8+24]
+	007 NotImplemented "Instruction MADD not yet implemented."
+	008 NotImplemented "Instruction CMP not yet implemented."
+	009 Move W10, 0x437F0000
+	010 Move V2.S[1], V1.S[0]
+	011 Move S5, 0.5
+	012 NotImplemented "Instruction UNIMPLEMENTED not yet implemented."
+	013 Add X8, X8, W9
+	014 NotImplemented "Instruction INVALID not yet implemented."
+	015 NotImplemented "Instruction MOVI not yet implemented."
+	016 Add V1, V1, V2
+	017 Move S2, W10
+	018 Multiply S3, S3, S2
+	019 Multiply S0, S0, S2
+	020 NotImplemented "Instruction UNIMPLEMENTED not yet implemented."
+	021 NotImplemented "Instruction UNIMPLEMENTED not yet implemented."
+	022 Add S2, S3, S5
+	023 Move D3, [22694864]
+	024 Add S0, S0, S5
+	025 NotImplemented "Instruction INVALID not yet implemented."
+	026 NotImplemented "Instruction MOVI not yet implemented."
+	027 NotImplemented "Instruction FCVTZS not yet implemented."
+	028 NotImplemented "Instruction FCMP not yet implemented."
+	029 NotImplemented "Instruction FCVTZS not yet implemented."
+	030 NotImplemented "Instruction INVALID not yet implemented."
+	031 And V1, V1, V4
+	032 NotImplemented "Instruction CSEL not yet implemented."
+	033 NotImplemented "Instruction FCMP not yet implemented."
+	034 Move W13, S1
+	035 NotImplemented "Instruction UNIMPLEMENTED not yet implemented."
+	036 NotImplemented "Instruction CSEL not yet implemented."
+	037 And W11, W11, 255
+	038 Or W10, W13, W10
+	039 Or W10, W10, W11
+	040 Or W9, W10, W12
+	041 Move [X8+32], W9
+	042 Move X30, [X31+16]
+	043 Return 
+	044 Call 0xD21814
+	045 Call 0xD2181C
+

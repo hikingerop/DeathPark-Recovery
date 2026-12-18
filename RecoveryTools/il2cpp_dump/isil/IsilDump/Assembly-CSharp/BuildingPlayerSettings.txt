@@ -1,0 +1,50 @@
+Type: BuildingPlayerSettings
+
+Method: System.Void .ctor(LocationType settingsType)
+
+Disassembly:
+	0x00E88A2C RET
+	0x00E88A30 LDR X8, [X19]
+	0x00E88A34 MOV X0, X19
+	0x00E88A38 STR S8, [X19 + 0x64]
+	0x00E88A3C LDP X20, X19, [X31 + 0x20]
+	0x00E88A40 LDR X30, [X31 + 0x10]
+	0x00E88A44 LDR X1, [X8 + 0x360]
+	0x00E88A48 LDR X2, [X8 + 0x358]
+	0x00E88A4C LDP D9, D8, [X31], #0x30
+	0x00E88A50 BR X2
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W19, W1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Object..ctor, X0
+	008 Move [X20+16], W19
+	009 Move X20, [X31+16]
+	010 Move X19, [X31+24]
+	011 Move X30, [X31+32]
+	012 Return 
+
+Method: System.Single get_StepsDistance()
+
+Disassembly:
+	0x00E88A54 LDP S0, S1, [X0 + 0x68]
+	0x00E88A58 LDP S2, S3, [X0 + 0x70]
+
+ISIL:
+	001 Move S0, 5
+	002 Return V0
+
+Method: System.Single get_HearbeatDistance()
+
+Disassembly:
+	0x00E88A5C RET
+	0x00E88A60 LDP S4, S5, [X0 + 0x68]
+
+ISIL:
+	001 Move S0, 20
+	002 Return V0
+

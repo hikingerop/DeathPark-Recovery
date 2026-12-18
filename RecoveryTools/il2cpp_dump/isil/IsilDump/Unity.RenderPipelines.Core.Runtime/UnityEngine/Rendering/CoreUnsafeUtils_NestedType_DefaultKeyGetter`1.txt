@@ -1,0 +1,48 @@
+Type: UnityEngine.Rendering.CoreUnsafeUtils+DefaultKeyGetter`1
+
+Method: T Get(ref T v)
+
+Disassembly:
+	0x00FBFC88 BL 0xD1D814
+	0x00FBFC8C STP X29, X30, [X31 - 0x60]!
+	0x00FBFC90 STP X28, X27, [X31 + 0x10]
+	0x00FBFC94 STP X26, X25, [X31 + 0x20]
+	0x00FBFC98 STP X24, X23, [X31 + 0x30]
+	0x00FBFC9C STP X22, X21, [X31 + 0x40]
+	0x00FBFCA0 STP X20, X19, [X31 + 0x50]
+	0x00FBFCA4 ADD X29, X31, 0x0
+	0x00FBFCA8 SUB X31, X31, 0x20
+	0x00FBFCAC MRS X27, 0xC000
+	0x00FBFCB0 ADRP X20, 0x1097000
+	0x00FBFCB4 MOV X23, X3
+	0x00FBFCB8 LDR X8, [X27 + 0x28]
+	0x00FBFCBC MOV X19, X2
+	0x00FBFCC0 MOV X25, X1
+	0x00FBFCC4 MOV X26, X0
+	0x00FBFCC8 STUR X8, [X29 - 0x8]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X0, [X3+32]
+	005 Move X19, X2
+	006 Move X20, X1
+	007 Add X8, X0, 309
+	008 NotImplemented "Instruction LDRH not yet implemented."
+	009 Move TEMP, X8
+	010 And TEMP, TEMP, 1
+	011 Compare TEMP, 1
+	012 JumpIfEqual {14}
+	013 Call 0xD58BD8
+	014 Move X8, [X0+192]
+	015 Move X0, X19
+	016 Move X1, X20
+	017 Move X20, [X31+16]
+	018 Move X19, [X31+24]
+	019 Move X8, [X8+8]
+	020 Move W2, [X8+252]
+	021 Move X30, [X31+32]
+	022 Call 0x1D1C660
+	023 Return X0
+

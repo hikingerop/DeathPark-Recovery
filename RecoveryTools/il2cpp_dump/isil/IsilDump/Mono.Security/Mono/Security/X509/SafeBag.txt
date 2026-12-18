@@ -1,0 +1,55 @@
+Type: Mono.Security.X509.SafeBag
+
+Method: System.Void .ctor(System.String bagOID, Mono.Security.ASN1 asn1)
+
+Disassembly:
+	0x010FB188 ADD X10, X10, 0x10
+	0x010FB18C B.NE 0x10FB178
+	0x010FB190 MOV X0, X21
+	0x010FB194 MOV W2, W31
+	0x010FB198 BL 0xD54F0C
+	0x010FB19C B 0x10FB1AC
+	0x010FB1A0 LDRSW X9, [X10]
+	0x010FB1A4 ADD X8, X8, X9, 0x4, LSL
+	0x010FB1A8 ADD X0, X8, 0x138
+	0x010FB1AC LDP X8, X1, [X0]
+	0x010FB1B0 MOV X0, X21
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X20, X1
+	006 Move X1, X31
+	007 Move X19, X2
+	008 Move X21, X0
+	009 Call Object..ctor, X0
+	010 Move [X21+16], X20
+	011 Move [X21+24], X19
+	012 Move X20, [X31+16]
+	013 Move X19, [X31+24]
+	014 Move X30, [X31+32]
+	015 Move X21, [X31+40]
+	016 Return 
+
+Method: System.String get_BagOID()
+
+Disassembly:
+	0x010FB1B4 BLR X8
+	0x010FB1B8 TBZ X0, 0x0, 0x10FB2F8
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: Mono.Security.ASN1 get_ASN1()
+
+Disassembly:
+	0x010FB1BC LDR X21, [X31 + 0x58]
+	0x010FB1C0 CBZ X21, 0x10FCA40
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+

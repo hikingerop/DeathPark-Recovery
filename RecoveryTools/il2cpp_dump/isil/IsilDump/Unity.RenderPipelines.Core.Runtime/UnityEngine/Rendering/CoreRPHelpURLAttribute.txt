@@ -1,0 +1,96 @@
+Type: UnityEngine.Rendering.CoreRPHelpURLAttribute
+
+Method: System.Void .ctor(System.String pageName, System.String packageName = com.unity.render-pipelines.core)
+
+Disassembly:
+	0x01902D6C LDRB W8, [X20 + 0x46D]
+	0x01902D70 TBNZ X8, 0x0, 0x1902D88
+	0x01902D74 ADRP X0, 0x51B000
+	0x01902D78 LDR X0, [X0 + 0xA10]
+	0x01902D7C BL 0xD1D5B4
+	0x01902D80 MOVZ W8, 0x1
+	0x01902D84 STRB W8, [X20 + 0x46D]
+	0x01902D88 MOV X0, X19
+	0x01902D8C BL 0x190351C
+	0x01902D90 LDR X0, [X19 + 0x148]
+	0x01902D94 CBZ X0, 0x1902E2C
+	0x01902D98 ADRP X20, 0x51B000
+	0x01902D9C MOV X1, X31
+	0x01902DA0 LDR X20, [X20 + 0xA10]
+	0x01902DA4 BL 0x19225A4
+	0x01902DA8 LDR X8, [X20]
+	0x01902DAC MOV X20, X0
+	0x01902DB0 LDR W9, [X8 + 0xE4]
+	0x01902DB4 CBNZ W9, 0x1902DC0
+	0x01902DB8 MOV X0, X8
+	0x01902DBC BL 0xD1D6E8
+	0x01902DC0 MOV X0, X20
+	0x01902DC4 MOV X1, X31
+	0x01902DC8 MOV X2, X31
+	0x01902DCC BL 0x1A31904
+	0x01902DD0 TBZ X0, 0x0, 0x1902DF0
+	0x01902DD4 LDR X0, [X19 + 0x148]
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31-40], X23
+	003 Move [X31+16], X22
+	004 Move [X31+24], X21
+	005 Move [X31+32], X20
+	006 Move [X31+40], X19
+	007 Move X21, X2
+	008 Move W8, [0x75D443]
+	009 Move X23, [0x5216E8]
+	010 Move X20, X1
+	011 Move X19, X0
+	012 Move TEMP, X8
+	013 And TEMP, TEMP, 1
+	014 Compare TEMP, 1
+	015 JumpIfEqual {20}
+	016 Move X0, [0x5216E8]
+	017 Call 0xD215B4
+	018 Move W8, 1
+	019 Move [X22+1091], W8
+	020 Move X2, [X23]
+	021 Move X0, X21
+	022 Move X1, X20
+	023 Call DocumentationInfo.GetPageLink, X0, X1, X2
+	024 Move X1, X0
+	025 Move X0, X19
+	026 Move X2, X31
+	027 Move X20, [X31+32]
+	028 Move X19, [X31+40]
+	029 Move X22, [X31+16]
+	030 Move X21, [X31+24]
+	031 Move X30, [X31+48]
+	032 Move X23, [X31+56]
+	033 Call HelpURLAttribute..ctor, X0, X1
+	034 Return 
+
+Method: System.Void .ctor(System.String pageName, System.String pageHash, System.String packageName = com.unity.render-pipelines.core)
+
+Disassembly:
+	0x01902F90 LDRB W8, [X20 + 0x486]
+	0x01902F94 TBNZ X8, 0x0, 0x1902FE8
+	0x01902F98 ADRP X0, 0x557000
+	0x01902F9C LDR X0, [X0 + 0xCA0]
+	0x01902FA0 BL 0xD1D5B4
+	0x01902FA4 ADRP X0, 0x559000
+	0x01902FA8 LDR X0, [X0 + 0xA8]
+	0x01902FAC BL 0xD1D5B4
+	0x01902FB0 ADRP X0, 0x559000
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X0
+	004 Move X0, X3
+	005 Call DocumentationInfo.GetPageLink, X0, X1, X2
+	006 Move X1, X0
+	007 Move X0, X19
+	008 Move X2, X31
+	009 Move X30, [X31+16]
+	010 Move X19, [X31+24]
+	011 Call HelpURLAttribute..ctor, X0, X1
+	012 Return 
+

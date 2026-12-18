@@ -1,0 +1,36 @@
+Type: System.Buffers.Binary.BinaryPrimitives
+
+Method: System.Int32 ReverseEndianness(System.Int32 value)
+
+Disassembly:
+	0x01259634 ADRP X0, 0xBC7000
+	0x01259638 LDR X0, [X0 + 0x310]
+
+ISIL:
+	001 NotImplemented "Instruction REV not yet implemented."
+	002 Return X0
+
+Method: System.UInt16 ReverseEndianness(System.UInt16 value)
+
+Disassembly:
+	0x0125963C BL 0xD1D5B4
+	0x01259640 MOVZ W8, 0x1
+	0x01259644 STRB W8, [X23 + 0xE0C]
+
+ISIL:
+	001 NotImplemented "Instruction REV not yet implemented."
+	002 Move W0, W8
+	003 ShiftRight W0, 16
+	004 And W0, W0, 0x7FFFFFFF
+	005 Return X0
+
+Method: System.UInt32 ReverseEndianness(System.UInt32 value)
+
+Disassembly:
+	0x01259648 LDR X0, [X22]
+	0x0125964C STP X31, X31, [X31 + 0x18]
+
+ISIL:
+	001 NotImplemented "Instruction REV not yet implemented."
+	002 Return X0
+

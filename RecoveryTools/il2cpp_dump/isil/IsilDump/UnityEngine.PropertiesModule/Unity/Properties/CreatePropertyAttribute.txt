@@ -1,0 +1,35 @@
+Type: Unity.Properties.CreatePropertyAttribute
+
+Method: System.Boolean get_ReadOnly()
+
+Disassembly:
+	0x01AB0FD0 MOV X3, X22
+	0x01AB0FD4 LDP X20, X19, [X31 + 0x30]
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+
+Method: System.Void set_ReadOnly(System.Boolean value)
+
+Disassembly:
+	0x01AB0FD8 LDP X22, X21, [X31 + 0x20]
+	0x01AB0FDC LDP X24, X23, [X31 + 0x10]
+
+ISIL:
+	001 Move [X0+16], W1
+	002 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x01AB0FE0 LDP X30, X25, [X31], #0x40
+	0x01AB0FE4 B 0x1AB09F0
+	0x01AB0FE8 STP X30, X19, [X31 - 0x10]!
+
+ISIL:
+	001 Move X1, X31
+	002 Move [X0+16], W31
+	003 Call RequiredMemberAttribute..ctor, X0
+	004 Return 
+

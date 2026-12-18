@@ -1,0 +1,67 @@
+Type: UnityEngine.ProBuilder.Poly2Tri.AdvancingFrontNode
+
+Method: System.Void .ctor(UnityEngine.ProBuilder.Poly2Tri.TriangulationPoint point)
+
+Disassembly:
+	0x017EF908 MOVZ W8, 0x1
+	0x017EF90C STRB W8, [X21 + 0xC0C]
+	0x017EF910 LDR X20, [X20 + 0x18]
+	0x017EF914 CBZ X20, 0x17EF988
+	0x017EF918 ADRP X10, 0x664000
+	0x017EF91C LDR X8, [X20]
+	0x017EF920 LDR X10, [X10 + 0xA80]
+	0x017EF924 LDRH W9, [X8 + 0x12E]
+	0x017EF928 LDR X1, [X10]
+	0x017EF92C CBZ X9, 0x17EF950
+	0x017EF930 LDR X10, [X8 + 0xB0]
+	0x017EF934 ADD X10, X10, 0x8
+	0x017EF938 LDUR X11, [X10 - 0x8]
+	0x017EF93C CMP X11, X1
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X20, X1
+	005 Move X1, X31
+	006 Move X19, X0
+	007 Call Object..ctor, X0
+	008 Move [X19+40], X20
+	009 Compare X20, 0
+	010 JumpIfEqual {17}
+	011 Move D0, [X20+24]
+	012 Move [X19+32], D0
+	013 Move X20, [X31+16]
+	014 Move X19, [X31+24]
+	015 Move X30, [X31+32]
+	016 Return 
+	017 Call 0xD21814
+
+Method: System.Boolean get_HasNext()
+
+Disassembly:
+	0x017EF940 B.EQ 0x17EF960
+	0x017EF944 SUBS X9, X9, 0x1
+	0x017EF948 ADD X10, X10, 0x10
+	0x017EF94C B.NE 0x17EF938
+
+ISIL:
+	001 Move X8, [X0+16]
+	002 NotImplemented "Instruction CMP not yet implemented."
+	003 NotImplemented "Instruction CSET not yet implemented."
+	004 Return X0
+
+Method: System.Boolean get_HasPrev()
+
+Disassembly:
+	0x017EF950 MOV X0, X20
+	0x017EF954 MOVZ W2, 0x2
+	0x017EF958 BL 0xD54F0C
+	0x017EF95C B 0x17EF970
+
+ISIL:
+	001 Move X8, [X0+24]
+	002 NotImplemented "Instruction CMP not yet implemented."
+	003 NotImplemented "Instruction CSET not yet implemented."
+	004 Return X0
+

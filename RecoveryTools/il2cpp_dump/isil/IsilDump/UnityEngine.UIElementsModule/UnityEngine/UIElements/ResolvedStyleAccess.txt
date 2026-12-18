@@ -1,0 +1,1958 @@
+Type: UnityEngine.UIElements.ResolvedStyleAccess
+
+Method: UnityEngine.UIElements.Align get_alignContent()
+
+Disassembly:
+	0x01B601EC CBZ X0, 0x1B60260
+	0x01B601F0 ADRP X10, 0x2C5000
+	0x01B601F4 LDR X8, [X0]
+	0x01B601F8 MOV X19, X0
+	0x01B601FC LDR X10, [X10 + 0x6E8]
+	0x01B60200 LDRH W9, [X8 + 0x12E]
+	0x01B60204 LDR X1, [X10]
+
+ISIL:
+	001 Move X8, [X0+16]
+	002 Compare X8, 0
+	003 JumpIfEqual {8}
+	004 Add X0, X8, 736
+	005 Move X1, X31
+	006 Call ComputedStyle.get_alignContent, X0
+	007 Return X0
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+
+Method: UnityEngine.UIElements.Align get_alignItems()
+
+Disassembly:
+	0x01B60210 ADD X10, X10, 0x8
+	0x01B60214 LDUR X11, [X10 - 0x8]
+	0x01B60218 CMP X11, X1
+	0x01B6021C B.EQ 0x1B6023C
+	0x01B60220 SUBS X9, X9, 0x1
+	0x01B60224 ADD X10, X10, 0x10
+	0x01B60228 B.NE 0x1B60214
+
+ISIL:
+	001 Move X8, [X0+16]
+	002 Compare X8, 0
+	003 JumpIfEqual {8}
+	004 Add X0, X8, 736
+	005 Move X1, X31
+	006 Call ComputedStyle.get_alignItems, X0
+	007 Return X0
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+
+Method: UnityEngine.UIElements.Align get_alignSelf()
+
+Disassembly:
+	0x01B6022C MOV X0, X19
+	0x01B60230 MOVZ W2, 0x44
+	0x01B60234 BL 0xD54F0C
+	0x01B60238 B 0x1B6024C
+	0x01B6023C LDR W9, [X10]
+	0x01B60240 ADD W9, W9, 0x44
+	0x01B60244 ADD X8, X8, W9, 0x4, SXTW
+
+ISIL:
+	001 Move X8, [X0+16]
+	002 Compare X8, 0
+	003 JumpIfEqual {8}
+	004 Add X0, X8, 736
+	005 Move X1, X31
+	006 Call ComputedStyle.get_alignSelf, X0
+	007 Return X0
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+
+Method: UnityEngine.Color get_backgroundColor()
+
+Disassembly:
+	0x01B60248 ADD X0, X8, 0x138
+	0x01B6024C LDP X2, X1, [X0]
+	0x01B60250 MOV X0, X19
+	0x01B60254 LDP X20, X19, [X31 + 0x10]
+	0x01B60258 LDR X30, [X31], #0x20
+	0x01B6025C BR X2
+	0x01B60260 BL 0xD1D814
+
+ISIL:
+	001 Move X8, [X0+16]
+	002 Compare X8, 0
+	003 JumpIfEqual {8}
+	004 Add X0, X8, 736
+	005 Move X1, X31
+	006 Call ComputedStyle.get_backgroundColor, X0
+	007 Return X0
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+
+Method: UnityEngine.UIElements.Background get_backgroundImage()
+
+Disassembly:
+	0x01B60264 STR X30, [X31 - 0x20]!
+	0x01B60268 STP X20, X19, [X31 + 0x10]
+	0x01B6026C ADRP X20, 0x500000
+	0x01B60270 MOV X19, X0
+	0x01B60274 LDRB W8, [X20 + 0xA11]
+	0x01B60278 TBNZ X8, 0x0, 0x1B60290
+	0x01B6027C ADRP X0, 0x2C5000
+	0x01B60280 LDR X0, [X0 + 0x6E8]
+	0x01B60284 BL 0xD1D5B4
+	0x01B60288 MOVZ W8, 0x1
+	0x01B6028C STRB W8, [X20 + 0xA11]
+	0x01B60290 MOV X0, X19
+	0x01B60294 BL 0x1B5D3D8
+	0x01B60298 CBZ X0, 0x1B6030C
+	0x01B6029C ADRP X10, 0x2C5000
+
+ISIL:
+	001 Subtract X31, X31, 48
+	002 Move [X31+32], X30
+	003 Move [X31+40], X19
+	004 Move X9, [X0+16]
+	005 Compare X9, 0
+	006 JumpIfEqual {20}
+	007 Move X19, X8
+	008 Add X8, X31, 0
+	009 Add X0, X9, 736
+	010 Move X1, X31
+	011 Call ComputedStyle.get_backgroundImage, X0
+	012 Move V0, [X31]
+	013 Move V1, [X31+16]
+	014 Move [X19], V0
+	015 Move [X19+8], V1
+	016 Move X30, [X31+32]
+	017 Move X19, [X31+40]
+	018 Add X31, X31, 48
+	019 Return X0
+	020 Call 0xD21814
+
+Method: UnityEngine.UIElements.BackgroundPosition get_backgroundPositionX()
+
+Disassembly:
+	0x01B602A0 LDR X8, [X0]
+	0x01B602A4 MOV X19, X0
+	0x01B602A8 LDR X10, [X10 + 0x6E8]
+	0x01B602AC LDRH W9, [X8 + 0x12E]
+	0x01B602B0 LDR X1, [X10]
+	0x01B602B4 CBZ X9, 0x1B602D8
+	0x01B602B8 LDR X10, [X8 + 0xB0]
+	0x01B602BC ADD X10, X10, 0x8
+	0x01B602C0 LDUR X11, [X10 - 0x8]
+	0x01B602C4 CMP X11, X1
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X8, [X0+16]
+	003 Compare X8, 0
+	004 JumpIfEqual {11}
+	005 Add X0, X8, 736
+	006 Move X1, X31
+	007 Call ComputedStyle.get_backgroundPositionX, X0
+	008 And X1, X1, 0
+	009 Move X30, [X31+16]
+	010 Return X0
+	011 Call 0xD21814
+
+Method: UnityEngine.UIElements.BackgroundPosition get_backgroundPositionY()
+
+Disassembly:
+	0x01B602C8 B.EQ 0x1B602E8
+	0x01B602CC SUBS X9, X9, 0x1
+	0x01B602D0 ADD X10, X10, 0x10
+	0x01B602D4 B.NE 0x1B602C0
+	0x01B602D8 MOV X0, X19
+	0x01B602DC MOVZ W2, 0x45
+	0x01B602E0 BL 0xD54F0C
+	0x01B602E4 B 0x1B602F8
+	0x01B602E8 LDR W9, [X10]
+	0x01B602EC ADD W9, W9, 0x45
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X8, [X0+16]
+	003 Compare X8, 0
+	004 JumpIfEqual {11}
+	005 Add X0, X8, 736
+	006 Move X1, X31
+	007 Call ComputedStyle.get_backgroundPositionY, X0
+	008 And X1, X1, 0
+	009 Move X30, [X31+16]
+	010 Return X0
+	011 Call 0xD21814
+
+Method: UnityEngine.UIElements.BackgroundRepeat get_backgroundRepeat()
+
+Disassembly:
+	0x01B602F0 ADD X8, X8, W9, 0x4, SXTW
+	0x01B602F4 ADD X0, X8, 0x138
+	0x01B602F8 LDP X2, X1, [X0]
+	0x01B602FC MOV X0, X19
+	0x01B60300 LDP X20, X19, [X31 + 0x10]
+	0x01B60304 LDR X30, [X31], #0x20
+	0x01B60308 BR X2
+
+ISIL:
+	001 Move X8, [X0+16]
+	002 Compare X8, 0
+	003 JumpIfEqual {8}
+	004 Add X0, X8, 736
+	005 Move X1, X31
+	006 Call ComputedStyle.get_backgroundRepeat, X0
+	007 Return X0
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+
+Method: UnityEngine.UIElements.BackgroundSize get_backgroundSize()
+
+Disassembly:
+	0x01B6030C BL 0xD1D814
+	0x01B60310 STR X30, [X31 - 0x20]!
+	0x01B60314 STP X20, X19, [X31 + 0x10]
+	0x01B60318 ADRP X20, 0x500000
+	0x01B6031C MOV X19, X0
+	0x01B60320 LDRB W8, [X20 + 0xA12]
+	0x01B60324 TBNZ X8, 0x0, 0x1B6033C
+	0x01B60328 ADRP X0, 0x2C5000
+	0x01B6032C LDR X0, [X0 + 0x6E8]
+	0x01B60330 BL 0xD1D5B4
+	0x01B60334 MOVZ W8, 0x1
+	0x01B60338 STRB W8, [X20 + 0xA12]
+	0x01B6033C MOV X0, X19
+	0x01B60340 BL 0x1B5D3D8
+	0x01B60344 CBZ X0, 0x1B603B8
+	0x01B60348 ADRP X10, 0x2C5000
+	0x01B6034C LDR X8, [X0]
+
+ISIL:
+	001 Subtract X31, X31, 48
+	002 Move [X31+32], X30
+	003 Move [X31+40], X19
+	004 Move X9, [X0+16]
+	005 Compare X9, 0
+	006 JumpIfEqual {20}
+	007 Move X19, X8
+	008 Add X8, X31, 12
+	009 Add X0, X9, 736
+	010 Move X1, X31
+	011 Call ComputedStyle.get_backgroundSize, X0
+	012 NotImplemented "Instruction LDUR not yet implemented."
+	013 Move W8, [X31+28]
+	014 Move [X19], V0
+	015 Move [X19+16], W8
+	016 Move X30, [X31+32]
+	017 Move X19, [X31+40]
+	018 Add X31, X31, 48
+	019 Return X0
+	020 Call 0xD21814
+
+Method: UnityEngine.Color get_borderBottomColor()
+
+Disassembly:
+	0x01B60350 MOV X19, X0
+	0x01B60354 LDR X10, [X10 + 0x6E8]
+	0x01B60358 LDRH W9, [X8 + 0x12E]
+	0x01B6035C LDR X1, [X10]
+	0x01B60360 CBZ X9, 0x1B60384
+	0x01B60364 LDR X10, [X8 + 0xB0]
+	0x01B60368 ADD X10, X10, 0x8
+
+ISIL:
+	001 Move X8, [X0+16]
+	002 Compare X8, 0
+	003 JumpIfEqual {8}
+	004 Add X0, X8, 736
+	005 Move X1, X31
+	006 Call ComputedStyle.get_borderBottomColor, X0
+	007 Return X0
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+
+Method: System.Single get_borderBottomLeftRadius()
+
+Disassembly:
+	0x01B6036C LDUR X11, [X10 - 0x8]
+	0x01B60370 CMP X11, X1
+	0x01B60374 B.EQ 0x1B60394
+	0x01B60378 SUBS X9, X9, 0x1
+	0x01B6037C ADD X10, X10, 0x10
+	0x01B60380 B.NE 0x1B6036C
+	0x01B60384 MOV X0, X19
+	0x01B60388 MOVZ W2, 0x46
+	0x01B6038C BL 0xD54F0C
+	0x01B60390 B 0x1B603A4
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X8, [X0+16]
+	003 Compare X8, 0
+	004 JumpIfEqual {11}
+	005 Add X0, X8, 736
+	006 Move X1, X31
+	007 Call ComputedStyle.get_borderBottomLeftRadius, X0
+	008 Move S0, W0
+	009 Move X30, [X31+16]
+	010 Return V0
+	011 Call 0xD21814
+
+Method: System.Single get_borderBottomRightRadius()
+
+Disassembly:
+	0x01B60394 LDR W9, [X10]
+	0x01B60398 ADD W9, W9, 0x46
+	0x01B6039C ADD X8, X8, W9, 0x4, SXTW
+	0x01B603A0 ADD X0, X8, 0x138
+	0x01B603A4 LDP X2, X1, [X0]
+	0x01B603A8 MOV X0, X19
+	0x01B603AC LDP X20, X19, [X31 + 0x10]
+	0x01B603B0 LDR X30, [X31], #0x20
+	0x01B603B4 BR X2
+	0x01B603B8 BL 0xD1D814
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X8, [X0+16]
+	003 Compare X8, 0
+	004 JumpIfEqual {11}
+	005 Add X0, X8, 736
+	006 Move X1, X31
+	007 Call ComputedStyle.get_borderBottomRightRadius, X0
+	008 Move S0, W0
+	009 Move X30, [X31+16]
+	010 Return V0
+	011 Call 0xD21814
+
+Method: System.Single get_borderBottomWidth()
+
+Disassembly:
+	0x01B603BC STR X30, [X31 - 0x20]!
+	0x01B603C0 STP X20, X19, [X31 + 0x10]
+	0x01B603C4 ADRP X20, 0x500000
+	0x01B603C8 MOV X19, X0
+	0x01B603CC LDRB W8, [X20 + 0xA13]
+	0x01B603D0 TBNZ X8, 0x0, 0x1B603E8
+	0x01B603D4 ADRP X0, 0x2C5000
+
+ISIL:
+	001 Move X8, [X0+16]
+	002 Compare X8, 0
+	003 JumpIfEqual {8}
+	004 Add X0, X8, 688
+	005 Move X1, X31
+	006 Call LayoutNode.get_LayoutBorderBottom, X0
+	007 Return V0
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+
+Method: UnityEngine.Color get_borderLeftColor()
+
+Disassembly:
+	0x01B603E0 MOVZ W8, 0x1
+	0x01B603E4 STRB W8, [X20 + 0xA13]
+	0x01B603E8 MOV X0, X19
+	0x01B603EC BL 0x1B5D3D8
+	0x01B603F0 CBZ X0, 0x1B60464
+	0x01B603F4 ADRP X10, 0x2C5000
+	0x01B603F8 LDR X8, [X0]
+
+ISIL:
+	001 Move X8, [X0+16]
+	002 Compare X8, 0
+	003 JumpIfEqual {8}
+	004 Add X0, X8, 736
+	005 Move X1, X31
+	006 Call ComputedStyle.get_borderLeftColor, X0
+	007 Return X0
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+
+Method: System.Single get_borderLeftWidth()
+
+Disassembly:
+	0x01B603FC MOV X19, X0
+	0x01B60400 LDR X10, [X10 + 0x6E8]
+	0x01B60404 LDRH W9, [X8 + 0x12E]
+	0x01B60408 LDR X1, [X10]
+	0x01B6040C CBZ X9, 0x1B60430
+	0x01B60410 LDR X10, [X8 + 0xB0]
+	0x01B60414 ADD X10, X10, 0x8
+
+ISIL:
+	001 Move X8, [X0+16]
+	002 Compare X8, 0
+	003 JumpIfEqual {8}
+	004 Add X0, X8, 688
+	005 Move X1, X31
+	006 Call LayoutNode.get_LayoutBorderLeft, X0
+	007 Return V0
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+
+Method: UnityEngine.Color get_borderRightColor()
+
+Disassembly:
+	0x01B60418 LDUR X11, [X10 - 0x8]
+	0x01B6041C CMP X11, X1
+	0x01B60420 B.EQ 0x1B60440
+	0x01B60424 SUBS X9, X9, 0x1
+	0x01B60428 ADD X10, X10, 0x10
+	0x01B6042C B.NE 0x1B60418
+	0x01B60430 MOV X0, X19
+
+ISIL:
+	001 Move X8, [X0+16]
+	002 Compare X8, 0
+	003 JumpIfEqual {8}
+	004 Add X0, X8, 736
+	005 Move X1, X31
+	006 Call ComputedStyle.get_borderRightColor, X0
+	007 Return X0
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+
+Method: System.Single get_borderRightWidth()
+
+Disassembly:
+	0x01B60434 MOVZ W2, 0x47
+	0x01B60438 BL 0xD54F0C
+	0x01B6043C B 0x1B60450
+	0x01B60440 LDR W9, [X10]
+	0x01B60444 ADD W9, W9, 0x47
+	0x01B60448 ADD X8, X8, W9, 0x4, SXTW
+	0x01B6044C ADD X0, X8, 0x138
+
+ISIL:
+	001 Move X8, [X0+16]
+	002 Compare X8, 0
+	003 JumpIfEqual {8}
+	004 Add X0, X8, 688
+	005 Move X1, X31
+	006 Call LayoutNode.get_LayoutBorderRight, X0
+	007 Return V0
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+
+Method: UnityEngine.Color get_borderTopColor()
+
+Disassembly:
+	0x01B60450 LDP X2, X1, [X0]
+	0x01B60454 MOV X0, X19
+	0x01B60458 LDP X20, X19, [X31 + 0x10]
+	0x01B6045C LDR X30, [X31], #0x20
+	0x01B60460 BR X2
+	0x01B60464 BL 0xD1D814
+	0x01B60468 STR X30, [X31 - 0x20]!
+
+ISIL:
+	001 Move X8, [X0+16]
+	002 Compare X8, 0
+	003 JumpIfEqual {8}
+	004 Add X0, X8, 736
+	005 Move X1, X31
+	006 Call ComputedStyle.get_borderTopColor, X0
+	007 Return X0
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+
+Method: System.Single get_borderTopLeftRadius()
+
+Disassembly:
+	0x01B6046C STP X20, X19, [X31 + 0x10]
+	0x01B60470 ADRP X20, 0x500000
+	0x01B60474 MOV X19, X0
+	0x01B60478 LDRB W8, [X20 + 0xA14]
+	0x01B6047C TBNZ X8, 0x0, 0x1B60494
+	0x01B60480 ADRP X0, 0x2C5000
+	0x01B60484 LDR X0, [X0 + 0x6E8]
+	0x01B60488 BL 0xD1D5B4
+	0x01B6048C MOVZ W8, 0x1
+	0x01B60490 STRB W8, [X20 + 0xA14]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X8, [X0+16]
+	003 Compare X8, 0
+	004 JumpIfEqual {11}
+	005 Add X0, X8, 736
+	006 Move X1, X31
+	007 Call ComputedStyle.get_borderTopLeftRadius, X0
+	008 Move S0, W0
+	009 Move X30, [X31+16]
+	010 Return V0
+	011 Call 0xD21814
+
+Method: System.Single get_borderTopRightRadius()
+
+Disassembly:
+	0x01B60494 MOV X0, X19
+	0x01B60498 BL 0x1B5D3D8
+	0x01B6049C CBZ X0, 0x1B60510
+	0x01B604A0 ADRP X10, 0x2C5000
+	0x01B604A4 LDR X8, [X0]
+	0x01B604A8 MOV X19, X0
+	0x01B604AC LDR X10, [X10 + 0x6E8]
+	0x01B604B0 LDRH W9, [X8 + 0x12E]
+	0x01B604B4 LDR X1, [X10]
+	0x01B604B8 CBZ X9, 0x1B604DC
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X8, [X0+16]
+	003 Compare X8, 0
+	004 JumpIfEqual {11}
+	005 Add X0, X8, 736
+	006 Move X1, X31
+	007 Call ComputedStyle.get_borderTopRightRadius, X0
+	008 Move S0, W0
+	009 Move X30, [X31+16]
+	010 Return V0
+	011 Call 0xD21814
+
+Method: System.Single get_borderTopWidth()
+
+Disassembly:
+	0x01B604BC LDR X10, [X8 + 0xB0]
+	0x01B604C0 ADD X10, X10, 0x8
+	0x01B604C4 LDUR X11, [X10 - 0x8]
+	0x01B604C8 CMP X11, X1
+	0x01B604CC B.EQ 0x1B604EC
+	0x01B604D0 SUBS X9, X9, 0x1
+	0x01B604D4 ADD X10, X10, 0x10
+
+ISIL:
+	001 Move X8, [X0+16]
+	002 Compare X8, 0
+	003 JumpIfEqual {8}
+	004 Add X0, X8, 688
+	005 Move X1, X31
+	006 Call LayoutNode.get_LayoutBorderTop, X0
+	007 Return V0
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+
+Method: System.Single get_bottom()
+
+Disassembly:
+	0x01B604D8 B.NE 0x1B604C4
+	0x01B604DC MOV X0, X19
+	0x01B604E0 MOVZ W2, 0x48
+	0x01B604E4 BL 0xD54F0C
+	0x01B604E8 B 0x1B604FC
+	0x01B604EC LDR W9, [X10]
+	0x01B604F0 ADD W9, W9, 0x48
+
+ISIL:
+	001 Move X8, [X0+16]
+	002 Compare X8, 0
+	003 JumpIfEqual {8}
+	004 Add X0, X8, 688
+	005 Move X1, X31
+	006 Call LayoutNode.get_LayoutBottom, X0
+	007 Return V0
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+
+Method: UnityEngine.Color get_color()
+
+Disassembly:
+	0x01B604F4 ADD X8, X8, W9, 0x4, SXTW
+	0x01B604F8 ADD X0, X8, 0x138
+	0x01B604FC LDP X2, X1, [X0]
+	0x01B60500 MOV X0, X19
+	0x01B60504 LDP X20, X19, [X31 + 0x10]
+	0x01B60508 LDR X30, [X31], #0x20
+	0x01B6050C BR X2
+
+ISIL:
+	001 Move X8, [X0+16]
+	002 Compare X8, 0
+	003 JumpIfEqual {8}
+	004 Add X0, X8, 736
+	005 Move X1, X31
+	006 Call ComputedStyle.get_color, X0
+	007 Return X0
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+
+Method: UnityEngine.UIElements.DisplayStyle get_display()
+
+Disassembly:
+	0x01B60510 BL 0xD1D814
+	0x01B60514 STR X30, [X31 - 0x20]!
+	0x01B60518 STP X20, X19, [X31 + 0x10]
+	0x01B6051C ADRP X20, 0x500000
+	0x01B60520 MOV X19, X0
+	0x01B60524 LDRB W8, [X20 + 0xA15]
+	0x01B60528 TBNZ X8, 0x0, 0x1B60540
+
+ISIL:
+	001 Move X8, [X0+16]
+	002 Compare X8, 0
+	003 JumpIfEqual {8}
+	004 Add X0, X8, 736
+	005 Move X1, X31
+	006 Call ComputedStyle.get_display, X0
+	007 Return X0
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+
+Method: UnityEngine.UIElements.StyleFloat get_flexBasis()
+
+Disassembly:
+	0x01B6052C ADRP X0, 0x2C5000
+	0x01B60530 LDR X0, [X0 + 0x6E8]
+	0x01B60534 BL 0xD1D5B4
+	0x01B60538 MOVZ W8, 0x1
+	0x01B6053C STRB W8, [X20 + 0xA15]
+	0x01B60540 MOV X0, X19
+	0x01B60544 BL 0x1B5D3D8
+	0x01B60548 CBZ X0, 0x1B605BC
+	0x01B6054C ADRP X10, 0x2C5000
+	0x01B60550 LDR X8, [X0]
+	0x01B60554 MOV X19, X0
+	0x01B60558 LDR X10, [X10 + 0x6E8]
+	0x01B6055C LDRH W9, [X8 + 0x12E]
+	0x01B60560 LDR X1, [X10]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X8, [X0+16]
+	003 Compare X8, 0
+	004 JumpIfEqual {15}
+	005 Add X0, X8, 688
+	006 Move X1, X31
+	007 Call LayoutNode.get_ComputedFlexBasis, X0
+	008 Add X0, X31, 8
+	009 Move X1, X31
+	010 Move [X31+8], X31
+	011 Call StyleFloat..ctor, X0, V0
+	012 Move X0, [X31+8]
+	013 Move X30, [X31+16]
+	014 Return X0
+	015 Call 0xD21814
+
+Method: UnityEngine.UIElements.FlexDirection get_flexDirection()
+
+Disassembly:
+	0x01B60564 CBZ X9, 0x1B60588
+	0x01B60568 LDR X10, [X8 + 0xB0]
+	0x01B6056C ADD X10, X10, 0x8
+	0x01B60570 LDUR X11, [X10 - 0x8]
+	0x01B60574 CMP X11, X1
+	0x01B60578 B.EQ 0x1B60598
+	0x01B6057C SUBS X9, X9, 0x1
+
+ISIL:
+	001 Move X8, [X0+16]
+	002 Compare X8, 0
+	003 JumpIfEqual {8}
+	004 Add X0, X8, 736
+	005 Move X1, X31
+	006 Call ComputedStyle.get_flexDirection, X0
+	007 Return X0
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+
+Method: System.Single get_flexGrow()
+
+Disassembly:
+	0x01B60580 ADD X10, X10, 0x10
+	0x01B60584 B.NE 0x1B60570
+	0x01B60588 MOV X0, X19
+	0x01B6058C MOVZ W2, 0x49
+	0x01B60590 BL 0xD54F0C
+	0x01B60594 B 0x1B605A8
+	0x01B60598 LDR W9, [X10]
+
+ISIL:
+	001 Move X8, [X0+16]
+	002 Compare X8, 0
+	003 JumpIfEqual {8}
+	004 Add X0, X8, 736
+	005 Move X1, X31
+	006 Call ComputedStyle.get_flexGrow, X0
+	007 Return V0
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+
+Method: System.Single get_flexShrink()
+
+Disassembly:
+	0x01B6059C ADD W9, W9, 0x49
+	0x01B605A0 ADD X8, X8, W9, 0x4, SXTW
+	0x01B605A4 ADD X0, X8, 0x138
+	0x01B605A8 LDP X2, X1, [X0]
+	0x01B605AC MOV X0, X19
+	0x01B605B0 LDP X20, X19, [X31 + 0x10]
+	0x01B605B4 LDR X30, [X31], #0x20
+
+ISIL:
+	001 Move X8, [X0+16]
+	002 Compare X8, 0
+	003 JumpIfEqual {8}
+	004 Add X0, X8, 736
+	005 Move X1, X31
+	006 Call ComputedStyle.get_flexShrink, X0
+	007 Return V0
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+
+Method: UnityEngine.UIElements.Wrap get_flexWrap()
+
+Disassembly:
+	0x01B605B8 BR X2
+	0x01B605BC BL 0xD1D814
+	0x01B605C0 STR X30, [X31 - 0x20]!
+	0x01B605C4 STP X20, X19, [X31 + 0x10]
+	0x01B605C8 ADRP X20, 0x500000
+	0x01B605CC MOV X19, X0
+	0x01B605D0 LDRB W8, [X20 + 0xA16]
+
+ISIL:
+	001 Move X8, [X0+16]
+	002 Compare X8, 0
+	003 JumpIfEqual {8}
+	004 Add X0, X8, 736
+	005 Move X1, X31
+	006 Call ComputedStyle.get_flexWrap, X0
+	007 Return X0
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+
+Method: System.Single get_fontSize()
+
+Disassembly:
+	0x01B605D4 TBNZ X8, 0x0, 0x1B605EC
+	0x01B605D8 ADRP X0, 0x2C5000
+	0x01B605DC LDR X0, [X0 + 0x6E8]
+	0x01B605E0 BL 0xD1D5B4
+	0x01B605E4 MOVZ W8, 0x1
+	0x01B605E8 STRB W8, [X20 + 0xA16]
+	0x01B605EC MOV X0, X19
+	0x01B605F0 BL 0x1B5D3D8
+	0x01B605F4 CBZ X0, 0x1B60668
+	0x01B605F8 ADRP X10, 0x2C5000
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X8, [X0+16]
+	003 Compare X8, 0
+	004 JumpIfEqual {11}
+	005 Add X0, X8, 736
+	006 Move X1, X31
+	007 Call ComputedStyle.get_fontSize, X0
+	008 Move S0, W0
+	009 Move X30, [X31+16]
+	010 Return V0
+	011 Call 0xD21814
+
+Method: System.Single get_height()
+
+Disassembly:
+	0x01B605FC LDR X8, [X0]
+	0x01B60600 MOV X19, X0
+	0x01B60604 LDR X10, [X10 + 0x6E8]
+	0x01B60608 LDRH W9, [X8 + 0x12E]
+	0x01B6060C LDR X1, [X10]
+	0x01B60610 CBZ X9, 0x1B60634
+	0x01B60614 LDR X10, [X8 + 0xB0]
+
+ISIL:
+	001 Move X8, [X0+16]
+	002 Compare X8, 0
+	003 JumpIfEqual {8}
+	004 Add X0, X8, 688
+	005 Move X1, X31
+	006 Call LayoutNode.get_LayoutHeight, X0
+	007 Return V0
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+
+Method: UnityEngine.UIElements.Justify get_justifyContent()
+
+Disassembly:
+	0x01B60618 ADD X10, X10, 0x8
+	0x01B6061C LDUR X11, [X10 - 0x8]
+	0x01B60620 CMP X11, X1
+	0x01B60624 B.EQ 0x1B60644
+	0x01B60628 SUBS X9, X9, 0x1
+	0x01B6062C ADD X10, X10, 0x10
+	0x01B60630 B.NE 0x1B6061C
+
+ISIL:
+	001 Move X8, [X0+16]
+	002 Compare X8, 0
+	003 JumpIfEqual {8}
+	004 Add X0, X8, 736
+	005 Move X1, X31
+	006 Call ComputedStyle.get_justifyContent, X0
+	007 Return X0
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+
+Method: System.Single get_left()
+
+Disassembly:
+	0x01B60634 MOV X0, X19
+	0x01B60638 MOVZ W2, 0x4A
+	0x01B6063C BL 0xD54F0C
+	0x01B60640 B 0x1B60654
+	0x01B60644 LDR W9, [X10]
+	0x01B60648 ADD W9, W9, 0x4A
+	0x01B6064C ADD X8, X8, W9, 0x4, SXTW
+
+ISIL:
+	001 Move X8, [X0+16]
+	002 Compare X8, 0
+	003 JumpIfEqual {8}
+	004 Add X0, X8, 688
+	005 Move X1, X31
+	006 Call LayoutNode.get_LayoutX, X0
+	007 Return V0
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+
+Method: System.Single get_letterSpacing()
+
+Disassembly:
+	0x01B60650 ADD X0, X8, 0x138
+	0x01B60654 LDP X2, X1, [X0]
+	0x01B60658 MOV X0, X19
+	0x01B6065C LDP X20, X19, [X31 + 0x10]
+	0x01B60660 LDR X30, [X31], #0x20
+	0x01B60664 BR X2
+	0x01B60668 BL 0xD1D814
+	0x01B6066C STR X30, [X31 - 0x20]!
+	0x01B60670 STP X20, X19, [X31 + 0x10]
+	0x01B60674 ADRP X20, 0x500000
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X8, [X0+16]
+	003 Compare X8, 0
+	004 JumpIfEqual {11}
+	005 Add X0, X8, 736
+	006 Move X1, X31
+	007 Call ComputedStyle.get_letterSpacing, X0
+	008 Move S0, W0
+	009 Move X30, [X31+16]
+	010 Return V0
+	011 Call 0xD21814
+
+Method: System.Single get_marginBottom()
+
+Disassembly:
+	0x01B60678 MOV X19, X0
+	0x01B6067C LDRB W8, [X20 + 0xA17]
+	0x01B60680 TBNZ X8, 0x0, 0x1B60698
+	0x01B60684 ADRP X0, 0x2C5000
+	0x01B60688 LDR X0, [X0 + 0x6E8]
+	0x01B6068C BL 0xD1D5B4
+	0x01B60690 MOVZ W8, 0x1
+
+ISIL:
+	001 Move X8, [X0+16]
+	002 Compare X8, 0
+	003 JumpIfEqual {8}
+	004 Add X0, X8, 688
+	005 Move X1, X31
+	006 Call LayoutNode.get_LayoutMarginBottom, X0
+	007 Return V0
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+
+Method: System.Single get_marginLeft()
+
+Disassembly:
+	0x01B60694 STRB W8, [X20 + 0xA17]
+	0x01B60698 MOV X0, X19
+	0x01B6069C BL 0x1B5D3D8
+	0x01B606A0 CBZ X0, 0x1B60714
+	0x01B606A4 ADRP X10, 0x2C5000
+	0x01B606A8 LDR X8, [X0]
+	0x01B606AC MOV X19, X0
+
+ISIL:
+	001 Move X8, [X0+16]
+	002 Compare X8, 0
+	003 JumpIfEqual {8}
+	004 Add X0, X8, 688
+	005 Move X1, X31
+	006 Call LayoutNode.get_LayoutMarginLeft, X0
+	007 Return V0
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+
+Method: System.Single get_marginRight()
+
+Disassembly:
+	0x01B606B0 LDR X10, [X10 + 0x6E8]
+	0x01B606B4 LDRH W9, [X8 + 0x12E]
+	0x01B606B8 LDR X1, [X10]
+	0x01B606BC CBZ X9, 0x1B606E0
+	0x01B606C0 LDR X10, [X8 + 0xB0]
+	0x01B606C4 ADD X10, X10, 0x8
+	0x01B606C8 LDUR X11, [X10 - 0x8]
+
+ISIL:
+	001 Move X8, [X0+16]
+	002 Compare X8, 0
+	003 JumpIfEqual {8}
+	004 Add X0, X8, 688
+	005 Move X1, X31
+	006 Call LayoutNode.get_LayoutMarginRight, X0
+	007 Return V0
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+
+Method: System.Single get_marginTop()
+
+Disassembly:
+	0x01B606CC CMP X11, X1
+	0x01B606D0 B.EQ 0x1B606F0
+	0x01B606D4 SUBS X9, X9, 0x1
+	0x01B606D8 ADD X10, X10, 0x10
+	0x01B606DC B.NE 0x1B606C8
+	0x01B606E0 MOV X0, X19
+	0x01B606E4 MOVZ W2, 0x4B
+
+ISIL:
+	001 Move X8, [X0+16]
+	002 Compare X8, 0
+	003 JumpIfEqual {8}
+	004 Add X0, X8, 688
+	005 Move X1, X31
+	006 Call LayoutNode.get_LayoutMarginTop, X0
+	007 Return V0
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+
+Method: UnityEngine.UIElements.StyleFloat get_maxHeight()
+
+Disassembly:
+	0x01B606E8 BL 0xD54F0C
+	0x01B606EC B 0x1B60700
+	0x01B606F0 LDR W9, [X10]
+	0x01B606F4 ADD W9, W9, 0x4B
+	0x01B606F8 ADD X8, X8, W9, 0x4, SXTW
+	0x01B606FC ADD X0, X8, 0x138
+	0x01B60700 LDP X2, X1, [X0]
+	0x01B60704 MOV X0, X19
+	0x01B60708 LDP X20, X19, [X31 + 0x10]
+	0x01B6070C LDR X30, [X31], #0x20
+	0x01B60710 BR X2
+	0x01B60714 BL 0xD1D814
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, [X0+16]
+	004 Compare X19, 0
+	005 JumpIfEqual {14}
+	006 Add X0, X19, 736
+	007 Move X1, X31
+	008 Call ComputedStyle.get_maxHeight, X0
+	009 Move X1, X0
+	010 Move X0, X19
+	011 Move W2, W31
+	012 Move X30, [X31+16]
+	013 Move X19, [X31+24]
+	014 Call 0xD21814
+
+Method: UnityEngine.UIElements.StyleFloat get_maxWidth()
+
+Disassembly:
+	0x01B608DC ADD X10, X10, 0x10
+	0x01B608E0 B.NE 0x1B608CC
+	0x01B608E4 MOV X0, X19
+	0x01B608E8 MOVZ W2, 0x4E
+	0x01B608EC BL 0xD54F0C
+	0x01B608F0 B 0x1B60904
+	0x01B608F4 LDR W9, [X10]
+	0x01B608F8 ADD W9, W9, 0x4E
+	0x01B608FC ADD X8, X8, W9, 0x4, SXTW
+	0x01B60900 ADD X0, X8, 0x138
+	0x01B60904 LDP X2, X1, [X0]
+	0x01B60908 MOV X0, X19
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, [X0+16]
+	004 Compare X19, 0
+	005 JumpIfEqual {16}
+	006 Add X0, X19, 736
+	007 Move X1, X31
+	008 Call ComputedStyle.get_maxWidth, X0
+	009 Move X1, X0
+	010 Move X0, X19
+	011 Move W2, 1
+	012 Move X30, [X31+16]
+	013 Move X19, [X31+24]
+	014 Call VisualElement.ResolveLengthValue, X0, X1, X2
+	015 Return X0
+	016 Call 0xD21814
+
+Method: UnityEngine.UIElements.StyleFloat get_minHeight()
+
+Disassembly:
+	0x01B6090C LDP X20, X19, [X31 + 0x10]
+	0x01B60910 LDR X30, [X31], #0x20
+	0x01B60914 BR X2
+	0x01B60918 BL 0xD1D814
+	0x01B6091C STR X30, [X31 - 0x20]!
+	0x01B60920 STP X20, X19, [X31 + 0x10]
+	0x01B60924 ADRP X20, 0x500000
+	0x01B60928 MOV X19, X0
+	0x01B6092C LDRB W8, [X20 + 0xA1B]
+	0x01B60930 TBNZ X8, 0x0, 0x1B60948
+	0x01B60934 ADRP X0, 0x2C5000
+	0x01B60938 LDR X0, [X0 + 0x6E8]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, [X0+16]
+	004 Compare X19, 0
+	005 JumpIfEqual {16}
+	006 Add X0, X19, 736
+	007 Move X1, X31
+	008 Call ComputedStyle.get_minHeight, X0
+	009 Move X1, X0
+	010 Move X0, X19
+	011 Move W2, W31
+	012 Move X30, [X31+16]
+	013 Move X19, [X31+24]
+	014 Call VisualElement.ResolveLengthValue, X0, X1, X2
+	015 Return X0
+	016 Call 0xD21814
+
+Method: UnityEngine.UIElements.StyleFloat get_minWidth()
+
+Disassembly:
+	0x01B6093C BL 0xD1D5B4
+	0x01B60940 MOVZ W8, 0x1
+	0x01B60944 STRB W8, [X20 + 0xA1B]
+	0x01B60948 MOV X0, X19
+	0x01B6094C BL 0x1B5D3D8
+	0x01B60950 CBZ X0, 0x1B609C4
+	0x01B60954 ADRP X10, 0x2C5000
+	0x01B60958 LDR X8, [X0]
+	0x01B6095C MOV X19, X0
+	0x01B60960 LDR X10, [X10 + 0x6E8]
+	0x01B60964 LDRH W9, [X8 + 0x12E]
+	0x01B60968 LDR X1, [X10]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, [X0+16]
+	004 Compare X19, 0
+	005 JumpIfEqual {16}
+	006 Add X0, X19, 736
+	007 Move X1, X31
+	008 Call ComputedStyle.get_minWidth, X0
+	009 Move X1, X0
+	010 Move X0, X19
+	011 Move W2, 1
+	012 Move X30, [X31+16]
+	013 Move X19, [X31+24]
+	014 Call VisualElement.ResolveLengthValue, X0, X1, X2
+	015 Return X0
+	016 Call 0xD21814
+
+Method: System.Single get_opacity()
+
+Disassembly:
+	0x01B6096C CBZ X9, 0x1B60990
+	0x01B60970 LDR X10, [X8 + 0xB0]
+	0x01B60974 ADD X10, X10, 0x8
+	0x01B60978 LDUR X11, [X10 - 0x8]
+	0x01B6097C CMP X11, X1
+	0x01B60980 B.EQ 0x1B609A0
+	0x01B60984 SUBS X9, X9, 0x1
+
+ISIL:
+	001 Move X8, [X0+16]
+	002 Compare X8, 0
+	003 JumpIfEqual {8}
+	004 Add X0, X8, 736
+	005 Move X1, X31
+	006 Call ComputedStyle.get_opacity, X0
+	007 Return V0
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+
+Method: System.Single get_paddingBottom()
+
+Disassembly:
+	0x01B60988 ADD X10, X10, 0x10
+	0x01B6098C B.NE 0x1B60978
+	0x01B60990 MOV X0, X19
+	0x01B60994 MOVZ W2, 0x4F
+	0x01B60998 BL 0xD54F0C
+	0x01B6099C B 0x1B609B0
+	0x01B609A0 LDR W9, [X10]
+
+ISIL:
+	001 Move X8, [X0+16]
+	002 Compare X8, 0
+	003 JumpIfEqual {8}
+	004 Add X0, X8, 688
+	005 Move X1, X31
+	006 Call LayoutNode.get_LayoutPaddingBottom, X0
+	007 Return V0
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+
+Method: System.Single get_paddingLeft()
+
+Disassembly:
+	0x01B609A4 ADD W9, W9, 0x4F
+	0x01B609A8 ADD X8, X8, W9, 0x4, SXTW
+	0x01B609AC ADD X0, X8, 0x138
+	0x01B609B0 LDP X2, X1, [X0]
+	0x01B609B4 MOV X0, X19
+	0x01B609B8 LDP X20, X19, [X31 + 0x10]
+	0x01B609BC LDR X30, [X31], #0x20
+
+ISIL:
+	001 Move X8, [X0+16]
+	002 Compare X8, 0
+	003 JumpIfEqual {8}
+	004 Add X0, X8, 688
+	005 Move X1, X31
+	006 Call LayoutNode.get_LayoutPaddingLeft, X0
+	007 Return V0
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+
+Method: System.Single get_paddingRight()
+
+Disassembly:
+	0x01B609C0 BR X2
+	0x01B609C4 BL 0xD1D814
+	0x01B609C8 STR X30, [X31 - 0x20]!
+	0x01B609CC STP X20, X19, [X31 + 0x10]
+	0x01B609D0 ADRP X20, 0x500000
+	0x01B609D4 MOV X19, X0
+	0x01B609D8 LDRB W8, [X20 + 0xA1C]
+
+ISIL:
+	001 Move X8, [X0+16]
+	002 Compare X8, 0
+	003 JumpIfEqual {8}
+	004 Add X0, X8, 688
+	005 Move X1, X31
+	006 Call LayoutNode.get_LayoutPaddingRight, X0
+	007 Return V0
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+
+Method: System.Single get_paddingTop()
+
+Disassembly:
+	0x01B609DC TBNZ X8, 0x0, 0x1B609F4
+	0x01B609E0 ADRP X0, 0x2C7000
+	0x01B609E4 LDR X0, [X0 + 0x938]
+	0x01B609E8 BL 0xD1D5B4
+	0x01B609EC MOVZ W8, 0x1
+	0x01B609F0 STRB W8, [X20 + 0xA1C]
+	0x01B609F4 CBZ X19, 0x1B60A70
+
+ISIL:
+	001 Move X8, [X0+16]
+	002 Compare X8, 0
+	003 JumpIfEqual {8}
+	004 Add X0, X8, 688
+	005 Move X1, X31
+	006 Call LayoutNode.get_LayoutPaddingTop, X0
+	007 Return V0
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+
+Method: UnityEngine.UIElements.Position get_position()
+
+Disassembly:
+	0x01B609F8 ADRP X10, 0x2C7000
+	0x01B609FC LDR X8, [X19]
+	0x01B60A00 LDR X10, [X10 + 0x938]
+	0x01B60A04 LDRH W9, [X8 + 0x12E]
+	0x01B60A08 LDR X1, [X10]
+	0x01B60A0C CBZ X9, 0x1B60A30
+	0x01B60A10 LDR X10, [X8 + 0xB0]
+
+ISIL:
+	001 Move X8, [X0+16]
+	002 Compare X8, 0
+	003 JumpIfEqual {8}
+	004 Add X0, X8, 736
+	005 Move X1, X31
+	006 Call ComputedStyle.get_position, X0
+	007 Return X0
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+
+Method: System.Single get_right()
+
+Disassembly:
+	0x01B60A14 ADD X10, X10, 0x8
+	0x01B60A18 LDUR X11, [X10 - 0x8]
+	0x01B60A1C CMP X11, X1
+	0x01B60A20 B.EQ 0x1B60A40
+	0x01B60A24 SUBS X9, X9, 0x1
+	0x01B60A28 ADD X10, X10, 0x10
+	0x01B60A2C B.NE 0x1B60A18
+
+ISIL:
+	001 Move X8, [X0+16]
+	002 Compare X8, 0
+	003 JumpIfEqual {8}
+	004 Add X0, X8, 688
+	005 Move X1, X31
+	006 Call LayoutNode.get_LayoutRight, X0
+	007 Return V0
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+
+Method: UnityEngine.UIElements.Rotate get_rotate()
+
+Disassembly:
+	0x01B60A30 MOV X0, X19
+	0x01B60A34 MOVZ W2, 0x14
+	0x01B60A38 BL 0xD54F0C
+	0x01B60A3C B 0x1B60A50
+	0x01B60A40 LDR W9, [X10]
+	0x01B60A44 ADD W9, W9, 0x14
+	0x01B60A48 ADD X8, X8, W9, 0x4, SXTW
+	0x01B60A4C ADD X0, X8, 0x138
+	0x01B60A50 LDP X8, X1, [X0]
+	0x01B60A54 MOV X0, X19
+	0x01B60A58 BLR X8
+	0x01B60A5C LDP X20, X19, [X31 + 0x10]
+	0x01B60A60 CMP W0, 0x0
+	0x01B60A64 CSET W0, GT
+	0x01B60A68 LDR X30, [X31], #0x20
+	0x01B60A6C RET
+	0x01B60A70 BL 0xD1D814
+
+ISIL:
+	001 Subtract X31, X31, 48
+	002 Move [X31+32], X30
+	003 Move [X31+40], X19
+	004 Move X9, [X0+16]
+	005 Compare X9, 0
+	006 JumpIfEqual {20}
+	007 Move X19, X8
+	008 Add X8, X31, 8
+	009 Add X0, X9, 736
+	010 Move X1, X31
+	011 Call ComputedStyle.get_rotate, X0
+	012 NotImplemented "Instruction LDUR not yet implemented."
+	013 Move X8, [X31+24]
+	014 Move [X19], V0
+	015 Move [X19+16], X8
+	016 Move X30, [X31+32]
+	017 Move X19, [X31+40]
+	018 Add X31, X31, 48
+	019 Return X0
+	020 Call 0xD21814
+
+Method: UnityEngine.UIElements.Scale get_scale()
+
+Disassembly:
+	0x01B60A74 RET
+	0x01B60A78 STR X30, [X31 - 0x20]!
+	0x01B60A7C STP X20, X19, [X31 + 0x10]
+	0x01B60A80 ADRP X20, 0x500000
+	0x01B60A84 MOV X19, X0
+	0x01B60A88 LDRB W8, [X20 + 0xA1D]
+	0x01B60A8C TBNZ X8, 0x0, 0x1B60AA4
+
+ISIL:
+	001 Move X8, [X0+16]
+	002 Compare X8, 0
+	003 JumpIfEqual {8}
+	004 Add X0, X8, 736
+	005 Move X1, X31
+	006 Call ComputedStyle.get_scale, X0
+	007 Return X0
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+
+Method: UnityEngine.UIElements.TextOverflow get_textOverflow()
+
+Disassembly:
+	0x01B60A90 ADRP X0, 0x2C7000
+	0x01B60A94 LDR X0, [X0 + 0x938]
+	0x01B60A98 BL 0xD1D5B4
+	0x01B60A9C MOVZ W8, 0x1
+	0x01B60AA0 STRB W8, [X20 + 0xA1D]
+	0x01B60AA4 CBZ X19, 0x1B60B20
+	0x01B60AA8 ADRP X10, 0x2C7000
+
+ISIL:
+	001 Move X8, [X0+16]
+	002 Compare X8, 0
+	003 JumpIfEqual {8}
+	004 Add X0, X8, 736
+	005 Move X1, X31
+	006 Call ComputedStyle.get_textOverflow, X0
+	007 Return X0
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+
+Method: System.Single get_top()
+
+Disassembly:
+	0x01B60AAC LDR X8, [X19]
+	0x01B60AB0 LDR X10, [X10 + 0x938]
+	0x01B60AB4 LDRH W9, [X8 + 0x12E]
+	0x01B60AB8 LDR X1, [X10]
+	0x01B60ABC CBZ X9, 0x1B60AE0
+	0x01B60AC0 LDR X10, [X8 + 0xB0]
+	0x01B60AC4 ADD X10, X10, 0x8
+
+ISIL:
+	001 Move X8, [X0+16]
+	002 Compare X8, 0
+	003 JumpIfEqual {8}
+	004 Add X0, X8, 688
+	005 Move X1, X31
+	006 Call LayoutNode.get_LayoutY, X0
+	007 Return V0
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+
+Method: UnityEngine.Vector3 get_transformOrigin()
+
+Disassembly:
+	0x01B60AC8 LDUR X11, [X10 - 0x8]
+	0x01B60ACC CMP X11, X1
+	0x01B60AD0 B.EQ 0x1B60AF0
+	0x01B60AD4 SUBS X9, X9, 0x1
+	0x01B60AD8 ADD X10, X10, 0x10
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {4}
+	004 Move [X31-16], X30
+	005 Call 0xD21814
+
+Method: System.Collections.Generic.IEnumerable`1<UnityEngine.UIElements.TimeValue> get_transitionDelay()
+
+Disassembly:
+	0x01B60E0C LDR X10, [X8 + 0xB0]
+	0x01B60E10 ADD X10, X10, 0x8
+	0x01B60E14 LDUR X11, [X10 - 0x8]
+	0x01B60E18 CMP X11, X1
+	0x01B60E1C B.EQ 0x1B60E3C
+	0x01B60E20 SUBS X9, X9, 0x1
+	0x01B60E24 ADD X10, X10, 0x10
+
+ISIL:
+	001 Move X8, [X0+16]
+	002 Compare X8, 0
+	003 JumpIfEqual {8}
+	004 Add X0, X8, 736
+	005 Move X1, X31
+	006 Call ComputedStyle.get_transitionDelay, X0
+	007 Return X0
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+
+Method: System.Collections.Generic.IEnumerable`1<UnityEngine.UIElements.TimeValue> get_transitionDuration()
+
+Disassembly:
+	0x01B60E28 B.NE 0x1B60E14
+	0x01B60E2C MOV X0, X26
+	0x01B60E30 MOVZ W2, 0x2
+	0x01B60E34 BL 0xD54F0C
+	0x01B60E38 B 0x1B60E4C
+	0x01B60E3C LDR W9, [X10]
+	0x01B60E40 ADD W9, W9, 0x2
+
+ISIL:
+	001 Move X8, [X0+16]
+	002 Compare X8, 0
+	003 JumpIfEqual {8}
+	004 Add X0, X8, 736
+	005 Move X1, X31
+	006 Call ComputedStyle.get_transitionDuration, X0
+	007 Return X0
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+
+Method: System.Collections.Generic.IEnumerable`1<UnityEngine.UIElements.StylePropertyName> get_transitionProperty()
+
+Disassembly:
+	0x01B60E44 ADD X8, X8, W9, 0x4, SXTW
+	0x01B60E48 ADD X0, X8, 0x138
+	0x01B60E4C LDP X8, X9, [X0]
+	0x01B60E50 MOV X0, X26
+	0x01B60E54 MOV X1, X25
+	0x01B60E58 MOV W2, W24
+	0x01B60E5C MOV X3, X23
+
+ISIL:
+	001 Move X8, [X0+16]
+	002 Compare X8, 0
+	003 JumpIfEqual {8}
+	004 Add X0, X8, 736
+	005 Move X1, X31
+	006 Call ComputedStyle.get_transitionProperty, X0
+	007 Return X0
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+
+Method: System.Collections.Generic.IEnumerable`1<UnityEngine.UIElements.EasingFunction> get_transitionTimingFunction()
+
+Disassembly:
+	0x01B60E60 MOV X4, X22
+	0x01B60E64 MOV W5, W21
+	0x01B60E68 MOV W6, W20
+	0x01B60E6C MOV X7, X19
+	0x01B60E70 STR X9, [X31]
+	0x01B60E74 BLR X8
+	0x01B60E78 LDP X20, X19, [X31 + 0x50]
+
+ISIL:
+	001 Move X8, [X0+16]
+	002 Compare X8, 0
+	003 JumpIfEqual {8}
+	004 Add X0, X8, 736
+	005 Move X1, X31
+	006 Call ComputedStyle.get_transitionTimingFunction, X0
+	007 Return X0
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+
+Method: UnityEngine.Vector3 get_translate()
+
+Disassembly:
+	0x01B60E7C AND W0, W0, 0x1
+	0x01B60E80 LDP X22, X21, [X31 + 0x40]
+	0x01B60E84 LDR X30, [X31 + 0x10]
+	0x01B60E88 LDP X24, X23, [X31 + 0x30]
+	0x01B60E8C LDP X26, X25, [X31 + 0x20]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {4}
+	004 Move [X31-16], X30
+	005 Call 0xD21814
+
+Method: UnityEngine.Color get_unityBackgroundImageTintColor()
+
+Disassembly:
+	0x01B6109C MOVZ W2, 0x4
+	0x01B610A0 BL 0xD54F0C
+	0x01B610A4 B 0x1B610B8
+	0x01B610A8 LDR W9, [X10]
+	0x01B610AC ADD W9, W9, 0x4
+	0x01B610B0 ADD X8, X8, W9, 0x4, SXTW
+	0x01B610B4 ADD X0, X8, 0x138
+
+ISIL:
+	001 Move X8, [X0+16]
+	002 Compare X8, 0
+	003 JumpIfEqual {8}
+	004 Add X0, X8, 736
+	005 Move X1, X31
+	006 Call ComputedStyle.get_unityBackgroundImageTintColor, X0
+	007 Return X0
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+
+Method: UnityEngine.UIElements.EditorTextRenderingMode get_unityEditorTextRenderingMode()
+
+Disassembly:
+	0x01B610B8 LDP X8, X9, [X0]
+	0x01B610BC MOV X0, X26
+	0x01B610C0 MOV X1, X25
+	0x01B610C4 MOV W2, W24
+	0x01B610C8 MOV W3, W23
+	0x01B610CC MOV W4, W22
+	0x01B610D0 MOV W5, W21
+
+ISIL:
+	001 Move X8, [X0+16]
+	002 Compare X8, 0
+	003 JumpIfEqual {8}
+	004 Add X0, X8, 736
+	005 Move X1, X31
+	006 Call ComputedStyle.get_unityEditorTextRenderingMode, X0
+	007 Return X0
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+
+Method: UnityEngine.Font get_unityFont()
+
+Disassembly:
+	0x01B610D4 MOV W6, W20
+	0x01B610D8 MOV X7, X19
+	0x01B610DC STR X9, [X31]
+	0x01B610E0 BLR X8
+	0x01B610E4 LDP X20, X19, [X31 + 0x50]
+	0x01B610E8 AND W0, W0, 0x1
+	0x01B610EC LDP X22, X21, [X31 + 0x40]
+
+ISIL:
+	001 Move X8, [X0+16]
+	002 Compare X8, 0
+	003 JumpIfEqual {8}
+	004 Add X0, X8, 736
+	005 Move X1, X31
+	006 Call ComputedStyle.get_unityFont, X0
+	007 Return X0
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+
+Method: UnityEngine.UIElements.FontDefinition get_unityFontDefinition()
+
+Disassembly:
+	0x01B610F0 LDR X30, [X31 + 0x10]
+	0x01B610F4 LDP X24, X23, [X31 + 0x30]
+	0x01B610F8 LDP X26, X25, [X31 + 0x20]
+	0x01B610FC ADD X31, X31, 0x60
+	0x01B61100 RET
+	0x01B61104 BL 0xD1D814
+	0x01B61108 SUB X31, X31, 0xE0
+
+ISIL:
+	001 Move X8, [X0+16]
+	002 Compare X8, 0
+	003 JumpIfEqual {8}
+	004 Add X0, X8, 736
+	005 Move X1, X31
+	006 Call ComputedStyle.get_unityFontDefinition, X0
+	007 Return X0
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+
+Method: UnityEngine.FontStyle get_unityFontStyleAndWeight()
+
+Disassembly:
+	0x01B6110C STR X30, [X31 + 0x90]
+	0x01B61110 STP X26, X25, [X31 + 0xA0]
+	0x01B61114 STP X24, X23, [X31 + 0xB0]
+	0x01B61118 STP X22, X21, [X31 + 0xC0]
+	0x01B6111C STP X20, X19, [X31 + 0xD0]
+	0x01B61120 ADRP X24, 0x4FF000
+	0x01B61124 MOV X19, X6
+
+ISIL:
+	001 Move X8, [X0+16]
+	002 Compare X8, 0
+	003 JumpIfEqual {8}
+	004 Add X0, X8, 736
+	005 Move X1, X31
+	006 Call ComputedStyle.get_unityFontStyleAndWeight, X0
+	007 Return X0
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+
+Method: System.Single get_unityParagraphSpacing()
+
+Disassembly:
+	0x01B61128 MOV W20, W5
+	0x01B6112C LDRB W8, [X24 + 0xA23]
+	0x01B61130 MOV W21, W4
+	0x01B61134 MOV X25, X3
+	0x01B61138 MOV X26, X2
+	0x01B6113C MOV W22, W1
+	0x01B61140 MOV X23, X0
+	0x01B61144 TBNZ X8, 0x0, 0x1B6115C
+	0x01B61148 ADRP X0, 0x309000
+	0x01B6114C LDR X0, [X0 + 0x1B8]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X8, [X0+16]
+	003 Compare X8, 0
+	004 JumpIfEqual {11}
+	005 Add X0, X8, 736
+	006 Move X1, X31
+	007 Call ComputedStyle.get_unityParagraphSpacing, X0
+	008 Move S0, W0
+	009 Move X30, [X31+16]
+	010 Return V0
+	011 Call 0xD21814
+
+Method: System.Int32 get_unitySliceBottom()
+
+Disassembly:
+	0x01B61150 BL 0xD1D5B4
+	0x01B61154 MOVZ W8, 0x1
+	0x01B61158 STRB W8, [X24 + 0xA23]
+	0x01B6115C LDR X0, [X23 + 0x478]
+	0x01B61160 CBZ X0, 0x1B61244
+	0x01B61164 LDR X8, [X0]
+	0x01B61168 LDR X9, [X8 + 0x408]
+
+ISIL:
+	001 Move X8, [X0+16]
+	002 Compare X8, 0
+	003 JumpIfEqual {8}
+	004 Add X0, X8, 736
+	005 Move X1, X31
+	006 Call ComputedStyle.get_unitySliceBottom, X0
+	007 Return X0
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+
+Method: System.Int32 get_unitySliceLeft()
+
+Disassembly:
+	0x01B6116C LDR X1, [X8 + 0x410]
+	0x01B61170 BLR X9
+	0x01B61174 CBZ X0, 0x1B61244
+	0x01B61178 ADRP X10, 0x309000
+	0x01B6117C MOV X24, X0
+	0x01B61180 LDR X10, [X10 + 0x1B8]
+	0x01B61184 LDP V0, V1, [X26]
+
+ISIL:
+	001 Move X8, [X0+16]
+	002 Compare X8, 0
+	003 JumpIfEqual {8}
+	004 Add X0, X8, 736
+	005 Move X1, X31
+	006 Call ComputedStyle.get_unitySliceLeft, X0
+	007 Return X0
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+
+Method: System.Int32 get_unitySliceRight()
+
+Disassembly:
+	0x01B61188 LDR X8, [X0]
+	0x01B6118C LDR X1, [X10]
+	0x01B61190 STP V0, V1, [X31 + 0x30]
+	0x01B61194 LDP V2, V0, [X25]
+	0x01B61198 LDRH W9, [X8 + 0x12E]
+	0x01B6119C STP V2, V0, [X31 + 0x10]
+	0x01B611A0 CBZ X9, 0x1B611C4
+
+ISIL:
+	001 Move X8, [X0+16]
+	002 Compare X8, 0
+	003 JumpIfEqual {8}
+	004 Add X0, X8, 736
+	005 Move X1, X31
+	006 Call ComputedStyle.get_unitySliceRight, X0
+	007 Return X0
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+
+Method: System.Single get_unitySliceScale()
+
+Disassembly:
+	0x01B611A4 LDR X10, [X8 + 0xB0]
+	0x01B611A8 ADD X10, X10, 0x8
+	0x01B611AC LDUR X11, [X10 - 0x8]
+	0x01B611B0 CMP X11, X1
+	0x01B611B4 B.EQ 0x1B611D4
+	0x01B611B8 SUBS X9, X9, 0x1
+	0x01B611BC ADD X10, X10, 0x10
+
+ISIL:
+	001 Move X8, [X0+16]
+	002 Compare X8, 0
+	003 JumpIfEqual {8}
+	004 Add X0, X8, 736
+	005 Move X1, X31
+	006 Call ComputedStyle.get_unitySliceScale, X0
+	007 Return V0
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+
+Method: System.Int32 get_unitySliceTop()
+
+Disassembly:
+	0x01B611C0 B.NE 0x1B611AC
+	0x01B611C4 MOV X0, X24
+	0x01B611C8 MOVZ W2, 0x5
+	0x01B611CC BL 0xD54F0C
+	0x01B611D0 B 0x1B611E4
+	0x01B611D4 LDR W9, [X10]
+	0x01B611D8 ADD W9, W9, 0x5
+
+ISIL:
+	001 Move X8, [X0+16]
+	002 Compare X8, 0
+	003 JumpIfEqual {8}
+	004 Add X0, X8, 736
+	005 Move X1, X31
+	006 Call ComputedStyle.get_unitySliceTop, X0
+	007 Return X0
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+
+Method: UnityEngine.UIElements.SliceType get_unitySliceType()
+
+Disassembly:
+	0x01B611DC ADD X8, X8, W9, 0x4, SXTW
+	0x01B611E0 ADD X0, X8, 0x138
+	0x01B611E4 LDP V0, V1, [X31 + 0x30]
+	0x01B611E8 ADD X3, X31, 0x70
+	0x01B611EC LDR X8, [X0]
+	0x01B611F0 ADD X4, X31, 0x50
+	0x01B611F4 MOV X1, X23
+
+ISIL:
+	001 Move X8, [X0+16]
+	002 Compare X8, 0
+	003 JumpIfEqual {8}
+	004 Add X0, X8, 736
+	005 Move X1, X31
+	006 Call ComputedStyle.get_unitySliceType, X0
+	007 Return X0
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+
+Method: UnityEngine.TextAnchor get_unityTextAlign()
+
+Disassembly:
+	0x01B611F8 MOV W2, W22
+	0x01B611FC MOV W5, W21
+	0x01B61200 MOV W6, W20
+	0x01B61204 STP V0, V1, [X31 + 0x70]
+	0x01B61208 LDP V2, V0, [X31 + 0x10]
+	0x01B6120C MOV X7, X19
+	0x01B61210 STP V2, V0, [X31 + 0x50]
+
+ISIL:
+	001 Move X8, [X0+16]
+	002 Compare X8, 0
+	003 JumpIfEqual {8}
+	004 Add X0, X8, 736
+	005 Move X1, X31
+	006 Call ComputedStyle.get_unityTextAlign, X0
+	007 Return X0
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+
+Method: UnityEngine.TextGeneratorType get_unityTextGenerator()
+
+Disassembly:
+	0x01B61214 LDR X9, [X0 + 0x8]
+	0x01B61218 MOV X0, X24
+	0x01B6121C STR X9, [X31]
+	0x01B61220 BLR X8
+	0x01B61224 LDP X20, X19, [X31 + 0xD0]
+	0x01B61228 AND W0, W0, 0x1
+	0x01B6122C LDP X22, X21, [X31 + 0xC0]
+
+ISIL:
+	001 Move X8, [X0+16]
+	002 Compare X8, 0
+	003 JumpIfEqual {8}
+	004 Add X0, X8, 736
+	005 Move X1, X31
+	006 Call ComputedStyle.get_unityTextGenerator, X0
+	007 Return X0
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+
+Method: UnityEngine.Color get_unityTextOutlineColor()
+
+Disassembly:
+	0x01B61230 LDR X30, [X31 + 0x90]
+	0x01B61234 LDP X24, X23, [X31 + 0xB0]
+	0x01B61238 LDP X26, X25, [X31 + 0xA0]
+	0x01B6123C ADD X31, X31, 0xE0
+	0x01B61240 RET
+	0x01B61244 BL 0xD1D814
+	0x01B61248 SUB X31, X31, 0x80
+
+ISIL:
+	001 Move X8, [X0+16]
+	002 Compare X8, 0
+	003 JumpIfEqual {8}
+	004 Add X0, X8, 736
+	005 Move X1, X31
+	006 Call ComputedStyle.get_unityTextOutlineColor, X0
+	007 Return X0
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+
+Method: System.Single get_unityTextOutlineWidth()
+
+Disassembly:
+	0x01B6124C STR X30, [X31 + 0x20]
+	0x01B61250 STP X28, X27, [X31 + 0x30]
+	0x01B61254 STP X26, X25, [X31 + 0x40]
+	0x01B61258 STP X24, X23, [X31 + 0x50]
+	0x01B6125C STP X22, X21, [X31 + 0x60]
+	0x01B61260 STP X20, X19, [X31 + 0x70]
+	0x01B61264 ADRP X27, 0x4FF000
+
+ISIL:
+	001 Move X8, [X0+16]
+	002 Compare X8, 0
+	003 JumpIfEqual {8}
+	004 Add X0, X8, 736
+	005 Move X1, X31
+	006 Call ComputedStyle.get_unityTextOutlineWidth, X0
+	007 Return V0
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+
+Method: UnityEngine.UIElements.TextOverflowPosition get_unityTextOverflowPosition()
+
+Disassembly:
+	0x01B61268 MOV W19, W7
+	0x01B6126C MOV W20, W6
+	0x01B61270 LDRB W8, [X27 + 0xA24]
+	0x01B61274 MOV X21, X5
+	0x01B61278 MOV X22, X4
+	0x01B6127C MOV X23, X3
+	0x01B61280 MOV X24, X2
+
+ISIL:
+	001 Move X8, [X0+16]
+	002 Compare X8, 0
+	003 JumpIfEqual {8}
+	004 Add X0, X8, 736
+	005 Move X1, X31
+	006 Call ComputedStyle.get_unityTextOverflowPosition, X0
+	007 Return X0
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+
+Method: UnityEngine.UIElements.Visibility get_visibility()
+
+Disassembly:
+	0x01B61284 MOV W25, W1
+	0x01B61288 MOV X26, X0
+	0x01B6128C TBNZ X8, 0x0, 0x1B612A4
+	0x01B61290 ADRP X0, 0x309000
+	0x01B61294 LDR X0, [X0 + 0x1B8]
+	0x01B61298 BL 0xD1D5B4
+	0x01B6129C MOVZ W8, 0x1
+
+ISIL:
+	001 Move X8, [X0+16]
+	002 Compare X8, 0
+	003 JumpIfEqual {8}
+	004 Add X0, X8, 736
+	005 Move X1, X31
+	006 Call ComputedStyle.get_visibility, X0
+	007 Return X0
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+
+Method: UnityEngine.UIElements.WhiteSpace get_whiteSpace()
+
+Disassembly:
+	0x01B612A0 STRB W8, [X27 + 0xA24]
+	0x01B612A4 LDR X0, [X26 + 0x478]
+	0x01B612A8 CBZ X0, 0x1B61374
+	0x01B612AC LDR X8, [X0]
+	0x01B612B0 LDR X9, [X8 + 0x408]
+	0x01B612B4 LDR X1, [X8 + 0x410]
+	0x01B612B8 BLR X9
+
+ISIL:
+	001 Move X8, [X0+16]
+	002 Compare X8, 0
+	003 JumpIfEqual {8}
+	004 Add X0, X8, 736
+	005 Move X1, X31
+	006 Call ComputedStyle.get_whiteSpace, X0
+	007 Return X0
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+
+Method: System.Single get_width()
+
+Disassembly:
+	0x01B612BC CBZ X0, 0x1B61374
+	0x01B612C0 ADRP X10, 0x309000
+	0x01B612C4 LDR X8, [X0]
+	0x01B612C8 LDR X28, [X31 + 0x80]
+	0x01B612CC LDR X10, [X10 + 0x1B8]
+	0x01B612D0 MOV X27, X0
+	0x01B612D4 LDRH W9, [X8 + 0x12E]
+
+ISIL:
+	001 Move X8, [X0+16]
+	002 Compare X8, 0
+	003 JumpIfEqual {8}
+	004 Add X0, X8, 688
+	005 Move X1, X31
+	006 Call LayoutNode.get_LayoutWidth, X0
+	007 Return V0
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+
+Method: System.Single get_wordSpacing()
+
+Disassembly:
+	0x01B612D8 LDR X1, [X10]
+	0x01B612DC CBZ X9, 0x1B61300
+	0x01B612E0 LDR X10, [X8 + 0xB0]
+	0x01B612E4 ADD X10, X10, 0x8
+	0x01B612E8 LDUR X11, [X10 - 0x8]
+	0x01B612EC CMP X11, X1
+	0x01B612F0 B.EQ 0x1B61310
+	0x01B612F4 SUBS X9, X9, 0x1
+	0x01B612F8 ADD X10, X10, 0x10
+	0x01B612FC B.NE 0x1B612E8
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X8, [X0+16]
+	003 Compare X8, 0
+	004 JumpIfEqual {11}
+	005 Add X0, X8, 736
+	006 Move X1, X31
+	007 Call ComputedStyle.get_wordSpacing, X0
+	008 Move S0, W0
+	009 Move X30, [X31+16]
+	010 Return V0
+	011 Call 0xD21814
+
+Method: UnityEngine.UIElements.VisualElement get_ve()
+
+Disassembly:
+	0x01B61300 MOV X0, X27
+	0x01B61304 MOVZ W2, 0x6
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Void .ctor(UnityEngine.UIElements.VisualElement ve)
+
+Disassembly:
+	0x01B61308 BL 0xD54F0C
+	0x01B6130C B 0x1B61320
+	0x01B61310 LDR W9, [X10]
+	0x01B61314 ADD W9, W9, 0x6
+	0x01B61318 ADD X8, X8, W9, 0x4, SXTW
+	0x01B6131C ADD X0, X8, 0x138
+	0x01B61320 LDP X8, X9, [X0]
+	0x01B61324 MOV X0, X27
+	0x01B61328 MOV X1, X26
+	0x01B6132C MOV W2, W25
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Object..ctor, X0
+	008 Move [X20+16], X19
+	009 Move X20, [X31+16]
+	010 Move X19, [X31+24]
+	011 Move X30, [X31+32]
+	012 Return 
+

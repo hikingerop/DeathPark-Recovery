@@ -1,0 +1,179 @@
+Type: System.Runtime.Remoting.Messaging.ServerObjectReplySink
+
+Method: System.Void .ctor(System.Runtime.Remoting.ServerIdentity identity, System.Runtime.Remoting.Messaging.IMessageSink replySink)
+
+Disassembly:
+	0x011BABF0 RET
+	0x011BABF4 STRB W31, [X19]
+	0x011BABF8 MOV X0, X20
+	0x011BABFC LDR X8, [X20]
+	0x011BAC00 LDR X9, [X8 + 0x308]
+	0x011BAC04 LDR X1, [X8 + 0x310]
+	0x011BAC08 BLR X9
+	0x011BAC0C CBZ X0, 0x11BAC6C
+	0x011BAC10 LDR X8, [X0]
+	0x011BAC14 LDP X20, X19, [X31 + 0x10]
+	0x011BAC18 LDP X2, X1, [X8 + 0x1C8]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X20, X1
+	006 Move X1, X31
+	007 Move X19, X2
+	008 Move X21, X0
+	009 Call Object..ctor, X0
+	010 Move [X21+16], X19
+	011 Move [X21+24], X20
+	012 Move X20, [X31+16]
+	013 Move X19, [X31+24]
+	014 Move X30, [X31+32]
+	015 Move X21, [X31+40]
+	016 Return 
+
+Method: System.Runtime.Remoting.Messaging.IMessage SyncProcessMessage(System.Runtime.Remoting.Messaging.IMessage msg)
+
+Disassembly:
+	0x011BAC1C LDP X30, X21, [X31], #0x20
+	0x011BAC20 BR X2
+	0x011BAC24 ADRP X0, 0xC69000
+	0x011BAC28 LDR X0, [X0 + 0xB50]
+	0x011BAC2C BL 0xD1D5C8
+	0x011BAC30 BL 0xD1D804
+	0x011BAC34 MOV X19, X0
+	0x011BAC38 ADRP X0, 0xC66000
+	0x011BAC3C LDR X0, [X0 + 0x758]
+	0x011BAC40 BL 0xD1D5C8
+	0x011BAC44 MOV X1, X0
+	0x011BAC48 MOV X0, X19
+	0x011BAC4C MOV X2, X31
+	0x011BAC50 BL 0x121E2B0
+	0x011BAC54 ADRP X0, 0xC73000
+	0x011BAC58 LDR X0, [X0 + 0xD28]
+	0x011BAC5C BL 0xD1D5C8
+	0x011BAC60 MOV X1, X0
+	0x011BAC64 MOV X0, X19
+	0x011BAC68 BL 0xD1D6D8
+	0x011BAC6C BL 0xD1D814
+	0x011BAC70 BL 0xD1D81C
+	0x011BAC74 BL 0xD1DB94
+	0x011BAC78 STR X30, [X31 - 0x20]!
+	0x011BAC7C STP X20, X19, [X31 + 0x10]
+	0x011BAC80 ADRP X20, 0xE9D000
+	0x011BAC84 MOV X19, X0
+	0x011BAC88 LDRB W8, [X20 + 0x881]
+	0x011BAC8C TBNZ X8, 0x0, 0x11BACA4
+	0x011BAC90 ADRP X0, 0xC73000
+	0x011BAC94 LDR X0, [X0 + 0xC08]
+	0x011BAC98 BL 0xD1D5B4
+	0x011BAC9C MOVZ W8, 0x1
+	0x011BACA0 STRB W8, [X20 + 0x881]
+	0x011BACA4 CBZ X19, 0x11BACFC
+	0x011BACA8 ADRP X20, 0xC73000
+	0x011BACAC MOV X0, X19
+	0x011BACB0 MOV X1, X31
+	0x011BACB4 LDR X20, [X20 + 0xC08]
+	0x011BACB8 BL 0x12B142C
+	0x011BACBC MOV W8, W0
+	0x011BACC0 LDR X0, [X20]
+	0x011BACC4 LDR W9, [X0 + 0xE4]
+	0x011BACC8 TBZ X8, 0x0, 0x11BACE4
+	0x011BACCC CBNZ W9, 0x11BACD4
+	0x011BACD0 BL 0xD1D6E8
+	0x011BACD4 MOV X0, X19
+	0x011BACD8 LDP X20, X19, [X31 + 0x10]
+	0x011BACDC LDR X30, [X31], #0x20
+	0x011BACE0 B 0x11BAD00
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X19, X1
+	006 Move X20, X0
+	007 Move W8, [0xEA1858]
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0xC773B0]
+	013 Call 0xD215B4
+	014 Move W8, 1
+	015 Move [X21+2136], W8
+	016 Move X0, [X20+24]
+	017 Compare X0, 0
+	018 JumpIfEqual {55}
+	019 Move W1, W31
+	020 Move X2, X19
+	021 Move W3, 1
+	022 Move W4, 1
+	023 Move X5, X31
+	024 Call Identity.NotifyServerDynamicSinks, X0, X1, X2, X3, X4
+	025 Move X20, [X20+16]
+	026 Compare X20, 0
+	027 JumpIfEqual {55}
+	028 Move X8, [X20]
+	029 Move X10, [0xC773B0]
+	030 NotImplemented "Instruction LDRH not yet implemented."
+	031 Move X1, [X10]
+	032 Compare X9, 0
+	033 JumpIfEqual {40}
+	034 Move X10, [X8+176]
+	035 Add X10, X10, 8
+	036 NotImplemented "Instruction LDUR not yet implemented."
+	037 NotImplemented "Instruction CMP not yet implemented."
+	038 Subtract X9, X9, 1
+	039 Add X10, X10, 16
+	040 Move X0, X20
+	041 Move W2, W31
+	042 Call 0xD58F0C
+	043 NotImplemented "Instruction LDRSW not yet implemented."
+	044 Add X8, X8, X9
+	045 Add X0, X8, 312
+	046 Move X3, [X0]
+	047 Move X2, [X0+8]
+	048 Move X0, X20
+	049 Move X1, X19
+	050 Move X20, [X31+16]
+	051 Move X19, [X31+24]
+	052 Move X30, [X31+32]
+	053 Move X21, [X31+40]
+	054 CallNoReturn X3
+	055 Call 0xD21814
+
+Method: System.Runtime.Remoting.Messaging.IMessageCtrl AsyncProcessMessage(System.Runtime.Remoting.Messaging.IMessage msg, System.Runtime.Remoting.Messaging.IMessageSink replySink)
+
+Disassembly:
+	0x011BACE4 CBNZ W9, 0x11BACEC
+	0x011BACE8 BL 0xD1D6E8
+	0x011BACEC MOV X0, X19
+	0x011BACF0 LDP X20, X19, [X31 + 0x10]
+	0x011BACF4 LDR X30, [X31], #0x20
+	0x011BACF8 B 0x11BAF28
+	0x011BACFC BL 0xD1D814
+	0x011BAD00 STR X30, [X31 - 0x30]!
+	0x011BAD04 STP X22, X21, [X31 + 0x10]
+	0x011BAD08 STP X20, X19, [X31 + 0x20]
+	0x011BAD0C ADRP X20, 0xE9D000
+	0x011BAD10 MOV X19, X0
+	0x011BAD14 LDRB W8, [X20 + 0x882]
+	0x011BAD18 TBNZ X8, 0x0, 0x11BAD84
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X0, [0xC679F0]
+	004 Call 0xD215C8
+	005 Call 0xD21804
+	006 Move X1, X31
+	007 Move X19, X0
+	008 Call NotSupportedException..ctor, X0
+	009 Move X0, [0xC77A90]
+	010 Call 0xD215C8
+	011 Move X1, X0
+	012 Move X0, X19
+	013 Call 0xD216D8
+

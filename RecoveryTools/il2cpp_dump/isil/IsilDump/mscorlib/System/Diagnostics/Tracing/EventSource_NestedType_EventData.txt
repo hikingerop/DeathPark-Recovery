@@ -1,0 +1,32 @@
+Type: System.Diagnostics.Tracing.EventSource+EventData
+
+Method: System.Void set_DataPointer(System.IntPtr value)
+
+Disassembly:
+	0x01248B20 STR X30, [X31 - 0x40]!
+	0x01248B24 STP X24, X23, [X31 + 0x10]
+
+ISIL:
+	001 Move [X0], X1
+	002 Return 
+
+Method: System.Void set_Size(System.Int32 value)
+
+Disassembly:
+	0x01248B28 STP X22, X21, [X31 + 0x20]
+	0x01248B2C STP X20, X19, [X31 + 0x30]
+
+ISIL:
+	001 Move [X0+8], W1
+	002 Return 
+
+Method: System.Void set_Reserved(System.Int32 value)
+
+Disassembly:
+	0x01248B30 LDR X23, [X0 + 0x10]
+	0x01248B34 CBZ X23, 0x1248C3C
+
+ISIL:
+	001 Move [X0+12], W1
+	002 Return 
+

@@ -1,0 +1,75 @@
+Type: UnityEngine.Rendering.VirtualOffsetSettings
+
+Method: System.Void SetDefaults()
+
+Disassembly:
+	0x01921474 MOV X2, X1
+	0x01921478 CBZ W9, 0x19214A0
+	0x0192147C ADRP X9, 0x53B000
+	0x01921480 ADD X0, X31, 0x28
+	0x01921484 MOV X1, X8
+	0x01921488 LDR X9, [X9 + 0x200]
+	0x0192148C MOVZ W3, 0x4
+	0x01921490 STP X31, X31, [X31 + 0x28]
+	0x01921494 LDR X4, [X9]
+	0x01921498 BL 0x101F014
+	0x0192149C LDP X8, X2, [X31 + 0x28]
+	0x019214A0 STP X8, X2, [X25 + 0x30]
+	0x019214A4 LDR W8, [X20 + 0x134]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move W9, 1
+	004 Move X19, X0
+	005 Move V0, [19877672]
+	006 Move [X0], W9
+	007 Move X1, X31
+	008 Move [X0+4], V0
+	009 Move TEMP, 4
+	010 Not TEMP
+	011 Move W0, TEMP
+	012 Call LayerMask.op_Implicit, X0
+	013 Move [X19+20], W0
+	014 Move X30, [X31+16]
+	015 Move X19, [X31+24]
+	016 Return 
+
+Method: System.Void UpgradeFromTo(UnityEngine.Rendering.ProbeVolumeBakingProcessSettings+SettingsVersion from, UnityEngine.Rendering.ProbeVolumeBakingProcessSettings+SettingsVersion to)
+
+Disassembly:
+	0x019214A8 MADD W29, W8, W24, W29
+	0x019214AC B 0x19214B4
+	0x019214B0 LDR W22, [X31 + 0x1C]
+	0x019214B4 LDR X8, [X31 + 0x8]
+	0x019214B8 CBZ X8, 0x1921708
+	0x019214BC LDR W8, [X20 + 0x13C]
+	0x019214C0 LDR X3, [X28]
+	0x019214C4 ADD X0, X31, 0x48
+	0x019214C8 MOV W1, W27
+	0x019214CC MUL W2, W8, W24
+	0x019214D0 BL 0x101FD98
+	0x019214D4 ADRP X8, 0x53A000
+	0x019214D8 LDR X8, [X8 + 0xC18]
+	0x019214DC STP X0, X1, [X31 + 0x38]
+	0x019214E0 ADD X0, X31, 0x38
+
+ISIL:
+	001 NotImplemented "Instruction CMP not yet implemented."
+	002 NotImplemented "Instruction CMP not yet implemented."
+	003 Move [X31-16], X30
+	004 Move [X31-8], X19
+	005 Move W8, 0x126F
+	006 Move X19, X0
+	007 Move X1, X31
+	008 NotImplemented "Instruction MOVK not yet implemented."
+	009 Move [X0+16], W8
+	010 Move TEMP, 4
+	011 Not TEMP
+	012 Move W0, TEMP
+	013 Call LayerMask.op_Implicit, X0
+	014 Move [X19+20], W0
+	015 Move X30, [X31+16]
+	016 Move X19, [X31+24]
+	017 Return 
+

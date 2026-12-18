@@ -1,0 +1,30 @@
+Type: UnityEngine.Purchasing.GooglePlayGetGooglePurchaseUseCase
+
+Method: System.Void .ctor(UnityEngine.Purchasing.Extension.IStore store)
+
+Disassembly:
+	0x01886238 CBZ X9, 0x188625C
+	0x0188623C LDR X10, [X8 + 0xB0]
+	0x01886240 ADD X10, X10, 0x8
+	0x01886244 LDUR X11, [X10 - 0x8]
+	0x01886248 CMP X11, X1
+	0x0188624C B.EQ 0x188626C
+	0x01886250 SUBS X9, X9, 0x1
+	0x01886254 ADD X10, X10, 0x10
+	0x01886258 B.NE 0x1886244
+	0x0188625C MOV X0, X20
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Object..ctor, X0
+	008 Move [X20+16], X19
+	009 Move X20, [X31+16]
+	010 Move X19, [X31+24]
+	011 Move X30, [X31+32]
+	012 Return 
+

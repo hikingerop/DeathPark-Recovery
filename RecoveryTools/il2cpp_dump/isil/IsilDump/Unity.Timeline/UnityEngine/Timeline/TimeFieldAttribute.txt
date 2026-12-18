@@ -1,0 +1,40 @@
+Type: UnityEngine.Timeline.TimeFieldAttribute
+
+Method: UnityEngine.Timeline.TimeFieldAttribute+UseEditMode get_useEditMode()
+
+Disassembly:
+	0x019C7750 STR W0, [X31 + 0xC]
+	0x019C7754 B 0x19C7760
+
+ISIL:
+	001 Move W0, [X0+20]
+	002 Return X0
+
+Method: System.Void .ctor(UnityEngine.Timeline.TimeFieldAttribute+UseEditMode useEditMode = 1)
+
+Disassembly:
+	0x019C7758 MOVZ W8, 0x2
+	0x019C775C STR W8, [X31 + 0xC]
+	0x019C7760 CBZ X24, 0x19C7D18
+	0x019C7764 ADRP X10, 0x498000
+	0x019C7768 LDR X8, [X24]
+	0x019C776C LDR X10, [X10 + 0xC28]
+	0x019C7770 LDRH W9, [X8 + 0x12E]
+	0x019C7774 LDR X1, [X10]
+	0x019C7778 CBZ X9, 0x19C779C
+	0x019C777C LDR X10, [X8 + 0xB0]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W19, W1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call PropertyAttribute..ctor, X0
+	008 Move [X20+20], W19
+	009 Move X20, [X31+16]
+	010 Move X19, [X31+24]
+	011 Move X30, [X31+32]
+	012 Return 
+

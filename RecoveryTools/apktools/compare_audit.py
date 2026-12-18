@@ -1,0 +1,82 @@
+# Compare APK ground truth with the Unity dump of generated scenes. Usage: compare_audit.py <gt dir> <unity dir> <out json>
+import sys, json, math, collections
+gt_dir, un_dir, out = sys.argv[1:4]
+SCRIPTLESS = {"Transform","RectTransform","MeshFilter","MeshRenderer","BoxCollider","SphereCollider","CapsuleCollider","MeshCollider","Light","AudioSource",
+              "Camera","Animator","ParticleSystem","ParticleSystemRenderer","Rigidbody","Canvas","CanvasRenderer","SkinnedMeshRenderer","AudioListener",
+              "NavMeshObstacle","NavMeshAgent","PlayableDirector","ReflectionProbe","LightProbeGroup","OcclusionPortal","OcclusionArea","AudioReverbZone",
+              "Animation","CanvasGroup","LineRenderer","TrailRenderer","Projector","LODGroup","FlareLayer","Skybox","CharacterController","HingeJoint",
+              "FixedJoint","SpringJoint","ConfigurableJoint","WindZone","Terrain","TerrainCollider","SpriteRenderer","Cloth","AudioLowPassFilter",
+              "AudioHighPassFilter","AudioEchoFilter","AudioDistortionFilter","AudioChorusFilter","AudioReverbFilter","GUILayer","Halo","LensFlare","VideoPlayer","SortingGroup","SpriteMask","OffMeshLink"}
+def close(a, b, tol): return all(abs(x - y) <= tol for x, y in zip(a, b))
+def qclose(a, b, tol=2e-3): return close(a, b, tol) or close(a, [-x for x in b], tol)
+total = collections.Counter(); bad = collections.defaultdict(list); comp = collections.defaultdict(lambda: [0, 0])
+shaders = collections.Counter(); per_scene = {}
+for idx in range(12):
+    g = json.load(open(f"{gt_dir}/GroundTruth_{idx:02d}.json"))["gameObjects"]
+    u = json.load(open(f"{un_dir}/Unity_{idx:02d}.json"))["gameObjects"]
+    sc = collections.Counter()
+    def flag(kind, pid, detail):
+        sc[kind] += 1
+        if len(bad[kind]) < 25: bad[kind].append({"scene": idx, "pathId": pid, "name": g[pid]["name"] if pid in g else u.get(pid, {}).get("name"), **detail})
+    for pid in set(g) - set(u): flag("missingInUnity", pid, {})
+    for pid in set(u) - set(g): flag("extraInUnity", pid, {})
+    for pid in set(g) & set(u):
+        a, b = g[pid], u[pid]; total["objects"] += 1
+        for k in ("name", "active", "layer", "tag", "parent"):
+            if a[k] != b[k]: flag(k, pid, {"apk": a[k], "unity": b[k]})
+        if not close(a["pos"], b["pos"], 2e-3): flag("position", pid, {"apk": a["pos"], "unity": b["pos"]})
+        if not qclose(a["rot"], b["rot"]): flag("rotation", pid, {"apk": a["rot"], "unity": b["rot"]})
+        if not close(a["scale"], b["scale"], 2e-3): flag("scale", pid, {"apk": a["scale"], "unity": b["scale"]})
+        ac, uc = a["components"], b["components"]
+        for t, n in ac.items():
+            if t == "MonoBehaviour":
+                have = sum(v for k, v in uc.items() if k not in SCRIPTLESS) + b.get("missingScripts", 0)
+            else:
+                have = uc.get(t, 0)
+            comp[t][0] += n; comp[t][1] += min(n, have)
+            if have < n and t not in ("MonoBehaviour",): flag("component:" + t, pid, {"apk": n, "unity": have})
+        for t in ("box", "sphere", "capsule", "meshCollider"):
+            for i, x in enumerate(a.get(t, [])):
+                ys = b.get(t, [])
+                if i >= len(ys): continue
+                y = ys[i]
+                for k in x:
+                    if k in y and (x[k] != y[k] if not isinstance(x[k], list) and not isinstance(x[k], float) else not close(x[k] if isinstance(x[k], list) else [x[k]], y[k] if isinstance(y[k], list) else [y[k]], 2e-3)):
+                        flag(f"{t}.{k}", pid, {"apk": x[k], "unity": y[k]})
+        if "light" in a and "light" in b:
+            for k in a["light"]:
+                x, y = a["light"][k], b["light"][k]
+                if (abs(x - y) > 2e-3) if isinstance(x, float) else x != y: flag("light." + k, pid, {"apk": x, "unity": y})
+        if "camera" in a and "camera" in b:
+            for k in a["camera"]:
+                x, y = a["camera"][k], b["camera"][k]
+                if (abs(x - y) > 2e-3) if isinstance(x, float) else x != y: flag("camera." + k, pid, {"apk": x, "unity": y})
+        for i, x in enumerate(a.get("audio", [])):
+            ys = b.get("audio", [])
+            if i >= len(ys): continue
+            y = ys[i]
+            if x["clipPathId"] != 0 and not y["clip"]: flag("audio.clipMissing", pid, {})
+            for k in ("loop", "playOnAwake", "enabled"):
+                if x[k] != y[k]: flag("audio." + k, pid, {"apk": x[k], "unity": y[k]})
+            if abs(x["volume"] - y["volume"]) > 2e-3: flag("audio.volume", pid, {"apk": x["volume"], "unity": y["volume"]})
+        if "mr" in a and "mr" in b:
+            x, y = a["mr"], b["mr"]
+            if x["enabled"] != y["enabled"]: flag("renderer.enabled", pid, {"apk": x["enabled"], "unity": y["enabled"]})
+            if x["materials"] != y["materials"]: flag("renderer.materialCount", pid, {"apk": x["materials"], "unity": y["materials"]})
+            if x["castShadows"] != y["castShadows"]: flag("renderer.castShadows", pid, {"apk": x["castShadows"], "unity": y["castShadows"]})
+            if bool(x["receiveShadows"]) != bool(y["receiveShadows"]): flag("renderer.receiveShadows", pid, {"apk": x["receiveShadows"], "unity": y["receiveShadows"]})
+            li = x["lightmapIndex"]
+            if li is not None and li < 65534 and y["lightmapIndex"] != li: flag("renderer.lightmapIndex", pid, {"apk": li, "unity": y["lightmapIndex"]})
+            for s in y["shaders"]: shaders[s] += 1
+            if "null" in y["shaders"] or any("UNRESOLVED" in m for m in y["materialNames"]): flag("renderer.unresolvedMaterial", pid, {})
+        if "mr" in a and "mr" not in b: pass  # counted in component check
+    per_scene[idx] = dict(sc)
+    for k, v in sc.items(): total[k] += v
+coverage = {t: {"apk": n, "unity": h, "pct": round(100 * h / n, 1)} for t, (n, h) in sorted(comp.items(), key=lambda kv: -kv[1][0])}
+json.dump({"totals": total, "componentCoverage": coverage, "shaders": shaders.most_common(), "perScene": per_scene, "examples": bad}, open(out, "w"), indent=1, ensure_ascii=False)
+print("objects compared:", total["objects"])
+for k, v in sorted(total.items(), key=lambda kv: -kv[1]):
+    if k != "objects": print(f"  {k}: {v}")
+print("component coverage:")
+for t, c in coverage.items(): print(f"  {t:24s} {c['unity']:5d}/{c['apk']:5d}  {c['pct']}%")
+print("shaders:", shaders.most_common(12))

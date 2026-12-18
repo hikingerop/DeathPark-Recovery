@@ -1,0 +1,54 @@
+Type: UnityEngine.Bindings.NativeConditionalAttribute
+
+Method: System.Void set_Condition(System.String value)
+
+Disassembly:
+	0x01AC7BC4 MOV X8, X0
+	0x01AC7BC8 STR X0, [X20 + 0x1D0]
+
+ISIL:
+	001 Move [X0+16], X1
+	002 Return 
+
+Method: System.Void set_Enabled(System.Boolean value)
+
+Disassembly:
+	0x01AC7BCC ADD X0, X31, 0x20
+	0x01AC7BD0 ADD X1, X31, 0x0
+
+ISIL:
+	001 Move [X0+24], W1
+	002 Return 
+
+Method: System.Void .ctor(System.String condition)
+
+Disassembly:
+	0x01AC7BD4 MOV X2, X19
+	0x01AC7BD8 BLR X8
+	0x01AC7BDC LDP X20, X19, [X31 + 0x70]
+	0x01AC7BE0 AND W0, W0, 0x1
+	0x01AC7BE4 LDP X22, X21, [X31 + 0x60]
+	0x01AC7BE8 LDR X30, [X31 + 0x50]
+	0x01AC7BEC ADD X31, X31, 0x80
+	0x01AC7BF0 RET
+	0x01AC7BF4 B 0x1AC7C18
+	0x01AC7BF8 B 0x1AC7C18
+	0x01AC7BFC B 0x1AC7C18
+	0x01AC7C00 B 0x1AC7C18
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Attribute..ctor, X0
+	008 Move W8, 1
+	009 Move [X20+16], X19
+	010 Move [X20+24], W8
+	011 Move X20, [X31+16]
+	012 Move X19, [X31+24]
+	013 Move X30, [X31+32]
+	014 Return 
+

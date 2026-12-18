@@ -1,0 +1,76 @@
+Type: RuStore.PayClient.RuStorePaymentException+RuStorePaymentNetworkException
+
+Method: System.String get_code()
+
+Disassembly:
+	0x013A48CC BL 0xD54C34
+	0x013A48D0 LDR X8, [X21 + 0x38]
+
+ISIL:
+	001 Move X0, [X0+40]
+	002 Return X0
+
+Method: System.String get_id()
+
+Disassembly:
+	0x013A48D4 LDR X0, [X8 + 0x10]
+	0x013A48D8 ADD X8, X0, 0x135
+
+ISIL:
+	001 Move X0, [X0+48]
+	002 Return X0
+
+Method: System.Void .ctor(System.String code, System.String id, System.String name, System.String description, RuStore.RuStoreError cause)
+
+Disassembly:
+	0x013A48DC LDRH W8, [X8]
+	0x013A48E0 TBNZ X8, 0x0, 0x13A48E8
+	0x013A48E4 BL 0xD54BD8
+	0x013A48E8 LDR W8, [X0 + 0xE4]
+	0x013A48EC CBNZ W8, 0x13A48F4
+	0x013A48F0 BL 0xD1D6E8
+	0x013A48F4 LDR X8, [X21 + 0x38]
+	0x013A48F8 LDR X0, [X8 + 0x10]
+	0x013A48FC ADD X8, X0, 0x135
+	0x013A4900 LDRH W8, [X8]
+	0x013A4904 TBNZ X8, 0x0, 0x13A490C
+	0x013A4908 BL 0xD54BD8
+	0x013A490C CBZ X20, 0x13A4AE0
+	0x013A4910 ADRP X8, 0xA84000
+	0x013A4914 ADRP X9, 0xA7F000
+	0x013A4918 ADD X3, X31, 0x0
+	0x013A491C LDR X8, [X8 + 0x128]
+	0x013A4920 LDR X9, [X9 + 0xC70]
+	0x013A4924 LDR X10, [X0 + 0xB8]
+	0x013A4928 MOV X0, X20
+
+ISIL:
+	001 Move [X31-64], X30
+	002 Move [X31+16], X24
+	003 Move [X31+24], X23
+	004 Move [X31+32], X22
+	005 Move [X31+40], X21
+	006 Move [X31+48], X20
+	007 Move [X31+56], X19
+	008 Move X23, X1
+	009 Move X1, X31
+	010 Move X19, X5
+	011 Move X20, X4
+	012 Move X21, X3
+	013 Move X22, X2
+	014 Move X24, X0
+	015 Call Object..ctor, X0
+	016 Move [X24+16], X21
+	017 Move [X24+24], X20
+	018 Move [X24+32], X19
+	019 Move [X24+40], X23
+	020 Move X20, [X31+48]
+	021 Move X19, [X31+56]
+	022 Move [X24+48], X22
+	023 Move X22, [X31+32]
+	024 Move X21, [X31+40]
+	025 Move X24, [X31+16]
+	026 Move X23, [X31+24]
+	027 Move X30, [X31+64]
+	028 Return 
+

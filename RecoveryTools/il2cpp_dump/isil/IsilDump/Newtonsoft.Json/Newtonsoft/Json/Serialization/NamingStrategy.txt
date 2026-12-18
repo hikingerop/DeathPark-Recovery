@@ -1,0 +1,460 @@
+Type: Newtonsoft.Json.Serialization.NamingStrategy
+
+Method: System.Boolean get_ProcessDictionaryKeys()
+
+Disassembly:
+	0x01373914 LDP X8, X1, [X0]
+	0x01373918 MOV X0, X20
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+
+Method: System.Void set_ProcessDictionaryKeys(System.Boolean value)
+
+Disassembly:
+	0x0137391C BLR X8
+	0x01373920 LDR X8, [X20]
+
+ISIL:
+	001 Move [X0+16], W1
+	002 Return 
+
+Method: System.Boolean get_ProcessExtensionDataNames()
+
+Disassembly:
+	0x01373924 LDR X1, [X21]
+	0x01373928 MOV W21, W0
+
+ISIL:
+	001 Move W0, [X0+17]
+	002 Return X0
+
+Method: System.Void set_ProcessExtensionDataNames(System.Boolean value)
+
+Disassembly:
+	0x0137392C LDRH W9, [X8 + 0x12E]
+	0x01373930 CBZ X9, 0x1373954
+
+ISIL:
+	001 Move [X0+17], W1
+	002 Return 
+
+Method: System.Boolean get_OverrideSpecifiedNames()
+
+Disassembly:
+	0x01373934 LDR X10, [X8 + 0xB0]
+	0x01373938 ADD X10, X10, 0x8
+
+ISIL:
+	001 Move W0, [X0+18]
+	002 Return X0
+
+Method: System.Void set_OverrideSpecifiedNames(System.Boolean value)
+
+Disassembly:
+	0x0137393C LDUR X11, [X10 - 0x8]
+	0x01373940 CMP X11, X1
+
+ISIL:
+	001 Move [X0+18], W1
+	002 Return 
+
+Method: System.String GetPropertyName(System.String name, System.Boolean hasSpecifiedName)
+
+Disassembly:
+	0x01373944 B.EQ 0x1373964
+	0x01373948 SUBS X9, X9, 0x1
+	0x0137394C ADD X10, X10, 0x10
+	0x01373950 B.NE 0x137393C
+	0x01373954 MOV X0, X20
+	0x01373958 MOVZ W2, 0x2
+	0x0137395C BL 0xD54F0C
+	0x01373960 B 0x1373974
+
+ISIL:
+	001 Move TEMP, X2
+	002 And TEMP, TEMP, 1
+	003 Compare TEMP, 1
+	004 JumpIfNotEqual {8}
+	005 Move W8, [X0+18]
+	006 Compare W8, 0
+	007 JumpIfEqual {12}
+	008 Move X8, [X0]
+	009 Move X3, [X8+424]
+	010 Move X2, [X8+432]
+	011 CallNoReturn X3
+	012 Move X0, X1
+	013 Return X0
+
+Method: System.String GetExtensionDataName(System.String name)
+
+Disassembly:
+	0x01373964 LDR W9, [X10]
+	0x01373968 ADD W9, W9, 0x2
+	0x0137396C ADD X8, X8, W9, 0x4, SXTW
+	0x01373970 ADD X0, X8, 0x138
+	0x01373974 LDP X8, X1, [X0]
+	0x01373978 MOV X0, X20
+	0x0137397C BLR X8
+
+ISIL:
+	001 Move W8, [X0+17]
+	002 Compare W8, 0
+	003 JumpIfEqual {8}
+	004 Move X8, [X0]
+	005 Move X3, [X8+424]
+	006 Move X2, [X8+432]
+	007 CallNoReturn X3
+	008 Move X0, X1
+	009 Return X0
+
+Method: System.String GetDictionaryKey(System.String key)
+
+Disassembly:
+	0x01373980 MOV W2, W0
+	0x01373984 MOV X0, X19
+	0x01373988 MOV W1, W21
+	0x0137398C LDP X20, X19, [X31 + 0x20]
+	0x01373990 LDP X22, X21, [X31 + 0x10]
+	0x01373994 LDR X30, [X31], #0x30
+	0x01373998 B 0x1382884
+
+ISIL:
+	001 Move W8, [X0+16]
+	002 Compare W8, 0
+	003 JumpIfEqual {8}
+	004 Move X8, [X0]
+	005 Move X3, [X8+424]
+	006 Move X2, [X8+432]
+	007 CallNoReturn X3
+	008 Move X0, X1
+	009 Return X0
+
+Method: System.String ResolvePropertyName(System.String name)
+
+Disassembly:
+	
+
+ISIL:
+No ISIL was generated
+Method: System.Int32 GetHashCode()
+
+Disassembly:
+	0x0137399C STR X30, [X31 - 0x30]!
+	0x013739A0 STP X22, X21, [X31 + 0x10]
+	0x013739A4 STP X20, X19, [X31 + 0x20]
+	0x013739A8 CBZ X1, 0x1373A18
+	0x013739AC LDR X8, [X1]
+	0x013739B0 MOV X19, X1
+	0x013739B4 MOV X20, X0
+	0x013739B8 MOV X0, X19
+	0x013739BC MOV X21, X2
+	0x013739C0 LDP X9, X1, [X8 + 0x1B8]
+	0x013739C4 BLR X9
+	0x013739C8 LDR X8, [X19]
+	0x013739CC MOV W22, W0
+	0x013739D0 MOV X0, X19
+	0x013739D4 LDP X9, X1, [X8 + 0x1D8]
+	0x013739D8 BLR X9
+	0x013739DC TBZ X0, 0x0, 0x1373A1C
+	0x013739E0 MOV X0, X20
+	0x013739E4 MOV X1, X19
+	0x013739E8 MOV X2, X21
+	0x013739EC BL 0x1376BCC
+	0x013739F0 LDR X8, [X19]
+	0x013739F4 MOV X0, X19
+	0x013739F8 LDP X9, X1, [X8 + 0x1B8]
+	0x013739FC BLR X9
+	0x01373A00 CMP W0, W22
+	0x01373A04 B.GT 0x1373A6C
+	0x01373A08 LDP X20, X19, [X31 + 0x20]
+	0x01373A0C LDP X22, X21, [X31 + 0x10]
+	0x01373A10 LDR X30, [X31], #0x30
+	0x01373A14 RET
+	0x01373A18 BL 0xD1D814
+	0x01373A1C ADRP X0, 0xAAD000
+	0x01373A20 LDR X0, [X0 + 0xE80]
+	0x01373A24 BL 0xD1D5C8
+	0x01373A28 BL 0xC45D94
+	0x01373A2C MOV X0, X31
+	0x01373A30 BL 0x123B8A0
+	0x01373A34 MOV X21, X0
+	0x01373A38 MOV X0, X20
+	0x01373A3C MOV X1, X31
+	0x01373A40 BL 0x12D8F7C
+	0x01373A44 MOV X20, X0
+	0x01373A48 BL 0xC44BE4
+	0x01373A4C LDR X8, [X20]
+	0x01373A50 MOV X0, X20
+	0x01373A54 LDP X9, X1, [X8 + 0x1B8]
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move X1, X31
+	007 Move X19, X0
+	008 Move [X31+12], W31
+	009 Call "il2cpp_vm_object_is_inst", X0
+	010 Compare X0, 0
+	011 JumpIfEqual {53}
+	012 Move X8, [X0]
+	013 Move X9, [X8+344]
+	014 Move X1, [X8+352]
+	015 NotImplemented "Instruction BLR not yet implemented."
+	016 Move W20, W0
+	017 Move X8, [0xAAF370]
+	018 Move X0, [X8+40]
+	019 Move W8, [X19+16]
+	020 Move W9, [X0+228]
+	021 Move [X31+12], W8
+	022 Compare W9, 0
+	023 JumpIfNotEqual {25}
+	024 Call 0xD216E8
+	025 Add X0, X31, 12
+	026 Move X1, X31
+	027 Call Boolean.GetHashCode, X0
+	028 Move W8, [X19+17]
+	029 Move W21, W0
+	030 Add X0, X31, 12
+	031 Move X1, X31
+	032 Move [X31+12], W8
+	033 Call Boolean.GetHashCode, X0
+	034 Move W8, [X19+18]
+	035 Move W22, W0
+	036 Add X0, X31, 12
+	037 Move X1, X31
+	038 Move [X31+12], W8
+	039 Call Boolean.GetHashCode, X0
+	040 Move W8, 397
+	041 Multiply W9, W20, W8
+	042 Move X20, [X31+32]
+	043 Move X19, [X31+40]
+	044 Xor W9, W21, W9
+	045 Multiply W9, W9, W8
+	046 Xor W9, W22, W9
+	047 Move X22, [X31+16]
+	048 Move X21, [X31+24]
+	049 Multiply W8, W9, W8
+	050 Xor W0, W0, W8
+	051 Move X30, [X31+48]
+	052 Return X0
+	053 Call 0xD21814
+
+Method: System.Boolean Equals(System.Object obj)
+
+Disassembly:
+	0x01373A58 BLR X9
+	0x01373A5C MOV X20, X0
+	0x01373A60 ADRP X0, 0xAC6000
+	0x01373A64 LDR X0, [X0 + 0x768]
+	0x01373A68 B 0x1373AB8
+	0x01373A6C ADRP X0, 0xAAD000
+	0x01373A70 LDR X0, [X0 + 0xE80]
+	0x01373A74 BL 0xD1D5C8
+	0x01373A78 BL 0xC45D94
+	0x01373A7C MOV X0, X31
+	0x01373A80 BL 0x123B8A0
+	0x01373A84 MOV X21, X0
+	0x01373A88 MOV X0, X20
+	0x01373A8C MOV X1, X31
+	0x01373A90 BL 0x12D8F7C
+	0x01373A94 MOV X20, X0
+	0x01373A98 BL 0xC44BE4
+	0x01373A9C LDR X8, [X20]
+	0x01373AA0 MOV X0, X20
+	0x01373AA4 LDP X9, X1, [X8 + 0x1B8]
+	0x01373AA8 BLR X9
+	0x01373AAC MOV X20, X0
+	0x01373AB0 ADRP X0, 0xAC6000
+	0x01373AB4 LDR X0, [X0 + 0x770]
+	0x01373AB8 BL 0xD1D5C8
+	0x01373ABC MOV X1, X21
+	0x01373AC0 MOV X2, X20
+	0x01373AC4 MOV X3, X31
+	0x01373AC8 BL 0x1335FD8
+	0x01373ACC MOV X1, X0
+	0x01373AD0 MOV X0, X19
+	0x01373AD4 MOV X2, X31
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X20, X1
+	006 Move X19, X0
+	007 Move W8, [0xCE9815]
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0xACA630]
+	013 Call 0xD215B4
+	014 Move W8, 1
+	015 Move [X21+2069], W8
+	016 Compare X20, 0
+	017 JumpIfEqual {24}
+	018 Move X8, [0xACA630]
+	019 Move X9, [X20]
+	020 Move X8, [X8]
+	021 Move W11, [X9+304]
+	022 Move W10, [X8+304]
+	023 NotImplemented "Instruction CMP not yet implemented."
+	024 Move X1, X31
+	025 Move X9, [X9+200]
+	026 Add X9, X9, X10
+	027 NotImplemented "Instruction LDUR not yet implemented."
+	028 NotImplemented "Instruction CMP not yet implemented."
+	029 NotImplemented "Instruction CSEL not yet implemented."
+	030 Move X0, X19
+	031 Move X20, [X31+16]
+	032 Move X19, [X31+24]
+	033 Move X30, [X31+32]
+	034 Move X21, [X31+40]
+
+Method: System.Boolean Equals(Newtonsoft.Json.Serialization.NamingStrategy other)
+
+Disassembly:
+	0x01373AD8 BL 0x131DE48
+	0x01373ADC MOV X19, X0
+	0x01373AE0 ADRP X0, 0xAC6000
+	0x01373AE4 LDR X0, [X0 + 0x778]
+	0x01373AE8 BL 0xD1D5C8
+	0x01373AEC MOV X1, X0
+	0x01373AF0 MOV X0, X19
+	0x01373AF4 BL 0xD1D6D8
+	0x01373AF8 SUB X31, X31, 0x40
+	0x01373AFC STP X30, X23, [X31 + 0x10]
+	0x01373B00 STP X22, X21, [X31 + 0x20]
+	0x01373B04 STP X20, X19, [X31 + 0x30]
+	0x01373B08 ADRP X22, 0xCE5000
+	0x01373B0C MOV X20, X2
+	0x01373B10 MOV X19, X1
+	0x01373B14 LDRB W8, [X22 + 0x837]
+	0x01373B18 MOV X21, X0
+	0x01373B1C TBNZ X8, 0x0, 0x1373B40
+	0x01373B20 ADRP X0, 0xAC6000
+	0x01373B24 LDR X0, [X0 + 0x780]
+	0x01373B28 BL 0xD1D5B4
+	0x01373B2C ADRP X0, 0xAC6000
+	0x01373B30 LDR X0, [X0 + 0x788]
+	0x01373B34 BL 0xD1D5B4
+	0x01373B38 MOVZ W8, 0x1
+	0x01373B3C STRB W8, [X22 + 0x837]
+	0x01373B40 CBZ X19, 0x1373BB0
+	0x01373B44 LDR X8, [X19]
+	0x01373B48 MOV X0, X19
+	0x01373B4C LDP X9, X1, [X8 + 0x1C8]
+	0x01373B50 BLR X9
+	0x01373B54 LDR X0, [X21 + 0x50]
+	0x01373B58 CBZ X0, 0x1373BB0
+	0x01373B5C ADRP X23, 0xAC6000
+	0x01373B60 MOV W22, W31
+	0x01373B64 LDR X23, [X23 + 0x788]
+	0x01373B68 LDR W8, [X0 + 0x18]
+	0x01373B6C CMP W22, W8
+	0x01373B70 B.GE 0x1373BB4
+	0x01373B74 LDR X3, [X23]
+	0x01373B78 ADD X2, X31, 0x8
+	0x01373B7C MOV W1, W22
+	0x01373B80 BL 0x10121CC
+	0x01373B84 LDR X0, [X31 + 0x8]
+	0x01373B88 CBZ X0, 0x1373BB0
+	0x01373B8C LDR X8, [X0]
+	0x01373B90 MOV X1, X19
+	0x01373B94 MOV X2, X20
+	0x01373B98 LDR X9, [X8 + 0x248]
+	0x01373B9C LDR X3, [X8 + 0x250]
+	0x01373BA0 BLR X9
+	0x01373BA4 LDR X0, [X21 + 0x50]
+	0x01373BA8 ADD W22, W22, 0x1
+	0x01373BAC CBNZ X0, 0x1373B68
+	0x01373BB0 BL 0xD1D814
+	0x01373BB4 LDR X8, [X19]
+
+ISIL:
+	001 Compare X1, 0
+	002 JumpIfEqual {61}
+	003 Move [X31-48], X30
+	004 Move [X31+16], X22
+	005 Move [X31+24], X21
+	006 Move [X31+32], X20
+	007 Move [X31+40], X19
+	008 Move X19, X1
+	009 Move X1, X31
+	010 Move X20, X0
+	011 Call "il2cpp_vm_object_is_inst", X0
+	012 Move X21, X0
+	013 Move X0, X19
+	014 Move X1, X31
+	015 Call "il2cpp_vm_object_is_inst", X0
+	016 Move X22, X0
+	017 Move X8, [0xAAF370]
+	018 Move X8, [X8+224]
+	019 Move W9, [X8+228]
+	020 Compare W9, 0
+	021 JumpIfNotEqual {24}
+	022 Move X0, X8
+	023 Call 0xD216E8
+	024 Move X0, X21
+	025 Move X1, X22
+	026 Move X2, X31
+	027 Call Type.op_Equality, X0, X1
+	028 Move TEMP, X0
+	029 And TEMP, TEMP, 1
+	030 Compare TEMP, 1
+	031 JumpIfNotEqual {54}
+	032 Move W8, [X20+16]
+	033 Move W9, [X19+16]
+	034 NotImplemented "Instruction CMP not yet implemented."
+	035 NotImplemented "Instruction CSET not yet implemented."
+	036 NotImplemented "Instruction CMP not yet implemented."
+	037 NotImplemented "Instruction CSET not yet implemented."
+	038 Xor W8, W8, W9
+	039 Move TEMP, X8
+	040 And TEMP, TEMP, 1
+	041 Compare TEMP, 1
+	042 JumpIfEqual {54}
+	043 Move W8, [X20+17]
+	044 Move W9, [X19+17]
+	045 NotImplemented "Instruction CMP not yet implemented."
+	046 NotImplemented "Instruction CSET not yet implemented."
+	047 NotImplemented "Instruction CMP not yet implemented."
+	048 NotImplemented "Instruction CSET not yet implemented."
+	049 Xor W8, W8, W9
+	050 Move TEMP, X8
+	051 And TEMP, TEMP, 1
+	052 Compare TEMP, 1
+	053 JumpIfNotEqual {63}
+	054 Move W0, W31
+	055 Move X20, [X31+32]
+	056 Move X19, [X31+40]
+	057 Move X22, [X31+16]
+	058 Move X21, [X31+24]
+	059 Move X30, [X31+48]
+	060 Return X0
+	061 Move W0, W31
+	062 Return X0
+	063 Move W8, [X20+18]
+	064 Move W9, [X19+18]
+	065 NotImplemented "Instruction CMP not yet implemented."
+	066 NotImplemented "Instruction CSET not yet implemented."
+	067 NotImplemented "Instruction CMP not yet implemented."
+	068 NotImplemented "Instruction CSET not yet implemented."
+	069 Xor W0, W8, W9
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x013738B8 LDR X1, [X21]
+	0x013738BC LDRH W9, [X8 + 0x12E]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

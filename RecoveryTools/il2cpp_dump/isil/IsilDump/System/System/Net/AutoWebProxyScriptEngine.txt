@@ -1,0 +1,26 @@
+Type: System.Net.AutoWebProxyScriptEngine
+
+Method: System.Boolean GetProxies(System.Uri destination, out System.Collections.Generic.IList`1<System.String> proxyList)
+
+Disassembly:
+	0x0177931C CBZ X0, 0x1779560
+	0x01779320 BL 0x1778298
+	0x01779324 CBZ X0, 0x1779350
+
+ISIL:
+	001 Move W0, W31
+	002 Move [X2], X31
+	003 Return X0
+
+Method: System.Boolean GetProxies(System.Uri destination, out System.Collections.Generic.IList`1<System.String> proxyList, ref System.Int32 syncStatus)
+
+Disassembly:
+	0x01779690 ADD X8, X31, 0x1C
+	0x01779694 LDRB W8, [X8]
+	0x01779698 CBZ W8, 0x17796AC
+
+ISIL:
+	001 Move W0, W31
+	002 Move [X2], X31
+	003 Return X0
+

@@ -1,0 +1,34 @@
+Type: UnityEngine.UIElements.BindingResult
+
+Method: UnityEngine.UIElements.BindingStatus get_status()
+
+Disassembly:
+	0x01B269F4 LDR X19, [X26 + 0x90]
+	0x01B269F8 LDR W9, [X0 + 0xE4]
+
+ISIL:
+	001 Move W0, [X0]
+	002 Return X0
+
+Method: System.String get_message()
+
+Disassembly:
+	0x01B269FC STR X8, [X31 + 0x8]
+	0x01B26A00 CBNZ W9, 0x1B26A08
+
+ISIL:
+	001 Move X0, [X0+8]
+	002 Return X0
+
+Method: System.Void .ctor(UnityEngine.UIElements.BindingStatus status, System.String message = null)
+
+Disassembly:
+	0x01B26A04 BL 0xD1D6E8
+	0x01B26A08 ADD X0, X19, 0x20
+	0x01B26A0C MOV X1, X31
+
+ISIL:
+	001 Move [X0], W1
+	002 Move [X0+8], X2
+	003 Return 
+

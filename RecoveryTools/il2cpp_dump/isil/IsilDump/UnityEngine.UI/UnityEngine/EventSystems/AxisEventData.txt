@@ -1,0 +1,104 @@
+Type: UnityEngine.EventSystems.AxisEventData
+
+Method: UnityEngine.Vector2 get_moveVector()
+
+Disassembly:
+	0x01D06D20 LDR X1, [X10]
+	0x01D06D24 CBZ X9, 0x1D06D48
+
+ISIL:
+	001 Move S0, [X0+32]
+	002 Move S1, [X0+36]
+	003 Return X0
+
+Method: System.Void set_moveVector(UnityEngine.Vector2 value)
+
+Disassembly:
+	0x01D06D28 LDR X10, [X8 + 0xB0]
+	0x01D06D2C ADD X10, X10, 0x8
+
+ISIL:
+	001 Move [X0+32], S0
+	002 Move [X0+40], S1
+	003 Return 
+
+Method: UnityEngine.EventSystems.MoveDirection get_moveDir()
+
+Disassembly:
+	0x01D06D30 LDUR X11, [X10 - 0x8]
+	0x01D06D34 CMP X11, X1
+
+ISIL:
+	001 Move W0, [X0+40]
+	002 Return X0
+
+Method: System.Void set_moveDir(UnityEngine.EventSystems.MoveDirection value)
+
+Disassembly:
+	0x01D06D38 B.EQ 0x1D06D58
+	0x01D06D3C SUBS X9, X9, 0x1
+
+ISIL:
+	001 Move [X0+40], W1
+	002 Return 
+
+Method: System.Void .ctor(UnityEngine.EventSystems.EventSystem eventSystem)
+
+Disassembly:
+	0x01D06D40 ADD X10, X10, 0x10
+	0x01D06D44 B.NE 0x1D06D30
+	0x01D06D48 MOV X0, X19
+	0x01D06D4C MOV W2, W31
+	0x01D06D50 BL 0xD54F0C
+	0x01D06D54 B 0x1D06D64
+	0x01D06D58 LDRSW X9, [X10]
+	0x01D06D5C ADD X8, X8, X9, 0x4, LSL
+	0x01D06D60 ADD X0, X8, 0x138
+	0x01D06D64 LDP X3, X2, [X0]
+	0x01D06D68 MOV X0, X19
+	0x01D06D6C MOV X1, X20
+	0x01D06D70 LDP X20, X19, [X31 + 0x20]
+	0x01D06D74 LDP X22, X21, [X31 + 0x10]
+	0x01D06D78 LDR X30, [X31], #0x30
+	0x01D06D7C BR X3
+	0x01D06D80 BL 0xD1D814
+	0x01D06D84 STR X30, [X31 - 0x30]!
+	0x01D06D88 STP X22, X21, [X31 + 0x10]
+	0x01D06D8C STP X20, X19, [X31 + 0x20]
+	0x01D06D90 ADRP X22, 0x35B000
+	0x01D06D94 ADRP X21, 0x11F000
+	0x01D06D98 MOV X20, X1
+	0x01D06D9C LDRB W8, [X22 + 0xEF2]
+	0x01D06DA0 LDR X21, [X21 + 0x3F8]
+	0x01D06DA4 MOV X19, X0
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X20, X1
+	006 Move X1, X31
+	007 Move X19, X0
+	008 Call Object..ctor, X0
+	009 Move [X19+24], X20
+	010 Move W8, [0x3543D5]
+	011 Compare W8, 0
+	012 Invalid "Jump target not found in method."
+	013 Move X0, [0x11DDE8]
+	014 Call 0xD215B4
+	015 Move W8, 1
+	016 Move [X21+981], W8
+	017 Move X8, [0x11DDE8]
+	018 Move X8, [X8]
+	019 Move X8, [X8+184]
+	020 Move D0, [X8]
+	021 Move W8, 4
+	022 Move [X19+40], W8
+	023 Move [X19+32], D0
+	024 Move X20, [X31+16]
+	025 Move X19, [X31+24]
+	026 Move X30, [X31+32]
+	027 Move X21, [X31+40]
+	028 Return 
+

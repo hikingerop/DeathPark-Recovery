@@ -1,0 +1,71 @@
+Type: UnityEngine.Rendering.PostProcessing.HableCurve+Segment
+
+Method: System.Single Eval(System.Single x)
+
+Disassembly:
+	0x017D3614 STR W0, [X9 + 0xE4]
+	0x017D3618 LDR X8, [X8]
+	0x017D361C MOV X0, X8
+	0x017D3620 BL 0x1A05FB0
+	0x017D3624 LDR X8, [X19]
+	0x017D3628 MOV X1, X31
+	0x017D362C LDR X9, [X8 + 0xB8]
+	0x017D3630 ADRP X8, 0x67E000
+	0x017D3634 LDR X8, [X8 + 0x1B0]
+	0x017D3638 STR W0, [X9 + 0xE8]
+	0x017D363C LDR X8, [X8]
+	0x017D3640 MOV X0, X8
+	0x017D3644 BL 0x1A05FB0
+	0x017D3648 LDR X8, [X19]
+	0x017D364C MOV X1, X31
+	0x017D3650 LDR X9, [X8 + 0xB8]
+	0x017D3654 ADRP X8, 0x67E000
+	0x017D3658 LDR X8, [X8 + 0x1D0]
+	0x017D365C STR W0, [X9 + 0xEC]
+	0x017D3660 LDR X8, [X8]
+	0x017D3664 MOV X0, X8
+	0x017D3668 BL 0x1A05FB0
+	0x017D366C LDR X8, [X19]
+	0x017D3670 MOV X1, X31
+
+ISIL:
+	001 Move [X31-32], D9
+	002 Move [X31-24], D8
+	003 Move [X31+16], X30
+	004 Move [X31+24], X19
+	005 Move S1, S0
+	006 Move S2, [X0+16]
+	007 NotImplemented "Instruction MOVI not yet implemented."
+	008 Move X19, X0
+	009 Subtract S1, S1, S2
+	010 Move S2, [X0+24]
+	011 Multiply S1, S1, S2
+	012 NotImplemented "Instruction FCMP not yet implemented."
+	013 Move S0, S1
+	014 Move S8, [X19+32]
+	015 Move S9, [X19+36]
+	016 Call 0x1D1C910
+	017 Multiply S0, S0, S9
+	018 Add S0, S8, S0
+	019 Call 0x1D1C6B0
+	020 Move S1, [X19+28]
+	021 Multiply S0, S0, S1
+	022 Move S1, [X19+20]
+	023 Move X30, [X31+16]
+	024 Move X19, [X31+24]
+	025 Add S0, S0, S1
+	026 Move D9, [X31+32]
+	027 Move D8, [X31+40]
+	028 Return V0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x017D3534 ADRP X8, 0x67E000
+	0x017D3538 LDR X8, [X8 + 0x288]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

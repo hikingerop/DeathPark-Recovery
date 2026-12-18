@@ -1,0 +1,174 @@
+Type: RuStore.PayClient.RuStorePaymentException+ProductPurchaseException
+
+Method: RuStore.PayClient.InvoiceId get_invoiceId()
+
+Disassembly:
+	0x013A4694 SUBS X9, X9, 0x1
+	0x013A4698 ADD X10, X10, 0x10
+
+ISIL:
+	001 Move X0, [X0+40]
+	002 Return X0
+
+Method: RuStore.PayClient.OrderId get_orderId()
+
+Disassembly:
+	0x013A469C B.NE 0x13A4688
+	0x013A46A0 MOV X0, X20
+
+ISIL:
+	001 Move X0, [X0+48]
+	002 Return X0
+
+Method: RuStore.PayClient.ProductId get_productId()
+
+Disassembly:
+	0x013A46A4 MOV W2, W31
+	0x013A46A8 BL 0xD54F0C
+
+ISIL:
+	001 Move X0, [X0+56]
+	002 Return X0
+
+Method: System.Nullable`1<RuStore.PayClient.ProductType> get_productType()
+
+Disassembly:
+	0x013A46AC B 0x13A4724
+	0x013A46B0 ADRP X8, 0xA96000
+
+ISIL:
+	001 Move X0, [X0+64]
+	002 Return X0
+
+Method: RuStore.PayClient.PurchaseId get_purchaseId()
+
+Disassembly:
+	0x013A46B4 MOV X0, X20
+	0x013A46B8 MOV X2, X31
+
+ISIL:
+	001 Move X0, [X0+72]
+	002 Return X0
+
+Method: System.Nullable`1<RuStore.PayClient.PurchaseType> get_purchaseType()
+
+Disassembly:
+	0x013A46BC LDR X8, [X8 + 0xBC8]
+	0x013A46C0 LDR X1, [X8]
+
+ISIL:
+	001 Move X0, [X0+80]
+	002 Return X0
+
+Method: RuStore.PayClient.Quantity get_quantity()
+
+Disassembly:
+	0x013A46C4 BL 0x1142EA4
+	0x013A46C8 TBNZ X0, 0x0, 0x13A4738
+
+ISIL:
+	001 Move X0, [X0+88]
+	002 Return X0
+
+Method: System.Nullable`1<System.Boolean> get_sandbox()
+
+Disassembly:
+	0x013A46CC CBZ X21, 0x13A475C
+	0x013A46D0 ADRP X8, 0xA7E000
+
+ISIL:
+	001 NotImplemented "Instruction LDRH not yet implemented."
+	002 Return X0
+
+Method: System.Void .ctor(System.String name, System.String description, RuStore.RuStoreError cause, RuStore.PayClient.InvoiceId invoiceId, RuStore.PayClient.OrderId orderId, RuStore.PayClient.ProductId productId, System.Nullable`1<RuStore.PayClient.ProductType> productType, RuStore.PayClient.PurchaseId purchaseId, System.Nullable`1<RuStore.PayClient.PurchaseType> purchaseType, RuStore.PayClient.Quantity quantity, System.Nullable`1<System.Boolean> sandbox)
+
+Disassembly:
+	0x013A46D4 LDR X8, [X8 + 0xDB8]
+	0x013A46D8 STRB W31, [X21 + 0x10]
+	0x013A46DC LDR X0, [X8]
+	0x013A46E0 BL 0xD1D804
+	0x013A46E4 MOV X1, X31
+	0x013A46E8 MOV X19, X0
+	0x013A46EC BL 0x12D8828
+	0x013A46F0 CBZ X19, 0x13A475C
+	0x013A46F4 ADRP X8, 0xA96000
+	0x013A46F8 ADRP X9, 0xA96000
+	0x013A46FC LDR X8, [X8 + 0xBE8]
+	0x013A4700 LDR X9, [X9 + 0xBD8]
+	0x013A4704 LDR X8, [X8]
+	0x013A4708 LDR X9, [X9]
+	0x013A470C STP X8, X9, [X19 + 0x10]
+	0x013A4710 STR X19, [X21 + 0x18]
+	0x013A4714 B 0x13A4744
+	0x013A4718 LDRSW X9, [X10]
+	0x013A471C ADD X8, X8, X9, 0x4, LSL
+	0x013A4720 ADD X0, X8, 0x138
+	0x013A4724 LDP X8, X1, [X0]
+	0x013A4728 MOV X0, X20
+	0x013A472C BLR X8
+	0x013A4730 CBNZ X19, 0x13A4778
+	0x013A4734 CBZ W22, 0x13A4744
+	0x013A4738 CBZ X21, 0x13A475C
+	0x013A473C MOVZ W8, 0x1
+	0x013A4740 STRB W8, [X21 + 0x10]
+	0x013A4744 MOV X0, X21
+	0x013A4748 LDP X20, X19, [X31 + 0x50]
+	0x013A474C LDP X22, X21, [X31 + 0x40]
+	0x013A4750 LDP X30, X23, [X31 + 0x30]
+	0x013A4754 ADD X31, X31, 0x60
+	0x013A4758 RET
+	0x013A475C BL 0xD1D814
+	0x013A4760 MOV X0, X21
+
+ISIL:
+	001 Subtract X31, X31, 112
+	002 Move [X31+16], X30
+	003 Move [X31+32], X28
+	004 Move [X31+40], X27
+	005 Move [X31+48], X26
+	006 Move [X31+56], X25
+	007 Move [X31+64], X24
+	008 Move [X31+72], X23
+	009 Move [X31+80], X22
+	010 Move [X31+88], X21
+	011 Move [X31+96], X20
+	012 Move [X31+104], X19
+	013 Move X28, [X31+128]
+	014 Move X27, [X31+136]
+	015 Move X25, X1
+	016 Move V0, [X31+7]
+	017 Move X1, X31
+	018 Move X19, X7
+	019 Move X20, X6
+	020 Move X21, X5
+	021 Move X22, X4
+	022 Move X23, X3
+	023 Move X24, X2
+	024 Move [X31], V0
+	025 Move X26, X0
+	026 Call Object..ctor, X0
+	027 Move V0, [X31]
+	028 Move [X26+16], X25
+	029 Move [X26+24], X24
+	030 Move X30, [X31+16]
+	031 Move [X26+32], X23
+	032 Move [X26+40], X22
+	033 Move X24, [X31+64]
+	034 Move X23, [X31+72]
+	035 Move [X26+48], X21
+	036 Move [X26+56], X20
+	037 Move X22, [X31+80]
+	038 Move X21, [X31+88]
+	039 Move [X26+64], X19
+	040 Move X20, [X31+96]
+	041 Move X19, [X31+104]
+	042 Move [X26+72], V0
+	043 Move [X26+88], X28
+	044 NotImplemented "Instruction STRH not yet implemented."
+	045 Move X26, [X31+48]
+	046 Move X25, [X31+56]
+	047 Move X28, [X31+32]
+	048 Move X27, [X31+40]
+	049 Add X31, X31, 112
+	050 Return 
+

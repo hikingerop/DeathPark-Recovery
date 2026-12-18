@@ -1,0 +1,35 @@
+Type: ShelterAttackEnemyState+<>c__DisplayClass8_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x00E237D4 BL 0x104F344
+	0x00E237D8 CBZ X0, 0xE2383C
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Void <StartDeathCoroutine>b__0()
+
+Disassembly:
+	0x00E237DC LDR X0, [X0 + 0x38]
+	0x00E237E0 CBZ X0, 0xE2383C
+	0x00E237E4 MOV W1, W31
+	0x00E237E8 MOV X2, X31
+	0x00E237EC BL 0xE69C30
+	0x00E237F0 LDR X8, [X19 + 0x50]
+	0x00E237F4 CBZ X8, 0xE2383C
+
+ISIL:
+	001 Move X8, [X0+16]
+	002 Compare X8, 0
+	003 JumpIfEqual {8}
+	004 Move X1, [X0+24]
+	005 Move X0, X8
+	006 Call ShelterAttackEnemyState.Attack, X0, X1
+	007 Return 
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+

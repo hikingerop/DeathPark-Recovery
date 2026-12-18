@@ -1,0 +1,32 @@
+Type: UnityEngine.TooltipAttribute
+
+Method: System.Void .ctor(System.String tooltip)
+
+Disassembly:
+	0x01A2E2C4 STR X20, [X19 + 0x18]
+	0x01A2E2C8 MOV X1, X31
+	0x01A2E2CC LDP X20, X19, [X31 + 0x20]
+	0x01A2E2D0 LDP X22, X21, [X31 + 0x10]
+	0x01A2E2D4 LDR X30, [X31], #0x30
+	0x01A2E2D8 B 0x12D8828
+	0x01A2E2DC LDR X0, [X0]
+	0x01A2E2E0 RET
+	0x01A2E2E4 LDR W0, [X0 + 0x8]
+	0x01A2E2E8 RET
+	0x01A2E2EC STR X1, [X0]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Attribute..ctor, X0
+	008 Move [X20+16], W31
+	009 Move [X20+24], X19
+	010 Move X20, [X31+16]
+	011 Move X19, [X31+24]
+	012 Move X30, [X31+32]
+	013 Return 
+

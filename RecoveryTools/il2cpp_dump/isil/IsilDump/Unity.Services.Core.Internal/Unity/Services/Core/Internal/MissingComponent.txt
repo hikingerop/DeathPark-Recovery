@@ -1,0 +1,40 @@
+Type: Unity.Services.Core.Internal.MissingComponent
+
+Method: System.Type get_IntendedType()
+
+Disassembly:
+	0x019A3B84 LDP X26, X25, [X31 + 0x20]
+	0x019A3B88 STR X21, [X19 + 0x20]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Void .ctor(System.Type intendedType)
+
+Disassembly:
+	0x019A3B8C LDP X20, X19, [X31 + 0x50]
+	0x019A3B90 LDP X22, X21, [X31 + 0x40]
+	0x019A3B94 LDP X28, X27, [X31 + 0x10]
+	0x019A3B98 LDP X29, X30, [X31], #0x60
+	0x019A3B9C RET
+	0x019A3BA0 MOV X1, X31
+	0x019A3BA4 B 0x12D8828
+	0x019A3BA8 SUB X31, X31, 0x110
+	0x019A3BAC STP X29, X30, [X31 + 0xB0]
+	0x019A3BB0 STP X28, X27, [X31 + 0xC0]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Object..ctor, X0
+	008 Move [X20+16], X19
+	009 Move X20, [X31+16]
+	010 Move X19, [X31+24]
+	011 Move X30, [X31+32]
+	012 Return 
+

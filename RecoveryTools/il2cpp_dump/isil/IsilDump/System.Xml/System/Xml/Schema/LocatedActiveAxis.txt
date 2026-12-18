@@ -1,0 +1,66 @@
+Type: System.Xml.Schema.LocatedActiveAxis
+
+Method: System.Int32 get_Column()
+
+Disassembly:
+	0x01694440 LDP X22, X21, [X31 + 0x20]
+	0x01694444 LDP X24, X23, [X31 + 0x10]
+
+ISIL:
+	001 Move W0, [X0+40]
+	002 Return X0
+
+Method: System.Void .ctor(System.Xml.Schema.Asttree astfield, System.Xml.Schema.KeySequence ks, System.Int32 column)
+
+Disassembly:
+	0x01694448 LDR X30, [X31], #0x40
+	0x0169444C RET
+	0x01694450 TBNZ X22, 0x0, 0x1694468
+	0x01694454 LDR X0, [X20 + 0xA0]
+	0x01694458 CBZ X0, 0x1694594
+	0x0169445C MOV X1, X31
+	0x01694460 BL 0x165BF44
+	0x01694464 TBNZ X0, 0x0, 0x169443C
+	0x01694468 CBZ X21, 0x1694594
+	0x0169446C MOV X0, X21
+	0x01694470 MOV X1, X31
+	0x01694474 BL 0x15BDDD0
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W19, W3
+	006 Move X20, X2
+	007 Move X21, X0
+	008 Call ActiveAxis..ctor, X0, X1
+	009 Move [X21+48], X20
+	010 Move [X21+40], W19
+	011 Move X20, [X31+16]
+	012 Move X19, [X31+24]
+	013 Move [X21+44], W31
+	014 Move X30, [X31+32]
+	015 Move X21, [X31+40]
+	016 Return 
+
+Method: System.Void Reactivate(System.Xml.Schema.KeySequence ks)
+
+Disassembly:
+	0x01694478 CBZ X0, 0x1694594
+	0x0169447C LDR X1, [X20 + 0xC0]
+	0x01694480 MOV X2, X31
+	0x01694484 BL 0x15BBFE0
+	0x01694488 CBZ X0, 0x169443C
+	0x0169448C ADRP X8, 0x7B0000
+
+ISIL:
+	001 Move W8, 1
+	002 Move TEMP, 0
+	003 Not TEMP
+	004 Move W9, TEMP
+	005 Move [X0+48], X1
+	006 Move [X0+20], W8
+	007 Move [X0+16], W9
+	008 Return 
+

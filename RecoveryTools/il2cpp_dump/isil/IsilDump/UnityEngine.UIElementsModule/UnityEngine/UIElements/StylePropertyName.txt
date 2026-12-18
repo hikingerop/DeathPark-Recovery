@@ -1,0 +1,402 @@
+Type: UnityEngine.UIElements.StylePropertyName
+
+Method: UnityEngine.UIElements.StyleSheets.StylePropertyId get_id()
+
+Disassembly:
+	0x01B8E2EC ADRP X20, 0x2DD000
+	0x01B8E2F0 LDR X20, [X20 + 0x810]
+
+ISIL:
+	001 Move W0, [X0]
+	002 Return X0
+
+Method: System.String get_name()
+
+Disassembly:
+	0x01B8E2F4 LDR X0, [X20]
+	0x01B8E2F8 LDR W8, [X0 + 0xE4]
+
+ISIL:
+	001 Move X0, [X0+8]
+	002 Return X0
+
+Method: UnityEngine.UIElements.StyleSheets.StylePropertyId StylePropertyIdFromString(System.String name)
+
+Disassembly:
+	0x01B8E2FC CBNZ W8, 0x1B8E308
+	0x01B8E300 BL 0xD1D6E8
+	0x01B8E304 LDR X0, [X20]
+	0x01B8E308 LDR X8, [X0 + 0xB8]
+	0x01B8E30C LDR X0, [X8]
+	0x01B8E310 CBZ X0, 0x1B8E3B4
+	0x01B8E314 LDR X1, [X31 + 0x18]
+	0x01B8E318 MOV X2, X31
+	0x01B8E31C BL 0x1C09AB4
+	0x01B8E320 LDR X8, [X19 + 0x10]
+	0x01B8E324 CBZ X8, 0x1B8E3B4
+	0x01B8E328 LDR X2, [X19 + 0x18]
+	0x01B8E32C MOV X1, X0
+	0x01B8E330 MOV X0, X8
+	0x01B8E334 MOV X3, X31
+	0x01B8E338 BL 0x1C091A8
+	0x01B8E33C STP X0, X1, [X31]
+	0x01B8E340 ADD X0, X31, 0x0
+	0x01B8E344 MOV X1, X31
+	0x01B8E348 BL 0x1C08220
+	0x01B8E34C B 0x1B8E3A0
+	0x01B8E350 LDR X8, [X19 + 0x28]
+	0x01B8E354 CBZ X8, 0x1B8E3B4
+	0x01B8E358 ADRP X9, 0x2DD000
+	0x01B8E35C MOV X2, X31
+	0x01B8E360 LDR X9, [X9 + 0x838]
+	0x01B8E364 LDR X1, [X8 + 0x10]
+	0x01B8E368 LDR X0, [X9]
+	0x01B8E36C BL 0x113A614
+	0x01B8E370 ADRP X8, 0x28F000
+	0x01B8E374 MOV X19, X0
+	0x01B8E378 LDR X8, [X8 + 0xA20]
+	0x01B8E37C LDR X8, [X8]
+	0x01B8E380 LDR W9, [X8 + 0xE4]
+	0x01B8E384 CBNZ W9, 0x1B8E390
+	0x01B8E388 MOV X0, X8
+	0x01B8E38C BL 0xD1D6E8
+	0x01B8E390 MOV X0, X19
+	0x01B8E394 MOV X1, X31
+	0x01B8E398 BL 0x19FAD08
+
+ISIL:
+	001 Subtract X31, X31, 48
+	002 Move [X31+16], X30
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move X19, X0
+	007 Move W8, [0x4D6C6D]
+	008 Move X20, [0x2E14F0]
+	009 Move TEMP, X8
+	010 And TEMP, TEMP, 1
+	011 Compare TEMP, 1
+	012 JumpIfEqual {19}
+	013 Move X0, [0x2E14F8]
+	014 Call 0xD215B4
+	015 Move X0, [0x2E14F0]
+	016 Call 0xD215B4
+	017 Move W8, 1
+	018 Move [X21+3181], W8
+	019 Move X0, [X20]
+	020 Move [X31+12], W31
+	021 Move W8, [X0+228]
+	022 Compare W8, 0
+	023 JumpIfNotEqual {26}
+	024 Call 0xD216E8
+	025 Move X0, [X20]
+	026 Move X8, [X0+184]
+	027 Move X0, [X8]
+	028 Compare X0, 0
+	029 JumpIfEqual {44}
+	030 Add X2, X31, 12
+	031 Move X1, X19
+	032 Move X8, [0x2E14F8]
+	033 Move X3, [X8]
+	034 Call 0xFCC60C, X0, X1, X2
+	035 Move W8, [X31+12]
+	036 Move X20, [X31+32]
+	037 Move X19, [X31+40]
+	038 Move X30, [X31+16]
+	039 Move X21, [X31+24]
+	040 And W31, W0, 1
+	041 NotImplemented "Instruction CSEL not yet implemented."
+	042 Add X31, X31, 48
+	043 Return X0
+	044 Call 0xD21814
+
+Method: System.Void .ctor(UnityEngine.UIElements.StyleSheets.StylePropertyId stylePropertyId)
+
+Disassembly:
+	0x01B8E39C MOV W0, W31
+	0x01B8E3A0 LDP X20, X19, [X31 + 0x20]
+	0x01B8E3A4 AND W0, W0, 0x1
+	0x01B8E3A8 LDR X30, [X31 + 0x10]
+	0x01B8E3AC ADD X31, X31, 0x30
+	0x01B8E3B0 RET
+	0x01B8E3B4 BL 0xD1D814
+	0x01B8E3B8 STP X30, X27, [X31 - 0x50]!
+	0x01B8E3BC STP X26, X25, [X31 + 0x10]
+	0x01B8E3C0 STP X24, X23, [X31 + 0x20]
+	0x01B8E3C4 STP X22, X21, [X31 + 0x30]
+	0x01B8E3C8 STP X20, X19, [X31 + 0x40]
+	0x01B8E3CC ADRP X20, 0x2DD000
+	0x01B8E3D0 ADRP X26, 0x2DD000
+	0x01B8E3D4 ADRP X25, 0x2DD000
+	0x01B8E3D8 ADRP X24, 0x2A4000
+	0x01B8E3DC ADRP X27, 0x4D2000
+	0x01B8E3E0 ADRP X23, 0x2A4000
+	0x01B8E3E4 ADRP X22, 0x2DD000
+	0x01B8E3E8 ADRP X21, 0x2DD000
+	0x01B8E3EC LDR X20, [X20 + 0x840]
+	0x01B8E3F0 LDR X26, [X26 + 0x848]
+	0x01B8E3F4 LDR X25, [X25 + 0x850]
+	0x01B8E3F8 LDR X24, [X24 + 0xFD0]
+	0x01B8E3FC LDR X23, [X23 + 0xFC0]
+	0x01B8E400 LDRB W8, [X27 + 0xCAA]
+	0x01B8E404 LDR X22, [X22 + 0x858]
+	0x01B8E408 LDR X21, [X21 + 0x860]
+	0x01B8E40C MOV X19, X0
+	0x01B8E410 TBNZ X8, 0x0, 0x1B8E470
+	0x01B8E414 ADRP X0, 0x2DD000
+	0x01B8E418 LDR X0, [X0 + 0x850]
+	0x01B8E41C BL 0xD1D5B4
+	0x01B8E420 ADRP X0, 0x2DD000
+	0x01B8E424 LDR X0, [X0 + 0x848]
+	0x01B8E428 BL 0xD1D5B4
+	0x01B8E42C ADRP X0, 0x2A4000
+	0x01B8E430 LDR X0, [X0 + 0xFC0]
+	0x01B8E434 BL 0xD1D5B4
+	0x01B8E438 ADRP X0, 0x2DD000
+	0x01B8E43C LDR X0, [X0 + 0x860]
+	0x01B8E440 BL 0xD1D5B4
+	0x01B8E444 ADRP X0, 0x2DD000
+	0x01B8E448 LDR X0, [X0 + 0x858]
+	0x01B8E44C BL 0xD1D5B4
+	0x01B8E450 ADRP X0, 0x2A4000
+
+ISIL:
+	001 Subtract X31, X31, 64
+	002 Move [X31+16], X30
+	003 Move [X31+32], X22
+	004 Move [X31+40], X21
+	005 Move [X31+48], X20
+	006 Move [X31+56], X19
+	007 Move W20, W1
+	008 Move W8, [0x4D6C6E]
+	009 Move X21, [0x2E14F0]
+	010 Move X19, X0
+	011 Move TEMP, X8
+	012 And TEMP, TEMP, 1
+	013 Compare TEMP, 1
+	014 JumpIfEqual {21}
+	015 Move X0, [0x2E1500]
+	016 Call 0xD215B4
+	017 Move X0, [0x2E14F0]
+	018 Call 0xD215B4
+	019 Move W8, 1
+	020 Move [X22+3182], W8
+	021 Move X0, [X21]
+	022 Move [X31+8], X31
+	023 Move [X19], W20
+	024 Move W8, [X0+228]
+	025 Move [X19+8], X31
+	026 Compare W8, 0
+	027 JumpIfNotEqual {30}
+	028 Call 0xD216E8
+	029 Move X0, [X21]
+	030 Move X8, [X0+184]
+	031 Move X0, [X8+8]
+	032 Compare X0, 0
+	033 JumpIfEqual {53}
+	034 Add X1, X31, 28
+	035 Add X2, X31, 8
+	036 Move X8, [0x2E1500]
+	037 Move [X31+28], W20
+	038 Move X3, [X8]
+	039 Call 0xFCC60C, X0, X1, X2
+	040 Move TEMP, X0
+	041 And TEMP, TEMP, 1
+	042 Compare TEMP, 1
+	043 JumpIfNotEqual {46}
+	044 Move X8, [X31+8]
+	045 Move [X19+8], X8
+	046 Move X20, [X31+48]
+	047 Move X19, [X31+56]
+	048 Move X30, [X31+16]
+	049 Move X22, [X31+32]
+	050 Move X21, [X31+40]
+	051 Add X31, X31, 64
+	052 Return 
+	053 Call 0xD21814
+
+Method: System.Void .ctor(System.String name)
+
+Disassembly:
+	0x01B8E454 LDR X0, [X0 + 0xFD0]
+	0x01B8E458 BL 0xD1D5B4
+	0x01B8E45C ADRP X0, 0x2DD000
+	0x01B8E460 LDR X0, [X0 + 0x840]
+	0x01B8E464 BL 0xD1D5B4
+	0x01B8E468 MOVZ W8, 0x1
+	0x01B8E46C STRB W8, [X27 + 0xCAA]
+	0x01B8E470 LDR X0, [X20]
+	0x01B8E474 BL 0xD1D804
+	0x01B8E478 MOV X1, X31
+	0x01B8E47C MOV X20, X0
+	0x01B8E480 BL 0x1C099A8
+	0x01B8E484 LDR X0, [X26]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X20, X0
+	005 Move X0, X1
+	006 Move X19, X1
+	007 Call StylePropertyName.StylePropertyIdFromString, X0
+	008 NotImplemented "Instruction CMP not yet implemented."
+	009 Move [X20], W0
+	010 NotImplemented "Instruction CSEL not yet implemented."
+	011 Move [X20+8], X8
+	012 Move X20, [X31+16]
+	013 Move X19, [X31+24]
+	014 Move X30, [X31+32]
+	015 Return 
+
+Method: System.Boolean op_Equality(UnityEngine.UIElements.StylePropertyName lhs, UnityEngine.UIElements.StylePropertyName rhs)
+
+Disassembly:
+	0x01B8E488 STR X20, [X19 + 0x10]
+	0x01B8E48C BL 0xD1D804
+	0x01B8E490 LDR X1, [X25]
+
+ISIL:
+	001 NotImplemented "Instruction CMP not yet implemented."
+	002 NotImplemented "Instruction CSET not yet implemented."
+	003 Return X0
+
+Method: System.Boolean op_Inequality(UnityEngine.UIElements.StylePropertyName lhs, UnityEngine.UIElements.StylePropertyName rhs)
+
+Disassembly:
+	0x01B8E494 MOV X20, X0
+	0x01B8E498 BL 0x1011C90
+	0x01B8E49C LDR X0, [X24]
+
+ISIL:
+	001 NotImplemented "Instruction CMP not yet implemented."
+	002 NotImplemented "Instruction CSET not yet implemented."
+	003 Return X0
+
+Method: UnityEngine.UIElements.StylePropertyName op_Implicit(System.String name)
+
+Disassembly:
+	0x01B8E4A0 STR X20, [X19 + 0x18]
+	0x01B8E4A4 BL 0xD1D804
+	0x01B8E4A8 LDR X1, [X23]
+	0x01B8E4AC MOV X20, X0
+	0x01B8E4B0 BL 0x105BDE4
+	0x01B8E4B4 LDR X0, [X22]
+	0x01B8E4B8 STR X20, [X19 + 0x20]
+	0x01B8E4BC BL 0xD1D804
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X0
+	004 Call StylePropertyName.StylePropertyIdFromString, X0
+	005 NotImplemented "Instruction CMP not yet implemented."
+	006 Move W0, W0
+	007 NotImplemented "Instruction CSEL not yet implemented."
+	008 Move X30, [X31+16]
+	009 Move X19, [X31+24]
+	010 Return X0
+
+Method: System.Int32 GetHashCode()
+
+Disassembly:
+	0x01B8E4C0 LDR X1, [X21]
+	0x01B8E4C4 MOV X20, X0
+
+ISIL:
+	001 Move W0, [X0]
+	002 Return X0
+
+Method: System.Boolean Equals(System.Object other)
+
+Disassembly:
+	0x01B8E4C8 BL 0x105BDE4
+	0x01B8E4CC MOV X0, X19
+	0x01B8E4D0 STR X20, [X19 + 0x30]
+	0x01B8E4D4 MOV X1, X31
+	0x01B8E4D8 LDP X20, X19, [X31 + 0x40]
+	0x01B8E4DC LDP X22, X21, [X31 + 0x30]
+	0x01B8E4E0 LDP X24, X23, [X31 + 0x20]
+	0x01B8E4E4 LDP X26, X25, [X31 + 0x10]
+	0x01B8E4E8 LDP X30, X27, [X31], #0x50
+	0x01B8E4EC B 0x12D8828
+	0x01B8E4F0 STP X30, X21, [X31 - 0x20]!
+	0x01B8E4F4 STP X20, X19, [X31 + 0x10]
+	0x01B8E4F8 ADRP X19, 0x4D2000
+	0x01B8E4FC ADRP X21, 0x2DD000
+	0x01B8E500 ADRP X20, 0x2DD000
+	0x01B8E504 LDRB W8, [X19 + 0xCAB]
+	0x01B8E508 LDR X21, [X21 + 0x868]
+	0x01B8E50C LDR X20, [X20 + 0x810]
+	0x01B8E510 TBNZ X8, 0x0, 0x1B8E534
+	0x01B8E514 ADRP X0, 0x2DD000
+	0x01B8E518 LDR X0, [X0 + 0x868]
+	0x01B8E51C BL 0xD1D5B4
+	0x01B8E520 ADRP X0, 0x2DD000
+	0x01B8E524 LDR X0, [X0 + 0x810]
+	0x01B8E528 BL 0xD1D5B4
+	0x01B8E52C MOVZ W8, 0x1
+	0x01B8E530 STRB W8, [X19 + 0xCAB]
+	0x01B8E534 LDR X0, [X21]
+	0x01B8E538 BL 0xD1D804
+	0x01B8E53C MOV X1, X31
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X20, X1
+	006 Move X19, X0
+	007 Move W8, [0x4D6C6F]
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x2E1508]
+	013 Call 0xD215B4
+	014 Move W8, 1
+	015 Move [X21+3183], W8
+	016 Compare X20, 0
+	017 JumpIfEqual {22}
+	018 Move X8, [0x2E1508]
+	019 Move X9, [X20]
+	020 Move X8, [X8]
+	021 NotImplemented "Instruction CMP not yet implemented."
+	022 Move W0, W31
+	023 Move X0, X20
+	024 Call 0xD216F4
+	025 Move W8, [X19]
+	026 Move W9, [X0]
+	027 NotImplemented "Instruction CMP not yet implemented."
+	028 NotImplemented "Instruction CSET not yet implemented."
+	029 Move X20, [X31+16]
+	030 Move X19, [X31+24]
+	031 Move X30, [X31+32]
+	032 Move X21, [X31+40]
+	033 Return X0
+
+Method: System.Boolean Equals(UnityEngine.UIElements.StylePropertyName other)
+
+Disassembly:
+	0x01B8E540 MOV X19, X0
+	0x01B8E544 BL 0x1C0BCFC
+	0x01B8E548 LDR X8, [X20]
+	0x01B8E54C LDR X8, [X8 + 0xB8]
+
+ISIL:
+	001 Move W8, [X0]
+	002 NotImplemented "Instruction CMP not yet implemented."
+	003 NotImplemented "Instruction CSET not yet implemented."
+	004 Return X0
+
+Method: System.String ToString()
+
+Disassembly:
+	0x01B8E550 STR X19, [X8]
+	0x01B8E554 LDP X20, X19, [X31 + 0x10]
+
+ISIL:
+	001 Move X0, [X0+8]
+	002 Return X0
+

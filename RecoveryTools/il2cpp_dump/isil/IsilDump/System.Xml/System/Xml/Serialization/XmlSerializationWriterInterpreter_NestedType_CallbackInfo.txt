@@ -1,0 +1,135 @@
+Type: System.Xml.Serialization.XmlSerializationWriterInterpreter+CallbackInfo
+
+Method: System.Void .ctor(System.Xml.Serialization.XmlSerializationWriterInterpreter swi, System.Xml.Serialization.XmlTypeMapping typeMap)
+
+Disassembly:
+	0x01683518 BL 0xD54F0C
+	0x0168351C B 0x168352C
+	0x01683520 LDRSW X9, [X10]
+	0x01683524 ADD X8, X8, X9, 0x4, LSL
+	0x01683528 ADD X0, X8, 0x138
+	0x0168352C LDP X8, X1, [X0]
+	0x01683530 MOV X0, X23
+	0x01683534 BLR X8
+	0x01683538 CBNZ X22, 0x168374C
+	0x0168353C CMP W24, 0x6
+	0x01683540 B.EQ 0x1683854
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X20, X1
+	006 Move X1, X31
+	007 Move X19, X2
+	008 Move X21, X0
+	009 Call Object..ctor, X0
+	010 Move [X21+16], X20
+	011 Move [X21+24], X19
+	012 Move X20, [X31+16]
+	013 Move X19, [X31+24]
+	014 Move X30, [X31+32]
+	015 Move X21, [X31+40]
+	016 Return 
+
+Method: System.Void WriteObject(System.Object ob)
+
+Disassembly:
+	0x01689570 CBZ X19, 0x16895A0
+	0x01689574 MOV W8, W0
+	0x01689578 LDR X0, [X20 + 0x30]
+	0x0168957C STR W8, [X19 + 0x78]
+	0x01689580 CBZ X0, 0x16895A0
+	0x01689584 LDR X8, [X0]
+	0x01689588 MOV X1, X19
+	0x0168958C LDP X20, X19, [X31 + 0x10]
+	0x01689590 LDR X2, [X8 + 0x310]
+	0x01689594 LDR X3, [X8 + 0x308]
+	0x01689598 LDP X30, X21, [X31], #0x20
+	0x0168959C BR X3
+	0x016895A0 BL 0xD1D814
+	0x016895A4 STR X30, [X31 - 0x30]!
+	0x016895A8 STP X22, X21, [X31 + 0x10]
+	0x016895AC STP X20, X19, [X31 + 0x20]
+	0x016895B0 ADRP X22, 0x9D1000
+	0x016895B4 MOV X19, X2
+	0x016895B8 MOV X20, X1
+	0x016895BC LDRB W8, [X22 + 0x10B]
+
+ISIL:
+	001 Subtract X31, X31, 32
+	002 Move [X31+16], X30
+	003 Move X8, [X0+24]
+	004 Compare X8, 0
+	005 JumpIfEqual {24}
+	006 Move X0, [X0+16]
+	007 Compare X0, 0
+	008 JumpIfEqual {24}
+	009 Move X9, [X0]
+	010 Move X3, [X8+48]
+	011 Move X4, [X8+56]
+	012 Move X2, X1
+	013 Move X1, X8
+	014 Move W5, W31
+	015 Move X10, [X9+392]
+	016 Move X9, [X9+400]
+	017 Move W6, W31
+	018 Move W7, W31
+	019 Move [X31], X9
+	020 NotImplemented "Instruction BLR not yet implemented."
+	021 Move X30, [X31+16]
+	022 Add X31, X31, 32
+	023 Return 
+	024 Call 0xD21814
+
+Method: System.Void WriteEnum(System.Object ob)
+
+Disassembly:
+	0x016895C0 MOV X21, X0
+	0x016895C4 TBNZ X8, 0x0, 0x16895DC
+	0x016895C8 ADRP X0, 0x7BE000
+	0x016895CC LDR X0, [X0 + 0xA98]
+	0x016895D0 BL 0xD1D5B4
+	0x016895D4 MOVZ W8, 0x1
+	0x016895D8 STRB W8, [X22 + 0x10B]
+	0x016895DC LDR X22, [X21 + 0x20]
+	0x016895E0 CBZ X22, 0x168964C
+	0x016895E4 MOV X0, X21
+	0x016895E8 MOV X1, X20
+	0x016895EC MOV X2, X19
+	0x016895F0 MOVN W3, 0x0
+	0x016895F4 BL 0x1689420
+	0x016895F8 LDR X8, [X22]
+	0x016895FC MOV X1, X0
+	0x01689600 MOV X0, X22
+	0x01689604 LDR X9, [X8 + 0x2F8]
+	0x01689608 LDR X2, [X8 + 0x300]
+	0x0168960C BLR X9
+
+ISIL:
+	001 Subtract X31, X31, 32
+	002 Move [X31+16], X30
+	003 Move X8, [X0+24]
+	004 Compare X8, 0
+	005 JumpIfEqual {24}
+	006 Move X0, [X0+16]
+	007 Compare X0, 0
+	008 JumpIfEqual {24}
+	009 Move X9, [X0]
+	010 Move X3, [X8+48]
+	011 Move X4, [X8+56]
+	012 Move X2, X1
+	013 Move X1, X8
+	014 Move W5, W31
+	015 Move X10, [X9+392]
+	016 Move X9, [X9+400]
+	017 Move W6, 1
+	018 Move W7, W31
+	019 Move [X31], X9
+	020 NotImplemented "Instruction BLR not yet implemented."
+	021 Move X30, [X31+16]
+	022 Add X31, X31, 32
+	023 Return 
+	024 Call 0xD21814
+

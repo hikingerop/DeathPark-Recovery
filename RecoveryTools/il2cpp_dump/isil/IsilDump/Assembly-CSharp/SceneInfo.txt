@@ -1,0 +1,76 @@
+Type: SceneInfo
+
+Method: System.Void .ctor(System.String sceneName, System.Boolean isMainScene = False)
+
+Disassembly:
+	0x00E5C850 LDR X0, [X20]
+	0x00E5C854 ADRP X21, 0xFC4000
+	0x00E5C858 ADRP X20, 0xFC4000
+	0x00E5C85C LDR X21, [X21 + 0x268]
+	0x00E5C860 LDR W8, [X0 + 0xE4]
+	0x00E5C864 LDR X20, [X20 + 0x260]
+	0x00E5C868 CBNZ W8, 0xE5C870
+	0x00E5C86C BL 0xD1D6E8
+	0x00E5C870 LDR X0, [X21]
+	0x00E5C874 MOV X1, X31
+	0x00E5C878 BL 0x19F9F00
+	0x00E5C87C MOVN W0, 0x0
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X20, X1
+	006 Move X1, X31
+	007 Move W19, W2
+	008 Move X21, X0
+	009 Call Object..ctor, X0
+	010 Move [X21+16], X20
+	011 Move [X21+24], W19
+	012 Move X20, [X31+16]
+	013 Move X19, [X31+24]
+	014 Move X30, [X31+32]
+	015 Move X21, [X31+40]
+	016 Return 
+
+Method: System.String get_Name()
+
+Disassembly:
+	0x00E5D7B8 CBZ X8, 0xE5D88C
+	0x00E5D7BC ADRP X23, 0xFC3000
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Void set_Name(System.String value)
+
+Disassembly:
+	0x00E5D7C0 LDR X23, [X23 + 0x258]
+	0x00E5D7C4 LDR X20, [X8 + 0x20]
+
+ISIL:
+	001 Move [X0+16], X1
+	002 Return 
+
+Method: System.Boolean get_IsMain()
+
+Disassembly:
+	0x00E5D7C8 LDR X0, [X23]
+	0x00E5D7CC LDR W9, [X0 + 0xE4]
+
+ISIL:
+	001 Move W0, [X0+24]
+	002 Return X0
+
+Method: System.Void set_IsMain(System.Boolean value)
+
+Disassembly:
+	0x00E5D7D0 CBNZ W9, 0xE5D7DC
+	0x00E5D7D4 BL 0xD1D6E8
+
+ISIL:
+	001 Move [X0+24], W1
+	002 Return 
+

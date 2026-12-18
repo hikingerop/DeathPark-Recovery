@@ -1,0 +1,82 @@
+Type: UnityEngine.Rendering.LensFlareCommonSRP+<>c__DisplayClass50_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x019317AC LDRH W9, [X8 + 0x12E]
+	0x019317B0 LDR X1, [X10]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <AddData>b__0(UnityEngine.Rendering.LensFlareCommonSRP+LensFlareCompInfo x)
+
+Disassembly:
+	0x019317B4 CBZ X9, 0x19317D8
+	0x019317B8 LDR X10, [X8 + 0xB0]
+	0x019317BC ADD X10, X10, 0x8
+	0x019317C0 LDUR X11, [X10 - 0x8]
+	0x019317C4 CMP X11, X1
+	0x019317C8 B.EQ 0x19317E8
+	0x019317CC SUBS X9, X9, 0x1
+	0x019317D0 ADD X10, X10, 0x10
+	0x019317D4 B.NE 0x19317C0
+	0x019317D8 MOV X0, X20
+	0x019317DC MOV W2, W31
+	0x019317E0 BL 0xD54F0C
+	0x019317E4 B 0x19317F4
+	0x019317E8 LDRSW X9, [X10]
+	0x019317EC ADD X8, X8, X9, 0x4, LSL
+	0x019317F0 ADD X0, X8, 0x138
+	0x019317F4 LDP X8, X3, [X0]
+	0x019317F8 ADD X1, X31, 0x0
+	0x019317FC MOV X0, X20
+	0x01931800 MOV W2, W19
+	0x01931804 BLR X8
+	0x01931808 LDP X0, X1, [X31]
+	0x0193180C LDP X20, X19, [X31 + 0x20]
+	0x01931810 LDP X30, X21, [X31 + 0x10]
+	0x01931814 ADD X31, X31, 0x30
+	0x01931818 RET
+	0x0193181C BL 0xD1D814
+	0x01931820 STP X29, X30, [X31 - 0x60]!
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X19, X1
+	006 Move X20, X0
+	007 Move W8, [0x72E57D]
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x4F0A10]
+	013 Call 0xD215B4
+	014 Move W8, 1
+	015 Move [X21+1405], W8
+	016 Compare X19, 0
+	017 JumpIfEqual {35}
+	018 Move X8, [0x4F0A10]
+	019 Move X19, [X19+24]
+	020 Move X20, [X20+16]
+	021 Move X0, [X8]
+	022 Move W8, [X0+228]
+	023 Compare W8, 0
+	024 JumpIfNotEqual {26}
+	025 Call 0xD216E8
+	026 Move X0, X19
+	027 Move X1, X20
+	028 Move X2, X31
+	029 Move X20, [X31+16]
+	030 Move X19, [X31+24]
+	031 Move X30, [X31+32]
+	032 Move X21, [X31+40]
+	033 Call Object.op_Equality, X0, X1
+	034 Return X0
+	035 Call 0xD21814
+

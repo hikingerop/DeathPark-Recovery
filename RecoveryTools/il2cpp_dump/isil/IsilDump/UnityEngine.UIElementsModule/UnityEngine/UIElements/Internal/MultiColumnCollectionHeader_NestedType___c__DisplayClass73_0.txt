@@ -1,0 +1,97 @@
+Type: UnityEngine.UIElements.Internal.MultiColumnCollectionHeader+<>c__DisplayClass73_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x01C1A32C BLR X9
+	0x01C1A330 LDR X8, [X19]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <UpdateSortColumnDescriptionsOnClick>b__0(UnityEngine.UIElements.SortColumnDescription d)
+
+Disassembly:
+	0x01C1B844 CMP W24, W0
+	0x01C1B848 B.GE 0x1C1B8BC
+	0x01C1B84C LDR X8, [X23]
+	0x01C1B850 LDR X24, [X19 + 0x550]
+	0x01C1B854 LDR X1, [X25]
+	0x01C1B858 LDRH W9, [X8 + 0x12E]
+	0x01C1B85C CBZ X9, 0x1C1B880
+	0x01C1B860 LDR X10, [X8 + 0xB0]
+	0x01C1B864 ADD X10, X10, 0x8
+	0x01C1B868 LDUR X11, [X10 - 0x8]
+	0x01C1B86C CMP X11, X1
+	0x01C1B870 B.EQ 0x1C1B890
+	0x01C1B874 SUBS X9, X9, 0x1
+	0x01C1B878 ADD X10, X10, 0x10
+	0x01C1B87C B.NE 0x1C1B868
+	0x01C1B880 MOV X0, X23
+	0x01C1B884 MOVZ W2, 0x1
+	0x01C1B888 BL 0xD54F0C
+	0x01C1B88C B 0x1C1B8A0
+	0x01C1B890 LDR W9, [X10]
+	0x01C1B894 ADD W9, W9, 0x1
+	0x01C1B898 ADD X8, X8, W9, 0x4, SXTW
+	0x01C1B89C ADD X0, X8, 0x138
+	0x01C1B8A0 LDP X8, X1, [X0]
+	0x01C1B8A4 MOV X0, X23
+	0x01C1B8A8 BLR X8
+	0x01C1B8AC CBZ X24, 0x1C1BB10
+	0x01C1B8B0 MOV W1, W0
+	0x01C1B8B4 MOV X0, X24
+	0x01C1B8B8 BL 0x1C22660
+	0x01C1B8BC ADRP X10, 0x209000
+	0x01C1B8C0 LDR X8, [X22]
+	0x01C1B8C4 LDR X10, [X10 + 0xF98]
+	0x01C1B8C8 LDRH W9, [X8 + 0x12E]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Compare X1, 0
+	005 JumpIfEqual {44}
+	006 Move X9, [X1+48]
+	007 Move X8, [X0+16]
+	008 Move X19, X1
+	009 Move X20, X0
+	010 NotImplemented "Instruction CMP not yet implemented."
+	011 Compare X8, 0
+	012 JumpIfEqual {44}
+	013 Move X0, [X8+16]
+	014 Move X1, X31
+	015 Call String.IsNullOrEmpty, X0
+	016 Move TEMP, X0
+	017 And TEMP, TEMP, 1
+	018 Compare TEMP, 1
+	019 JumpIfEqual {32}
+	020 Move X8, [X20+16]
+	021 Compare X8, 0
+	022 JumpIfEqual {44}
+	023 Move X0, [X19+24]
+	024 Move X1, [X8+16]
+	025 Move X2, X31
+	026 Call String.op_Equality, X0, X1
+	027 Move TEMP, X0
+	028 And TEMP, TEMP, 1
+	029 Compare TEMP, 1
+	030 JumpIfNotEqual {32}
+	031 Move W0, 1
+	032 Move X0, [X20+16]
+	033 Compare X0, 0
+	034 JumpIfEqual {44}
+	035 Move W19, [X19+16]
+	036 Move X1, X31
+	037 Call Column.get_index, X0
+	038 NotImplemented "Instruction CMP not yet implemented."
+	039 NotImplemented "Instruction CSET not yet implemented."
+	040 Move X20, [X31+16]
+	041 Move X19, [X31+24]
+	042 Move X30, [X31+32]
+	043 Return X0
+	044 Call 0xD21814
+

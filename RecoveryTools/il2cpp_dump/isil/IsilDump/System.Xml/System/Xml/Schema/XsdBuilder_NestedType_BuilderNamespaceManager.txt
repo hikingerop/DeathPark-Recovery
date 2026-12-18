@@ -1,0 +1,95 @@
+Type: System.Xml.Schema.XsdBuilder+BuilderNamespaceManager
+
+Method: System.Void .ctor(System.Xml.XmlNamespaceManager nsMgr, System.Xml.XmlReader reader)
+
+Disassembly:
+	0x015FA984 LDR W22, [X31 + 0x18]
+	0x015FA988 CMP W22, W25
+	0x015FA98C B.GE 0x15FAC1C
+	0x015FA990 MOV X0, X20
+	0x015FA994 MOV W1, W22
+	0x015FA998 MOV X2, X31
+	0x015FA99C BL 0x113EBCC
+	0x015FA9A0 AND W8, W0, 0xFFFF
+	0x015FA9A4 CMP W8, 0x4D
+	0x015FA9A8 B.NE 0x15FA9F8
+	0x015FA9AC LDR W8, [X31 + 0xC]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X20, X1
+	006 Move X1, X31
+	007 Move X19, X2
+	008 Move X21, X0
+	009 Call XmlNamespaceManager..ctor, X0
+	010 Move [X21+80], X20
+	011 Move [X21+88], X19
+	012 Move X20, [X31+16]
+	013 Move X19, [X31+24]
+	014 Move X30, [X31+32]
+	015 Move X21, [X31+40]
+	016 Return 
+
+Method: System.String LookupNamespace(System.String prefix)
+
+Disassembly:
+	0x015FA9B0 CBZ W8, 0x15FAC1C
+	0x015FA9B4 LDR W8, [X31 + 0x1C]
+	0x015FA9B8 ADD W9, W22, 0x1
+	0x015FA9BC ORR W26, W26, 0x10
+	0x015FA9C0 CMP W9, W25
+	0x015FA9C4 STR W9, [X31 + 0x18]
+	0x015FA9C8 STR W8, [X21 + 0x10]
+	0x015FA9CC B.EQ 0x15FAB0C
+	0x015FA9D0 ADD X1, X31, 0x18
+	0x015FA9D4 ADD X3, X31, 0x1C
+	0x015FA9D8 ADD X4, X31, 0xC
+	0x015FA9DC MOV X0, X20
+	0x015FA9E0 MOV W2, W31
+	0x015FA9E4 BL 0x15FB680
+	0x015FA9E8 CBNZ X0, 0x15FA6FC
+	0x015FA9EC LDR W22, [X31 + 0x18]
+	0x015FA9F0 CMP W22, W25
+	0x015FA9F4 B.GE 0x15FAC1C
+	0x015FA9F8 MOV X0, X20
+	0x015FA9FC MOV W1, W22
+	0x015FAA00 MOV X2, X31
+	0x015FAA04 BL 0x113EBCC
+	0x015FAA08 AND W8, W0, 0xFFFF
+	0x015FAA0C CMP W8, 0x2E
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X20, X0
+	005 Move X0, [X0+80]
+	006 Compare X0, 0
+	007 JumpIfEqual {30}
+	008 Move X8, [X0]
+	009 Move X19, X1
+	010 Move X9, [X8+568]
+	011 Move X2, [X8+576]
+	012 NotImplemented "Instruction BLR not yet implemented."
+	013 Compare X0, 0
+	014 JumpIfEqual {19}
+	015 Move X20, [X31+16]
+	016 Move X19, [X31+24]
+	017 Move X30, [X31+32]
+	018 Return X0
+	019 Move X0, [X20+88]
+	020 Compare X0, 0
+	021 JumpIfEqual {30}
+	022 Move X8, [X0]
+	023 Move X1, X19
+	024 Move X20, [X31+16]
+	025 Move X19, [X31+24]
+	026 Move X2, [X8+912]
+	027 Move X3, [X8+904]
+	028 Move X30, [X31+32]
+	029 CallNoReturn X3
+	030 Call 0xD21814
+

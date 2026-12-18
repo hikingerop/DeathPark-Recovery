@@ -1,0 +1,47 @@
+Type: UnityEngine.ProBuilder.MeshOperations.MeshValidation+<>c__DisplayClass5_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x01873B94 CMP W12, W9
+	0x01873B98 B.CS 0x1873C7C
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <CollectFaceGroups>b__0(UnityEngine.ProBuilder.Triangle x)
+
+Disassembly:
+	0x018757E4 ADD X0, X8, 0x138
+	0x018757E8 LDP X8, X1, [X0]
+	0x018757EC MOV X0, X22
+	0x018757F0 BLR X8
+	0x018757F4 ADD X8, X31, 0x30
+	0x018757F8 STR X0, [X31 + 0x30]
+	0x018757FC STP X31, X8, [X31 + 0x20]
+	0x01875800 CBZ X0, 0x18759F4
+	0x01875804 ADRP X20, 0x5DE000
+	0x01875808 ADRP X24, 0x5E1000
+	0x0187580C ADRP X25, 0x5AA000
+	0x01875810 ADRP X26, 0x5DE000
+	0x01875814 ADRP X27, 0x5DE000
+	0x01875818 ADRP X28, 0x5AF000
+
+ISIL:
+	001 Subtract X31, X31, 32
+	002 Move [X31+16], X30
+	003 Move W8, [X0+24]
+	004 Move [X31], X1
+	005 Move X3, X31
+	006 Move X1, [X0+16]
+	007 Move [X31+8], W2
+	008 Add X0, X31, 0
+	009 Move X2, X8
+	010 Call Triangle.IsAdjacent, X0, X1
+	011 Move X30, [X31+16]
+	012 And W0, W0, 1
+	013 Add X31, X31, 32
+	014 Return X0
+

@@ -1,0 +1,187 @@
+Type: ExtremeEnemySettings
+
+Method: System.Void .ctor(EnemySettings settings)
+
+Disassembly:
+	0x00E87C80 LDR X8, [X8 + 0x9A0]
+	0x00E87C84 MOV X21, X0
+	0x00E87C88 LDR X2, [X8]
+	0x00E87C8C BL 0x1224448
+	0x00E87C90 CBZ X20, 0xE87CC4
+	0x00E87C94 ADRP X8, 0xF9A000
+	0x00E87C98 MOV X0, X20
+	0x00E87C9C MOV X1, X21
+	0x00E87CA0 LDR X8, [X8 + 0x8C8]
+	0x00E87CA4 LDR X2, [X8]
+	0x00E87CA8 BL 0xE231F8
+	0x00E87CAC STRB W22, [X19 + 0x18]
+	0x00E87CB0 LDP X20, X19, [X31 + 0x30]
+	0x00E87CB4 LDP X22, X21, [X31 + 0x20]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Compare X1, 0
+	006 JumpIfEqual {19}
+	007 Move X19, X1
+	008 Move W21, [X1+16]
+	009 Move X1, X31
+	010 Move X20, X0
+	011 Call Object..ctor, X0
+	012 Move [X20+16], W21
+	013 Move [X20+24], X19
+	014 Move X20, [X31+16]
+	015 Move X19, [X31+24]
+	016 Move X30, [X31+32]
+	017 Move X21, [X31+40]
+	018 Return 
+	019 Call 0xD21814
+
+Method: System.Single get_LookDistance()
+
+Disassembly:
+	0x00E882BC LDR W21, [X8 + 0x18]
+	0x00E882C0 CMP W21, 0x1
+	0x00E882C4 B.LT 0xE88318
+	0x00E882C8 ADRP X22, 0xF99000
+	0x00E882CC MOV W19, W31
+	0x00E882D0 LDR X22, [X22 + 0x908]
+	0x00E882D4 LDR X8, [X20]
+	0x00E882D8 LDR X8, [X8 + 0xB8]
+	0x00E882DC LDR X0, [X8]
+	0x00E882E0 CBZ X0, 0xE88328
+	0x00E882E4 LDR X3, [X22]
+	0x00E882E8 ADD X2, X31, 0x8
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+24]
+	003 Compare X0, 0
+	004 JumpIfEqual {13}
+	005 Move X8, [X0]
+	006 Move X9, [X8+376]
+	007 Move X1, [X8+384]
+	008 NotImplemented "Instruction BLR not yet implemented."
+	009 Move S1, [8764800]
+	010 Multiply S0, S0, S1
+	011 Move X30, [X31+16]
+	012 Return V0
+	013 Call 0xD21814
+
+Method: System.Single get_LookAngle()
+
+Disassembly:
+	0x00E882EC MOV W1, W19
+	0x00E882F0 BL 0x10121CC
+	0x00E882F4 LDR X8, [X31 + 0x8]
+	0x00E882F8 CBZ X8, 0xE88328
+	0x00E882FC LDR X9, [X8 + 0x18]
+	0x00E88300 LDR X0, [X8 + 0x40]
+	0x00E88304 LDR X1, [X8 + 0x28]
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Compare X0, 0
+	003 JumpIfEqual {8}
+	004 Move X8, [X0]
+	005 Move X2, [X8+392]
+	006 Move X1, [X8+400]
+	007 CallNoReturn X2
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+
+Method: System.Single get_StepsDistance()
+
+Disassembly:
+	0x00E88308 BLR X9
+	0x00E8830C ADD W19, W19, 0x1
+	0x00E88310 CMP W21, W19
+	0x00E88314 B.NE 0xE882D4
+	0x00E88318 LDP X20, X19, [X31 + 0x20]
+	0x00E8831C LDP X22, X21, [X31 + 0x10]
+	0x00E88320 LDR X30, [X31], #0x30
+	0x00E88324 RET
+	0x00E88328 BL 0xD1D814
+	0x00E8832C LDR W0, [X0 + 0x58]
+	0x00E88330 RET
+	0x00E88334 STR W1, [X0 + 0x58]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+24]
+	003 Compare X0, 0
+	004 JumpIfEqual {13}
+	005 Move X8, [X0]
+	006 Move X9, [X8+408]
+	007 Move X1, [X8+416]
+	008 NotImplemented "Instruction BLR not yet implemented."
+	009 Move S1, [8765220]
+	010 Multiply S0, S0, S1
+	011 Move X30, [X31+16]
+	012 Return V0
+	013 Call 0xD21814
+
+Method: System.Single get_SpeedPatrol()
+
+Disassembly:
+	0x00E88338 RET
+	0x00E8833C MOV X0, X31
+	0x00E88340 RET
+	0x00E88344 STP X30, X19, [X31 - 0x10]!
+	0x00E88348 LDR X8, [X0]
+	0x00E8834C MOV X19, X0
+	0x00E88350 LDR X9, [X8 + 0x2E8]
+	0x00E88354 LDR X1, [X8 + 0x2F0]
+	0x00E88358 BLR X9
+	0x00E8835C LDR X0, [X19 + 0x38]
+	0x00E88360 LDP X30, X19, [X31], #0x10
+	0x00E88364 RET
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+24]
+	003 Compare X0, 0
+	004 JumpIfEqual {13}
+	005 Move X8, [X0]
+	006 Move X9, [X8+424]
+	007 Move X1, [X8+432]
+	008 NotImplemented "Instruction BLR not yet implemented."
+	009 Move S1, [8764800]
+	010 Multiply S0, S0, S1
+	011 Move X30, [X31+16]
+	012 Return V0
+	013 Call 0xD21814
+
+Method: System.Single get_SpeedHunting()
+
+Disassembly:
+	0x00E88368 LDR X0, [X0 + 0x50]
+	0x00E8836C RET
+	0x00E88370 STR X30, [X31 - 0x20]!
+	0x00E88374 STP X20, X19, [X31 + 0x10]
+	0x00E88378 LDR X8, [X0]
+	0x00E8837C MOV X20, X0
+	0x00E88380 LDR X9, [X8 + 0x2E8]
+	0x00E88384 LDR X1, [X8 + 0x2F0]
+	0x00E88388 BLR X9
+	0x00E8838C LDR X19, [X20 + 0x38]
+	0x00E88390 MOV X0, X20
+	0x00E88394 MOV X1, X31
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+24]
+	003 Compare X0, 0
+	004 JumpIfEqual {13}
+	005 Move X8, [X0]
+	006 Move X9, [X8+440]
+	007 Move X1, [X8+448]
+	008 NotImplemented "Instruction BLR not yet implemented."
+	009 Move S1, [8764800]
+	010 Multiply S0, S0, S1
+	011 Move X30, [X31+16]
+	012 Return V0
+	013 Call 0xD21814
+

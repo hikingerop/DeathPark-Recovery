@@ -1,0 +1,306 @@
+Type: System.ComponentModel.DelegatingTypeDescriptionProvider
+
+Method: System.Void .ctor(System.Type type)
+
+Disassembly:
+	0x0172080C BL 0xD1D6E8
+	0x01720810 LDR X0, [X20]
+	0x01720814 LDR X8, [X0 + 0xB8]
+	0x01720818 LDR X9, [X19]
+	0x0172081C MOV X0, X19
+	0x01720820 LDR X1, [X8 + 0x10]
+	0x01720824 LDP X8, X2, [X9 + 0x138]
+	0x01720828 BLR X8
+	0x0172082C TBZ X0, 0x0, 0x1720838
+	0x01720830 MOVZ W0, 0x1
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Object..ctor, X0
+	008 Move [X20+32], X19
+	009 Move X20, [X31+16]
+	010 Move X19, [X31+24]
+	011 Move X30, [X31+32]
+	012 Return 
+
+Method: System.ComponentModel.TypeDescriptionProvider get_Provider()
+
+Disassembly:
+	0x0172083C CMP W8, 0x0
+	0x01720840 CSET W0, NE
+	0x01720844 LDP X20, X19, [X31 + 0x10]
+	0x01720848 LDP X30, X21, [X31], #0x20
+	0x0172084C RET
+	0x01720850 STR X30, [X31 - 0x20]!
+	0x01720854 STP X20, X19, [X31 + 0x10]
+	0x01720858 ADRP X19, 0x93A000
+	0x0172085C ADRP X20, 0x720000
+	0x01720860 LDRB W8, [X19 + 0x634]
+	0x01720864 LDR X20, [X20 + 0x640]
+	0x01720868 TBNZ X8, 0x0, 0x1720880
+	0x0172086C ADRP X0, 0x720000
+	0x01720870 LDR X0, [X0 + 0x640]
+	0x01720874 BL 0xD1D5B4
+	0x01720878 MOVZ W8, 0x1
+	0x0172087C STRB W8, [X19 + 0x634]
+	0x01720880 LDR X0, [X20]
+	0x01720884 BL 0xD1D804
+	0x01720888 MOV X1, X31
+	0x0172088C MOV X19, X0
+	0x01720890 BL 0x12BF880
+	0x01720894 LDR X8, [X20]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X19, X0
+	006 Move W8, [0x93E607]
+	007 Move X20, [0x71BF48]
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x71BF48]
+	013 Call 0xD215B4
+	014 Move W8, 1
+	015 Move [X21+1543], W8
+	016 Move X0, [X20]
+	017 Move X19, [X19+32]
+	018 Move W8, [X0+228]
+	019 Compare W8, 0
+	020 JumpIfNotEqual {22}
+	021 Call 0xD216E8
+	022 Move X0, X19
+	023 Move X20, [X31+16]
+	024 Move X19, [X31+24]
+	025 Move X1, X31
+	026 Move X30, [X31+32]
+	027 Move X21, [X31+40]
+	028 Call TypeDescriptor.GetProviderRecursive, X0
+	029 Return X0
+
+Method: System.Object CreateInstance(System.IServiceProvider provider, System.Type objectType, System.Type[] argTypes, System.Object[] args)
+
+Disassembly:
+	0x01720898 LDR X8, [X8 + 0xB8]
+	0x0172089C STR X19, [X8]
+	0x017208A0 MOVZ W8, 0x1
+	0x017208A4 LDR X0, [X20]
+	0x017208A8 STRB W8, [X19 + 0x11]
+	0x017208AC BL 0xD1D804
+	0x017208B0 MOV X1, X31
+	0x017208B4 MOV X19, X0
+	0x017208B8 BL 0x12BF880
+	0x017208BC LDR X8, [X20]
+	0x017208C0 STRB W31, [X19 + 0x11]
+	0x017208C4 LDR X8, [X8 + 0xB8]
+	0x017208C8 LDR X9, [X8]
+	0x017208CC STP X19, X9, [X8 + 0x8]
+	0x017208D0 LDP X20, X19, [X31 + 0x10]
+	0x017208D4 LDR X30, [X31], #0x20
+	0x017208D8 RET
+	0x017208DC MOVN W3, 0x0
+	0x017208E0 B 0x17208E4
+	0x017208E4 STR X30, [X31 - 0x40]!
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move X19, X4
+	007 Move X20, X3
+	008 Move X21, X2
+	009 Move X22, X1
+	010 Call DelegatingTypeDescriptionProvider.get_Provider, X0
+	011 Compare X0, 0
+	012 JumpIfEqual {26}
+	013 Move X8, [X0]
+	014 Move X1, X22
+	015 Move X2, X21
+	016 Move X3, X20
+	017 Move X4, X19
+	018 Move X6, [X8+376]
+	019 Move X5, [X8+384]
+	020 Move X20, [X31+32]
+	021 Move X19, [X31+40]
+	022 Move X22, [X31+16]
+	023 Move X21, [X31+24]
+	024 Move X30, [X31+48]
+	025 CallNoReturn X6
+	026 Call 0xD21814
+
+Method: System.Collections.IDictionary GetCache(System.Object instance)
+
+Disassembly:
+	0x017208E8 STP X24, X23, [X31 + 0x10]
+	0x017208EC STP X22, X21, [X31 + 0x20]
+	0x017208F0 STP X20, X19, [X31 + 0x30]
+	0x017208F4 ADRP X23, 0x93A000
+	0x017208F8 ADRP X24, 0x6FE000
+	0x017208FC MOV W19, W3
+	0x01720900 LDRB W8, [X23 + 0x636]
+	0x01720904 LDR X24, [X24 + 0xDD8]
+	0x01720908 MOV W20, W2
+	0x0172090C MOV W21, W1
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X1
+	004 Call DelegatingTypeDescriptionProvider.get_Provider, X0
+	005 Compare X0, 0
+	006 JumpIfEqual {14}
+	007 Move X8, [X0]
+	008 Move X1, X19
+	009 Move X3, [X8+392]
+	010 Move X2, [X8+400]
+	011 Move X30, [X31+16]
+	012 Move X19, [X31+24]
+	013 CallNoReturn X3
+	014 Call 0xD21814
+
+Method: System.ComponentModel.ICustomTypeDescriptor GetExtendedTypeDescriptor(System.Object instance)
+
+Disassembly:
+	0x01720910 MOV X22, X0
+	0x01720914 TBNZ X8, 0x0, 0x172092C
+	0x01720918 ADRP X0, 0x6FE000
+	0x0172091C LDR X0, [X0 + 0xDD8]
+	0x01720920 BL 0xD1D5B4
+	0x01720924 MOVZ W8, 0x1
+	0x01720928 STRB W8, [X23 + 0x636]
+	0x0172092C LDR X0, [X24]
+	0x01720930 LDR W8, [X0 + 0xE4]
+	0x01720934 CBNZ W8, 0x172093C
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X1
+	004 Call DelegatingTypeDescriptionProvider.get_Provider, X0
+	005 Compare X0, 0
+	006 JumpIfEqual {14}
+	007 Move X8, [X0]
+	008 Move X1, X19
+	009 Move X3, [X8+408]
+	010 Move X2, [X8+416]
+	011 Move X30, [X31+16]
+	012 Move X19, [X31+24]
+	013 CallNoReturn X3
+	014 Call 0xD21814
+
+Method: System.ComponentModel.IExtenderProvider[] GetExtenderProviders(System.Object instance)
+
+Disassembly:
+	0x01720938 BL 0xD1D6E8
+	0x0172093C MOV X0, X22
+	0x01720940 MOV X1, X31
+	0x01720944 BL 0x127FB10
+	0x01720948 STP W21, W20, [X22 + 0x10]
+	0x0172094C LDP X24, X23, [X31 + 0x10]
+	0x01720950 STR W19, [X22 + 0x18]
+	0x01720954 LDP X20, X19, [X31 + 0x30]
+	0x01720958 LDP X22, X21, [X31 + 0x20]
+	0x0172095C LDR X30, [X31], #0x40
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X1
+	004 Call DelegatingTypeDescriptionProvider.get_Provider, X0
+	005 Compare X0, 0
+	006 JumpIfEqual {14}
+	007 Move X8, [X0]
+	008 Move X1, X19
+	009 Move X3, [X8+424]
+	010 Move X2, [X8+432]
+	011 Move X30, [X31+16]
+	012 Move X19, [X31+24]
+	013 CallNoReturn X3
+	014 Call 0xD21814
+
+Method: System.Type GetReflectionType(System.Type objectType, System.Object instance)
+
+Disassembly:
+	0x01720960 RET
+	0x01720964 STP X30, X21, [X31 - 0x20]!
+	0x01720968 STP X20, X19, [X31 + 0x10]
+	0x0172096C MOV X19, X3
+	0x01720970 MOVN W3, 0x0
+	0x01720974 MOV W20, W2
+	0x01720978 MOV X21, X0
+	0x0172097C BL 0x17208E4
+	0x01720980 STR X19, [X21 + 0x20]
+	0x01720984 STR W20, [X21 + 0x18]
+	0x01720988 LDP X20, X19, [X31 + 0x10]
+	0x0172098C LDP X30, X21, [X31], #0x20
+	0x01720990 RET
+	0x01720994 STP X30, X23, [X31 - 0x30]!
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X2
+	005 Move X20, X1
+	006 Call DelegatingTypeDescriptionProvider.get_Provider, X0
+	007 Compare X0, 0
+	008 JumpIfEqual {18}
+	009 Move X8, [X0]
+	010 Move X1, X20
+	011 Move X2, X19
+	012 Move X20, [X31+16]
+	013 Move X19, [X31+24]
+	014 Move X4, [X8+440]
+	015 Move X3, [X8+448]
+	016 Move X30, [X31+32]
+	017 CallNoReturn X4
+	018 Call 0xD21814
+
+Method: System.ComponentModel.ICustomTypeDescriptor GetTypeDescriptor(System.Type objectType, System.Object instance)
+
+Disassembly:
+	0x01720998 STP X22, X21, [X31 + 0x10]
+	0x0172099C STP X20, X19, [X31 + 0x20]
+	0x017209A0 ADRP X22, 0x93A000
+	0x017209A4 ADRP X23, 0x6FE000
+	0x017209A8 MOV X19, X2
+	0x017209AC LDRB W8, [X22 + 0x635]
+	0x017209B0 LDR X23, [X23 + 0xDD8]
+	0x017209B4 MOV W20, W1
+	0x017209B8 MOV X21, X0
+	0x017209BC TBNZ X8, 0x0, 0x17209D4
+	0x017209C0 ADRP X0, 0x6FE000
+	0x017209C4 LDR X0, [X0 + 0xDD8]
+	0x017209C8 BL 0xD1D5B4
+	0x017209CC MOVZ W8, 0x1
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X2
+	005 Move X20, X1
+	006 Call DelegatingTypeDescriptionProvider.get_Provider, X0
+	007 Compare X0, 0
+	008 JumpIfEqual {18}
+	009 Move X8, [X0]
+	010 Move X1, X20
+	011 Move X2, X19
+	012 Move X20, [X31+16]
+	013 Move X19, [X31+24]
+	014 Move X4, [X8+456]
+	015 Move X3, [X8+464]
+	016 Move X30, [X31+32]
+	017 CallNoReturn X4
+	018 Call 0xD21814
+

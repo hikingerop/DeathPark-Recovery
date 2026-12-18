@@ -1,0 +1,282 @@
+Type: ValveRotate+<Rotate>d__4
+
+Method: System.Void .ctor(System.Int32 <>1__state)
+
+Disassembly:
+	0x00E36628 FMOV S8, S0
+	0x00E3662C FMOV S9, S1
+	0x00E36630 LDRB W8, [X20 + 0xCE]
+	0x00E36634 FMOV S10, S2
+	0x00E36638 CBNZ W8, 0xE36650
+	0x00E3663C ADRP X0, 0xFE7000
+	0x00E36640 LDR X0, [X0 + 0xA18]
+	0x00E36644 BL 0xD1D5B4
+	0x00E36648 MOVZ W8, 0x1
+	0x00E3664C STRB W8, [X20 + 0xCE]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W19, W1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Object..ctor, X0
+	008 Move [X20+16], W19
+	009 Move X20, [X31+16]
+	010 Move X19, [X31+24]
+	011 Move X30, [X31+32]
+	012 Return 
+
+Method: System.Void System.IDisposable.Dispose()
+
+Disassembly:
+	0x00E36658 LDR X8, [X8 + 0xB8]
+
+ISIL:
+	001 Return 
+
+Method: System.Boolean MoveNext()
+
+Disassembly:
+	0x00E3665C LDR W9, [X0 + 0xE4]
+	0x00E36660 LDP S11, S12, [X8 + 0x18]
+	0x00E36664 LDR S13, [X8 + 0x20]
+	0x00E36668 CBNZ W9, 0xE36670
+	0x00E3666C BL 0xD1D6E8
+	0x00E36670 FMOV S0, S8
+	0x00E36674 FMOV S1, S9
+	0x00E36678 MOV X0, X31
+	0x00E3667C FMOV S2, S10
+	0x00E36680 FMOV S3, S11
+	0x00E36684 FMOV S4, S12
+	0x00E36688 FMOV S5, S13
+	0x00E3668C BL 0x19F9C24
+	0x00E36690 ADD X0, X31, 0x0
+	0x00E36694 MOV X1, X31
+	0x00E36698 BL 0x1AAC5DC
+	0x00E3669C FCMP S0, 0x0
+	0x00E366A0 B.EQ 0xE366C0
+	0x00E366A4 ADD X0, X31, 0x0
+	0x00E366A8 MOV X1, X31
+	0x00E366AC BL 0x1AAC5DC
+	0x00E366B0 LDR S1, [X19 + 0x78]
+	0x00E366B4 FCMP S0, S1
+	0x00E366B8 CSET W0, GE
+	0x00E366BC B 0xE366C4
+	0x00E366C0 MOVZ W0, 0x1
+	0x00E366C4 LDP X20, X19, [X31 + 0x80]
+	0x00E366C8 LDR X30, [X31 + 0x60]
+	0x00E366CC LDP X22, X21, [X31 + 0x70]
+	0x00E366D0 LDP D9, D8, [X31 + 0x50]
+	0x00E366D4 LDP D11, D10, [X31 + 0x40]
+	0x00E366D8 LDP D13, D12, [X31 + 0x30]
+	0x00E366DC ADD X31, X31, 0x90
+	0x00E366E0 RET
+	0x00E366E4 BL 0xD1D814
+	0x00E366E8 STP X30, X21, [X31 - 0x20]!
+	0x00E366EC STP X20, X19, [X31 + 0x10]
+	0x00E366F0 ADRP X20, 0x1220000
+	0x00E366F4 ADRP X21, 0xFE9000
+	0x00E366F8 MOV X19, X0
+	0x00E366FC LDRB W8, [X20 + 0x1C3]
+	0x00E36700 LDR X21, [X21 + 0x68]
+	0x00E36704 TBNZ X8, 0x0, 0xE3671C
+	0x00E36708 ADRP X0, 0xFE9000
+	0x00E3670C LDR X0, [X0 + 0x68]
+	0x00E36710 BL 0xD1D5B4
+	0x00E36714 MOVZ W8, 0x1
+	0x00E36718 STRB W8, [X20 + 0x1C3]
+	0x00E3671C LDR X0, [X21]
+	0x00E36720 BL 0xD1D804
+	0x00E36724 MOV X1, X31
+	0x00E36728 MOV X20, X0
+	0x00E3672C BL 0x12D8828
+	0x00E36730 STR W31, [X20 + 0x10]
+	0x00E36734 MOV X0, X20
+	0x00E36738 STR X19, [X20 + 0x20]
+	0x00E3673C LDP X20, X19, [X31 + 0x10]
+	0x00E36740 LDP X30, X21, [X31], #0x20
+	0x00E36744 RET
+	0x00E36748 STR X30, [X31 - 0x20]!
+	0x00E3674C STP X20, X19, [X31 + 0x10]
+	0x00E36750 MOV W19, W1
+	0x00E36754 MOV X1, X31
+	0x00E36758 MOV X20, X0
+	0x00E3675C BL 0x12D8828
+	0x00E36760 STR W19, [X20 + 0x10]
+	0x00E36764 LDP X20, X19, [X31 + 0x10]
+	0x00E36768 LDR X30, [X31], #0x20
+	0x00E3676C RET
+	0x00E36770 STP X30, X21, [X31 - 0x20]!
+	0x00E36774 STP X20, X19, [X31 + 0x10]
+	0x00E36778 ADRP X20, 0x1220000
+	0x00E3677C ADRP X21, 0xFE7000
+	0x00E36780 MOV X19, X0
+	0x00E36784 LDRB W8, [X20 + 0x1C5]
+	0x00E36788 LDR X21, [X21 + 0xA10]
+	0x00E3678C TBNZ X8, 0x0, 0xE367B0
+	0x00E36790 ADRP X0, 0xFE7000
+	0x00E36794 LDR X0, [X0 + 0xA10]
+	0x00E36798 BL 0xD1D5B4
+	0x00E3679C ADRP X0, 0xFE7000
+	0x00E367A0 LDR X0, [X0 + 0xA30]
+	0x00E367A4 BL 0xD1D5B4
+	0x00E367A8 MOVZ W8, 0x1
+	0x00E367AC STRB W8, [X20 + 0x1C5]
+	0x00E367B0 LDR X0, [X21]
+	0x00E367B4 LDR X20, [X19 + 0x40]
+	0x00E367B8 LDR W8, [X0 + 0xE4]
+	0x00E367BC CBNZ W8, 0xE367C4
+
+ISIL:
+	001 Move [X31-32], D8
+	002 Move [X31+8], X30
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [X0+16]
+	006 Move X20, [X0+32]
+	007 Move X19, X0
+	008 NotImplemented "Instruction CMP not yet implemented."
+	009 Compare W8, 0
+	010 JumpIfNotEqual {90}
+	011 NotImplemented "Instruction MOVI not yet implemented."
+	012 Move TEMP, 0
+	013 Not TEMP
+	014 Move W9, TEMP
+	015 Move D0, [8424064]
+	016 Move X0, X31
+	017 Move S1, [8429532]
+	018 Move [X19+16], W9
+	019 Move [X19+40], D0
+	020 NotImplemented "Instruction MOVI not yet implemented."
+	021 Call Quaternion.Internal_FromEulerRad, X0
+	022 Move [X19+48], S0
+	023 Move [X19+56], S1
+	024 Move [X19+56], S2
+	025 Move [X19+64], S3
+	026 Move TEMP, 0
+	027 Not TEMP
+	028 Move W8, TEMP
+	029 Move [X19+16], W8
+	030 Move S0, [X19+40]
+	031 Move S8, [X19+44]
+	032 NotImplemented "Instruction FCMP not yet implemented."
+	033 Move X0, X31
+	034 Call Time.get_deltaTime
+	035 Add S0, S8, S0
+	036 Move [X19+44], S0
+	037 Compare X20, 0
+	038 JumpIfEqual {96}
+	039 Move X0, X20
+	040 Move X1, X31
+	041 Call Component.get_transform, X0
+	042 Compare X0, 0
+	043 JumpIfEqual {96}
+	044 Move X1, X31
+	045 Move X20, X0
+	046 Call Transform.get_rotation, X0
+	047 Move V4, [X19+3]
+	048 Move X0, X20
+	049 Move X1, X31
+	050 Move V2.S[1], V0.S[0]
+	051 Move V5, V4
+	052 Move V2.S[2], V1.S[0]
+	053 Move V5.S[3], V4.S[1]
+	054 Move V6, V2
+	055 Move V6.S[3], V1.S[0]
+	056 NotImplemented "Instruction INVALID not yet implemented."
+	057 NotImplemented "Instruction UNIMPLEMENTED not yet implemented."
+	058 NotImplemented "Instruction UNIMPLEMENTED not yet implemented."
+	059 Move V4.S[3], V4.S[2]
+	060 NotImplemented "Instruction INVALID not yet implemented."
+	061 Move V6, V2
+	062 NotImplemented "Instruction UNIMPLEMENTED not yet implemented."
+	063 Move V6.S[3], V0.S[0]
+	064 NotImplemented "Instruction UNIMPLEMENTED not yet implemented."
+	065 NotImplemented "Instruction UNIMPLEMENTED not yet implemented."
+	066 NotImplemented "Instruction INVALID not yet implemented."
+	067 NotImplemented "Instruction UNIMPLEMENTED not yet implemented."
+	068 NotImplemented "Instruction UNIMPLEMENTED not yet implemented."
+	069 Add V7, V7, V3
+	070 NotImplemented "Instruction UNIMPLEMENTED not yet implemented."
+	071 Subtract V1, V1, V3
+	072 NotImplemented "Instruction UNIMPLEMENTED not yet implemented."
+	073 Subtract V1, V1, V5
+	074 NotImplemented "Instruction UNIMPLEMENTED not yet implemented."
+	075 Add V0, V7, V0
+	076 Move V0.S[3], V1.S[3]
+	077 NotImplemented "Instruction INVALID not yet implemented."
+	078 Subtract V2, V0, V1
+	079 Move S0, V2.S[1]
+	080 Move S1, V2.S[2]
+	081 Move S3, V2.S[3]
+	082 Call Transform.set_rotation, X0, X1
+	083 Move W0, 1
+	084 Move [X19+24], X31
+	085 Move [X19+16], W0
+	086 Compare X20, 0
+	087 JumpIfEqual {96}
+	088 Move X0, X20
+	089 Call ValveRotate.TurnedOffFog, X0
+	090 Move W0, W31
+	091 Move X20, [X31+16]
+	092 Move X19, [X31+24]
+	093 Move X30, [X31+8]
+	094 Move V8, [X31+32]
+	095 Return X0
+	096 Call 0xD21814
+
+Method: System.Object System.Collections.Generic.IEnumerator<System.Object>.get_Current()
+
+Disassembly:
+	0x00E367C0 BL 0xD1D6E8
+	0x00E367C4 MOV X0, X20
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Void System.Collections.IEnumerator.Reset()
+
+Disassembly:
+	0x00E367C8 MOV X1, X31
+	0x00E367CC MOV X2, X31
+	0x00E367D0 BL 0x1A33320
+	0x00E367D4 TBNZ X0, 0x0, 0xE36880
+	0x00E367D8 ADRP X8, 0xFE7000
+	0x00E367DC LDR X8, [X8 + 0xA30]
+	0x00E367E0 LDR X0, [X8]
+	0x00E367E4 BL 0x104F344
+	0x00E367E8 CBZ X0, 0xE3688C
+	0x00E367EC LDR X8, [X0 + 0x48]
+	0x00E367F0 CBZ X8, 0xE3688C
+	0x00E367F4 LDR X0, [X21]
+	0x00E367F8 LDR X20, [X8 + 0x18]
+	0x00E367FC LDR W9, [X0 + 0xE4]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X0, [0xFEB9F0]
+	004 Call 0xD215C8
+	005 Call 0xD21804
+	006 Move X1, X31
+	007 Move X19, X0
+	008 Call NotSupportedException..ctor, X0
+	009 Move X0, [0xFECF08]
+	010 Call 0xD215C8
+	011 Move X1, X0
+	012 Move X0, X19
+	013 Call 0xD216D8
+
+Method: System.Object System.Collections.IEnumerator.get_Current()
+
+Disassembly:
+	0x00E36800 CBNZ W9, 0xE36808
+	0x00E36804 BL 0xD1D6E8
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+

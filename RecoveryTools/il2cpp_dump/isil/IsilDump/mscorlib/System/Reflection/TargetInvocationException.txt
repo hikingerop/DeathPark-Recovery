@@ -1,0 +1,103 @@
+Type: System.Reflection.TargetInvocationException
+
+Method: System.Void .ctor(System.Exception inner)
+
+Disassembly:
+	0x011EDA70 LDR X0, [X0 + 0xA90]
+	0x011EDA74 BL 0xD1D5B4
+	0x011EDA78 MOVZ W8, 0x1
+	0x011EDA7C STRB W8, [X20 + 0xA27]
+	0x011EDA80 LDR X0, [X19 + 0x50]
+	0x011EDA84 CBZ X0, 0x11EDA94
+	0x011EDA88 LDP X20, X19, [X31 + 0x10]
+	0x011EDA8C LDR X30, [X31], #0x20
+	0x011EDA90 RET
+	0x011EDA94 LDR X8, [X19 + 0x48]
+	0x011EDA98 CBZ X8, 0x11EDAC0
+	0x011EDA9C LDR X8, [X8 + 0x18]
+	0x011EDAA0 CBZ X8, 0x11EDAC8
+	0x011EDAA4 MOV X0, X19
+	0x011EDAA8 BL 0x11EDB38
+	0x011EDAAC TBZ X0, 0x0, 0x11EDAF0
+	0x011EDAB0 MOV X0, X19
+	0x011EDAB4 BL 0x11EDBBC
+	0x011EDAB8 STR X0, [X19 + 0x50]
+	0x011EDABC B 0x11EDA88
+	0x011EDAC0 MOV X0, X31
+	0x011EDAC4 B 0x11EDA88
+	0x011EDAC8 ADRP X19, 0xC3E000
+	0x011EDACC LDR X19, [X19 + 0xA90]
+	0x011EDAD0 LDR X0, [X19]
+	0x011EDAD4 LDR W8, [X0 + 0xE4]
+	0x011EDAD8 CBNZ W8, 0x11EDAE4
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move X20, X1
+	007 Move W8, [0xE6EA08]
+	008 Move X22, [0xC46230]
+	009 Move X19, X0
+	010 Move TEMP, X8
+	011 And TEMP, TEMP, 1
+	012 Compare TEMP, 1
+	013 JumpIfEqual {18}
+	014 Move X0, [0xC46230]
+	015 Call 0xD215B4
+	016 Move W8, 1
+	017 Move [X21+2568], W8
+	018 Move X1, [X22]
+	019 Move X0, X19
+	020 Move X2, X20
+	021 Move X3, X31
+	022 Call ApplicationException..ctor, X0, X1, X2
+	023 Move W8, 0x1604
+	024 Move X22, [X31+16]
+	025 Move X21, [X31+24]
+	026 NotImplemented "Instruction MOVK not yet implemented."
+	027 Move [X19+96], W8
+	028 Move X20, [X31+32]
+	029 Move X19, [X31+40]
+	030 Move X30, [X31+48]
+	031 Return 
+
+Method: System.Void .ctor(System.String message, System.Exception inner)
+
+Disassembly:
+	0x011EDADC BL 0xD1D6E8
+	0x011EDAE0 LDR X0, [X19]
+	0x011EDAE4 LDR X8, [X0 + 0xB8]
+	0x011EDAE8 LDR X0, [X8]
+	0x011EDAEC B 0x11EDA88
+	0x011EDAF0 ADRP X0, 0xC3C000
+	0x011EDAF4 LDR X0, [X0 + 0x9A0]
+	0x011EDAF8 BL 0xD1D5C8
+	0x011EDAFC BL 0xD1D804
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X3, X31
+	004 Move X19, X0
+	005 Call ApplicationException..ctor, X0, X1, X2
+	006 Move W8, 0x1604
+	007 NotImplemented "Instruction MOVK not yet implemented."
+	008 Move [X19+96], W8
+	009 Move X30, [X31+16]
+	010 Move X19, [X31+24]
+	011 Return 
+
+Method: System.Void .ctor(System.Runtime.Serialization.SerializationInfo info, System.Runtime.Serialization.StreamingContext context)
+
+Disassembly:
+	0x011EDB00 MOV X19, X0
+	0x011EDB04 ADRP X0, 0xC42000
+
+ISIL:
+	001 Move X4, X31
+	002 Call ApplicationException..ctor, X0, X1, X2
+	003 Return 
+

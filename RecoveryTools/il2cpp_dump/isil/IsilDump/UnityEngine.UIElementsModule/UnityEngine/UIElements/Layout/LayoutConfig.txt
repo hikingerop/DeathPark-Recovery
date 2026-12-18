@@ -1,0 +1,97 @@
+Type: UnityEngine.UIElements.Layout.LayoutConfig
+
+Method: UnityEngine.UIElements.Layout.LayoutConfig get_Undefined()
+
+Disassembly:
+	0x01BF17B8 BL 0x1BF08B4
+	0x01BF17BC MOV X0, X20
+	0x01BF17C0 MOV X1, X31
+	0x01BF17C4 BL 0x1CAB270
+
+ISIL:
+	001 NotImplemented "Instruction MOVI not yet implemented."
+	002 Move [X8+16], V0
+	003 Move [X8+24], V0
+	004 Move [X8], V0
+	005 Return X0
+
+Method: System.Void .ctor(UnityEngine.UIElements.Layout.LayoutDataAccess access, UnityEngine.UIElements.Layout.LayoutHandle handle)
+
+Disassembly:
+	0x01BF17D0 MOV X2, X0
+	0x01BF17D4 MOV X0, X19
+	0x01BF17D8 MOVZ W1, 0x1
+	0x01BF17DC BL 0x1BF08B4
+	0x01BF17E0 MOV X0, X20
+
+ISIL:
+	001 Move V1, [X1]
+	002 Move V0, [X1+16]
+	003 Move X8, [X1+32]
+	004 Move [X0+32], X8
+	005 Move [X0+40], X2
+	006 Move [X0], V1
+	007 Move [X0+8], V0
+	008 Return 
+
+Method: UnityEngine.UIElements.Layout.LayoutHandle get_Handle()
+
+Disassembly:
+	0x01BF17E4 MOV X1, X31
+	0x01BF17E8 BL 0x1CAB0AC
+
+ISIL:
+	001 Move X0, [X0+40]
+	002 Return X0
+
+Method: System.Single get_PointScaleFactor()
+
+Disassembly:
+	0x01BF17EC MOV X1, X31
+	0x01BF17F0 BL 0x1B8407C
+	0x01BF17F4 MOV X2, X0
+	0x01BF17F8 MOV X0, X19
+	0x01BF17FC MOVZ W1, 0x2
+	0x01BF1800 BL 0x1BF08B4
+	0x01BF1804 MOV X0, X20
+	0x01BF1808 MOV X1, X31
+	0x01BF180C BL 0x1CAA7D0
+	0x01BF1810 MOV X1, X31
+	0x01BF1814 BL 0x1B8407C
+	0x01BF1818 MOV X2, X0
+	0x01BF181C MOV X0, X19
+	0x01BF1820 MOVZ W1, 0x3
+	0x01BF1824 BL 0x1BF08B4
+	0x01BF1828 MOV X0, X20
+	0x01BF182C MOV X1, X31
+	0x01BF1830 BL 0x1CAAC4C
+	0x01BF1834 MOV X1, X31
+	0x01BF1838 BL 0x1B8407C
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X19, [X0+40]
+	006 Move X20, X0
+	007 Move W8, [0x4741F8]
+	008 Compare W8, 0
+	009 JumpIfNotEqual {14}
+	010 Move X0, [0x281B60]
+	011 Call 0xD215B4
+	012 Move W8, 1
+	013 Move [X21+504], W8
+	014 Move X8, [X20+32]
+	015 Compare X8, 0
+	016 JumpIfEqual {25}
+	017 Move W1, W19
+	018 Move X20, [X31+16]
+	019 Move X19, [X31+24]
+	020 Move X0, [X8+24]
+	021 Move X30, [X31+32]
+	022 Move X21, [X31+40]
+	023 Call ComponentDataStore.GetComponentDataPtr, X0, X1
+	024 Return X0
+	025 Call 0xD21814
+

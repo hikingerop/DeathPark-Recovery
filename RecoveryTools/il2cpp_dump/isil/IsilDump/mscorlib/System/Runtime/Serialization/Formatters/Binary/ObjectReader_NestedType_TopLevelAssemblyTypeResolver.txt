@@ -1,0 +1,96 @@
+Type: System.Runtime.Serialization.Formatters.Binary.ObjectReader+TopLevelAssemblyTypeResolver
+
+Method: System.Void .ctor(System.Reflection.Assembly topLevelAssembly)
+
+Disassembly:
+	0x011D4368 BL 0xD1D804
+	0x011D436C ADRP X8, 0xC5A000
+	0x011D4370 MOV X2, X31
+	0x011D4374 MOV X21, X0
+	0x011D4378 LDR X8, [X8 + 0x658]
+	0x011D437C LDR X1, [X8]
+	0x011D4380 BL 0x11D5318
+	0x011D4384 STR X21, [X20 + 0x70]
+	0x011D4388 CBZ X21, 0x11D43A4
+	0x011D438C MOV X1, X19
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Object..ctor, X0
+	008 Move [X20+16], X19
+	009 Move X20, [X31+16]
+	010 Move X19, [X31+24]
+	011 Move X30, [X31+32]
+	012 Return 
+
+Method: System.Type ResolveType(System.Reflection.Assembly assembly, System.String simpleTypeName, System.Boolean ignoreCase)
+
+Disassembly:
+	0x011D4390 LDP X20, X19, [X31 + 0x10]
+	0x011D4394 MOV X0, X21
+	0x011D4398 MOV X2, X31
+	0x011D439C LDP X30, X21, [X31], #0x20
+	0x011D43A0 B 0x11D538C
+	0x011D43A4 BL 0xD1D814
+	0x011D43A8 LDR X0, [X0 + 0x68]
+	0x011D43AC CBZ X0, 0x11D43BC
+	0x011D43B0 LDR X8, [X0]
+	0x011D43B4 LDP X2, X1, [X8 + 0x1C8]
+	0x011D43B8 BR X2
+	0x011D43BC STR X30, [X31 - 0x10]!
+	0x011D43C0 BL 0xD1D814
+	0x011D43C4 STP X30, X23, [X31 - 0x30]!
+	0x011D43C8 STP X22, X21, [X31 + 0x10]
+	0x011D43CC STP X20, X19, [X31 + 0x20]
+	0x011D43D0 CMP W3, 0x1
+	0x011D43D4 B.LT 0x11D442C
+	0x011D43D8 MOV W19, W3
+	0x011D43DC MOV W20, W2
+	0x011D43E0 MOV X21, X1
+	0x011D43E4 MOV X22, X0
+	0x011D43E8 LDR X0, [X22 + 0x68]
+	0x011D43EC CBZ X0, 0x11D443C
+	0x011D43F0 LDR X8, [X0]
+	0x011D43F4 MOV X1, X21
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move X19, X2
+	007 Move X21, X1
+	008 Move X22, X0
+	009 Move X0, X1
+	010 Move X1, X31
+	011 Move X2, X31
+	012 Move W20, W3
+	013 Call Assembly.op_Equality, X0, X1
+	014 Move TEMP, X0
+	015 And TEMP, TEMP, 1
+	016 Compare TEMP, 1
+	017 JumpIfNotEqual {19}
+	018 Move X21, [X22+16]
+	019 Compare X21, 0
+	020 JumpIfEqual {34}
+	021 Move X8, [X21]
+	022 And W3, W20, 1
+	023 Move X0, X21
+	024 Move X1, X19
+	025 Move X20, [X31+32]
+	026 Move X19, [X31+40]
+	027 Move X22, [X31+16]
+	028 Move X21, [X31+24]
+	029 Move X4, [X8+672]
+	030 Move X5, [X8+664]
+	031 Move W2, W31
+	032 Move X30, [X31+48]
+	033 CallNoReturn X5
+	034 Call 0xD21814
+

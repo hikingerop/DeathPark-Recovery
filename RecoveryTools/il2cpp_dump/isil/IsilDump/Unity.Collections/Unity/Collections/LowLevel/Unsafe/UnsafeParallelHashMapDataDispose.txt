@@ -1,0 +1,17 @@
+Type: Unity.Collections.LowLevel.Unsafe.UnsafeParallelHashMapDataDispose
+
+Method: System.Void Dispose()
+
+Disassembly:
+	0x017AE12C FCMP S10, S1
+	0x017AE130 FMUL S1, S9, S12
+	0x017AE134 FCSEL S2, S12, S11, MI
+	0x017AE138 FMOV S0, S2
+
+ISIL:
+	001 Move X8, [X0]
+	002 Move W1, [X0+8]
+	003 Move X0, X8
+	004 Call UnsafeParallelHashMapData.DeallocateHashMap, X0, X1
+	005 Return 
+

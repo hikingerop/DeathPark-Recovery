@@ -1,0 +1,61 @@
+Type: UnityEngine.Purchasing.GooglePlayRestoreTransactionUseCase
+
+Method: System.Void .ctor(UnityEngine.Purchasing.IFetchPurchasesUseCase fetchPurchasesUseCase)
+
+Disassembly:
+	0x01886260 MOVZ W2, 0x5
+	0x01886264 BL 0xD54F0C
+	0x01886268 B 0x188627C
+	0x0188626C LDR W9, [X10]
+	0x01886270 ADD W9, W9, 0x5
+	0x01886274 ADD X8, X8, W9, 0x4, SXTW
+	0x01886278 ADD X0, X8, 0x138
+	0x0188627C LDP X8, X1, [X0]
+	0x01886280 MOV X0, X20
+	0x01886284 BLR X8
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Object..ctor, X0
+	008 Move [X20+16], X19
+	009 Move X20, [X31+16]
+	010 Move X19, [X31+24]
+	011 Move X30, [X31+32]
+	012 Return 
+
+Method: System.Void RestoreTransactions(System.Action`2<System.Boolean, System.String> callback)
+
+Disassembly:
+	0x01886288 AND W8, W0, 0xFFFFFFFE
+	0x0188628C CMP W8, 0x2
+	0x01886290 B.NE 0x18868C8
+	0x01886294 ADRP X25, 0x5B1000
+	0x01886298 MOV W21, W0
+	0x0188629C ADD X8, X31, 0x0
+	0x018862A0 LDR X25, [X25 + 0xD98]
+	0x018862A4 MOV X0, X23
+	0x018862A8 BL 0x1885CB8
+	0x018862AC LDR X8, [X31]
+	0x018862B0 LDUR V0, [X31 + 0x8]
+	0x018862B4 STR X22, [X19 + 0x20]
+
+ISIL:
+	001 Compare X1, 0
+	002 JumpIfEqual {13}
+	003 Move [X31-16], X30
+	004 Move X9, [X1+24]
+	005 Move X0, [X1+64]
+	006 Move W8, 1
+	007 Move X3, [X1+40]
+	008 Add X1, X31, 12
+	009 Move X2, X31
+	010 Move [X31+12], W8
+	011 NotImplemented "Instruction BLR not yet implemented."
+	012 Move X30, [X31+16]
+	013 Return 
+

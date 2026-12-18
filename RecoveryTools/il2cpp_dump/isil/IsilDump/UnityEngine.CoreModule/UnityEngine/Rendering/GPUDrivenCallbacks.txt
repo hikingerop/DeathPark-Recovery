@@ -1,0 +1,48 @@
+Type: UnityEngine.Rendering.GPUDrivenCallbacks
+
+Method: System.Void InvokeGPUDrivenLODGroupDataNativeCallback(UnityEngine.Rendering.GPUDrivenLODGroupDataNativeCallback callback, in UnityEngine.Rendering.GPUDrivenLODGroupDataNative lodGroupDataNative, UnityEngine.Rendering.GPUDrivenLODGroupDataCallback target)
+
+Disassembly:
+	0x01A6F368 RET
+	0x01A6F36C ADRP X1, 0xFFFFFFFFFEBE6000
+	0x01A6F370 ADD X1, X1, 0x92C
+	0x01A6F374 MOV X0, X31
+	0x01A6F378 BL 0xD1D830
+	0x01A6F37C MOV X1, X31
+	0x01A6F380 BL 0xD1D6D8
+	0x01A6F384 LDR X8, [X0 + 0x40]
+
+ISIL:
+	001 Compare X0, 0
+	002 JumpIfEqual {8}
+	003 Move X8, [X0+64]
+	004 Move X3, [X0+40]
+	005 Move X4, [X0+24]
+	006 Move X0, X8
+	007 CallNoReturn X4
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+
+Method: System.Void InvokeGPUDrivenRendererDataNativeCallback(UnityEngine.Rendering.GPUDrivenRendererDataNativeCallback callback, in UnityEngine.Rendering.GPUDrivenRendererGroupDataNative rendererDataNative, System.Collections.Generic.List`1<UnityEngine.Mesh> meshes, System.Collections.Generic.List`1<UnityEngine.Material> materials, UnityEngine.Rendering.GPUDrivenRendererDataCallback target)
+
+Disassembly:
+	0x01A6F388 LDR X4, [X0 + 0x28]
+	0x01A6F38C LDR X5, [X0 + 0x18]
+	0x01A6F390 MOV X0, X8
+	0x01A6F394 BR X5
+	0x01A6F398 STR X30, [X31 - 0x20]!
+	0x01A6F39C STP X20, X19, [X31 + 0x10]
+	0x01A6F3A0 ADRP X19, 0x5F0000
+	0x01A6F3A4 ADRP X20, 0x3F4000
+
+ISIL:
+	001 Compare X0, 0
+	002 JumpIfEqual {8}
+	003 Move X8, [X0+64]
+	004 Move X6, [X0+24]
+	005 Move X5, [X0+40]
+	006 Move X0, X8
+	007 CallNoReturn X6
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+

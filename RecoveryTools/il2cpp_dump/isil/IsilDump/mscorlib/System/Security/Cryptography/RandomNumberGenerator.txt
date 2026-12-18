@@ -1,0 +1,145 @@
+Type: System.Security.Cryptography.RandomNumberGenerator
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x011761DC EOR W10, W9, W21, 0x0
+	0x011761E0 ORN W2, W24, W21, 0x0
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Security.Cryptography.RandomNumberGenerator Create()
+
+Disassembly:
+	0x011761E4 MOVK W26, 0x50A20000
+	0x011761E8 ADD W11, W25, W8
+	0x011761EC EOR W2, W2, W22, 0x0
+	0x011761F0 EXTR W7, W24, W24, 0x16
+	0x011761F4 ADD W10, W10, W11
+	0x011761F8 ORN W5, W22, W24, 0x16
+	0x011761FC STR W8, [X31 + 0x3C]
+	0x01176200 LDP W13, W9, [X20 + 0x10]
+	0x01176204 EXTR W1, W10, W10, 0x15
+	0x01176208 EXTR W6, W22, W22, 0x16
+	0x0117620C LDP W16, W12, [X20 + 0x8]
+	0x01176210 ADD W27, W1, W23
+	0x01176214 ADD W1, W17, W23
+	0x01176218 ADD W3, W25, W9
+	0x0117621C EOR W0, W0, W27, 0x0
+	0x01176220 ADD W4, W3, W26
+	0x01176224 STR W9, [X31 + 0x8]
+	0x01176228 ADD W0, W1, W0
+	0x0117622C ADD W2, W4, W2
+	0x01176230 EOR W4, W27, W22, 0x16
+	0x01176234 EXTR W0, W0, W0, 0x12
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W8, [0xEE5611]
+	005 Move X20, [0xCBA220]
+	006 Move TEMP, X8
+	007 And TEMP, TEMP, 1
+	008 Compare TEMP, 1
+	009 JumpIfEqual {14}
+	010 Move X0, [0xCBA220]
+	011 Call 0xD215B4
+	012 Move W8, 1
+	013 Move [X19+1553], W8
+	014 Move X0, [X20]
+	015 Call 0xD21804
+	016 Move X1, X31
+	017 Move X19, X0
+	018 Call RNGCryptoServiceProvider..ctor, X0
+	019 Move X0, X19
+	020 Move X20, [X31+16]
+	021 Move X19, [X31+24]
+	022 Move X30, [X31+32]
+	023 Return X0
+
+Method: System.Void Dispose()
+
+Disassembly:
+	0x01176238 EXTR W2, W2, W2, 0x18
+	0x0117623C ADD W29, W12, W7
+	0x01176240 LDP W3, W1, [X20 + 0x38]
+	0x01176244 ADD W24, W0, W21
+	0x01176248 ADD W0, W16, W21
+	0x0117624C ADD W28, W2, W23
+	0x01176250 EOR W4, W4, W24, 0x0
+	0x01176254 EOR W2, W28, W5, 0x0
+	0x01176258 ORN W22, W28, W22, 0x16
+	0x0117625C ADD W25, W23, W3
+	0x01176260 ADD W0, W0, W4
+	0x01176264 STR W16, [X31 + 0x14]
+	0x01176268 ADD W25, W25, W26
+	0x0117626C EXTR W5, W0, W0, 0x11
+	0x01176270 STR W3, [X31 + 0x10]
+	0x01176274 LDP W11, W8, [X20 + 0x18]
+	0x01176278 ADD W2, W25, W2
+	0x0117627C EOR W25, W24, W27, 0x16
+	0x01176280 ADD W23, W5, W7
+	0x01176284 EXTR W2, W2, W2, 0x17
+	0x01176288 STR W1, [X31 + 0x28]
+	0x0117628C ADD W5, W21, W8
+	0x01176290 EOR W25, W25, W23, 0x0
+	0x01176294 ADD W21, W2, W21
+	0x01176298 ADD W30, W5, W26
+	0x0117629C ADD W2, W29, W25
+	0x011762A0 LDP W10, W14, [X20 + 0x20]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X19, X0
+	006 Move W8, [0xEE5612]
+	007 Move X20, [0xCB2078]
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0xCB2078]
+	013 Call 0xD215B4
+	014 Move W8, 1
+	015 Move [X21+1554], W8
+	016 Move X8, [X19]
+	017 Move X0, X19
+	018 Move W1, 1
+	019 Move X9, [X8+392]
+	020 Move X2, [X8+400]
+	021 NotImplemented "Instruction BLR not yet implemented."
+	022 Move X0, [X20]
+	023 Move W8, [X0+228]
+	024 Compare W8, 0
+	025 JumpIfNotEqual {27}
+	026 Call 0xD216E8
+	027 Move X0, X19
+	028 Move X20, [X31+16]
+	029 Move X19, [X31+24]
+	030 Move X1, X31
+	031 Move X30, [X31+32]
+	032 Move X21, [X31+40]
+	033 Call GC.SuppressFinalize, X0
+	034 Return 
+
+Method: System.Void Dispose(System.Boolean disposing)
+
+Disassembly:
+	0x011762A4 EOR W22, W21, W22, 0x0
+
+ISIL:
+	001 Return 
+
+Method: System.Void GetBytes(System.Byte[] data)
+
+Disassembly:
+	
+
+ISIL:
+No ISIL was generated

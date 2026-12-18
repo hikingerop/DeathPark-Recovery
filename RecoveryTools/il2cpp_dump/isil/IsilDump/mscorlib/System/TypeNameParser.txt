@@ -1,0 +1,56 @@
+Type: System.TypeNameParser
+
+Method: System.Type GetType(System.String typeName, System.Func`2<System.Reflection.AssemblyName, System.Reflection.Assembly> assemblyResolver, System.Func`4<System.Reflection.Assembly, System.String, System.Boolean, System.Type> typeResolver, System.Boolean throwOnError, System.Boolean ignoreCase, ref System.Threading.StackCrawlMark stackMark)
+
+Disassembly:
+	0x012E0C08 CBZ X21, 0x12E0CB4
+	0x012E0C0C MOV X0, X21
+	0x012E0C10 MOV X1, X20
+	0x012E0C14 MOV W2, W24
+	0x012E0C18 BL 0x12E0CD0
+	0x012E0C1C CBZ X22, 0x12E0CB4
+	0x012E0C20 MOV X25, X0
+	0x012E0C24 CBZ X0, 0x12E0C3C
+	0x012E0C28 LDR X8, [X22]
+	0x012E0C2C MOV X0, X25
+	0x012E0C30 LDR X1, [X8 + 0x40]
+	0x012E0C34 BL 0xD1D6EC
+	0x012E0C38 CBZ X0, 0x12E0CBC
+	0x012E0C3C LDR W8, [X22 + 0x18]
+	0x012E0C40 CMP X24, X8
+	0x012E0C44 B.CS 0x12E0CB8
+	0x012E0C48 ADD X8, X22, X24, 0x3, LSL
+	0x012E0C4C ADD X24, X24, 0x1
+	0x012E0C50 CMP X23, X24
+	0x012E0C54 STR X25, [X8 + 0x20]
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31-40], X23
+	003 Move [X31+16], X22
+	004 Move [X31+24], X21
+	005 Move [X31+32], X20
+	006 Move [X31+40], X19
+	007 Move X19, X5
+	008 Move W21, W4
+	009 Move W23, W3
+	010 Move X20, X2
+	011 Move X22, X1
+	012 Call TypeSpec.Parse, X0
+	013 Compare X0, 0
+	014 JumpIfEqual {28}
+	015 And W4, W21, 1
+	016 Move X1, X22
+	017 Move X2, X20
+	018 Move X5, X19
+	019 Move X20, [X31+32]
+	020 Move X19, [X31+40]
+	021 Move X22, [X31+16]
+	022 Move X21, [X31+24]
+	023 And W3, W23, 1
+	024 Move X30, [X31+48]
+	025 Move X23, [X31+56]
+	026 Call TypeSpec.Resolve, X0, X1, X2, X3, X4, X5
+	027 Return X0
+	028 Call 0xD21814
+

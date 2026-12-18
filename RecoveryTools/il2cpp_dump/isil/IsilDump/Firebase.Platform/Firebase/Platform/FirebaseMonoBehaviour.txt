@@ -1,0 +1,269 @@
+Type: Firebase.Platform.FirebaseMonoBehaviour
+
+Method: Firebase.Platform.FirebaseHandler GetFirebaseHandlerOrDestroyGameObject()
+
+Disassembly:
+	0x00EE9C28 MOV X21, X0
+	0x00EE9C2C BL 0x12D8828
+	0x00EE9C30 ADD X0, X31, 0x0
+	0x00EE9C34 MOV X1, X21
+	0x00EE9C38 MOV X2, X20
+	0x00EE9C3C MOV X3, X31
+	0x00EE9C40 STRB W19, [X21 + 0x20]
+	0x00EE9C44 STP X31, X31, [X31]
+	0x00EE9C48 BL 0x11D73D0
+	0x00EE9C4C LDR V0, [X31]
+	0x00EE9C50 LDP X20, X19, [X31 + 0x20]
+	0x00EE9C54 STR V0, [X21 + 0x1]
+	0x00EE9C58 LDP X30, X21, [X31 + 0x10]
+	0x00EE9C5C ADD X31, X31, 0x30
+	0x00EE9C60 RET
+	0x00EE9C64 SUB X31, X31, 0x30
+	0x00EE9C68 STP X30, X19, [X31 + 0x20]
+	0x00EE9C6C LDR X9, [X0]
+	0x00EE9C70 STR X0, [X31 + 0x18]
+	0x00EE9C74 ADD X8, X31, 0x18
+	0x00EE9C78 STP X31, X8, [X31 + 0x8]
+	0x00EE9C7C LDP X10, X2, [X9 + 0x188]
+	0x00EE9C80 MOV W1, W31
+	0x00EE9C84 BLR X10
+	0x00EE9C88 LDR X0, [X31 + 0x18]
+	0x00EE9C8C MOV X1, X31
+	0x00EE9C90 BL 0x12E5A38
+	0x00EE9C94 LDP X30, X19, [X31 + 0x20]
+	0x00EE9C98 ADD X31, X31, 0x30
+	0x00EE9C9C RET
+	0x00EE9CA0 CMP W1, 0x1
+	0x00EE9CA4 MOV X19, X0
+	0x00EE9CA8 B.NE 0xEE9CE0
+	0x00EE9CAC MOV X0, X19
+	0x00EE9CB0 BL 0x1D18610
+	0x00EE9CB4 LDR X19, [X0]
+	0x00EE9CB8 STR X19, [X31 + 0x8]
+	0x00EE9CBC BL 0x1D18620
+	0x00EE9CC0 LDR X8, [X31 + 0x10]
+	0x00EE9CC4 MOV X1, X31
+	0x00EE9CC8 LDR X0, [X8]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X19, X0
+	006 Move W8, [0x1171BE3]
+	007 Move X21, [0xF3F450]
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {18}
+	012 Move X0, [0xF3F450]
+	013 Call 0xD215B4
+	014 Move X0, [0xF38A10]
+	015 Call 0xD215B4
+	016 Move W8, 1
+	017 Move [X20+3043], W8
+	018 Move X0, [X21]
+	019 Move W8, [X0+228]
+	020 Compare W8, 0
+	021 JumpIfNotEqual {23}
+	022 Call 0xD216E8
+	023 Call FirebaseHandler.get_DefaultInstance
+	024 Move X20, X0
+	025 Compare X0, 0
+	026 JumpIfNotEqual {41}
+	027 Move X0, X19
+	028 Move X1, X31
+	029 Call Component.get_gameObject, X0
+	030 Move X19, X0
+	031 Move X8, [0xF38A10]
+	032 Move X8, [X8]
+	033 Move W9, [X8+228]
+	034 Compare W9, 0
+	035 JumpIfNotEqual {38}
+	036 Move X0, X8
+	037 Call 0xD216E8
+	038 Move X0, X19
+	039 Move X1, X31
+	040 Call Object.Destroy, X0
+	041 Move X0, X20
+	042 Move X20, [X31+16]
+	043 Move X19, [X31+24]
+	044 Move X30, [X31+32]
+	045 Move X21, [X31+40]
+	046 Return X0
+
+Method: System.Void OnEnable()
+
+Disassembly:
+	0x00EE9CCC BL 0x12E5A38
+
+ISIL:
+	001 Call FirebaseMonoBehaviour.GetFirebaseHandlerOrDestroyGameObject, X0
+	002 Return 
+
+Method: System.Void Update()
+
+Disassembly:
+	0x00EE9CD0 CBZ X19, 0xEE9C94
+	0x00EE9CD4 MOV X0, X19
+	0x00EE9CD8 BL 0xD1D80C
+	0x00EE9CDC MOV X19, X0
+	0x00EE9CE0 ADD X0, X31, 0x8
+	0x00EE9CE4 BL 0xC46038
+	0x00EE9CE8 MOV X0, X19
+	0x00EE9CEC BL 0xE09EDC
+	0x00EE9CF0 BL 0xC44470
+	0x00EE9CF4 SUB X31, X31, 0x60
+	0x00EE9CF8 STP X30, X21, [X31 + 0x40]
+	0x00EE9CFC STP X20, X19, [X31 + 0x50]
+	0x00EE9D00 ADRP X21, 0x116D000
+	0x00EE9D04 ADRP X20, 0xF39000
+	0x00EE9D08 MOV X19, X0
+	0x00EE9D0C LDRB W8, [X21 + 0xC16]
+	0x00EE9D10 LDR X20, [X20 + 0x578]
+	0x00EE9D14 TBNZ X8, 0x0, 0xEE9D38
+	0x00EE9D18 ADRP X0, 0xF39000
+	0x00EE9D1C LDR X0, [X0 + 0x578]
+	0x00EE9D20 BL 0xD1D5B4
+	0x00EE9D24 ADRP X0, 0xF3B000
+	0x00EE9D28 LDR X0, [X0 + 0x78]
+	0x00EE9D2C BL 0xD1D5B4
+	0x00EE9D30 MOVZ W8, 0x1
+	0x00EE9D34 STRB W8, [X21 + 0xC16]
+	0x00EE9D38 LDR X0, [X20]
+	0x00EE9D3C STR X31, [X31 + 0x38]
+	0x00EE9D40 STRB W31, [X31 + 0x34]
+	0x00EE9D44 LDR W8, [X0 + 0xE4]
+	0x00EE9D48 CBNZ W8, 0xEE9D54
+
+ISIL:
+	001 Move [X31-32], D8
+	002 Move [X31+8], X30
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Call FirebaseMonoBehaviour.GetFirebaseHandlerOrDestroyGameObject, X0
+	006 Compare X0, 0
+	007 JumpIfEqual {30}
+	008 Move X19, X0
+	009 Move X0, X31
+	010 Call Time.get_realtimeSinceStartup
+	011 Move S8, S0
+	012 Move W8, [0x1171BFB]
+	013 Compare W8, 0
+	014 Invalid "Jump target not found in method."
+	015 Move X0, [0xF3FA68]
+	016 Call 0xD215B4
+	017 Move W8, 1
+	018 Move [X20+3067], W8
+	019 Move X0, X19
+	020 Move X8, [0xF3FA68]
+	021 Move X20, [X31+16]
+	022 Move X19, [X31+24]
+	023 Move X30, [X31+8]
+	024 Move X8, [X8]
+	025 Move X8, [X8+184]
+	026 Move [X8+8], S8
+	027 Move V8, [X31+32]
+	028 Call FirebaseHandler.Update, X0
+	029 Return 
+	030 Move X20, [X31+16]
+	031 Move X19, [X31+24]
+	032 Move X30, [X31+8]
+	033 Move V8, [X31+32]
+	034 Return 
+
+Method: System.Void OnApplicationFocus(System.Boolean hasFocus)
+
+Disassembly:
+	0x00EE9D4C BL 0xD1D6E8
+	0x00EE9D50 LDR X0, [X20]
+	0x00EE9D54 LDR X8, [X0 + 0xB8]
+	0x00EE9D58 ADD X9, X31, 0x34
+	0x00EE9D5C STRB W31, [X31 + 0x34]
+	0x00EE9D60 STP X31, X9, [X31 + 0x18]
+	0x00EE9D64 LDR X0, [X8]
+	0x00EE9D68 ADD X8, X31, 0x38
+	0x00EE9D6C STR X8, [X31 + 0x28]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move W19, W1
+	004 Call FirebaseMonoBehaviour.GetFirebaseHandlerOrDestroyGameObject, X0
+	005 Compare X0, 0
+	006 JumpIfEqual {12}
+	007 And W1, W19, 1
+	008 Move X30, [X31+16]
+	009 Move X19, [X31+24]
+	010 Call FirebaseHandler.OnApplicationFocus, X0, X1
+	011 Return 
+	012 Move X30, [X31+16]
+	013 Move X19, [X31+24]
+	014 Return 
+
+Method: System.Void OnDestroy()
+
+Disassembly:
+	0x00EE9D70 STR X0, [X31 + 0x38]
+	0x00EE9D74 ADD X1, X31, 0x34
+	0x00EE9D78 MOV X2, X31
+	0x00EE9D7C BL 0x12F851C
+	0x00EE9D80 MOV X0, X19
+	0x00EE9D84 BL 0xEE9E50
+	0x00EE9D88 STRB W31, [X19 + 0x20]
+	0x00EE9D8C STP X31, X31, [X31 + 0x8]
+	0x00EE9D90 ADD X0, X31, 0x8
+	0x00EE9D94 MOV X1, X31
+	0x00EE9D98 MOV X2, X31
+	0x00EE9D9C MOV X3, X31
+	0x00EE9DA0 BL 0x11D73D0
+	0x00EE9DA4 LDUR V0, [X31 + 0x8]
+	0x00EE9DA8 MOV X20, X31
+	0x00EE9DAC ADD X8, X31, 0x34
+	0x00EE9DB0 STR V0, [X19 + 0x1]
+	0x00EE9DB4 LDRB W8, [X8]
+	0x00EE9DB8 CBZ W8, 0xEE9DCC
+	0x00EE9DBC LDR X8, [X31 + 0x28]
+	0x00EE9DC0 MOV X1, X31
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X19, X0
+	006 Move W8, [0x1171BE4]
+	007 Move X21, [0xF3F450]
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0xF3F450]
+	013 Call 0xD215B4
+	014 Move W8, 1
+	015 Move [X20+3044], W8
+	016 Move X0, [X21]
+	017 Move W8, [X0+228]
+	018 Compare W8, 0
+	019 JumpIfNotEqual {21}
+	020 Call 0xD216E8
+	021 Move X0, X19
+	022 Move X20, [X31+16]
+	023 Move X19, [X31+24]
+	024 Move X30, [X31+32]
+	025 Move X21, [X31+40]
+	026 Call FirebaseHandler.OnMonoBehaviourDestroyed, X0
+	027 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x00EE9DC4 LDR X0, [X8]
+	0x00EE9DC8 BL 0x12FB104
+
+ISIL:
+	001 Move X1, X31
+	002 Call MonoBehaviour..ctor, X0
+	003 Return 
+

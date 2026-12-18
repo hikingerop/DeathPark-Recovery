@@ -1,0 +1,163 @@
+Type: System.Dynamic.BinaryOperationBinder
+
+Method: System.Linq.Expressions.ExpressionType get_Operation()
+
+Disassembly:
+	0x01419CCC MOV X20, X1
+	0x01419CD0 MOV X19, X0
+
+ISIL:
+	001 Move W0, [X0+24]
+	002 Return X0
+
+Method: System.Dynamic.DynamicMetaObject FallbackBinaryOperation(System.Dynamic.DynamicMetaObject target, System.Dynamic.DynamicMetaObject arg)
+
+Disassembly:
+	0x01419CD4 ADD X0, X31, 0x0
+	0x01419CD8 BL 0xC4450C
+	0x01419CDC CMP W20, 0x1
+	0x01419CE0 B.NE 0x1419D00
+
+ISIL:
+	001 Move X8, [X0]
+	002 Move X3, X31
+	003 Move X5, [X8+456]
+	004 Move X4, [X8+464]
+	005 CallNoReturn X5
+
+Method: System.Dynamic.DynamicMetaObject FallbackBinaryOperation(System.Dynamic.DynamicMetaObject target, System.Dynamic.DynamicMetaObject arg, System.Dynamic.DynamicMetaObject errorSuggestion)
+
+Disassembly:
+	
+
+ISIL:
+No ISIL was generated
+Method: System.Dynamic.DynamicMetaObject Bind(System.Dynamic.DynamicMetaObject target, System.Dynamic.DynamicMetaObject[] args)
+
+Disassembly:
+	0x01419CE4 MOV X0, X19
+	0x01419CE8 BL 0x1D18610
+	0x01419CEC LDR X8, [X0]
+	0x01419CF0 STR X8, [X31 + 0x10]
+	0x01419CF4 BL 0x1D18620
+	0x01419CF8 B 0x1419C28
+	0x01419CFC MOV X19, X0
+	0x01419D00 ADD X0, X31, 0x10
+	0x01419D04 BL 0xC46000
+	0x01419D08 MOV X0, X19
+	0x01419D0C BL 0xE09EDC
+	0x01419D10 BL 0xC44470
+	0x01419D14 SUB X31, X31, 0x40
+	0x01419D18 STP X30, X21, [X31 + 0x20]
+	0x01419D1C STP X20, X19, [X31 + 0x30]
+	0x01419D20 ADRP X20, 0xC3F000
+	0x01419D24 ADRP X21, 0xA0B000
+	0x01419D28 MOV X19, X0
+	0x01419D2C LDRB W8, [X20 + 0xEDA]
+	0x01419D30 LDR X21, [X21 + 0xBE0]
+	0x01419D34 STP X1, X2, [X31 + 0x8]
+	0x01419D38 TBNZ X8, 0x0, 0x1419D5C
+	0x01419D3C ADRP X0, 0xA0B000
+	0x01419D40 LDR X0, [X0 + 0xBE0]
+	0x01419D44 BL 0xD1D5B4
+	0x01419D48 ADRP X0, 0xA0B000
+	0x01419D4C LDR X0, [X0 + 0xBE8]
+	0x01419D50 BL 0xD1D5B4
+	0x01419D54 MOVZ W8, 0x1
+	0x01419D58 STRB W8, [X20 + 0xEDA]
+	0x01419D5C LDR X20, [X21]
+	0x01419D60 LDR X8, [X20 + 0x20]
+	0x01419D64 ADD X9, X8, 0x135
+	0x01419D68 LDRH W9, [X9]
+	0x01419D6C TBNZ X9, 0x0, 0x1419D88
+	0x01419D70 MOV X0, X8
+	0x01419D74 BL 0xD54BD8
+	0x01419D78 LDR X8, [X20 + 0x20]
+	0x01419D7C ADD X9, X8, 0x135
+	0x01419D80 LDRH W9, [X9]
+	0x01419D84 B 0x1419D8C
+	0x01419D88 MOV X0, X8
+	0x01419D8C LDR X10, [X0 + 0xC0]
+	0x01419D90 ADRP X21, 0xA0B000
+	0x01419D94 LDR X10, [X10]
+	0x01419D98 LDR X21, [X21 + 0xBE8]
+	0x01419D9C LDR W20, [X10 + 0xFC]
+	0x01419DA0 TBNZ X9, 0x0, 0x1419DB0
+	0x01419DA4 MOV X0, X8
+	0x01419DA8 BL 0xD54BD8
+	0x01419DAC MOV X8, X0
+	0x01419DB0 LDR X8, [X8 + 0xC0]
+	0x01419DB4 ADD X0, X31, 0x8
+	0x01419DB8 LDR X8, [X8 + 0x8]
+	0x01419DBC LDR X1, [X8 + 0x80]
+	0x01419DC0 BL 0xD1D5D8
+	0x01419DC4 MOV X1, X0
+	0x01419DC8 ADD X0, X31, 0x18
+
+ISIL:
+	001 Move [X31-64], X30
+	002 Move [X31+16], X24
+	003 Move [X31+24], X23
+	004 Move [X31+32], X22
+	005 Move [X31+40], X21
+	006 Move [X31+48], X20
+	007 Move [X31+56], X19
+	008 Move W8, [0xC43E96]
+	009 Move X24, [0xA20A00]
+	010 Move X22, [0xA11430]
+	011 Move X21, X2
+	012 Move X19, X1
+	013 Move X20, X0
+	014 Move TEMP, X8
+	015 And TEMP, TEMP, 1
+	016 Compare TEMP, 1
+	017 JumpIfEqual {24}
+	018 Move X0, [0xA20A00]
+	019 Call 0xD215B4
+	020 Move X0, [0xA11430]
+	021 Call 0xD215B4
+	022 Move W8, 1
+	023 Move [X23+3734], W8
+	024 Move X1, [X24]
+	025 Move X0, X19
+	026 Move X2, X31
+	027 Call ContractUtils.RequiresNotNull, X0, X1
+	028 Move X1, [X22]
+	029 Move X0, X21
+	030 Move X2, X31
+	031 Call ContractUtils.RequiresNotNull, X0, X1
+	032 Compare X21, 0
+	033 JumpIfEqual {64}
+	034 Move W8, [X21+24]
+	035 Move X1, [X22]
+	036 Move X2, X31
+	037 NotImplemented "Instruction CMP not yet implemented."
+	038 NotImplemented "Instruction CSET not yet implemented."
+	039 Call ContractUtils.Requires, X0, X1
+	040 Move W8, [X21+24]
+	041 Compare W8, 0
+	042 JumpIfEqual {65}
+	043 Move X21, [X21+32]
+	044 Move X1, [X22]
+	045 Move X2, X31
+	046 Move X0, X21
+	047 Call ContractUtils.RequiresNotNull, X0, X1
+	048 Compare X19, 0
+	049 JumpIfEqual {64}
+	050 Move X8, [X19]
+	051 Move X0, X19
+	052 Move X1, X20
+	053 Move X2, X21
+	054 Move X20, [X31+48]
+	055 Move X19, [X31+56]
+	056 Move X22, [X31+32]
+	057 Move X21, [X31+40]
+	058 Move X3, [X8+560]
+	059 Move X24, [X31+16]
+	060 Move X23, [X31+24]
+	061 Move X4, [X8+552]
+	062 Move X30, [X31+64]
+	063 CallNoReturn X4
+	064 Call 0xD21814
+	065 Call 0xD2181C
+

@@ -1,0 +1,38 @@
+Type: UnityEngine.Purchasing.MetricizedGooglePlayStoreService+<>c__DisplayClass3_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x018B4234 B 0x18B4238
+	0x018B4238 STR X30, [X31 - 0x20]!
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Void <Purchase>b__0()
+
+Disassembly:
+	0x018B4264 LDR X19, [X19 + 0x78]
+	0x018B4268 CBZ X19, 0x18B42D8
+	0x018B426C ADRP X10, 0x5A4000
+	0x018B4270 LDR X8, [X19]
+	0x018B4274 LDR X10, [X10 + 0x8E0]
+	0x018B4278 LDRH W9, [X8 + 0x12E]
+	0x018B427C LDR X1, [X10]
+	0x018B4280 CBZ X9, 0x18B42A4
+
+ISIL:
+	001 Move X8, [X0+16]
+	002 Compare X8, 0
+	003 JumpIfEqual {10}
+	004 Move X2, [X0+32]
+	005 Move X3, [X0+40]
+	006 Move X1, [X0+24]
+	007 Move X0, X8
+	008 Call GooglePlayStoreService.Purchase, X0, X1, X2, X3
+	009 Return 
+	010 Move [X31-16], X30
+	011 Call 0xD21814
+

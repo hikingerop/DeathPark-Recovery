@@ -1,0 +1,98 @@
+Type: UnityEngine.TextCore.Text.TextGenerator+MissingCharacterEventCallback
+
+Method: System.Void .ctor(System.Object object, System.IntPtr method)
+
+Disassembly:
+	0x01AFE8BC LDR X8, [X8 + 0x28]
+	0x01AFE8C0 CBZ X8, 0x1AFEE74
+	0x01AFE8C4 LDR W10, [X8 + 0x18]
+	0x01AFE8C8 ADD W9, W25, 0x3
+	0x01AFE8CC CMP W9, W10
+	0x01AFE8D0 B.CS 0x1AFEE70
+	0x01AFE8D4 MOVZ W10, 0x178
+	0x01AFE8D8 MOVI D2, 0x0
+	0x01AFE8DC SMADDL X10, X24, X10, X26
+	0x01AFE8E0 LDR D1, [X10 + 0xC8]
+	0x01AFE8E4 FSUB V3.2S, V0.2S, V1.2S
+	0x01AFE8E8 FADD V0.2S, V0.2S, V1.2S
+	0x01AFE8EC LDR S1, [X10 + 0xC4]
+	0x01AFE8F0 SXTW X10, W9
+	0x01AFE8F4 FADD S1, S1, S2
+	0x01AFE8F8 ADD X8, X8, X10, 0x5, LSL
+	0x01AFE8FC MOV V3.S[1], V0.S[1]
+	0x01AFE900 STR S1, [X8 + 0x20]
+	0x01AFE904 STUR D3, [X8 + 0x24]
+	0x01AFE908 LDR X8, [X19 + 0x50]
+	0x01AFE90C CBZ X8, 0x1AFEE74
+	0x01AFE910 LDR W9, [X8 + 0x18]
+	0x01AFE914 CMP W23, W9
+	0x01AFE918 B.CS 0x1AFEE70
+	0x01AFE91C MOVZ W9, 0x28
+	0x01AFE920 SMADDL X8, X23, X9, X8
+	0x01AFE924 LDR X8, [X8 + 0x28]
+	0x01AFE928 CBZ X8, 0x1AFEE74
+	0x01AFE92C LDR W9, [X27 + 0x18]
+	0x01AFE930 CMP W9, W20
+	0x01AFE934 B.LS 0x1AFEE70
+	0x01AFE938 LDR W9, [X8 + 0x18]
+	0x01AFE93C CMP W25, W9
+	0x01AFE940 B.CS 0x1AFEE70
+	0x01AFE944 MOVZ W9, 0x178
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X8, [X2+8]
+	006 Move X19, X0
+	007 Move [X0+32], X1
+	008 Move [X0+40], X2
+	009 Move W21, [X2+82]
+	010 Move [X0+64], X0
+	011 Move X20, X1
+	012 Move [X0+16], X8
+	013 Move X0, X2
+	014 Call 0xD21670
+	015 Move TEMP, X0
+	016 And TEMP, TEMP, 1
+	017 Compare TEMP, 1
+	018 JumpIfNotEqual {22}
+	019 NotImplemented "Instruction CMP not yet implemented."
+	020 Add X8, X8, 2928
+	021 Move [X19+24], X8
+	022 Compare X20, 0
+	023 Invalid "Jump target not found in method."
+	024 Move X8, [X19+16]
+	025 Move X9, [X19+32]
+	026 Move [X19+24], X8
+	027 Move [X19+64], X9
+	028 Add X8, X8, 2816
+	029 Move [X19+56], X8
+	030 Move X20, [X31+16]
+	031 Move X19, [X31+24]
+	032 Move X30, [X31+32]
+	033 Move X21, [X31+40]
+	034 Return 
+	035 Add X1, X1, 2348
+	036 Move X0, X31
+	037 Call 0xD21830
+	038 Move X1, X31
+	039 Call 0xD216D8
+
+Method: System.Void Invoke(System.UInt32 unicode, System.Int32 stringIndex, UnityEngine.TextCore.Text.TextInfo text, UnityEngine.TextCore.Text.FontAsset fontAsset)
+
+Disassembly:
+	0x01AFE948 ADD X8, X8, X14, 0x5, LSL
+	0x01AFE94C SMADDL X9, X24, X9, X26
+	0x01AFE950 LDR D0, [X9 + 0x80]
+	0x01AFE954 STR D0, [X8 + 0x30]
+	0x01AFE958 LDR X8, [X19 + 0x50]
+
+ISIL:
+	001 Move X8, [X0+64]
+	002 Move X6, [X0+24]
+	003 Move X5, [X0+40]
+	004 Move X0, X8
+	005 CallNoReturn X6
+

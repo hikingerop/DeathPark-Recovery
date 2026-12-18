@@ -1,0 +1,55 @@
+Type: UnityEngine.Purchasing.ConfirmOrderRequest
+
+Method: UnityEngine.Purchasing.PendingOrder get_OrderToConfirm()
+
+Disassembly:
+	0x01888B24 STRB W8, [X21 + 0xF8A]
+	0x01888B28 ADRP X24, 0x59B000
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Action`2<UnityEngine.Purchasing.PendingOrder, UnityEngine.Purchasing.Order> get_Action()
+
+Disassembly:
+	0x01888B2C LDR X24, [X24 + 0x670]
+	0x01888B30 LDR X21, [X20 + 0x78]!
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Void .ctor(UnityEngine.Purchasing.PendingOrder order, System.Action`2<UnityEngine.Purchasing.PendingOrder, UnityEngine.Purchasing.Order> purchaseSuccessAction)
+
+Disassembly:
+	0x01888B34 MOV X0, X21
+	0x01888B38 MOV X1, X19
+	0x01888B3C MOV X2, X31
+	0x01888B40 BL 0x12DB724
+	0x01888B44 CBZ X0, 0x1888B64
+	0x01888B48 LDR X23, [X24]
+	0x01888B4C MOV X22, X0
+	0x01888B50 MOV X1, X23
+	0x01888B54 BL 0xD1D6EC
+	0x01888B58 MOV X1, X0
+	0x01888B5C CBNZ X0, 0x1888B68
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X20, X1
+	006 Move X1, X31
+	007 Move X19, X2
+	008 Move X21, X0
+	009 Call Object..ctor, X0
+	010 Move [X21+16], X20
+	011 Move [X21+24], X19
+	012 Move X20, [X31+16]
+	013 Move X19, [X31+24]
+	014 Move X30, [X31+32]
+	015 Move X21, [X31+40]
+	016 Return 
+

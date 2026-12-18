@@ -1,0 +1,45 @@
+Type: UnityEngine.Purchasing.Exceptions.FetchProductsException
+
+Method: UnityEngine.Purchasing.ProductFetchFailureDescription get_FailureDescription()
+
+Disassembly:
+	0x018A07C0 B 0x18A08E0
+	0x018A07C4 STP X30, X23, [X31 - 0x30]!
+
+ISIL:
+	001 Move X0, [X0+144]
+	002 Return X0
+
+Method: System.Void .ctor(UnityEngine.Purchasing.ProductFetchFailureDescription failureDescription)
+
+Disassembly:
+	0x0189ADC0 LDP X20, X19, [X31 + 0x10]
+	0x0189ADC4 LDR X30, [X31], #0x20
+	0x0189ADC8 RET
+	0x0189ADCC STR X30, [X31 - 0x30]!
+	0x0189ADD0 STP X22, X21, [X31 + 0x10]
+	0x0189ADD4 STP X20, X19, [X31 + 0x20]
+	0x0189ADD8 ADRP X19, 0x7C1000
+	0x0189ADDC ADRP X20, 0x5BD000
+	0x0189ADE0 LDRB W8, [X19 + 0x87]
+	0x0189ADE4 LDR X20, [X20 + 0xA70]
+	0x0189ADE8 TBNZ X8, 0x0, 0x189AE30
+	0x0189ADEC ADRP X0, 0x5BD000
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Compare X1, 0
+	005 JumpIfEqual {15}
+	006 Move X19, X1
+	007 Move X1, [X1+24]
+	008 Move X20, X0
+	009 Call IapException..ctor, X0, X1
+	010 Move [X20+144], X19
+	011 Move X20, [X31+16]
+	012 Move X19, [X31+24]
+	013 Move X30, [X31+32]
+	014 Return 
+	015 Call 0xD21814
+

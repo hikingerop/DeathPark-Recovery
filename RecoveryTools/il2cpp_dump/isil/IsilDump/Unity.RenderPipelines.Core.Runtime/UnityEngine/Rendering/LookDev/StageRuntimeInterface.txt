@@ -1,0 +1,151 @@
+Type: UnityEngine.Rendering.LookDev.StageRuntimeInterface
+
+Method: System.Void .ctor(System.Func`2<System.Boolean, UnityEngine.GameObject> AddGameObject, System.Func`1<UnityEngine.Camera> GetCamera, System.Func`1<UnityEngine.Light> GetSunLight)
+
+Disassembly:
+	0x01990C4C ADRP X23, 0x48F000
+	0x01990C50 LDR X23, [X23 + 0x6D8]
+	0x01990C54 LDR X0, [X8]
+	0x01990C58 LDR X1, [X23]
+	0x01990C5C BL 0xD1D6EC
+	0x01990C60 STR X0, [X22]
+	0x01990C64 CBZ X0, 0x1990CC4
+	0x01990C68 LDR X8, [X0]
+	0x01990C6C LDR X1, [X23]
+	0x01990C70 MOV X21, X0
+	0x01990C74 LDRH W9, [X8 + 0x12E]
+	0x01990C78 CBZ X9, 0x1990C9C
+	0x01990C7C LDR X10, [X8 + 0xB0]
+	0x01990C80 ADD X10, X10, 0x8
+	0x01990C84 LDUR X11, [X10 - 0x8]
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move X21, X1
+	007 Move X1, X31
+	008 Move X19, X3
+	009 Move X20, X2
+	010 Move X22, X0
+	011 Call Object..ctor, X0
+	012 Move [X22+16], X21
+	013 Move [X22+24], X20
+	014 Move [X22+32], X19
+	015 Move X20, [X31+32]
+	016 Move X19, [X31+40]
+	017 Move X22, [X31+16]
+	018 Move X21, [X31+24]
+	019 Move X30, [X31+48]
+	020 Return 
+
+Method: UnityEngine.GameObject AddGameObject(System.Boolean persistent = False)
+
+Disassembly:
+	0x01990C88 CMP X11, X1
+	0x01990C8C B.EQ 0x1990CAC
+	0x01990C90 SUBS X9, X9, 0x1
+	0x01990C94 ADD X10, X10, 0x10
+	0x01990C98 B.NE 0x1990C84
+	0x01990C9C MOV X0, X21
+	0x01990CA0 MOV W2, W31
+	0x01990CA4 BL 0xD54F0C
+	0x01990CA8 B 0x1990CB8
+	0x01990CAC LDRSW X9, [X10]
+	0x01990CB0 ADD X8, X8, X9, 0x4, LSL
+	0x01990CB4 ADD X0, X8, 0x138
+	0x01990CB8 LDP X8, X1, [X0]
+	0x01990CBC MOV X0, X21
+	0x01990CC0 BLR X8
+	0x01990CC4 CBNZ X20, 0x1990D00
+	0x01990CC8 MOV X0, X19
+
+ISIL:
+	001 Move X8, [X0+16]
+	002 Compare X8, 0
+	003 JumpIfEqual {18}
+	004 Subtract X31, X31, 32
+	005 Move [X31+16], X30
+	006 Move X10, [X8+24]
+	007 Move X0, [X8+64]
+	008 And W9, W1, 1
+	009 Move X3, [X8+40]
+	010 Add X1, X31, 28
+	011 Add X2, X31, 8
+	012 Move [X31+28], W9
+	013 NotImplemented "Instruction BLR not yet implemented."
+	014 Move X0, [X31+8]
+	015 Move X30, [X31+16]
+	016 Add X31, X31, 32
+	017 Return X0
+	018 Move X0, X31
+	019 Return X0
+
+Method: UnityEngine.Camera get_camera()
+
+Disassembly:
+	0x01990CCC LDP X20, X19, [X31 + 0x60]
+	0x01990CD0 LDP X22, X21, [X31 + 0x50]
+	0x01990CD4 LDP X24, X23, [X31 + 0x40]
+	0x01990CD8 LDP X30, X25, [X31 + 0x30]
+	0x01990CDC ADD X31, X31, 0x70
+	0x01990CE0 RET
+	0x01990CE4 MOV X0, X20
+	0x01990CE8 BL 0xD1DB94
+	0x01990CEC BL 0xD1D814
+	0x01990CF0 BL 0xD1D814
+	0x01990CF4 BL 0xD1D814
+	0x01990CF8 BL 0xD1D814
+	0x01990CFC BL 0xD1D814
+
+ISIL:
+	001 Move X8, [X0+24]
+	002 Compare X8, 0
+	003 JumpIfEqual {13}
+	004 Move [X31-16], X30
+	005 Move X9, [X8+24]
+	006 Move X0, [X8+64]
+	007 Add X1, X31, 8
+	008 Move X2, [X8+40]
+	009 NotImplemented "Instruction BLR not yet implemented."
+	010 Move X0, [X31+8]
+	011 Move X30, [X31+16]
+	012 Return X0
+	013 Move X0, X31
+	014 Return X0
+
+Method: UnityEngine.Light get_sunLight()
+
+Disassembly:
+	0x01990D00 MOV X0, X20
+	0x01990D04 BL 0xD1D80C
+	0x01990D08 B 0x1990D3C
+	0x01990D0C B 0x1990D3C
+	0x01990D10 B 0x1990D3C
+	0x01990D14 B 0x1990D3C
+	0x01990D18 B 0x1990D3C
+	0x01990D1C B 0x1990D3C
+	0x01990D20 B 0x1990D3C
+	0x01990D24 B 0x1990D3C
+	0x01990D28 B 0x1990D3C
+	0x01990D2C B 0x1990D3C
+	0x01990D30 B 0x1990D3C
+
+ISIL:
+	001 Move X8, [X0+32]
+	002 Compare X8, 0
+	003 JumpIfEqual {13}
+	004 Move [X31-16], X30
+	005 Move X9, [X8+24]
+	006 Move X0, [X8+64]
+	007 Add X1, X31, 8
+	008 Move X2, [X8+40]
+	009 NotImplemented "Instruction BLR not yet implemented."
+	010 Move X0, [X31+8]
+	011 Move X30, [X31+16]
+	012 Return X0
+	013 Move X0, X31
+	014 Return X0
+

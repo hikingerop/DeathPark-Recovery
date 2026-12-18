@@ -1,0 +1,90 @@
+Type: System.Xml.Schema.XmlSchemaChoice
+
+Method: System.Xml.Schema.XmlSchemaObjectCollection get_Items()
+
+Disassembly:
+	0x015BA75C LDR X0, [X0 + 0x50]
+	0x015BA760 RET
+
+ISIL:
+	001 Move X0, [X0+120]
+	002 Return X0
+
+Method: System.Boolean get_IsEmpty()
+
+Disassembly:
+	0x015BA764 STR X1, [X0 + 0x50]
+	0x015BA768 RET
+
+ISIL:
+	001 Move X1, X31
+	002 Call XmlSchemaParticle.get_IsEmpty, X0
+	003 Return X0
+
+Method: System.Void SetItems(System.Xml.Schema.XmlSchemaObjectCollection newItems)
+
+Disassembly:
+	0x015BA76C STR X1, [X0 + 0x58]
+	0x015BA770 RET
+
+ISIL:
+	001 Move [X0+120], X1
+	002 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x015BA774 LDR W0, [X0 + 0x60]
+	0x015BA778 RET
+	0x015BA77C STR W1, [X0 + 0x60]
+	0x015BA780 RET
+	0x015BA784 MOV X1, X31
+	0x015BA788 B 0x12D8828
+	0x015BA78C LDR X0, [X0 + 0x50]
+	0x015BA790 RET
+	0x015BA794 STR X1, [X0 + 0x50]
+	0x015BA798 RET
+	0x015BA79C LDRB W0, [X0 + 0x58]
+	0x015BA7A0 RET
+	0x015BA7A4 STP X30, X21, [X31 - 0x20]!
+	0x015BA7A8 STP X20, X19, [X31 + 0x10]
+	0x015BA7AC ADRP X21, 0xA9F000
+	0x015BA7B0 MOV W19, W1
+	0x015BA7B4 MOV X20, X0
+	0x015BA7B8 LDRB W8, [X21 + 0xB17]
+	0x015BA7BC TBNZ X8, 0x0, 0x15BA7E0
+	0x015BA7C0 ADRP X0, 0x887000
+	0x015BA7C4 LDR X0, [X0 + 0x350]
+	0x015BA7C8 BL 0xD1D5B4
+	0x015BA7CC ADRP X0, 0x887000
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X19, X0
+	006 Move W8, [0xAA3ADF]
+	007 Move X21, [0x88B770]
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x88B770]
+	013 Call 0xD215B4
+	014 Move W8, 1
+	015 Move [X20+2783], W8
+	016 Move X0, [X21]
+	017 Call 0xD21804
+	018 Move X1, X31
+	019 Move X20, X0
+	020 Call CollectionBase..ctor, X0
+	021 Move X0, X19
+	022 Move [X19+120], X20
+	023 Move X20, [X31+16]
+	024 Move X19, [X31+24]
+	025 Move X30, [X31+32]
+	026 Move X21, [X31+40]
+	027 Call XmlSchemaGroupBase..ctor, X0
+	028 Return 
+

@@ -1,0 +1,93 @@
+Type: System.ComponentModel.CollectionChangeEventArgs
+
+Method: System.Void .ctor(System.ComponentModel.CollectionChangeAction action, System.Object element)
+
+Disassembly:
+	0x01719D30 MOV X0, X19
+	0x01719D34 LDR X8, [X8 + 0x5C8]
+	0x01719D38 LDR X1, [X8]
+	0x01719D3C ADRP X8, 0x733000
+	0x01719D40 LDR X8, [X8 + 0x190]
+	0x01719D44 LDR X3, [X20]
+	0x01719D48 LDR X2, [X8]
+	0x01719D4C BL 0xFC4078
+	0x01719D50 ADRP X8, 0x733000
+	0x01719D54 MOV X0, X19
+	0x01719D58 LDR X8, [X8 + 0x2C8]
+	0x01719D5C LDR X1, [X8]
+	0x01719D60 ADRP X8, 0x733000
+	0x01719D64 LDR X8, [X8 + 0x420]
+	0x01719D68 LDR X3, [X20]
+	0x01719D6C LDR X2, [X8]
+	0x01719D70 BL 0xFC4078
+	0x01719D74 ADRP X8, 0x719000
+	0x01719D78 MOV X0, X19
+	0x01719D7C LDR X8, [X8 + 0x190]
+	0x01719D80 LDR X1, [X8]
+	0x01719D84 ADRP X8, 0x706000
+	0x01719D88 LDR X8, [X8 + 0x6E8]
+	0x01719D8C LDR X3, [X20]
+	0x01719D90 LDR X2, [X8]
+	0x01719D94 BL 0xFC4078
+	0x01719D98 ADRP X8, 0x732000
+	0x01719D9C MOV X0, X19
+	0x01719DA0 LDR X8, [X8 + 0xDB0]
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31-40], X23
+	003 Move [X31+16], X22
+	004 Move [X31+24], X21
+	005 Move [X31+32], X20
+	006 Move [X31+40], X19
+	007 Move X19, X2
+	008 Move W8, [0x9455EB]
+	009 Move X23, [0x709DD8]
+	010 Move W20, W1
+	011 Move X21, X0
+	012 Move TEMP, X8
+	013 And TEMP, TEMP, 1
+	014 Compare TEMP, 1
+	015 JumpIfEqual {20}
+	016 Move X0, [0x709DD8]
+	017 Call 0xD215B4
+	018 Move W8, 1
+	019 Move [X22+1515], W8
+	020 Move X0, [X23]
+	021 Move W8, [X0+228]
+	022 Compare W8, 0
+	023 JumpIfNotEqual {25}
+	024 Call 0xD216E8
+	025 Move X0, X21
+	026 Move X1, X31
+	027 Call EventArgs..ctor, X0
+	028 Move [X21+16], W20
+	029 Move [X21+24], X19
+	030 Move X20, [X31+32]
+	031 Move X19, [X31+40]
+	032 Move X22, [X31+16]
+	033 Move X21, [X31+24]
+	034 Move X30, [X31+48]
+	035 Move X23, [X31+56]
+	036 Return 
+
+Method: System.ComponentModel.CollectionChangeAction get_Action()
+
+Disassembly:
+	0x01719DA4 LDR X1, [X8]
+	0x01719DA8 ADRP X8, 0x733000
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+
+Method: System.Object get_Element()
+
+Disassembly:
+	0x01719DAC LDR X8, [X8 + 0x430]
+	0x01719DB0 LDR X3, [X20]
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+

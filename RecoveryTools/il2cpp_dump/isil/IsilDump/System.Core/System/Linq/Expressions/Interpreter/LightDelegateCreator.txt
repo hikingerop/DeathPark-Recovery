@@ -1,0 +1,136 @@
+Type: System.Linq.Expressions.Interpreter.LightDelegateCreator
+
+Method: System.Void .ctor(System.Linq.Expressions.Interpreter.Interpreter interpreter, System.Linq.Expressions.LambdaExpression lambda)
+
+Disassembly:
+	0x01405AA8 ADRP X19, 0xC53000
+	0x01405AAC ADRP X20, 0xA38000
+	0x01405AB0 LDRB W8, [X19 + 0xE1C]
+	0x01405AB4 LDR X20, [X20 + 0x330]
+	0x01405AB8 TBNZ X8, 0x0, 0x1405AD0
+	0x01405ABC ADRP X0, 0xA38000
+	0x01405AC0 LDR X0, [X0 + 0x330]
+	0x01405AC4 BL 0xD1D5B4
+	0x01405AC8 MOVZ W8, 0x1
+	0x01405ACC STRB W8, [X19 + 0xE1C]
+	0x01405AD0 LDR X0, [X20]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X20, X1
+	006 Move X1, X31
+	007 Move X19, X2
+	008 Move X21, X0
+	009 Call Object..ctor, X0
+	010 Move [X21+16], X19
+	011 Move [X21+24], X20
+	012 Move X20, [X31+16]
+	013 Move X19, [X31+24]
+	014 Move X30, [X31+32]
+	015 Move X21, [X31+40]
+	016 Return 
+
+Method: System.Linq.Expressions.Interpreter.Interpreter get_Interpreter()
+
+Disassembly:
+	0x01405AD4 LDP X20, X19, [X31 + 0x10]
+	0x01405AD8 LDR X30, [X31], #0x20
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Delegate CreateDelegate()
+
+Disassembly:
+	0x01405ADC RET
+	0x01405AE0 STR X30, [X31 - 0x20]!
+
+ISIL:
+	001 Move X1, X31
+
+Method: System.Delegate CreateDelegate(System.Runtime.CompilerServices.IStrongBox[] closure)
+
+Disassembly:
+	0x01405AE4 STP X20, X19, [X31 + 0x10]
+	0x01405AE8 MOV W19, W1
+	0x01405AEC MOV X1, X31
+	0x01405AF0 MOV X20, X0
+	0x01405AF4 BL 0x13E5E94
+	0x01405AF8 STR W19, [X20 + 0x10]
+	0x01405AFC LDP X20, X19, [X31 + 0x10]
+	0x01405B00 LDR X30, [X31], #0x20
+	0x01405B04 RET
+	0x01405B08 STP X30, X23, [X31 - 0x30]!
+	0x01405B0C STP X22, X21, [X31 + 0x10]
+	0x01405B10 STP X20, X19, [X31 + 0x20]
+	0x01405B14 ADRP X21, 0xC53000
+	0x01405B18 MOV X20, X1
+	0x01405B1C MOV X19, X0
+	0x01405B20 LDRB W8, [X21 + 0xE1D]
+	0x01405B24 TBNZ X8, 0x0, 0x1405B48
+	0x01405B28 ADRP X0, 0xA38000
+	0x01405B2C LDR X0, [X0 + 0x320]
+	0x01405B30 BL 0xD1D5B4
+	0x01405B34 ADRP X0, 0xA38000
+	0x01405B38 LDR X0, [X0 + 0x328]
+	0x01405B3C BL 0xD1D5B4
+	0x01405B40 MOVZ W8, 0x1
+	0x01405B44 STRB W8, [X21 + 0xE1D]
+	0x01405B48 CBZ X20, 0x1405BD0
+	0x01405B4C LDR X21, [X20 + 0x38]
+	0x01405B50 CBZ X21, 0x1405BD0
+	0x01405B54 LDRSW X22, [X19 + 0x10]
+	0x01405B58 LDR W8, [X21 + 0x18]
+	0x01405B5C CMP W22, W8
+	0x01405B60 B.CS 0x1405BD4
+	0x01405B64 ADRP X8, 0xA38000
+	0x01405B68 ADD X23, X21, X22, 0x3, LSL
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move X20, X1
+	007 Move W8, [0xC57DF2]
+	008 Move X22, [0xA3B230]
+	009 Move X21, X0
+	010 Move TEMP, X8
+	011 And TEMP, TEMP, 1
+	012 Compare TEMP, 1
+	013 JumpIfEqual {18}
+	014 Move X0, [0xA3B230]
+	015 Call 0xD215B4
+	016 Move W8, 1
+	017 Move [X19+3570], W8
+	018 Move X0, [X22]
+	019 Call 0xD21804
+	020 Move X1, X21
+	021 Move X2, X20
+	022 Move X19, X0
+	023 Call LightLambda..ctor, X0, X1, X2
+	024 Move X0, [X21+16]
+	025 Compare X0, 0
+	026 JumpIfEqual {42}
+	027 Move X8, [X0]
+	028 Move X9, [X8+392]
+	029 Move X1, [X8+400]
+	030 NotImplemented "Instruction BLR not yet implemented."
+	031 Compare X19, 0
+	032 JumpIfEqual {42}
+	033 Move X1, X0
+	034 Move X0, X19
+	035 Move X20, [X31+32]
+	036 Move X19, [X31+40]
+	037 Move X22, [X31+16]
+	038 Move X21, [X31+24]
+	039 Move X30, [X31+48]
+	040 Call LightLambda.MakeDelegate, X0, X1
+	041 Return X0
+	042 Call 0xD21814
+

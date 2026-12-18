@@ -1,0 +1,70 @@
+Type: System.Diagnostics.Tracing.EventAttribute
+
+Method: System.Void .ctor(System.Int32 eventId)
+
+Disassembly:
+	0x01248350 ADD X8, X8, X9, 0x3, LSL
+	0x01248354 LDR X0, [X8 + 0x20]
+	0x01248358 LDP X30, X19, [X31], #0x10
+	0x0124835C RET
+	0x01248360 ADRP X0, 0xBDC000
+	0x01248364 LDR X0, [X0 + 0xE0]
+	0x01248368 BL 0xD1D5C8
+	0x0124836C BL 0xD1D804
+	0x01248370 MOV X19, X0
+	0x01248374 ADRP X0, 0xBDF000
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W19, W1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Attribute..ctor, X0
+	008 Move [X20+16], W19
+	009 Move X20, [X31+16]
+	010 Move X19, [X31+24]
+	011 Move X30, [X31+32]
+	012 Return 
+
+Method: System.Void set_EventId(System.Int32 value)
+
+Disassembly:
+	0x01248378 LDR X0, [X0 + 0x18]
+	0x0124837C BL 0xD1D5C8
+
+ISIL:
+	001 Move [X0+16], W1
+	002 Return 
+
+Method: System.Void set_Level(System.Diagnostics.Tracing.EventLevel value)
+
+Disassembly:
+	0x01248380 MOV X1, X0
+	0x01248384 MOV X0, X19
+
+ISIL:
+	001 Move [X0+20], W1
+	002 Return 
+
+Method: System.Void set_Keywords(System.Diagnostics.Tracing.EventKeywords value)
+
+Disassembly:
+	0x01248388 MOV X2, X31
+	0x0124838C BL 0x12977C8
+
+ISIL:
+	001 Move [X0+24], X1
+	002 Return 
+
+Method: System.Void set_Message(System.String value)
+
+Disassembly:
+	0x01248390 ADRP X0, 0xBEA000
+	0x01248394 LDR X0, [X0 + 0xAA0]
+
+ISIL:
+	001 Move [X0+32], X1
+	002 Return 
+

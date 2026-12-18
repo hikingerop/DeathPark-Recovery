@@ -1,0 +1,49 @@
+Type: System.Threading.TimeoutHelper
+
+Method: System.UInt32 GetTime()
+
+Disassembly:
+	0x012FCCBC BL 0xD1D814
+	0x012FCCC0 BL 0xD1D838
+
+ISIL:
+	001 Move X0, X31
+	002 Call Environment.get_TickCount
+	003 Return X0
+
+Method: System.Int32 UpdateTimeOut(System.UInt32 startTime, System.Int32 originalWaitMillisecondsTimeout)
+
+Disassembly:
+	0x012FCDBC ADD X0, X31, 0x0
+	0x012FCDC0 BL 0xCDA778
+	0x012FCDC4 B 0x12FCDD0
+	0x012FCDC8 MOV X20, X1
+	0x012FCDCC MOV X21, X0
+	0x012FCDD0 CMP W20, 0x1
+	0x012FCDD4 B.NE 0x12FCE8C
+	0x012FCDD8 MOV X0, X21
+	0x012FCDDC BL 0x1D18610
+	0x012FCDE0 MOV X19, X0
+	0x012FCDE4 ADRP X0, 0xB22000
+	0x012FCDE8 LDR X0, [X0 + 0x578]
+	0x012FCDEC BL 0xD1D5C8
+	0x012FCDF0 LDR X8, [X19]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W20, W0
+	005 Move X0, X31
+	006 Move W19, W1
+	007 Call Environment.get_TickCount
+	008 Subtract W8, W0, W20
+	009 Subtract W9, W19, W8
+	010 Move X20, [X31+16]
+	011 Move X19, [X31+24]
+	012 NotImplemented "Instruction BIC not yet implemented."
+	013 NotImplemented "Instruction CMP not yet implemented."
+	014 NotImplemented "Instruction CSEL not yet implemented."
+	015 Move X30, [X31+32]
+	016 Return X0
+

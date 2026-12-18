@@ -1,0 +1,56 @@
+Type: System.Xml.Schema.XmlSchemaImport
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x015BEDA4 LDRH W9, [X8 + 0x12E]
+	0x015BEDA8 LDR X10, [X10 + 0xBD0]
+	0x015BEDAC LDR X1, [X10]
+	0x015BEDB0 CBZ X9, 0x15BEDD4
+	0x015BEDB4 LDR X10, [X8 + 0xB0]
+	0x015BEDB8 ADD X10, X10, 0x8
+	0x015BEDBC LDUR X11, [X10 - 0x8]
+	0x015BEDC0 CMP X11, X1
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X1, X31
+	004 Move X19, X0
+	005 Call Object..ctor, X0
+	006 Move W8, 2
+	007 Move [X19+96], W8
+	008 Move X30, [X31+16]
+	009 Move X19, [X31+24]
+	010 Return 
+
+Method: System.String get_Namespace()
+
+Disassembly:
+	0x015BEDC4 B.EQ 0x15BEDE4
+	0x015BEDC8 SUBS X9, X9, 0x1
+
+ISIL:
+	001 Move X0, [X0+104]
+	002 Return X0
+
+Method: System.Void set_Namespace(System.String value)
+
+Disassembly:
+	0x015BEDCC ADD X10, X10, 0x10
+	0x015BEDD0 B.NE 0x15BEDBC
+
+ISIL:
+	001 Move [X0+104], X1
+	002 Return 
+
+Method: System.Void AddAnnotation(System.Xml.Schema.XmlSchemaAnnotation annotation)
+
+Disassembly:
+	0x015BEDD4 MOV X0, X25
+	0x015BEDD8 MOV W2, W31
+
+ISIL:
+	001 Move [X0+112], X1
+	002 Return 
+

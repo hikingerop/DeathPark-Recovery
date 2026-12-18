@@ -1,0 +1,105 @@
+Type: UnityEngine.Rendering.GPUDrivenRendererDataNativeCallback
+
+Method: System.Void .ctor(System.Object object, System.IntPtr method)
+
+Disassembly:
+	0x01A6F2B4 BL 0x1A6F2E4
+	0x01A6F2B8 LDR X8, [X21]
+	0x01A6F2BC LDR X8, [X8 + 0xB8]
+	0x01A6F2C0 STR X20, [X8]
+	0x01A6F2C4 LDP X20, X19, [X31 + 0x20]
+	0x01A6F2C8 LDR X8, [X21]
+	0x01A6F2CC LDP X22, X21, [X31 + 0x10]
+	0x01A6F2D0 LDR X8, [X8 + 0xB8]
+	0x01A6F2D4 LDR X9, [X8]
+	0x01A6F2D8 STR X9, [X8 + 0x8]
+	0x01A6F2DC LDR X30, [X31], #0x30
+	0x01A6F2E0 RET
+	0x01A6F2E4 STP X30, X21, [X31 - 0x20]!
+	0x01A6F2E8 STP X20, X19, [X31 + 0x10]
+	0x01A6F2EC LDR X8, [X2 + 0x8]
+	0x01A6F2F0 MOV X19, X0
+	0x01A6F2F4 STP X1, X2, [X0 + 0x20]
+	0x01A6F2F8 LDRB W21, [X2 + 0x52]
+	0x01A6F2FC STR X0, [X0 + 0x40]
+	0x01A6F300 MOV X20, X1
+	0x01A6F304 STR X8, [X0 + 0x10]
+	0x01A6F308 MOV X0, X2
+	0x01A6F30C BL 0xD1D670
+	0x01A6F310 TBZ X0, 0x0, 0x1A6F328
+	0x01A6F314 CMP W21, 0x2
+	0x01A6F318 B.NE 0x1A6F344
+	0x01A6F31C ADRP X8, 0xFFFFFFFFFF294000
+	0x01A6F320 ADD X8, X8, 0xF14
+	0x01A6F324 B 0x1A6F338
+	0x01A6F328 CMP W21, 0x1
+	0x01A6F32C B.NE 0x1A6F340
+	0x01A6F330 ADRP X8, 0xFFFFFFFFFF294000
+	0x01A6F334 ADD X8, X8, 0xEF0
+	0x01A6F338 STR X8, [X19 + 0x18]
+	0x01A6F33C B 0x1A6F354
+	0x01A6F340 CBZ X20, 0x1A6F36C
+	0x01A6F344 LDR X8, [X19 + 0x10]
+	0x01A6F348 LDR X9, [X19 + 0x20]
+	0x01A6F34C STR X8, [X19 + 0x18]
+	0x01A6F350 STR X9, [X19 + 0x40]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X8, [X2+8]
+	006 Move X19, X0
+	007 Move [X0+32], X1
+	008 Move [X0+40], X2
+	009 Move W21, [X2+82]
+	010 Move [X0+64], X0
+	011 Move X20, X1
+	012 Move [X0+16], X8
+	013 Move X0, X2
+	014 Call 0xD21670
+	015 Move TEMP, X0
+	016 And TEMP, TEMP, 1
+	017 Compare TEMP, 1
+	018 JumpIfNotEqual {21}
+	019 NotImplemented "Instruction CMP not yet implemented."
+	020 Add X8, X8, 1352
+	021 NotImplemented "Instruction CMP not yet implemented."
+	022 Add X8, X8, 1312
+	023 Move [X19+24], X8
+	024 Compare X20, 0
+	025 Invalid "Jump target not found in method."
+	026 Move X8, [X19+16]
+	027 Move X9, [X19+32]
+	028 Move [X19+24], X8
+	029 Move [X19+64], X9
+	030 Add X8, X8, 1200
+	031 Move [X19+56], X8
+	032 Move X20, [X31+16]
+	033 Move X19, [X31+24]
+	034 Move X30, [X31+32]
+	035 Move X21, [X31+40]
+	036 Return 
+	037 Add X1, X1, 2348
+	038 Move X0, X31
+	039 Call 0xD21830
+	040 Move X1, X31
+	041 Call 0xD216D8
+
+Method: System.Void Invoke(in UnityEngine.Rendering.GPUDrivenRendererGroupDataNative rendererDataNative, System.Collections.Generic.List`1<UnityEngine.Mesh> meshes, System.Collections.Generic.List`1<UnityEngine.Material> materials, UnityEngine.Rendering.GPUDrivenRendererDataCallback callback)
+
+Disassembly:
+	0x01A6F354 ADRP X8, 0xFFFFFFFFFF294000
+	0x01A6F358 ADD X8, X8, 0xE90
+	0x01A6F35C STR X8, [X19 + 0x38]
+	0x01A6F360 LDP X20, X19, [X31 + 0x10]
+	0x01A6F364 LDP X30, X21, [X31], #0x20
+
+ISIL:
+	001 Move X8, [X0+64]
+	002 Move X6, [X0+24]
+	003 Move X5, [X0+40]
+	004 Move X0, X8
+	005 CallNoReturn X6
+

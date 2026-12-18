@@ -1,0 +1,382 @@
+Type: UnityEngine.UIElements.AtlasBase
+
+Method: System.Boolean TryGetAtlas(UnityEngine.UIElements.VisualElement ctx, UnityEngine.Texture2D src, out UnityEngine.UIElements.TextureId atlas, out UnityEngine.RectInt atlasRect)
+
+Disassembly:
+	0x01B24008 BLR X9
+	0x01B2400C MOV X21, X0
+	0x01B24010 ADD X0, X31, 0x8
+	0x01B24014 ADD X1, X20, 0x8
+	0x01B24018 MOVZ W2, 0x98
+	0x01B2401C BL 0x1D185E0
+	0x01B24020 LDR X0, [X22]
+	0x01B24024 ADD X1, X31, 0x8
+	0x01B24028 BL 0xD1D6F0
+	0x01B2402C LDR X8, [X23]
+	0x01B24030 MOV X2, X0
+	0x01B24034 MOV X1, X21
+	0x01B24038 MOV X3, X31
+	0x01B2403C MOV X0, X8
+	0x01B24040 BL 0x1145304
+	0x01B24044 CMP W19, 0x2
+	0x01B24048 MOV X20, X0
+	0x01B2404C B.LE 0x1B2406C
+	0x01B24050 CMP W19, 0x3
+	0x01B24054 B.EQ 0x1B2407C
+	0x01B24058 CMP W19, 0x4
+	0x01B2405C B.NE 0x1B2410C
+	0x01B24060 ADRP X8, 0x344000
+	0x01B24064 LDR X8, [X8 + 0x198]
+	0x01B24068 B 0x1B24084
+	0x01B2406C B.NE 0x1B240AC
+	0x01B24070 ADRP X8, 0x344000
+	0x01B24074 LDR X8, [X8 + 0x1A0]
+	0x01B24078 B 0x1B24084
+	0x01B2407C ADRP X8, 0x344000
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move X19, X4
+	007 Move W8, [0x540698]
+	008 Move X21, [0x347E48]
+	009 Move X20, X3
+	010 Move TEMP, X8
+	011 And TEMP, TEMP, 1
+	012 Compare TEMP, 1
+	013 JumpIfEqual {18}
+	014 Move X0, [0x347E48]
+	015 Call 0xD215B4
+	016 Move W8, 1
+	017 Move [X22+1688], W8
+	018 Move X8, [X21]
+	019 Move W9, [X8+228]
+	020 Compare W9, 0
+	021 JumpIfNotEqual {25}
+	022 Move X0, X8
+	023 Call 0xD216E8
+	024 Move X8, [X21]
+	025 Move X8, [X8+184]
+	026 Move X22, [X31+16]
+	027 Move X21, [X31+24]
+	028 Move W0, W31
+	029 Move W8, [X8]
+	030 Move [X20], W8
+	031 Move [X19], X31
+	032 Move [X19+8], X31
+	033 Move X20, [X31+32]
+	034 Move X19, [X31+40]
+	035 Move X30, [X31+48]
+	036 Return X0
+
+Method: System.Void ReturnAtlas(UnityEngine.UIElements.VisualElement ctx, UnityEngine.Texture2D src, UnityEngine.UIElements.TextureId atlas)
+
+Disassembly:
+	0x01B24080 LDR X8, [X8 + 0x188]
+
+ISIL:
+	001 Return 
+
+Method: System.Void Reset()
+
+Disassembly:
+	0x01B24084 LDR X1, [X8]
+
+ISIL:
+	001 Return 
+
+Method: System.Void OnAssignedToPanel(UnityEngine.UIElements.IPanel panel)
+
+Disassembly:
+	0x01B24088 MOV X0, X20
+
+ISIL:
+	001 Return 
+
+Method: System.Void OnRemovedFromPanel(UnityEngine.UIElements.IPanel panel)
+
+Disassembly:
+	0x01B2408C MOV X2, X31
+
+ISIL:
+	001 Return 
+
+Method: System.Void OnUpdateDynamicTextures(UnityEngine.UIElements.IPanel panel)
+
+Disassembly:
+	0x01B24090 BL 0x113A614
+
+ISIL:
+	001 Return 
+
+Method: System.Void InvokeAssignedToPanel(UnityEngine.UIElements.IPanel panel)
+
+Disassembly:
+	0x01B24094 LDP X20, X19, [X31 + 0xC0]
+	0x01B24098 LDP X22, X21, [X31 + 0xB0]
+	0x01B2409C LDP X30, X23, [X31 + 0xA0]
+
+ISIL:
+	001 Move X8, [X0]
+	002 Move X3, [X8+424]
+	003 Move X2, [X8+432]
+	004 CallNoReturn X3
+
+Method: System.Void InvokeRemovedFromPanel(UnityEngine.UIElements.IPanel panel)
+
+Disassembly:
+	0x01B240A0 ADD X31, X31, 0xD0
+	0x01B240A4 RET
+	0x01B240A8 BL 0xD1D814
+
+ISIL:
+	001 Move X8, [X0]
+	002 Move X3, [X8+440]
+	003 Move X2, [X8+448]
+	004 CallNoReturn X3
+
+Method: System.Void InvokeUpdateDynamicTextures(UnityEngine.UIElements.IPanel panel)
+
+Disassembly:
+	0x01B240AC CMP W19, 0x2
+	0x01B240B0 B.CS 0x1B24118
+	0x01B240B4 ADRP X0, 0x301000
+
+ISIL:
+	001 Move X8, [X0]
+	002 Move X3, [X8+456]
+	003 Move X2, [X8+464]
+	004 CallNoReturn X3
+
+Method: System.Void RepaintTexturedElements(UnityEngine.UIElements.IPanel panel)
+
+Disassembly:
+	0x01B240B8 LDR X0, [X0 + 0x268]
+	0x01B240BC BL 0xD1D5C8
+	0x01B240C0 MOV X1, X0
+	0x01B240C4 MOV X0, X20
+	0x01B240C8 MOV X2, X31
+	0x01B240CC BL 0x113A614
+	0x01B240D0 MOV X19, X0
+	0x01B240D4 ADRP X0, 0x300000
+	0x01B240D8 LDR X0, [X0 + 0xE0]
+	0x01B240DC BL 0xD1D5C8
+	0x01B240E0 BL 0xD1D804
+	0x01B240E4 MOV X1, X19
+	0x01B240E8 MOV X2, X31
+	0x01B240EC MOV X20, X0
+	0x01B240F0 BL 0x12977C8
+	0x01B240F4 ADRP X0, 0x344000
+	0x01B240F8 LDR X0, [X0 + 0x1A8]
+	0x01B240FC BL 0xD1D5C8
+	0x01B24100 MOV X1, X0
+	0x01B24104 MOV X0, X20
+	0x01B24108 BL 0xD1D6D8
+	0x01B2410C SUB W8, W19, 0x5
+	0x01B24110 CMP W8, 0x2
+	0x01B24114 B.CC 0x1B240B4
+	0x01B24118 ADRP X0, 0x2FC000
+	0x01B2411C LDR X0, [X0 + 0x750]
+	0x01B24120 BL 0xD1D5C8
+	0x01B24124 BL 0xD1D804
+	0x01B24128 MOV X1, X31
+	0x01B2412C MOV X19, X0
+	0x01B24130 BL 0x1226060
+	0x01B24134 ADRP X0, 0x344000
+	0x01B24138 LDR X0, [X0 + 0x1A8]
+	0x01B2413C BL 0xD1D5C8
+	0x01B24140 MOV X1, X0
+	0x01B24144 MOV X0, X19
+	0x01B24148 BL 0xD1D6D8
+	0x01B2414C SUB X31, X31, 0xD0
+	0x01B24150 STR X30, [X31 + 0x90]
+	0x01B24154 STP X24, X23, [X31 + 0xA0]
+	0x01B24158 STP X22, X21, [X31 + 0xB0]
+	0x01B2415C STP X20, X19, [X31 + 0xC0]
+	0x01B24160 ADRP X24, 0x53C000
+	0x01B24164 ADRP X23, 0x340000
+	0x01B24168 ADRP X22, 0x344000
+	0x01B2416C LDRB W8, [X24 + 0x6CB]
+	0x01B24170 LDR X23, [X23 + 0x810]
+	0x01B24174 LDR X22, [X22 + 0x1B0]
+	0x01B24178 MOV X21, X2
+	0x01B2417C MOV X20, X1
+	0x01B24180 MOV W19, W0
+	0x01B24184 TBNZ X8, 0x0, 0x1B241CC
+	0x01B24188 ADRP X0, 0x340000
+	0x01B2418C LDR X0, [X0 + 0x810]
+	0x01B24190 BL 0xD1D5B4
+	0x01B24194 ADRP X0, 0x344000
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X0
+	005 Move W8, [0x540699]
+	006 Move TEMP, X8
+	007 And TEMP, TEMP, 1
+	008 Compare TEMP, 1
+	009 JumpIfEqual {16}
+	010 Move X0, [0x307878]
+	011 Call 0xD215B4
+	012 Move X0, [0x347E50]
+	013 Call 0xD215B4
+	014 Move W8, 1
+	015 Move [X20+1689], W8
+	016 Compare X19, 0
+	017 JumpIfEqual {28}
+	018 Move X8, [0x307878]
+	019 Move X9, [X8]
+	020 Move X8, [X19]
+	021 Move W11, [X8+304]
+	022 Move W10, [X9+304]
+	023 NotImplemented "Instruction CMP not yet implemented."
+	024 Move X11, [X8+200]
+	025 Add X10, X11, X10
+	026 NotImplemented "Instruction LDUR not yet implemented."
+	027 NotImplemented "Instruction CMP not yet implemented."
+	028 Move X20, [X31+16]
+	029 Move X19, [X31+24]
+	030 Move X30, [X31+32]
+	031 Return 
+	032 Move X9, [X8+1112]
+	033 Move X2, [X8+1120]
+	034 Move X0, X19
+	035 Move W1, 6
+	036 NotImplemented "Instruction BLR not yet implemented."
+	037 Compare X0, 0
+	038 JumpIfEqual {28}
+	039 Move X8, [0x347E50]
+	040 Move X9, [X0]
+	041 Move X8, [X8]
+	042 Move W11, [X9+304]
+	043 Move W10, [X8+304]
+	044 NotImplemented "Instruction CMP not yet implemented."
+	045 Move X9, [X9+200]
+	046 Add X9, X9, X10
+	047 NotImplemented "Instruction LDUR not yet implemented."
+	048 NotImplemented "Instruction CMP not yet implemented."
+	049 Move X0, [X0+48]
+	050 Compare X0, 0
+	051 JumpIfEqual {28}
+	052 Move X20, [X31+16]
+	053 Move X19, [X31+24]
+	054 Move X1, X31
+	055 Move X30, [X31+32]
+	056 Call RenderChain.RepaintTexturedElements, X0
+	057 Return 
+
+Method: System.Void SetDynamicTexture(UnityEngine.UIElements.TextureId id, UnityEngine.Texture texture)
+
+Disassembly:
+	0x01B24198 LDR X0, [X0 + 0x1B8]
+	0x01B2419C BL 0xD1D5B4
+	0x01B241A0 ADRP X0, 0x344000
+	0x01B241A4 LDR X0, [X0 + 0x1B0]
+	0x01B241A8 BL 0xD1D5B4
+	0x01B241AC ADRP X0, 0x344000
+	0x01B241B0 LDR X0, [X0 + 0x1C0]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {8}
+	004 And X1, X1, 0
+	005 Move X3, X31
+	006 Call TextureRegistry.UpdateDynamic, X0, X1, X2
+	007 Return 
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x01B241B4 BL 0xD1D5B4
+	0x01B241B8 ADRP X0, 0x344000
+	0x01B241BC LDR X0, [X0 + 0x1C8]
+	0x01B241C0 BL 0xD1D5B4
+	0x01B241C4 MOVZ W8, 0x1
+	0x01B241C8 STRB W8, [X24 + 0x6CB]
+	0x01B241CC ADD X0, X31, 0x0
+	0x01B241D0 MOV X1, X21
+	0x01B241D4 MOVZ W2, 0x90
+	0x01B241D8 BL 0x1D185E0
+	0x01B241DC LDR X0, [X23]
+	0x01B241E0 ADD X1, X31, 0x0
+	0x01B241E4 BL 0xD1D6F0
+	0x01B241E8 LDR X22, [X22]
+	0x01B241EC MOV X21, X0
+	0x01B241F0 CBZ X20, 0x1B24218
+	0x01B241F4 MOV X0, X20
+	0x01B241F8 MOV X1, X31
+	0x01B241FC BL 0x12D8F7C
+	0x01B24200 CBZ X0, 0x1B24334
+	0x01B24204 LDR X8, [X0]
+	0x01B24208 LDP X9, X1, [X8 + 0x1B8]
+	0x01B2420C BLR X9
+	0x01B24210 MOV X2, X0
+	0x01B24214 B 0x1B2421C
+	0x01B24218 MOV X2, X31
+	0x01B2421C MOV X0, X22
+	0x01B24220 MOV X1, X21
+	0x01B24224 MOV X3, X31
+	0x01B24228 BL 0x1145304
+	0x01B2422C CMP W19, 0x2
+	0x01B24230 MOV X20, X0
+	0x01B24234 B.LE 0x1B24254
+	0x01B24238 CMP W19, 0x3
+	0x01B2423C B.EQ 0x1B24264
+	0x01B24240 CMP W19, 0x4
+	0x01B24244 B.NE 0x1B242F4
+	0x01B24248 ADRP X8, 0x344000
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X19, X0
+	006 Move W8, [0x54069A]
+	007 Move X20, [0x347E58]
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x347E58]
+	013 Call 0xD215B4
+	014 Move W8, 1
+	015 Move [X21+1690], W8
+	016 Move X0, [X20]
+	017 Move W8, [X0+228]
+	018 Compare W8, 0
+	019 Invalid "Jump target not found in method."
+	020 Call 0xD216E8
+	021 Move W8, [0x54074C]
+	022 Compare W8, 0
+	023 JumpIfNotEqual {28}
+	024 Move X0, [0x347E58]
+	025 Call 0xD215B4
+	026 Move W8, 1
+	027 Move [X21+1868], W8
+	028 Move X0, [X20]
+	029 Move W8, [X0+228]
+	030 Compare W8, 0
+	031 JumpIfNotEqual {34}
+	032 Call 0xD216E8
+	033 Move X0, [X20]
+	034 Move X8, [X0+184]
+	035 Move X0, X19
+	036 Move X1, X31
+	037 Move X8, [X8]
+	038 Move [X19+16], X8
+	039 Move X20, [X31+16]
+	040 Move X19, [X31+24]
+	041 Move X30, [X31+32]
+	042 Move X21, [X31+40]
+	043 Call Object..ctor, X0
+	044 Return 
+

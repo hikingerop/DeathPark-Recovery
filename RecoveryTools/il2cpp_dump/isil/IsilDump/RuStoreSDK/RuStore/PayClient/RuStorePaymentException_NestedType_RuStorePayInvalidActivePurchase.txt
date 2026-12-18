@@ -1,0 +1,43 @@
+Type: RuStore.PayClient.RuStorePaymentException+RuStorePayInvalidActivePurchase
+
+Method: System.Void .ctor(System.String name, System.String description, RuStore.RuStoreError cause)
+
+Disassembly:
+	0x013A47DC BL 0x1D18610
+	0x013A47E0 LDR X21, [X0]
+	0x013A47E4 STR X21, [X31 + 0x8]
+	0x013A47E8 BL 0x1D18620
+	0x013A47EC LDR X8, [X31 + 0x10]
+	0x013A47F0 B 0x13A4574
+	0x013A47F4 MOV X22, X0
+	0x013A47F8 ADD X0, X31, 0x8
+	0x013A47FC BL 0xC4450C
+	0x013A4800 MOV X0, X22
+	0x013A4804 BL 0xE09EDC
+	0x013A4808 BL 0xC44470
+	0x013A480C SUB X31, X31, 0x50
+	0x013A4810 STP X30, X23, [X31 + 0x20]
+	0x013A4814 STP X22, X21, [X31 + 0x30]
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move X21, X1
+	007 Move X1, X31
+	008 Move X19, X3
+	009 Move X20, X2
+	010 Move X22, X0
+	011 Call Object..ctor, X0
+	012 Move [X22+16], X21
+	013 Move [X22+24], X20
+	014 Move [X22+32], X19
+	015 Move X20, [X31+32]
+	016 Move X19, [X31+40]
+	017 Move X22, [X31+16]
+	018 Move X21, [X31+24]
+	019 Move X30, [X31+48]
+	020 Return 
+

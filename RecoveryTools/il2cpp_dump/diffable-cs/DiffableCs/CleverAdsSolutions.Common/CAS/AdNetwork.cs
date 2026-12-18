@@ -1,0 +1,40 @@
+namespace CAS;
+
+[Token(Token = "0x2000004")]
+public enum AdNetwork
+{
+	GoogleAds = 0,
+	LiftoffMonetize = 1,
+	Kidoz = 2,
+	Chartboost = 3,
+	UnityAds = 4,
+	AppLovin = 5,
+	SuperAwesome = 6,
+	StartIO = 7,
+	CASExchange = 8,
+	AudienceNetwork = 9,
+	InMobi = 10,
+	DTExchange = 11,
+	CrossPromotion = 13,
+	IronSource = 14,
+	YangoAds = 15,
+	HyprMX = 16,
+	Smaato = 18,
+	Bigo = 19,
+	Ogury = 20,
+	Madex = 21,
+	Monetrix = 22,
+	Mintegral = 23,
+	Pangle = 24,
+	YsoNetwork = 25,
+	Prado = 26,
+	Maticoo = 27,
+	PubMatic = 28,
+	Verve = 29,
+	DSPExchange = 30,
+	LastPage = 31,
+	DisplayIO = 73,
+	Bidease = 74,
+	Moloco = 76,
+}
+

@@ -1,0 +1,19 @@
+Type: Unity.Collections.LowLevel.Unsafe.NativeListUnsafeUtility
+
+Method: T* GetUnsafeReadOnlyPtr(Unity.Collections.NativeList`1<T> list)
+
+Disassembly:
+	0x00F451F4 BL 0xD54C34
+	0x00F451F8 LDR X8, [X20 + 0x38]
+	0x00F451FC LDR X0, [X8]
+	0x00F45200 ADD X9, X0, 0x135
+	0x00F45204 LDRH W9, [X9]
+
+ISIL:
+	001 Compare X0, 0
+	002 JumpIfEqual {5}
+	003 Move X0, [X0]
+	004 Return X0
+	005 Move [X31-16], X30
+	006 Call 0xD21814
+

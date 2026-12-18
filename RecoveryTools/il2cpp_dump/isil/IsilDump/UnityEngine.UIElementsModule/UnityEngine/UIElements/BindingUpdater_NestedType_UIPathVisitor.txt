@@ -1,0 +1,286 @@
+Type: UnityEngine.UIElements.BindingUpdater+UIPathVisitor
+
+Method: UnityEngine.UIElements.DataBinding get_binding()
+
+Disassembly:
+	0x01B2853C LDR X9, [X8 + 0xB8]
+	0x01B28540 LDR X21, [X9 + 0x180]
+
+ISIL:
+	001 Move X0, [X0+184]
+	002 Return X0
+
+Method: System.Void set_binding(UnityEngine.UIElements.DataBinding value)
+
+Disassembly:
+	0x01B28544 CBNZ X21, 0x1B2859C
+	0x01B28548 LDR W10, [X8 + 0xE4]
+
+ISIL:
+	001 Move [X0+184], X1
+	002 Return 
+
+Method: UnityEngine.UIElements.BindingUpdateStage get_direction()
+
+Disassembly:
+	0x01B2854C CBNZ W10, 0x1B28560
+	0x01B28550 MOV X0, X8
+
+ISIL:
+	001 Move W0, [X0+192]
+	002 Return X0
+
+Method: System.Void set_direction(UnityEngine.UIElements.BindingUpdateStage value)
+
+Disassembly:
+	0x01B28554 BL 0xD1D6E8
+	0x01B28558 LDR X8, [X24]
+
+ISIL:
+	001 Move [X0+192], W1
+	002 Return 
+
+Method: UnityEngine.UIElements.BindingContext get_bindingContext()
+
+Disassembly:
+	0x01B2855C LDR X9, [X8 + 0xB8]
+	0x01B28560 ADRP X8, 0x33D000
+	0x01B28564 LDR X8, [X8 + 0x210]
+	0x01B28568 LDR X22, [X9]
+
+ISIL:
+	001 Add X1, X0, 200
+	002 Move X0, X8
+	003 Move W2, 312
+	004 Call 0x1D1C5E0
+	005 Return X0
+
+Method: System.Void set_bindingContext(UnityEngine.UIElements.BindingContext value)
+
+Disassembly:
+	0x01B2856C LDR X0, [X8]
+	0x01B28570 BL 0xD1D804
+	0x01B28574 ADRP X8, 0x340000
+
+ISIL:
+	001 Add X0, X0, 200
+	002 Move W2, 312
+	003 Call 0x1D1C660
+	004 Return 
+
+Method: UnityEngine.UIElements.BindingResult get_result()
+
+Disassembly:
+	0x01B28578 MOV X1, X22
+	0x01B2857C MOV X3, X31
+	0x01B28580 LDR X8, [X8 + 0x3D8]
+	0x01B28584 MOV X21, X0
+
+ISIL:
+	001 Move X8, [X0+512]
+	002 Move X1, [X0+520]
+	003 Move X0, X8
+	004 Return X0
+
+Method: System.Void set_result(UnityEngine.UIElements.BindingResult value)
+
+Disassembly:
+	0x01B28588 LDR X2, [X8]
+	0x01B2858C BL 0x107AE40
+	0x01B28590 LDR X8, [X24]
+
+ISIL:
+	001 Move [X0+512], X1
+	002 Move [X0+520], X2
+	003 Return 
+
+Method: System.Void Reset()
+
+Disassembly:
+	0x01B28594 LDR X8, [X8 + 0xB8]
+	0x01B28598 STR X21, [X8 + 0x180]
+	0x01B2859C LDR X0, [X25]
+	0x01B285A0 LDR W8, [X0 + 0xE4]
+	0x01B285A4 CBNZ W8, 0x1B285AC
+	0x01B285A8 BL 0xD1D6E8
+	0x01B285AC ADD X0, X31, 0x8
+	0x01B285B0 MOV X1, X19
+	0x01B285B4 MOV X2, X20
+	0x01B285B8 MOV X3, X21
+	0x01B285BC BL 0x1B24700
+	0x01B285C0 LDP X20, X19, [X31 + 0x40]
+	0x01B285C4 LDP X22, X21, [X31 + 0x30]
+	0x01B285C8 LDP X24, X23, [X31 + 0x20]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X1, X31
+	004 Move X19, X0
+	005 Call PathVisitor.Reset, X0
+	006 Add X0, X19, 200
+	007 Move W1, W31
+	008 Move W2, 328
+	009 Move [X19+184], X31
+	010 Move [X19+192], W31
+	011 Call 0x1D1C6C0
+	012 Move W8, 1
+	013 Move [X19+176], W8
+	014 Move X30, [X31+16]
+	015 Move X19, [X31+24]
+	016 Return 
+
+Method: System.Void VisitPath(Unity.Properties.Property`2<TContainer, TValue> property, ref TContainer container, ref TValue value)
+
+Disassembly:
+	0x00F65E8C LDR X8, [X8]
+	0x00F65E90 LDR X22, [X8 + 0x80]
+	0x00F65E94 ADD X0, X22, 0x80
+	0x00F65E98 MOVZ W1, 0x8
+	0x00F65E9C BL 0xD1D5D4
+	0x00F65EA0 ADD X1, X22, 0x80
+	0x00F65EA4 MOV X0, X19
+	0x00F65EA8 BL 0xD1D5D8
+	0x00F65EAC STR X21, [X0]
+	0x00F65EB0 LDR X0, [X20 + 0x20]
+	0x00F65EB4 ADD X8, X0, 0x135
+	0x00F65EB8 LDRH W8, [X8]
+	0x00F65EBC TBNZ X8, 0x0, 0xF65EC4
+	0x00F65EC0 BL 0xD54BD8
+	0x00F65EC4 LDR X8, [X0 + 0xC0]
+	0x00F65EC8 LDR X8, [X8]
+	0x00F65ECC LDR X8, [X8 + 0x80]
+	0x00F65ED0 ADD X1, X8, 0x20
+	0x00F65ED4 MOV X0, X19
+	0x00F65ED8 BL 0xD1D5D8
+	0x00F65EDC MOV X21, X0
+	0x00F65EE0 LDR X0, [X20 + 0x20]
+	0x00F65EE4 ADD X8, X0, 0x135
+	0x00F65EE8 LDRH W8, [X8]
+	0x00F65EEC TBNZ X8, 0x0, 0xF65EF4
+	0x00F65EF0 BL 0xD54BD8
+	0x00F65EF4 LDR X8, [X0 + 0xC0]
+	0x00F65EF8 LDR X3, [X8 + 0x10]
+	0x00F65EFC SUB X1, X29, 0x20
+	0x00F65F00 MOV X0, X21
+	0x00F65F04 MOV X2, X19
+	0x00F65F08 BL 0xF01764
+	0x00F65F0C B 0xF660D4
+	0x00F65F10 LDR X0, [X20 + 0x20]
+	0x00F65F14 ADD X8, X0, 0x135
+	0x00F65F18 LDRH W8, [X8]
+	0x00F65F1C TBNZ X8, 0x0, 0xF65F24
+	0x00F65F20 BL 0xD54BD8
+	0x00F65F24 LDR X8, [X0 + 0xC0]
+	0x00F65F28 LDR X8, [X8]
+	0x00F65F2C LDR X8, [X8 + 0x80]
+	0x00F65F30 ADD X1, X8, 0x80
+	0x00F65F34 MOV X0, X19
+	0x00F65F38 BL 0xD1D5D8
+	0x00F65F3C MOV X8, X0
+	0x00F65F40 LDR X0, [X20 + 0x20]
+	0x00F65F44 LDR X8, [X8]
+	0x00F65F48 ADD X9, X0, 0x135
+	0x00F65F4C LDRH W9, [X9]
+	0x00F65F50 STUR X8, [X29 - 0x20]
+	0x00F65F54 TBNZ X9, 0x0, 0xF65F5C
+	0x00F65F58 BL 0xD54BD8
+	0x00F65F5C LDR X8, [X0 + 0xC0]
+	0x00F65F60 LDR X8, [X8]
+	0x00F65F64 LDR X8, [X8 + 0x80]
+	0x00F65F68 ADD X1, X8, 0x80
+	0x00F65F6C MOV X0, X19
+	0x00F65F70 BL 0xD1D5D8
+	0x00F65F74 STR X31, [X0]
+	0x00F65F78 LDR X0, [X20 + 0x20]
+	0x00F65F7C ADD X8, X0, 0x135
+	0x00F65F80 LDRH W8, [X8]
+	0x00F65F84 TBNZ X8, 0x0, 0xF65F8C
+	0x00F65F88 BL 0xD54BD8
+	0x00F65F8C LDR X8, [X0 + 0xC0]
+
+ISIL:
+	001 Subtract X31, X31, 368
+	002 Move [X31+320], X29
+	003 Move [X31+328], X30
+	004 Move [X31+336], X22
+	005 Move [X31+344], X21
+	006 Move [X31+352], X20
+	007 Move [X31+360], X19
+	008 Move X8, [X4+56]
+	009 Move X21, X4
+	010 Move X20, X3
+	011 Move X19, X0
+	012 Compare X8, 0
+	013 JumpIfNotEqual {16}
+	014 Move X0, X21
+	015 Call 0xD58C34
+	016 Add X0, X31, 8
+	017 Move W1, W31
+	018 Move W2, 312
+	019 Call 0x1D1C6C0
+	020 Move W8, [X19+192]
+	021 NotImplemented "Instruction CMP not yet implemented."
+	022 Compare W8, 0
+	023 Invalid "Jump target not found in method."
+	024 Move X22, [X19+184]
+	025 Add X0, X31, 8
+	026 Add X1, X19, 200
+	027 Move W2, 312
+	028 Call 0x1D1C5E0
+	029 Compare X22, 0
+	030 JumpIfEqual {63}
+	031 Move X8, [X21+56]
+	032 Move X1, [X8+8]
+	033 Move X22, [X19+184]
+	034 Add X0, X31, 8
+	035 Add X1, X19, 200
+	036 Move W2, 312
+	037 Call 0x1D1C5E0
+	038 Compare X22, 0
+	039 JumpIfEqual {63}
+	040 Move X8, [X21+56]
+	041 Move X1, [X8+16]
+	042 NotImplemented "Instruction LDRH not yet implemented."
+	043 Move X9, [X22]
+	044 Add X8, X9, X8
+	045 Move X0, [X8+320]
+	046 Call 0xD216E4
+	047 Move X8, [X0+8]
+	048 Move X3, X0
+	049 Add X1, X31, 8
+	050 Move X0, X22
+	051 Move X2, X20
+	052 NotImplemented "Instruction BLR not yet implemented."
+	053 Move [X19+512], X0
+	054 Move X22, [X31+336]
+	055 Move X21, [X31+344]
+	056 Move [X19+520], X1
+	057 Move X20, [X31+352]
+	058 Move X19, [X31+360]
+	059 Move X29, [X31+320]
+	060 Move X30, [X31+328]
+	061 Add X31, X31, 368
+	062 Return 
+	063 Call 0xD21814
+	064 Move X0, [0xEBF750]
+	065 Call 0xD215C8
+	066 Call 0xD21804
+	067 Move X1, X31
+	068 Move X19, X0
+	069 Call ArgumentOutOfRangeException..ctor, X0
+	070 Move X0, X19
+	071 Move X1, X21
+	072 Call 0xD216D8
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x01B284F4 STR X8, [X31 + 0x8]
+	0x01B284F8 CBNZ W9, 0x1B28500
+
+ISIL:
+	001 Move X1, X31
+	002 Call PathVisitor..ctor, X0
+	003 Return 
+

@@ -1,0 +1,86 @@
+Type: System.Net.TimerThread+Timer
+
+Method: System.Void .ctor(System.Int32 durationMilliseconds)
+
+Disassembly:
+	0x0176CC94 B.EQ 0x176CCB4
+	0x0176CC98 SUBS X9, X9, 0x1
+	0x0176CC9C ADD X10, X10, 0x10
+	0x0176CCA0 B.NE 0x176CC8C
+	0x0176CCA4 MOV X0, X23
+	0x0176CCA8 MOV W2, W31
+	0x0176CCAC BL 0xD54F0C
+	0x0176CCB0 B 0x176CCC0
+	0x0176CCB4 LDRSW X9, [X10]
+	0x0176CCB8 ADD X8, X8, X9, 0x4, LSL
+	0x0176CCBC ADD X0, X8, 0x138
+	0x0176CCC0 LDP X8, X1, [X0]
+	0x0176CCC4 MOV X0, X23
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W19, W1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Object..ctor, X0
+	008 Move X0, X31
+	009 Move [X20+20], W19
+	010 Call Environment.get_TickCount
+	011 Move [X20+16], W0
+	012 Move X20, [X31+16]
+	013 Move X19, [X31+24]
+	014 Move X30, [X31+32]
+	015 Return 
+
+Method: System.Int32 get_StartTime()
+
+Disassembly:
+	0x0176CCC8 BLR X8
+	0x0176CCCC TBZ X0, 0x0, 0x176CDE8
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+
+Method: System.Int32 get_Expiration()
+
+Disassembly:
+	0x0176CCD0 LDR X23, [X31 + 0x28]
+	0x0176CCD4 CBZ X23, 0x176CF3C
+	0x0176CCD8 LDR X8, [X23]
+
+ISIL:
+	001 Move W8, [X0+16]
+	002 Move W9, [X0+20]
+	003 Add W0, W9, W8
+	004 Return X0
+
+Method: System.Boolean Cancel()
+
+Disassembly:
+	
+
+ISIL:
+No ISIL was generated
+Method: System.Boolean get_HasExpired()
+
+Disassembly:
+	
+
+ISIL:
+No ISIL was generated
+Method: System.Void Dispose()
+
+Disassembly:
+	0x0176CCDC LDR X1, [X25]
+	0x0176CCE0 LDRH W9, [X8 + 0x12E]
+	0x0176CCE4 CBZ X9, 0x176CD08
+
+ISIL:
+	001 Move X8, [X0]
+	002 Move X2, [X8+392]
+	003 Move X1, [X8+400]
+	004 CallNoReturn X2
+

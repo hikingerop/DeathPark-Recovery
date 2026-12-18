@@ -1,0 +1,135 @@
+Type: System.Data.Range
+
+Method: System.Void .ctor(System.Int32 min, System.Int32 max)
+
+Disassembly:
+	0x014A0624 LDR X0, [X21 + 0x38]
+	0x014A0628 CBZ X0, 0x14A06F4
+	0x014A062C ADRP X8, 0x9A1000
+	0x014A0630 MOV W1, W19
+	0x014A0634 LDR X8, [X8 + 0x238]
+	0x014A0638 LDR X2, [X8]
+	0x014A063C BL 0x103B788
+	0x014A0640 LDR X8, [X21 + 0x38]
+	0x014A0644 CBZ X8, 0x14A06F4
+	0x014A0648 ADRP X22, 0x9A1000
+	0x014A064C MOV W20, W0
+	0x014A0650 MOV X0, X8
+	0x014A0654 LDR X22, [X22 + 0x2B8]
+	0x014A0658 MOV W1, W19
+	0x014A065C LDR X2, [X22]
+	0x014A0660 BL 0x103D404
+	0x014A0664 CBZ W0, 0x14A06C0
+	0x014A0668 LDR X21, [X21 + 0x38]
+
+ISIL:
+	001 NotImplemented "Instruction CMP not yet implemented."
+	002 Move W8, 1
+	003 Move [X0], W1
+	004 Move [X0+4], W2
+	005 Move [X0+8], W8
+	006 Return 
+	007 Move [X31-16], X30
+	008 Move [X31-8], X19
+	009 Move W0, W1
+	010 Move W1, W2
+	011 Move X2, X31
+	012 Call ExceptionBuilder.RangeArgument, X0, X1
+	013 Move X19, X0
+	014 Move X0, [0x9A5130]
+	015 Call 0xD215C8
+	016 Move X1, X0
+	017 Move X0, X19
+	018 Call 0xD216D8
+
+Method: System.Int32 get_Count()
+
+Disassembly:
+	0x0149B284 MOV X0, X22
+	0x0149B288 BLR X8
+	0x0149B28C TBZ X0, 0x0, 0x149B374
+	0x0149B290 LDR X22, [X31 + 0x40]
+	0x0149B294 CBZ X22, 0x149B488
+	0x0149B298 LDR X8, [X22]
+	0x0149B29C LDR X1, [X24]
+	0x0149B2A0 LDRH W9, [X8 + 0x12E]
+
+ISIL:
+	001 Move W8, [X0+8]
+	002 Compare W8, 0
+	003 JumpIfEqual {9}
+	004 Move W9, [X0]
+	005 Move W8, [X0+4]
+	006 Subtract W8, W8, W9
+	007 Add W0, W8, 1
+	008 Return X0
+	009 Move W0, W31
+	010 Return X0
+
+Method: System.Boolean get_IsNull()
+
+Disassembly:
+	0x0149ADDC CMP X11, X1
+	0x0149ADE0 B.EQ 0x149AE00
+	0x0149ADE4 SUBS X9, X9, 0x1
+	0x0149ADE8 ADD X10, X10, 0x10
+
+ISIL:
+	001 Move W8, [X0+8]
+	002 NotImplemented "Instruction CMP not yet implemented."
+	003 NotImplemented "Instruction CSET not yet implemented."
+	004 Return X0
+
+Method: System.Int32 get_Min()
+
+Disassembly:
+	0x0149B2A4 CBZ X9, 0x149B2C8
+	0x0149B2A8 LDR X10, [X8 + 0xB0]
+	0x0149B2AC ADD X10, X10, 0x8
+	0x0149B2B0 LDUR X11, [X10 - 0x8]
+	0x0149B2B4 CMP X11, X1
+	0x0149B2B8 B.EQ 0x149B2D8
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X0
+	004 Call Range.CheckNull, X0
+	005 Move W0, [X19]
+	006 Move X30, [X31+16]
+	007 Move X19, [X31+24]
+	008 Return X0
+
+Method: System.Void CheckNull()
+
+Disassembly:
+	0x014A066C CBZ X21, 0x14A06F4
+	0x014A0670 LDR X2, [X22]
+	0x014A0674 MOV X0, X21
+	0x014A0678 MOV W1, W19
+	0x014A067C BL 0x103D404
+	0x014A0680 ADRP X8, 0x9A1000
+	0x014A0684 MOV W1, W0
+	0x014A0688 MOV X0, X21
+	0x014A068C LDR X8, [X8 + 0x2C0]
+	0x014A0690 LDR X2, [X8]
+	0x014A0694 BL 0x103D484
+	0x014A0698 ADD W8, W20, W0
+	0x014A069C ADD X0, X31, 0x0
+
+ISIL:
+	001 Move W8, [X0+8]
+	002 Compare W8, 0
+	003 JumpIfEqual {5}
+	004 Return 
+	005 Move [X31-16], X30
+	006 Move [X31-8], X19
+	007 Move X0, X31
+	008 Call ExceptionBuilder.NullRange
+	009 Move X19, X0
+	010 Move X0, [0x9A5138]
+	011 Call 0xD215C8
+	012 Move X1, X0
+	013 Move X0, X19
+	014 Call 0xD216D8
+

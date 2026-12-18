@@ -1,0 +1,89 @@
+Type: System.RankException
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x012AD09C LDR X0, [X0 + 0x38]
+	0x012AD0A0 BL 0xD1D5B4
+	0x012AD0A4 ADRP X0, 0xB84000
+	0x012AD0A8 LDR X0, [X0 + 0x1F8]
+	0x012AD0AC BL 0xD1D5B4
+	0x012AD0B0 ADRP X0, 0xB7E000
+	0x012AD0B4 LDR X0, [X0 + 0x90]
+	0x012AD0B8 BL 0xD1D5B4
+	0x012AD0BC MOVZ W8, 0x1
+	0x012AD0C0 STRB W8, [X23 + 0x157]
+	0x012AD0C4 SUBS W22, W22, W19
+	0x012AD0C8 B.GE 0x12AD0D4
+	0x012AD0CC MOV W0, W31
+	0x012AD0D0 B 0x12AD160
+	0x012AD0D4 B.CC 0x12AD170
+	0x012AD0D8 ADRP X8, 0xB84000
+	0x012AD0DC LDR X8, [X8 + 0x1F8]
+	0x012AD0E0 LDR X23, [X8]
+	0x012AD0E4 LDR X0, [X23 + 0x20]
+	0x012AD0E8 ADD X8, X0, 0x135
+	0x012AD0EC LDRH W8, [X8]
+	0x012AD0F0 TBNZ X8, 0x0, 0x12AD0F8
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X19, X0
+	006 Move W8, [0xDAF125]
+	007 Move X21, [0xB8B6E0]
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0xB8B6E0]
+	013 Call 0xD215B4
+	014 Move W8, 1
+	015 Move [X20+293], W8
+	016 Move X1, [X21]
+	017 Move X0, X19
+	018 Call SystemException..ctor, X0, X1
+	019 Move W8, 0x1517
+	020 NotImplemented "Instruction MOVK not yet implemented."
+	021 Move [X19+96], W8
+	022 Move X20, [X31+16]
+	023 Move X19, [X31+24]
+	024 Move X30, [X31+32]
+	025 Move X21, [X31+40]
+	026 Return 
+
+Method: System.Void .ctor(System.String message)
+
+Disassembly:
+	0x012AD0F4 BL 0xD54BD8
+	0x012AD0F8 LDR X8, [X0 + 0xC0]
+	0x012AD0FC MOV X0, X21
+	0x012AD100 MOV W1, W22
+	0x012AD104 LDR X2, [X8 + 0x28]
+	0x012AD108 BL 0xF5D0B0
+	0x012AD10C LDR X8, [X23 + 0x20]
+	0x012AD110 MOV X21, X0
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X0
+	004 Call SystemException..ctor, X0, X1
+	005 Move W8, 0x1517
+	006 NotImplemented "Instruction MOVK not yet implemented."
+	007 Move [X19+96], W8
+	008 Move X30, [X31+16]
+	009 Move X19, [X31+24]
+	010 Return 
+
+Method: System.Void .ctor(System.Runtime.Serialization.SerializationInfo info, System.Runtime.Serialization.StreamingContext context)
+
+Disassembly:
+	0x012AD114 ADD X9, X8, 0x135
+
+ISIL:
+	001 Call SystemException..ctor, X0, X1, X2
+	002 Return 
+

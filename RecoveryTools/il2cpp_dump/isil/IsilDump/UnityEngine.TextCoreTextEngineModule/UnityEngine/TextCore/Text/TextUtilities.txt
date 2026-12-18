@@ -1,0 +1,212 @@
+Type: UnityEngine.TextCore.Text.TextUtilities
+
+Method: System.Char ToUpperFast(System.Char c)
+
+Disassembly:
+	0x01B0C784 ADD X10, X10, 0x10
+	0x01B0C788 B.NE 0x1B0C774
+	0x01B0C78C MOV X0, X19
+	0x01B0C790 MOVZ W2, 0x1
+	0x01B0C794 BL 0xD54F0C
+	0x01B0C798 B 0x1B0C7AC
+	0x01B0C79C LDR W9, [X10]
+	0x01B0C7A0 ADD W9, W9, 0x1
+	0x01B0C7A4 ADD X8, X8, W9, 0x4, SXTW
+	0x01B0C7A8 ADD X0, X8, 0x138
+	0x01B0C7AC LDP X8, X1, [X0]
+	0x01B0C7B0 MOV X0, X19
+	0x01B0C7B4 BLR X8
+	0x01B0C7B8 LDR X8, [X22]
+	0x01B0C7BC MOV X19, X0
+	0x01B0C7C0 LDR W9, [X8 + 0xE4]
+	0x01B0C7C4 CBNZ W9, 0x1B0C7D0
+	0x01B0C7C8 MOV X0, X8
+	0x01B0C7CC BL 0xD1D6E8
+	0x01B0C7D0 MOV X0, X20
+	0x01B0C7D4 BL 0x1B0C5E8
+	0x01B0C7D8 MOV W20, W0
+	0x01B0C7DC MOV X0, X19
+	0x01B0C7E0 BL 0x1B0C5E8
+	0x01B0C7E4 SUB W0, W20, W0
+	0x01B0C7E8 LDP X20, X19, [X31 + 0x20]
+	0x01B0C7EC LDP X22, X21, [X31 + 0x10]
+	0x01B0C7F0 LDR X30, [X31], #0x30
+	0x01B0C7F4 RET
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W19, W0
+	006 Move W8, [0x5584FD]
+	007 Move X21, [0x35F0E8]
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x35F0E8]
+	013 Call 0xD215B4
+	014 Move W8, 1
+	015 Move [X20+1277], W8
+	016 Move X0, [X21]
+	017 Compare X0, 0
+	018 JumpIfEqual {36}
+	019 Move W8, [X0+16]
+	020 Subtract W8, W8, 1
+	021 NotImplemented "Instruction CMP not yet implemented."
+	022 Move W0, W19
+	023 Move X20, [X31+16]
+	024 Move X19, [X31+24]
+	025 Move X30, [X31+32]
+	026 Move X21, [X31+40]
+	027 Return X0
+	028 And W1, W19, 0xFFFF
+	029 Move X20, [X31+16]
+	030 Move X19, [X31+24]
+	031 Move X2, X31
+	032 Move X30, [X31+32]
+	033 Move X21, [X31+40]
+	034 Call String.get_Chars, X0, X1
+	035 Return X0
+	036 Call 0xD21814
+
+Method: System.Int32 GetHashCodeCaseInSensitive(System.String s)
+
+Disassembly:
+	0x01B0B698 TBNZ X8, 0x0, 0x1B0B6B0
+	0x01B0B69C ADRP X0, 0x35C000
+	0x01B0B6A0 LDR X0, [X0 + 0x678]
+	0x01B0B6A4 BL 0xD1D5B4
+	0x01B0B6A8 MOVZ W8, 0x1
+	0x01B0B6AC STRB W8, [X20 + 0x5D4]
+	0x01B0B6B0 LDR X0, [X21]
+	0x01B0B6B4 BL 0xD1D804
+	0x01B0B6B8 MOV X1, X31
+	0x01B0B6BC MOV X20, X0
+	0x01B0B6C0 BL 0x12D8828
+	0x01B0B6C4 STR W31, [X20 + 0x10]
+	0x01B0B6C8 MOV X0, X20
+	0x01B0B6CC STR X19, [X20 + 0x20]
+	0x01B0B6D0 LDP X20, X19, [X31 + 0x10]
+	0x01B0B6D4 LDP X30, X21, [X31], #0x20
+	0x01B0B6D8 RET
+	0x01B0B6DC STR X30, [X31 - 0x20]!
+	0x01B0B6E0 STP X20, X19, [X31 + 0x10]
+	0x01B0B6E4 MOV W19, W1
+	0x01B0B6E8 MOV X1, X31
+	0x01B0B6EC MOV X20, X0
+	0x01B0B6F0 BL 0x12D8828
+	0x01B0B6F4 STR W19, [X20 + 0x10]
+	0x01B0B6F8 LDP X20, X19, [X31 + 0x10]
+	0x01B0B6FC LDR X30, [X31], #0x20
+	0x01B0B700 RET
+	0x01B0B704 RET
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Compare X0, 0
+	006 JumpIfEqual {30}
+	007 Move W8, [X0+16]
+	008 Move X19, X0
+	009 NotImplemented "Instruction CMP not yet implemented."
+	010 Move W20, W31
+	011 Move W21, W31
+	012 Move X0, X19
+	013 Move W1, W20
+	014 Move X2, X31
+	015 Call String.get_Chars, X0, X1
+	016 Call TextUtilities.ToUpperFast, X0
+	017 Move W8, [X19+16]
+	018 Add W9, W21, W21
+	019 Add W20, W20, 1
+	020 And W10, W0, 0xFFFF
+	021 NotImplemented "Instruction CMP not yet implemented."
+	022 Xor W21, W9, W10
+	023 Move W21, W31
+	024 Move X20, [X31+16]
+	025 Move X19, [X31+24]
+	026 Move W0, W21
+	027 Move X30, [X31+32]
+	028 Move X21, [X31+40]
+	029 Return X0
+	030 Call 0xD21814
+
+Method: System.Int32 GetTextFontWeightIndex(UnityEngine.TextCore.Text.TextFontWeight fontWeight)
+
+Disassembly:
+	0x01B0C7F8 BL 0xD1D814
+	0x01B0C7FC STP X30, X21, [X31 - 0x20]!
+	0x01B0C800 STP X20, X19, [X31 + 0x10]
+	0x01B0C804 ADRP X20, 0x554000
+	0x01B0C808 ADRP X21, 0x35B000
+	0x01B0C80C MOV X19, X0
+	0x01B0C810 LDRB W8, [X20 + 0x5DD]
+	0x01B0C814 LDR X21, [X21 + 0x6C8]
+	0x01B0C818 TBNZ X8, 0x0, 0x1B0C830
+	0x01B0C81C ADRP X0, 0x35B000
+	0x01B0C820 LDR X0, [X0 + 0x6C8]
+	0x01B0C824 BL 0xD1D5B4
+	0x01B0C828 MOVZ W8, 0x1
+	0x01B0C82C STRB W8, [X20 + 0x5DD]
+	0x01B0C830 LDR X0, [X21]
+	0x01B0C834 LDR W8, [X0 + 0xE4]
+	0x01B0C838 CBNZ W8, 0x1B0C840
+	0x01B0C83C BL 0xD1D6E8
+	0x01B0C840 BL 0x1B0BA18
+	0x01B0C844 CBZ X0, 0x1B0C858
+	0x01B0C848 MOV X1, X19
+	0x01B0C84C LDP X20, X19, [X31 + 0x10]
+	0x01B0C850 LDP X30, X21, [X31], #0x20
+	0x01B0C854 B 0x1B0C85C
+	0x01B0C858 BL 0xD1D814
+	0x01B0C85C STP X30, X21, [X31 - 0x20]!
+	0x01B0C860 STP X20, X19, [X31 + 0x10]
+	0x01B0C864 ADRP X21, 0x554000
+	0x01B0C868 MOV X19, X1
+	0x01B0C86C MOV X20, X0
+	0x01B0C870 LDRB W8, [X21 + 0x5DF]
+	0x01B0C874 TBNZ X8, 0x0, 0x1B0C898
+	0x01B0C878 ADRP X0, 0x35B000
+	0x01B0C87C LDR X0, [X0 + 0x720]
+	0x01B0C880 BL 0xD1D5B4
+	0x01B0C884 ADRP X0, 0x35B000
+	0x01B0C888 LDR X0, [X0 + 0x728]
+
+ISIL:
+	001 NotImplemented "Instruction CMP not yet implemented."
+	002 NotImplemented "Instruction CMP not yet implemented."
+	003 NotImplemented "Instruction CMP not yet implemented."
+	004 NotImplemented "Instruction CMP not yet implemented."
+	005 NotImplemented "Instruction CMP not yet implemented."
+	006 Move W0, 9
+	007 Return X0
+	008 NotImplemented "Instruction CMP not yet implemented."
+	009 Move W8, 3
+	010 Move W9, 4
+	011 NotImplemented "Instruction CINC not yet implemented."
+	012 NotImplemented "Instruction CMP not yet implemented."
+	013 Move W10, 2
+	014 NotImplemented "Instruction CSEL not yet implemented."
+	015 NotImplemented "Instruction CMP not yet implemented."
+	016 NotImplemented "Instruction CSINC not yet implemented."
+	017 NotImplemented "Instruction CMP not yet implemented."
+	018 NotImplemented "Instruction CSEL not yet implemented."
+	019 Return X0
+	020 Move W8, 4
+	021 Move W9, 6
+	022 NotImplemented "Instruction CSEL not yet implemented."
+	023 NotImplemented "Instruction CMP not yet implemented."
+	024 Move W9, 5
+	025 NotImplemented "Instruction CSEL not yet implemented."
+	026 Return X0
+	027 Move W0, 8
+	028 Return X0
+	029 Move W0, 7
+	030 Return X0
+	031 Move W0, 4
+	032 Return X0
+

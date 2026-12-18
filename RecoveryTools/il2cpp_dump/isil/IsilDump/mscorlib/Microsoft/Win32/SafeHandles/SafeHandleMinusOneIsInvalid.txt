@@ -1,0 +1,84 @@
+Type: Microsoft.Win32.SafeHandles.SafeHandleMinusOneIsInvalid
+
+Method: System.Void .ctor(System.Boolean ownsHandle)
+
+Disassembly:
+	0x011450E0 CMP W29, W8
+	0x011450E4 B.GT 0x1145114
+	0x011450E8 MOV X0, X22
+	0x011450EC MOV W1, W23
+	0x011450F0 BL 0x1144864
+	0x011450F4 LDR W8, [X20 + 0x18]
+	0x011450F8 ADD W23, W29, W23
+	0x011450FC ADD X27, X27, 0x1
+	0x01145100 CMP X27, W8, SXTW
+	0x01145104 B.LT 0x11450C4
+	0x01145108 B 0x1145118
+	0x0114510C MOV W23, W31
+	0x01145110 B 0x1145118
+	0x01145114 MOVN W23, 0x0
+	0x01145118 CMP W23, W21
+	0x0114511C B.EQ 0x114517C
+	0x01145120 MOV X0, X20
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W19, W1
+	005 Move X20, X0
+	006 Add X0, X31, 8
+	007 Move TEMP, 0
+	008 Not TEMP
+	009 Move W1, TEMP
+	010 Move X2, X31
+	011 Move [X31+8], X31
+	012 Call IntPtr..ctor, X0, X1
+	013 Move X1, [X31+8]
+	014 Move X0, X20
+	015 Move W2, W19
+	016 Move X3, X31
+	017 Call SafeHandle..ctor, X0, X1, X2
+	018 Move X20, [X31+16]
+	019 Move X19, [X31+24]
+	020 Move X30, [X31+32]
+	021 Return 
+
+Method: System.Boolean get_IsInvalid()
+
+Disassembly:
+	0x01145124 MOV X1, X31
+	0x01145128 BL 0x12BA780
+	0x0114512C MOV X20, X31
+	0x01145130 CBZ X0, 0x114503C
+	0x01145134 LDR X22, [X19]
+	0x01145138 MOV X21, X0
+	0x0114513C MOV X1, X22
+	0x01145140 BL 0xD1D6EC
+	0x01145144 MOV X20, X0
+	0x01145148 CBNZ X0, 0x114503C
+	0x0114514C MOV X0, X21
+	0x01145150 MOV X1, X22
+	0x01145154 BL 0xD1DB94
+	0x01145158 CBZ X9, 0x1145168
+
+ISIL:
+	001 Subtract X31, X31, 32
+	002 Move [X31+16], X30
+	003 Move [X31+24], X19
+	004 Move X19, [X0+16]
+	005 Add X0, X31, 8
+	006 Move TEMP, 0
+	007 Not TEMP
+	008 Move W1, TEMP
+	009 Move X2, X31
+	010 Move [X31+8], X31
+	011 Call IntPtr..ctor, X0, X1
+	012 Move X8, [X31+8]
+	013 NotImplemented "Instruction CMP not yet implemented."
+	014 Move X30, [X31+16]
+	015 Move X19, [X31+24]
+	016 NotImplemented "Instruction CSET not yet implemented."
+	017 Add X31, X31, 32
+	018 Return X0
+

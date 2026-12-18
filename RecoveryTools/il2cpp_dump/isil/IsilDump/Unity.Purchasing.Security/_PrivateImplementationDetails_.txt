@@ -1,0 +1,72 @@
+Type: <PrivateImplementationDetails>
+
+Method: System.UInt32 ComputeStringHash(System.String s)
+
+Disassembly:
+	0x018A6E04 STR W21, [X31 + 0x18]
+	0x018A6E08 B 0x18A6D3C
+	0x018A6E0C MOVZ W0, 0x8
+	0x018A6E10 BL 0x1D18640
+	0x018A6E14 LDR X8, [X20]
+	0x018A6E18 STR X8, [X0]
+	0x018A6E1C ADRP X1, 0x478000
+	0x018A6E20 ADD X1, X1, 0xA48
+	0x018A6E24 MOV X2, X31
+	0x018A6E28 BL 0x1D18650
+	0x018A6E2C B 0x18A6EE8
+	0x018A6E30 BL 0xD1D814
+	0x018A6E34 BL 0xD1D814
+	0x018A6E38 B 0x18A6E40
+	0x018A6E3C B 0x18A6E40
+	0x018A6E40 MOV X20, X0
+	0x018A6E44 B 0x18A6E58
+	0x018A6E48 MOV X21, X1
+	0x018A6E4C MOV X20, X0
+	0x018A6E50 BL 0x1D18620
+	0x018A6E54 MOV W1, W21
+	0x018A6E58 MOVZ W8, 0x1
+	0x018A6E5C CMP W1, W8
+	0x018A6E60 B.NE 0x18A6EF0
+	0x018A6E64 MOV X0, X20
+	0x018A6E68 BL 0x1D18610
+	0x018A6E6C MOV X20, X0
+	0x018A6E70 ADRP X0, 0x578000
+	0x018A6E74 LDR X0, [X0 + 0x578]
+	0x018A6E78 BL 0xD1D5C8
+	0x018A6E7C LDR X8, [X20]
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Compare X0, 0
+	007 JumpIfEqual {26}
+	008 Move W8, [X0+16]
+	009 Move W20, 0x9DC5
+	010 Move X19, X0
+	011 NotImplemented "Instruction MOVK not yet implemented."
+	012 NotImplemented "Instruction CMP not yet implemented."
+	013 Move W22, 403
+	014 Move W21, W31
+	015 NotImplemented "Instruction MOVK not yet implemented."
+	016 Move X0, X19
+	017 Move W1, W21
+	018 Move X2, X31
+	019 Call String.get_Chars, X0, X1
+	020 And W9, W0, 0xFFFF
+	021 Move W8, [X19+16]
+	022 Add W21, W21, 1
+	023 Xor W9, W20, W9
+	024 Multiply W20, W9, W22
+	025 NotImplemented "Instruction CMP not yet implemented."
+	026 Move W20, W31
+	027 Move W0, W20
+	028 Move X20, [X31+32]
+	029 Move X19, [X31+40]
+	030 Move X22, [X31+16]
+	031 Move X21, [X31+24]
+	032 Move X30, [X31+48]
+	033 Return X0
+

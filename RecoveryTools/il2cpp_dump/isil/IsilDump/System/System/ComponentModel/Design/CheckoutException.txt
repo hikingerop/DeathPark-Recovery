@@ -1,0 +1,105 @@
+Type: System.ComponentModel.Design.CheckoutException
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x01745794 LDR X30, [X31 + 0x20]
+	0x01745798 LDP X22, X21, [X31 + 0x40]
+
+ISIL:
+	001 Move X1, X31
+	002 Call ExternalException..ctor, X0
+	003 Return 
+
+Method: System.Void .ctor(System.String message, System.Int32 errorCode)
+
+Disassembly:
+	0x0174579C LDP X24, X23, [X31 + 0x30]
+	0x017457A0 ADD X31, X31, 0x60
+
+ISIL:
+	001 Move X3, X31
+	002 Call ExternalException..ctor, X0, X1, X2
+	003 Return 
+
+Method: System.Void .ctor(System.Runtime.Serialization.SerializationInfo info, System.Runtime.Serialization.StreamingContext context)
+
+Disassembly:
+	0x017457A4 RET
+	0x017457A8 BL 0xD1D814
+
+ISIL:
+	001 Move X4, X31
+	002 Call ExternalException..ctor, X0, X1, X2
+	003 Return 
+
+Method: System.Void .cctor()
+
+Disassembly:
+	0x017457AC BL 0xD1D814
+	0x017457B0 BL 0xD1DB94
+	0x017457B4 BL 0xD1D814
+	0x017457B8 BL 0xD1DB94
+	0x017457BC ADRP X0, 0x6DE000
+	0x017457C0 LDR X0, [X0 + 0xB50]
+	0x017457C4 BL 0xD1D5C8
+	0x017457C8 BL 0xD1D804
+	0x017457CC MOV X19, X0
+	0x017457D0 ADRP X0, 0x6DF000
+	0x017457D4 LDR X0, [X0 + 0x128]
+	0x017457D8 BL 0xD1D5C8
+	0x017457DC MOV X1, X0
+	0x017457E0 MOV X0, X19
+	0x017457E4 MOV X2, X31
+	0x017457E8 BL 0x121E2B0
+	0x017457EC ADRP X0, 0x708000
+	0x017457F0 LDR X0, [X0 + 0x670]
+	0x017457F4 BL 0xD1D5C8
+	0x017457F8 MOV X1, X0
+	0x017457FC MOV X0, X19
+	0x01745800 BL 0xD1D6D8
+	0x01745804 ADRP X8, 0x6D9000
+	0x01745808 ADD X1, X31, 0x0
+	0x0174580C LDR X8, [X8 + 0x370]
+	0x01745810 STR W19, [X31]
+	0x01745814 LDR X0, [X8 + 0x48]
+	0x01745818 BL 0xD1D6F0
+	0x0174581C MOV X19, X0
+	0x01745820 ADRP X0, 0x6DB000
+	0x01745824 LDR X0, [X0 + 0x750]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0x91971F]
+	006 Move X20, [0x70BBA8]
+	007 Move X19, [0x70C568]
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {18}
+	012 Move X0, [0x70BBA8]
+	013 Call 0xD215B4
+	014 Move X0, [0x70C568]
+	015 Call 0xD215B4
+	016 Move W8, 1
+	017 Move [X21+1823], W8
+	018 Move X0, [X20]
+	019 Call 0xD21804
+	020 Move X1, [X19]
+	021 Move W2, 0x4004
+	022 Move X3, X31
+	023 NotImplemented "Instruction MOVK not yet implemented."
+	024 Move X19, X0
+	025 Call ExternalException..ctor, X0, X1, X2
+	026 Move X8, [X20]
+	027 Move X8, [X8+184]
+	028 Move [X8], X19
+	029 Move X20, [X31+16]
+	030 Move X19, [X31+24]
+	031 Move X30, [X31+32]
+	032 Move X21, [X31+40]
+	033 Return 
+

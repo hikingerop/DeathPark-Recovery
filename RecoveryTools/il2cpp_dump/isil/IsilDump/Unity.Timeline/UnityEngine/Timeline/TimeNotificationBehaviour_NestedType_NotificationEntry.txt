@@ -1,0 +1,42 @@
+Type: UnityEngine.Timeline.TimeNotificationBehaviour+NotificationEntry
+
+Method: System.Boolean get_triggerInEditor()
+
+Disassembly:
+	0x019C7448 ADD W8, W8, W0, 0x2, ASR
+	0x019C744C ADD W8, W8, W9
+	0x019C7450 EOR W8, W8, W0, 0x0
+
+ISIL:
+	001 NotImplemented "Instruction LDRH not yet implemented."
+	002 And W0, W8, 1
+	003 Return X0
+
+Method: System.Boolean get_prewarm()
+
+Disassembly:
+	0x019C743C ADD W8, W1, W0, 0x6, LSL
+	0x019C7440 MOVZ W9, 0x79B9
+	0x019C7444 MOVK W9, 0x9E370000
+
+ISIL:
+	001 NotImplemented "Instruction LDRH not yet implemented."
+	002 Move W0, W8
+	003 ShiftRight W0, 1
+	004 And W0, W0, 1
+	005 Return X0
+
+Method: System.Boolean get_triggerOnce()
+
+Disassembly:
+	0x019C6B24 LDP X22, X21, [X31 + 0x20]
+	0x019C6B28 LDP X24, X23, [X31 + 0x10]
+	0x019C6B2C LDR X30, [X31], #0x40
+
+ISIL:
+	001 NotImplemented "Instruction LDRH not yet implemented."
+	002 Move W0, W8
+	003 ShiftRight W0, 2
+	004 And W0, W0, 3
+	005 Return X0
+

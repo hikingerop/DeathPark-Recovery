@@ -1,0 +1,98 @@
+Type: UnityEngine.Purchasing.StoreServiceDependencyFactoryInjector
+
+Method: System.Void SetStoreManagerFactory()
+
+Disassembly:
+	0x018C945C LDR X0, [X8 + 0x10]
+	0x018C9460 ADD X8, X0, 0x135
+	0x018C9464 LDRH W8, [X8]
+	0x018C9468 TBNZ X8, 0x0, 0x18C9470
+	0x018C946C BL 0xD54BD8
+	0x018C9470 LDR X8, [X0 + 0xB8]
+	0x018C9474 MOV X0, X20
+	0x018C9478 MOV X2, X31
+	0x018C947C LDR X1, [X8]
+	0x018C9480 BL 0x1A852F8
+	0x018C9484 TBZ X0, 0x0, 0x18C94A0
+	0x018C9488 LDR X8, [X19 + 0x40]
+	0x018C948C CBZ X8, 0x18C94A0
+	0x018C9490 LDR X9, [X8 + 0x18]
+	0x018C9494 LDR X0, [X8 + 0x40]
+	0x018C9498 LDR X1, [X8 + 0x28]
+	0x018C949C BLR X9
+	0x018C94A0 LDRB W8, [X19 + 0x58]
+	0x018C94A4 CBZ W8, 0x18C952C
+	0x018C94A8 LDR X21, [X24]
+	0x018C94AC LDR X20, [X19 + 0x30]
+	0x018C94B0 LDR X8, [X21 + 0x38]
+	0x018C94B4 CBNZ X8, 0x18C94C4
+	0x018C94B8 MOV X0, X21
+	0x018C94BC BL 0xD54C34
+	0x018C94C0 LDR X8, [X21 + 0x38]
+	0x018C94C4 LDR X0, [X8 + 0x10]
+	0x018C94C8 ADD X8, X0, 0x135
+	0x018C94CC LDRH W8, [X8]
+	0x018C94D0 TBNZ X8, 0x0, 0x18C94D8
+	0x018C94D4 BL 0xD54BD8
+	0x018C94D8 LDR W8, [X0 + 0xE4]
+	0x018C94DC CBNZ W8, 0x18C94E4
+	0x018C94E0 BL 0xD1D6E8
+	0x018C94E4 LDR X8, [X21 + 0x38]
+	0x018C94E8 LDR X0, [X8 + 0x10]
+	0x018C94EC ADD X8, X0, 0x135
+	0x018C94F0 LDRH W8, [X8]
+	0x018C94F4 TBNZ X8, 0x0, 0x18C94FC
+	0x018C94F8 BL 0xD54BD8
+	0x018C94FC LDR X8, [X0 + 0xB8]
+	0x018C9500 MOV X0, X20
+	0x018C9504 MOV X2, X31
+	0x018C9508 LDR X1, [X8]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W8, [0x796213]
+	005 Move TEMP, X8
+	006 And TEMP, TEMP, 1
+	007 Compare TEMP, 1
+	008 JumpIfEqual {13}
+	009 Move X0, [0x594138]
+	010 Call 0xD215B4
+	011 Move W8, 1
+	012 Move [X19+531], W8
+	013 Move X0, X31
+	014 Call StoreServiceFactoryManager.Instance
+	015 Move X19, X0
+	016 Call StoreServiceFactory.Instance
+	017 Compare X19, 0
+	018 JumpIfEqual {46}
+	019 Move X8, [X19]
+	020 Move X20, X0
+	021 Move X10, [0x594138]
+	022 NotImplemented "Instruction LDRH not yet implemented."
+	023 Move X1, [X10]
+	024 Compare X9, 0
+	025 JumpIfEqual {32}
+	026 Move X10, [X8+176]
+	027 Add X10, X10, 8
+	028 NotImplemented "Instruction LDUR not yet implemented."
+	029 NotImplemented "Instruction CMP not yet implemented."
+	030 Subtract X9, X9, 1
+	031 Add X10, X10, 16
+	032 Move X0, X19
+	033 Move W2, W31
+	034 Call 0xD58F0C
+	035 NotImplemented "Instruction LDRSW not yet implemented."
+	036 Add X8, X8, X9
+	037 Add X0, X8, 312
+	038 Move X3, [X0]
+	039 Move X2, [X0+8]
+	040 Move X0, X19
+	041 Move X1, X20
+	042 Move X20, [X31+16]
+	043 Move X19, [X31+24]
+	044 Move X30, [X31+32]
+	045 CallNoReturn X3
+	046 Call 0xD21814
+

@@ -1,0 +1,56 @@
+Type: UnityEngine.Experimental.Audio.AudioSampleProvider
+
+Method: System.Void InvokeSampleFramesAvailable(System.Int32 sampleFrameCount)
+
+Disassembly:
+	0x019EF2B0 LDR X0, [X20]
+	0x019EF2B4 ADD W8, W8, W21
+	0x019EF2B8 ADD W1, W8, 0xC
+	0x019EF2BC BL 0xD1D658
+	0x019EF2C0 LDR X8, [X19 + 0x10]
+	0x019EF2C4 CBZ X8, 0x19EF380
+	0x019EF2C8 LDR W2, [X8 + 0x10]
+	0x019EF2CC MOV W1, W31
+	0x019EF2D0 MOV X20, X0
+	0x019EF2D4 BL 0x19EF384
+
+ISIL:
+	001 Move X9, [X0+16]
+	002 Compare X9, 0
+	003 JumpIfEqual {11}
+	004 Move X8, X0
+	005 Move X0, [X9+64]
+	006 Move X3, [X9+40]
+	007 Move X4, [X9+24]
+	008 Move W2, W1
+	009 Move X1, X8
+	010 CallNoReturn X4
+	011 Return 
+
+Method: System.Void InvokeSampleFramesOverflow(System.Int32 droppedSampleFrameCount)
+
+Disassembly:
+	0x019EF2D8 LDR X2, [X19 + 0x10]
+	0x019EF2DC MOV W1, W0
+	0x019EF2E0 MOV X0, X20
+	0x019EF2E4 BL 0x19EF40C
+	0x019EF2E8 MOV W1, W0
+	0x019EF2EC MOV X0, X20
+	0x019EF2F0 MOV W2, W21
+	0x019EF2F4 BL 0x19EF384
+	0x019EF2F8 LDR X8, [X19 + 0x18]
+	0x019EF2FC CBZ X8, 0x19EF318
+
+ISIL:
+	001 Move X9, [X0+24]
+	002 Compare X9, 0
+	003 JumpIfEqual {11}
+	004 Move X8, X0
+	005 Move X0, [X9+64]
+	006 Move X3, [X9+40]
+	007 Move X4, [X9+24]
+	008 Move W2, W1
+	009 Move X1, X8
+	010 CallNoReturn X4
+	011 Return 
+

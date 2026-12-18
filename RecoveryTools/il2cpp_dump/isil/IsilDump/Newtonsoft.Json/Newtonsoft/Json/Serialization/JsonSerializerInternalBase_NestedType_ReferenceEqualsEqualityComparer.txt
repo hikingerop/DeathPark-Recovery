@@ -1,0 +1,38 @@
+Type: Newtonsoft.Json.Serialization.JsonSerializerInternalBase+ReferenceEqualsEqualityComparer
+
+Method: System.Boolean System.Collections.Generic.IEqualityComparer<System.Object>.Equals(System.Object x, System.Object y)
+
+Disassembly:
+	0x0135E894 MOV X0, X22
+	0x0135E898 LDR X19, [X19 + 0xE08]
+	0x0135E89C LDR X1, [X19]
+
+ISIL:
+	001 NotImplemented "Instruction CMP not yet implemented."
+	002 NotImplemented "Instruction CSET not yet implemented."
+	003 Return X0
+
+Method: System.Int32 System.Collections.Generic.IEqualityComparer<System.Object>.GetHashCode(System.Object obj)
+
+Disassembly:
+	0x0135E8A0 BL 0xD1D6EC
+	0x0135E8A4 CBZ X0, 0x135E6D0
+	0x0135E8A8 LDR X1, [X19]
+
+ISIL:
+	001 Move X0, X1
+	002 Move X1, X31
+	003 Call RuntimeHelpers.GetHashCode, X0
+	004 Return X0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0135E1B0 MOV X0, X19
+	0x0135E1B4 MOV X1, X31
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

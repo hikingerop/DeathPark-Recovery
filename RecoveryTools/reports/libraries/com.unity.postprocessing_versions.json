@@ -1,0 +1,2913 @@
+[
+ {
+  "package": "com.unity.postprocessing",
+  "version": "3.0.1",
+  "assembly": "Unity.Postprocessing.Runtime",
+  "asmdef": "PostProcessing/Runtime/Unity.Postprocessing.Runtime.asmdef",
+  "sources": 56,
+  "version_defines": [
+   {
+    "define": "LWRP_1_0_0_OR_NEWER",
+    "resource": "com.unity.render-pipelines.lightweight",
+    "expression": "1.0.0",
+    "resolved_version": null,
+    "defined": false
+   },
+   {
+    "define": "UNIVERSAL_1_0_0_OR_NEWER",
+    "resource": "com.unity.render-pipelines.universal",
+    "expression": "1.0.0",
+    "resolved_version": null,
+    "defined": false
+   },
+   {
+    "define": "ENABLE_VR_MODULE",
+    "resource": "com.unity.modules.vr",
+    "expression": "1.0.0",
+    "resolved_version": "1.0.0",
+    "defined": true
+   },
+   {
+    "define": "ENABLE_XR_MODULE",
+    "resource": "com.unity.modules.xr",
+    "expression": "1.0.0",
+    "resolved_version": "1.0.0",
+    "defined": true
+   }
+  ],
+  "compile_errors": [],
+  "api_summary": {
+   "types_apk": 138,
+   "types_cand": 137,
+   "types_matched": 135,
+   "fields_apk": 758,
+   "fields_cand": 753,
+   "fields_matched": 749,
+   "methods_apk": 595,
+   "methods_cand": 589,
+   "methods_matched": 583,
+   "props_apk": 76,
+   "props_cand": 73,
+   "events_apk": 0,
+   "events_cand": 0,
+   "props_matched": 73,
+   "mismatch_total": 29,
+   "mismatch_kinds": {
+    "field.apk_only": 7,
+    "field.custom_attrs": 1,
+    "type.attrs": 2,
+    "method.apk_only": 10,
+    "field.attrs": 1,
+    "method.attrs": 1,
+    "property.apk_only": 3,
+    "method.custom_attrs": 1,
+    "type.apk_only": 3
+   },
+   "absent_in_apk": {
+    "method_absent_in_apk": 4,
+    "field_absent_in_apk": 2,
+    "type_absent_in_apk": 2
+   }
+  },
+  "api_mismatches": [
+   {
+    "kind": "field.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.AmbientOcclusion::zBias",
+    "apk": "UnityEngine.Rendering.PostProcessing.FloatParameter",
+    "cand": null
+   },
+   {
+    "kind": "field.custom_attrs",
+    "where": "UnityEngine.Rendering.PostProcessing.FastApproximateAntialiasing::keepAlpha",
+    "apk": [
+     "{\"args\": [\"Keep alpha channel. This will slightly lower the effect quality but allows rendering against a transparent background.\\nThis setting has no effect if the camera render target has no alpha channel.\"], \"type\": \"UnityEngine.TooltipAttribute\"}"
+    ],
+    "cand": [
+     "{\"args\": [\"Keep alpha channel. This will slightly lower the effect quality but allows rendering against a transparent background.\"], \"type\": \"UnityEngine.TooltipAttribute\"}"
+    ]
+   },
+   {
+    "kind": "type.attrs",
+    "where": "UnityEngine.Rendering.PostProcessing.Monitor",
+    "apk": "AnsiClass, NotPublic, AutoLayout, Public, Abstract, Serializable, BeforeFieldInit",
+    "cand": "AnsiClass, NotPublic, AutoLayout, Public, Abstract, BeforeFieldInit"
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.MultiScaleVO::m_Widths",
+    "apk": "System.Int32[]",
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.MultiScaleVO::m_Heights",
+    "apk": "System.Int32[]",
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.MultiScaleVO::m_R8Format",
+    "apk": "UnityEngine.RenderTextureFormat",
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.MultiScaleVO::m_R16Format",
+    "apk": "UnityEngine.RenderTextureFormat",
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.MultiScaleVO::float4Texture",
+    "apk": "System.Boolean",
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.MultiScaleVO::Alloc(UnityEngine.Rendering.CommandBuffer,System.Int32,UnityEngine.Rendering.PostProcessing.MultiScaleVO/MipLevel,UnityEngine.RenderTextureFormat,System.Boolean,System.Boolean):System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.MultiScaleVO::AllocArray(UnityEngine.Rendering.CommandBuffer,System.Int32,UnityEngine.Rendering.PostProcessing.MultiScaleVO/MipLevel,UnityEngine.RenderTextureFormat,System.Boolean,System.Boolean):System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.MultiScaleVO::PushAllocCommands(UnityEngine.Rendering.CommandBuffer,System.Boolean,UnityEngine.Camera):System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "type.attrs",
+    "where": "UnityEngine.Rendering.PostProcessing.ParameterOverride",
+    "apk": "AnsiClass, NotPublic, AutoLayout, Public, Abstract, Serializable, BeforeFieldInit",
+    "cand": "AnsiClass, NotPublic, AutoLayout, Public, Abstract, BeforeFieldInit"
+   },
+   {
+    "kind": "field.attrs",
+    "where": "UnityEngine.Rendering.PostProcessing.PostProcessLayer/SerializedBundleRef::bundle",
+    "apk": "Public, NotSerialized",
+    "cand": "Public"
+   },
+   {
+    "kind": "method.attrs",
+    "where": "UnityEngine.Rendering.PostProcessing.PostProcessRenderContext::set_xrActiveEye(System.Int32):System.Void",
+    "apk": "CompilerControlled, Public, HideBySig, SpecialName",
+    "cand": "CompilerControlled, Private, HideBySig, SpecialName"
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.PostProcessVolume::get_previousLayer():System.Int32",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "property.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.PostProcessVolume::previousLayer",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities::isValidResources():System.Boolean",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities::get_isOpenGLES():System.Boolean",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities::get_isWebNonWebGPU():System.Boolean",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities::hasAlpha(UnityEngine.RenderTextureFormat):System.Boolean",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities::IsDynamicResolutionEnabled(UnityEngine.Camera):System.Boolean",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.custom_attrs",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities::GetAllSceneObjects`1():System.Collections.Generic.IEnumerable`1<!!T>",
+    "apk": [
+     "{\"args\": [\"typeof(UnityEngine.Rendering.PostProcessing.RuntimeUtilities/<GetAllSceneObjects>d__88`1)\"], \"type\": \"System.Runtime.CompilerServices.IteratorStateMachineAttribute\"}"
+    ],
+    "cand": [
+     "{\"args\": [\"typeof(UnityEngine.Rendering.PostProcessing.RuntimeUtilities/<GetAllSceneObjects>d__81`1)\"], \"type\": \"System.Runtime.CompilerServices.IteratorStateMachineAttribute\"}"
+    ]
+   },
+   {
+    "kind": "property.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities::isOpenGLES",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "property.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities::isWebNonWebGPU",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities/<>c::<>9__95_0",
+    "apk": "System.Func`2<System.Reflection.Assembly,System.Collections.Generic.IEnumerable`1<System.Type>>",
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities/<>c::<GetAllAssemblyTypes>b__95_0(System.Reflection.Assembly):System.Collections.Generic.IEnumerable`1<System.Type>",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "type.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.PostProcessEffectRendererExtensions",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "type.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities/<>c__96`1",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "type.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities/<GetAllSceneObjects>d__88`1",
+    "apk": null,
+    "cand": null
+   }
+  ],
+  "present_in_candidate_absent_in_apk": [
+   {
+    "kind": "method_absent_in_apk",
+    "where": "UnityEngine.Rendering.PostProcessing.MultiScaleVO::Alloc(UnityEngine.Rendering.CommandBuffer,System.Int32,UnityEngine.Rendering.PostProcessing.MultiScaleVO/MipLevel,UnityEngine.RenderTextureFormat,System.Boolean):System.Void"
+   },
+   {
+    "kind": "method_absent_in_apk",
+    "where": "UnityEngine.Rendering.PostProcessing.MultiScaleVO::AllocArray(UnityEngine.Rendering.CommandBuffer,System.Int32,UnityEngine.Rendering.PostProcessing.MultiScaleVO/MipLevel,UnityEngine.RenderTextureFormat,System.Boolean):System.Void"
+   },
+   {
+    "kind": "method_absent_in_apk",
+    "where": "UnityEngine.Rendering.PostProcessing.MultiScaleVO::PushAllocCommands(UnityEngine.Rendering.CommandBuffer,System.Boolean):System.Void"
+   },
+   {
+    "kind": "field_absent_in_apk",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities/<>c::<>9__88_0",
+    "cand": "System.Func`2<System.Reflection.Assembly,System.Collections.Generic.IEnumerable`1<System.Type>>",
+    "cand_attrs": "Public, Static"
+   },
+   {
+    "kind": "method_absent_in_apk",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities/<>c::<GetAllAssemblyTypes>b__88_0(System.Reflection.Assembly):System.Collections.Generic.IEnumerable`1<System.Type>"
+   },
+   {
+    "kind": "field_absent_in_apk",
+    "where": "UnityEngine.Rendering.PostProcessing.ShaderIDs::InverseProjectionMatrix",
+    "cand": "System.Int32",
+    "cand_attrs": "Assembly, Static, InitOnly"
+   },
+   {
+    "kind": "type_absent_in_apk",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities/<>c__89`1"
+   },
+   {
+    "kind": "type_absent_in_apk",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities/<GetAllSceneObjects>d__81`1"
+   }
+  ],
+  "string_literal_check": {
+   "methods_checked": 543,
+   "equal": 538,
+   "native_extra_explained_by_inlining": 0,
+   "mismatch": 5,
+   "no_code": 42,
+   "union_native": 281,
+   "union_il_of_present_methods": 281,
+   "union_native_minus_il": [
+    "FXAA_NO_ALPHA",
+    "_Float4"
+   ],
+   "union_il_minus_native": [
+    "SOURCE_GBUFFER",
+    "_InverseProjectionMatrix"
+   ]
+  },
+  "string_literal_mismatches": [
+   {
+    "method": "UnityEngine.Rendering.PostProcessing.MultiScaleVO::PushRenderCommands(UnityEngine.Rendering.CommandBuffer,System.Int32,System.Int32,UnityEngine.Vector3,System.Single,System.Boolean):System.Void",
+    "status": "mismatch",
+    "native_only": [
+     "_Float4"
+    ],
+    "il_only": [],
+    "rva": "0x17bc4ac"
+   },
+   {
+    "method": "UnityEngine.Rendering.PostProcessing.MultiScaleVO::PushUpsampleCommands(UnityEngine.Rendering.CommandBuffer,System.Int32,System.Int32,System.Int32,System.Nullable`1<System.Int32>,UnityEngine.Rendering.RenderTargetIdentifier,UnityEngine.Vector3,UnityEngine.Vector2,System.Boolean,System.Boolean):System.Void",
+    "status": "mismatch",
+    "native_only": [
+     "_Float4"
+    ],
+    "il_only": [],
+    "rva": "0x17bca84"
+   },
+   {
+    "method": "UnityEngine.Rendering.PostProcessing.PostProcessDebugLayer::RenderSpecialOverlays(UnityEngine.Rendering.PostProcessing.PostProcessRenderContext):System.Void",
+    "status": "mismatch",
+    "native_only": [],
+    "il_only": [
+     "SOURCE_GBUFFER"
+    ],
+    "rva": "0x17c60c8"
+   },
+   {
+    "method": "UnityEngine.Rendering.PostProcessing.PostProcessLayer::RenderFinalPass(UnityEngine.Rendering.PostProcessing.PostProcessRenderContext,System.Int32,System.Int32):System.Void",
+    "status": "mismatch",
+    "native_only": [
+     "FXAA_NO_ALPHA"
+    ],
+    "il_only": [],
+    "rva": "0x17cd858"
+   },
+   {
+    "method": "UnityEngine.Rendering.PostProcessing.ShaderIDs::.cctor():System.Void",
+    "status": "mismatch",
+    "native_only": [],
+    "il_only": [
+     "_InverseProjectionMatrix"
+    ],
+    "rva": "0x17d679c"
+   }
+  ],
+  "string_literal_inlined_extras": [],
+  "monoscript_table": {
+   "apk_files": 56,
+   "cand_files": 55,
+   "apk_only": [
+    "PostProcessing\\Runtime\\Utils\\PostProcessEffectRendererExtensions.cs"
+   ],
+   "cand_only": [],
+   "type_list_diffs": {},
+   "exact": false
+  }
+ },
+ {
+  "package": "com.unity.postprocessing",
+  "version": "3.0.3",
+  "assembly": "Unity.Postprocessing.Runtime",
+  "asmdef": "PostProcessing/Runtime/Unity.Postprocessing.Runtime.asmdef",
+  "sources": 56,
+  "version_defines": [
+   {
+    "define": "LWRP_1_0_0_OR_NEWER",
+    "resource": "com.unity.render-pipelines.lightweight",
+    "expression": "1.0.0",
+    "resolved_version": null,
+    "defined": false
+   },
+   {
+    "define": "UNIVERSAL_1_0_0_OR_NEWER",
+    "resource": "com.unity.render-pipelines.universal",
+    "expression": "1.0.0",
+    "resolved_version": null,
+    "defined": false
+   },
+   {
+    "define": "ENABLE_VR_MODULE",
+    "resource": "com.unity.modules.vr",
+    "expression": "1.0.0",
+    "resolved_version": "1.0.0",
+    "defined": true
+   },
+   {
+    "define": "ENABLE_XR_MODULE",
+    "resource": "com.unity.modules.xr",
+    "expression": "1.0.0",
+    "resolved_version": "1.0.0",
+    "defined": true
+   }
+  ],
+  "compile_errors": [],
+  "api_summary": {
+   "types_apk": 138,
+   "types_cand": 137,
+   "types_matched": 135,
+   "fields_apk": 758,
+   "fields_cand": 753,
+   "fields_matched": 749,
+   "methods_apk": 595,
+   "methods_cand": 590,
+   "methods_matched": 583,
+   "props_apk": 76,
+   "props_cand": 73,
+   "events_apk": 0,
+   "events_cand": 0,
+   "props_matched": 73,
+   "mismatch_total": 29,
+   "mismatch_kinds": {
+    "field.apk_only": 7,
+    "field.custom_attrs": 1,
+    "type.attrs": 2,
+    "method.apk_only": 10,
+    "field.attrs": 1,
+    "method.attrs": 1,
+    "property.apk_only": 3,
+    "method.custom_attrs": 1,
+    "type.apk_only": 3
+   },
+   "absent_in_apk": {
+    "method_absent_in_apk": 5,
+    "field_absent_in_apk": 2,
+    "type_absent_in_apk": 2
+   }
+  },
+  "api_mismatches": [
+   {
+    "kind": "field.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.AmbientOcclusion::zBias",
+    "apk": "UnityEngine.Rendering.PostProcessing.FloatParameter",
+    "cand": null
+   },
+   {
+    "kind": "field.custom_attrs",
+    "where": "UnityEngine.Rendering.PostProcessing.FastApproximateAntialiasing::keepAlpha",
+    "apk": [
+     "{\"args\": [\"Keep alpha channel. This will slightly lower the effect quality but allows rendering against a transparent background.\\nThis setting has no effect if the camera render target has no alpha channel.\"], \"type\": \"UnityEngine.TooltipAttribute\"}"
+    ],
+    "cand": [
+     "{\"args\": [\"Keep alpha channel. This will slightly lower the effect quality but allows rendering against a transparent background.\"], \"type\": \"UnityEngine.TooltipAttribute\"}"
+    ]
+   },
+   {
+    "kind": "type.attrs",
+    "where": "UnityEngine.Rendering.PostProcessing.Monitor",
+    "apk": "AnsiClass, NotPublic, AutoLayout, Public, Abstract, Serializable, BeforeFieldInit",
+    "cand": "AnsiClass, NotPublic, AutoLayout, Public, Abstract, BeforeFieldInit"
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.MultiScaleVO::m_Widths",
+    "apk": "System.Int32[]",
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.MultiScaleVO::m_Heights",
+    "apk": "System.Int32[]",
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.MultiScaleVO::m_R8Format",
+    "apk": "UnityEngine.RenderTextureFormat",
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.MultiScaleVO::m_R16Format",
+    "apk": "UnityEngine.RenderTextureFormat",
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.MultiScaleVO::float4Texture",
+    "apk": "System.Boolean",
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.MultiScaleVO::Alloc(UnityEngine.Rendering.CommandBuffer,System.Int32,UnityEngine.Rendering.PostProcessing.MultiScaleVO/MipLevel,UnityEngine.RenderTextureFormat,System.Boolean,System.Boolean):System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.MultiScaleVO::AllocArray(UnityEngine.Rendering.CommandBuffer,System.Int32,UnityEngine.Rendering.PostProcessing.MultiScaleVO/MipLevel,UnityEngine.RenderTextureFormat,System.Boolean,System.Boolean):System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.MultiScaleVO::PushAllocCommands(UnityEngine.Rendering.CommandBuffer,System.Boolean,UnityEngine.Camera):System.Void",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "type.attrs",
+    "where": "UnityEngine.Rendering.PostProcessing.ParameterOverride",
+    "apk": "AnsiClass, NotPublic, AutoLayout, Public, Abstract, Serializable, BeforeFieldInit",
+    "cand": "AnsiClass, NotPublic, AutoLayout, Public, Abstract, BeforeFieldInit"
+   },
+   {
+    "kind": "field.attrs",
+    "where": "UnityEngine.Rendering.PostProcessing.PostProcessLayer/SerializedBundleRef::bundle",
+    "apk": "Public, NotSerialized",
+    "cand": "Public"
+   },
+   {
+    "kind": "method.attrs",
+    "where": "UnityEngine.Rendering.PostProcessing.PostProcessRenderContext::set_xrActiveEye(System.Int32):System.Void",
+    "apk": "CompilerControlled, Public, HideBySig, SpecialName",
+    "cand": "CompilerControlled, Private, HideBySig, SpecialName"
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.PostProcessVolume::get_previousLayer():System.Int32",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "property.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.PostProcessVolume::previousLayer",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities::isValidResources():System.Boolean",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities::get_isOpenGLES():System.Boolean",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities::get_isWebNonWebGPU():System.Boolean",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities::hasAlpha(UnityEngine.RenderTextureFormat):System.Boolean",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities::IsDynamicResolutionEnabled(UnityEngine.Camera):System.Boolean",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.custom_attrs",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities::GetAllSceneObjects`1():System.Collections.Generic.IEnumerable`1<!!T>",
+    "apk": [
+     "{\"args\": [\"typeof(UnityEngine.Rendering.PostProcessing.RuntimeUtilities/<GetAllSceneObjects>d__88`1)\"], \"type\": \"System.Runtime.CompilerServices.IteratorStateMachineAttribute\"}"
+    ],
+    "cand": [
+     "{\"args\": [\"typeof(UnityEngine.Rendering.PostProcessing.RuntimeUtilities/<GetAllSceneObjects>d__81`1)\"], \"type\": \"System.Runtime.CompilerServices.IteratorStateMachineAttribute\"}"
+    ]
+   },
+   {
+    "kind": "property.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities::isOpenGLES",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "property.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities::isWebNonWebGPU",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities/<>c::<>9__95_0",
+    "apk": "System.Func`2<System.Reflection.Assembly,System.Collections.Generic.IEnumerable`1<System.Type>>",
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities/<>c::<GetAllAssemblyTypes>b__95_0(System.Reflection.Assembly):System.Collections.Generic.IEnumerable`1<System.Type>",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "type.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.PostProcessEffectRendererExtensions",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "type.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities/<>c__96`1",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "type.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities/<GetAllSceneObjects>d__88`1",
+    "apk": null,
+    "cand": null
+   }
+  ],
+  "present_in_candidate_absent_in_apk": [
+   {
+    "kind": "method_absent_in_apk",
+    "where": "UnityEngine.Rendering.PostProcessing.MultiScaleVO::Alloc(UnityEngine.Rendering.CommandBuffer,System.Int32,UnityEngine.Rendering.PostProcessing.MultiScaleVO/MipLevel,UnityEngine.RenderTextureFormat,System.Boolean):System.Void"
+   },
+   {
+    "kind": "method_absent_in_apk",
+    "where": "UnityEngine.Rendering.PostProcessing.MultiScaleVO::AllocArray(UnityEngine.Rendering.CommandBuffer,System.Int32,UnityEngine.Rendering.PostProcessing.MultiScaleVO/MipLevel,UnityEngine.RenderTextureFormat,System.Boolean):System.Void"
+   },
+   {
+    "kind": "method_absent_in_apk",
+    "where": "UnityEngine.Rendering.PostProcessing.MultiScaleVO::PushAllocCommands(UnityEngine.Rendering.CommandBuffer,System.Boolean):System.Void"
+   },
+   {
+    "kind": "method_absent_in_apk",
+    "where": "UnityEngine.Rendering.PostProcessing.PostProcessLayer::HasAlpha(UnityEngine.RenderTextureFormat):System.Boolean"
+   },
+   {
+    "kind": "field_absent_in_apk",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities/<>c::<>9__88_0",
+    "cand": "System.Func`2<System.Reflection.Assembly,System.Collections.Generic.IEnumerable`1<System.Type>>",
+    "cand_attrs": "Public, Static"
+   },
+   {
+    "kind": "method_absent_in_apk",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities/<>c::<GetAllAssemblyTypes>b__88_0(System.Reflection.Assembly):System.Collections.Generic.IEnumerable`1<System.Type>"
+   },
+   {
+    "kind": "field_absent_in_apk",
+    "where": "UnityEngine.Rendering.PostProcessing.ShaderIDs::InverseProjectionMatrix",
+    "cand": "System.Int32",
+    "cand_attrs": "Assembly, Static, InitOnly"
+   },
+   {
+    "kind": "type_absent_in_apk",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities/<>c__89`1"
+   },
+   {
+    "kind": "type_absent_in_apk",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities/<GetAllSceneObjects>d__81`1"
+   }
+  ],
+  "string_literal_check": {
+   "methods_checked": 543,
+   "equal": 539,
+   "native_extra_explained_by_inlining": 0,
+   "mismatch": 4,
+   "no_code": 42,
+   "union_native": 281,
+   "union_il_of_present_methods": 282,
+   "union_native_minus_il": [
+    "_Float4"
+   ],
+   "union_il_minus_native": [
+    "SOURCE_GBUFFER",
+    "_InverseProjectionMatrix"
+   ]
+  },
+  "string_literal_mismatches": [
+   {
+    "method": "UnityEngine.Rendering.PostProcessing.MultiScaleVO::PushRenderCommands(UnityEngine.Rendering.CommandBuffer,System.Int32,System.Int32,UnityEngine.Vector3,System.Single,System.Boolean):System.Void",
+    "status": "mismatch",
+    "native_only": [
+     "_Float4"
+    ],
+    "il_only": [],
+    "rva": "0x17bc4ac"
+   },
+   {
+    "method": "UnityEngine.Rendering.PostProcessing.MultiScaleVO::PushUpsampleCommands(UnityEngine.Rendering.CommandBuffer,System.Int32,System.Int32,System.Int32,System.Nullable`1<System.Int32>,UnityEngine.Rendering.RenderTargetIdentifier,UnityEngine.Vector3,UnityEngine.Vector2,System.Boolean,System.Boolean):System.Void",
+    "status": "mismatch",
+    "native_only": [
+     "_Float4"
+    ],
+    "il_only": [],
+    "rva": "0x17bca84"
+   },
+   {
+    "method": "UnityEngine.Rendering.PostProcessing.PostProcessDebugLayer::RenderSpecialOverlays(UnityEngine.Rendering.PostProcessing.PostProcessRenderContext):System.Void",
+    "status": "mismatch",
+    "native_only": [],
+    "il_only": [
+     "SOURCE_GBUFFER"
+    ],
+    "rva": "0x17c60c8"
+   },
+   {
+    "method": "UnityEngine.Rendering.PostProcessing.ShaderIDs::.cctor():System.Void",
+    "status": "mismatch",
+    "native_only": [],
+    "il_only": [
+     "_InverseProjectionMatrix"
+    ],
+    "rva": "0x17d679c"
+   }
+  ],
+  "string_literal_inlined_extras": [],
+  "monoscript_table": {
+   "apk_files": 56,
+   "cand_files": 55,
+   "apk_only": [
+    "PostProcessing\\Runtime\\Utils\\PostProcessEffectRendererExtensions.cs"
+   ],
+   "cand_only": [],
+   "type_list_diffs": {},
+   "exact": false
+  }
+ },
+ {
+  "package": "com.unity.postprocessing",
+  "version": "3.1.0",
+  "assembly": "Unity.Postprocessing.Runtime",
+  "asmdef": "PostProcessing/Runtime/Unity.Postprocessing.Runtime.asmdef",
+  "sources": 56,
+  "version_defines": [
+   {
+    "define": "LWRP_1_0_0_OR_NEWER",
+    "resource": "com.unity.render-pipelines.lightweight",
+    "expression": "1.0.0",
+    "resolved_version": null,
+    "defined": false
+   },
+   {
+    "define": "UNIVERSAL_1_0_0_OR_NEWER",
+    "resource": "com.unity.render-pipelines.universal",
+    "expression": "1.0.0",
+    "resolved_version": null,
+    "defined": false
+   },
+   {
+    "define": "ENABLE_VR_MODULE",
+    "resource": "com.unity.modules.vr",
+    "expression": "1.0.0",
+    "resolved_version": "1.0.0",
+    "defined": true
+   },
+   {
+    "define": "ENABLE_XR_MODULE",
+    "resource": "com.unity.modules.xr",
+    "expression": "1.0.0",
+    "resolved_version": "1.0.0",
+    "defined": true
+   }
+  ],
+  "compile_errors": [],
+  "api_summary": {
+   "types_apk": 138,
+   "types_cand": 137,
+   "types_matched": 135,
+   "fields_apk": 758,
+   "fields_cand": 755,
+   "fields_matched": 751,
+   "methods_apk": 595,
+   "methods_cand": 591,
+   "methods_matched": 587,
+   "props_apk": 76,
+   "props_cand": 73,
+   "events_apk": 0,
+   "events_cand": 0,
+   "props_matched": 73,
+   "mismatch_total": 23,
+   "mismatch_kinds": {
+    "field.apk_only": 5,
+    "field.custom_attrs": 1,
+    "type.attrs": 2,
+    "field.attrs": 1,
+    "method.attrs": 1,
+    "method.apk_only": 6,
+    "property.apk_only": 3,
+    "method.custom_attrs": 1,
+    "type.apk_only": 3
+   },
+   "absent_in_apk": {
+    "method_absent_in_apk": 2,
+    "field_absent_in_apk": 2,
+    "type_absent_in_apk": 2
+   }
+  },
+  "api_mismatches": [
+   {
+    "kind": "field.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.AmbientOcclusion::zBias",
+    "apk": "UnityEngine.Rendering.PostProcessing.FloatParameter",
+    "cand": null
+   },
+   {
+    "kind": "field.custom_attrs",
+    "where": "UnityEngine.Rendering.PostProcessing.FastApproximateAntialiasing::keepAlpha",
+    "apk": [
+     "{\"args\": [\"Keep alpha channel. This will slightly lower the effect quality but allows rendering against a transparent background.\\nThis setting has no effect if the camera render target has no alpha channel.\"], \"type\": \"UnityEngine.TooltipAttribute\"}"
+    ],
+    "cand": [
+     "{\"args\": [\"Keep alpha channel. This will slightly lower the effect quality but allows rendering against a transparent background.\"], \"type\": \"UnityEngine.TooltipAttribute\"}"
+    ]
+   },
+   {
+    "kind": "type.attrs",
+    "where": "UnityEngine.Rendering.PostProcessing.Monitor",
+    "apk": "AnsiClass, NotPublic, AutoLayout, Public, Abstract, Serializable, BeforeFieldInit",
+    "cand": "AnsiClass, NotPublic, AutoLayout, Public, Abstract, BeforeFieldInit"
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.MultiScaleVO::m_R8Format",
+    "apk": "UnityEngine.RenderTextureFormat",
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.MultiScaleVO::m_R16Format",
+    "apk": "UnityEngine.RenderTextureFormat",
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.MultiScaleVO::float4Texture",
+    "apk": "System.Boolean",
+    "cand": null
+   },
+   {
+    "kind": "type.attrs",
+    "where": "UnityEngine.Rendering.PostProcessing.ParameterOverride",
+    "apk": "AnsiClass, NotPublic, AutoLayout, Public, Abstract, Serializable, BeforeFieldInit",
+    "cand": "AnsiClass, NotPublic, AutoLayout, Public, Abstract, BeforeFieldInit"
+   },
+   {
+    "kind": "field.attrs",
+    "where": "UnityEngine.Rendering.PostProcessing.PostProcessLayer/SerializedBundleRef::bundle",
+    "apk": "Public, NotSerialized",
+    "cand": "Public"
+   },
+   {
+    "kind": "method.attrs",
+    "where": "UnityEngine.Rendering.PostProcessing.PostProcessRenderContext::set_xrActiveEye(System.Int32):System.Void",
+    "apk": "CompilerControlled, Public, HideBySig, SpecialName",
+    "cand": "CompilerControlled, Private, HideBySig, SpecialName"
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.PostProcessVolume::get_previousLayer():System.Int32",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "property.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.PostProcessVolume::previousLayer",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities::get_isOpenGLES():System.Boolean",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities::get_isWebNonWebGPU():System.Boolean",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities::hasAlpha(UnityEngine.RenderTextureFormat):System.Boolean",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities::IsDynamicResolutionEnabled(UnityEngine.Camera):System.Boolean",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.custom_attrs",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities::GetAllSceneObjects`1():System.Collections.Generic.IEnumerable`1<!!T>",
+    "apk": [
+     "{\"args\": [\"typeof(UnityEngine.Rendering.PostProcessing.RuntimeUtilities/<GetAllSceneObjects>d__88`1)\"], \"type\": \"System.Runtime.CompilerServices.IteratorStateMachineAttribute\"}"
+    ],
+    "cand": [
+     "{\"args\": [\"typeof(UnityEngine.Rendering.PostProcessing.RuntimeUtilities/<GetAllSceneObjects>d__82`1)\"], \"type\": \"System.Runtime.CompilerServices.IteratorStateMachineAttribute\"}"
+    ]
+   },
+   {
+    "kind": "property.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities::isOpenGLES",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "property.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities::isWebNonWebGPU",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities/<>c::<>9__95_0",
+    "apk": "System.Func`2<System.Reflection.Assembly,System.Collections.Generic.IEnumerable`1<System.Type>>",
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities/<>c::<GetAllAssemblyTypes>b__95_0(System.Reflection.Assembly):System.Collections.Generic.IEnumerable`1<System.Type>",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "type.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.PostProcessEffectRendererExtensions",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "type.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities/<>c__96`1",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "type.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities/<GetAllSceneObjects>d__88`1",
+    "apk": null,
+    "cand": null
+   }
+  ],
+  "present_in_candidate_absent_in_apk": [
+   {
+    "kind": "method_absent_in_apk",
+    "where": "UnityEngine.Rendering.PostProcessing.PostProcessLayer::HasAlpha(UnityEngine.RenderTextureFormat):System.Boolean"
+   },
+   {
+    "kind": "field_absent_in_apk",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities/<>c::<>9__89_0",
+    "cand": "System.Func`2<System.Reflection.Assembly,System.Collections.Generic.IEnumerable`1<System.Type>>",
+    "cand_attrs": "Public, Static"
+   },
+   {
+    "kind": "method_absent_in_apk",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities/<>c::<GetAllAssemblyTypes>b__89_0(System.Reflection.Assembly):System.Collections.Generic.IEnumerable`1<System.Type>"
+   },
+   {
+    "kind": "field_absent_in_apk",
+    "where": "UnityEngine.Rendering.PostProcessing.ShaderIDs::InverseProjectionMatrix",
+    "cand": "System.Int32",
+    "cand_attrs": "Assembly, Static, InitOnly"
+   },
+   {
+    "kind": "type_absent_in_apk",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities/<>c__90`1"
+   },
+   {
+    "kind": "type_absent_in_apk",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities/<GetAllSceneObjects>d__82`1"
+   }
+  ],
+  "string_literal_check": {
+   "methods_checked": 547,
+   "equal": 543,
+   "native_extra_explained_by_inlining": 0,
+   "mismatch": 4,
+   "no_code": 42,
+   "union_native": 281,
+   "union_il_of_present_methods": 282,
+   "union_native_minus_il": [
+    "_Float4"
+   ],
+   "union_il_minus_native": [
+    "SOURCE_GBUFFER",
+    "_InverseProjectionMatrix"
+   ]
+  },
+  "string_literal_mismatches": [
+   {
+    "method": "UnityEngine.Rendering.PostProcessing.MultiScaleVO::PushRenderCommands(UnityEngine.Rendering.CommandBuffer,System.Int32,System.Int32,UnityEngine.Vector3,System.Single,System.Boolean):System.Void",
+    "status": "mismatch",
+    "native_only": [
+     "_Float4"
+    ],
+    "il_only": [],
+    "rva": "0x17bc4ac"
+   },
+   {
+    "method": "UnityEngine.Rendering.PostProcessing.MultiScaleVO::PushUpsampleCommands(UnityEngine.Rendering.CommandBuffer,System.Int32,System.Int32,System.Int32,System.Nullable`1<System.Int32>,UnityEngine.Rendering.RenderTargetIdentifier,UnityEngine.Vector3,UnityEngine.Vector2,System.Boolean,System.Boolean):System.Void",
+    "status": "mismatch",
+    "native_only": [
+     "_Float4"
+    ],
+    "il_only": [],
+    "rva": "0x17bca84"
+   },
+   {
+    "method": "UnityEngine.Rendering.PostProcessing.PostProcessDebugLayer::RenderSpecialOverlays(UnityEngine.Rendering.PostProcessing.PostProcessRenderContext):System.Void",
+    "status": "mismatch",
+    "native_only": [],
+    "il_only": [
+     "SOURCE_GBUFFER"
+    ],
+    "rva": "0x17c60c8"
+   },
+   {
+    "method": "UnityEngine.Rendering.PostProcessing.ShaderIDs::.cctor():System.Void",
+    "status": "mismatch",
+    "native_only": [],
+    "il_only": [
+     "_InverseProjectionMatrix"
+    ],
+    "rva": "0x17d679c"
+   }
+  ],
+  "string_literal_inlined_extras": [],
+  "monoscript_table": {
+   "apk_files": 56,
+   "cand_files": 55,
+   "apk_only": [
+    "PostProcessing\\Runtime\\Utils\\PostProcessEffectRendererExtensions.cs"
+   ],
+   "cand_only": [],
+   "type_list_diffs": {},
+   "exact": false
+  }
+ },
+ {
+  "package": "com.unity.postprocessing",
+  "version": "3.1.1",
+  "assembly": "Unity.Postprocessing.Runtime",
+  "asmdef": "PostProcessing/Runtime/Unity.Postprocessing.Runtime.asmdef",
+  "sources": 56,
+  "version_defines": [
+   {
+    "define": "LWRP_1_0_0_OR_NEWER",
+    "resource": "com.unity.render-pipelines.lightweight",
+    "expression": "1.0.0",
+    "resolved_version": null,
+    "defined": false
+   },
+   {
+    "define": "UNIVERSAL_1_0_0_OR_NEWER",
+    "resource": "com.unity.render-pipelines.universal",
+    "expression": "1.0.0",
+    "resolved_version": null,
+    "defined": false
+   },
+   {
+    "define": "ENABLE_VR_MODULE",
+    "resource": "com.unity.modules.vr",
+    "expression": "1.0.0",
+    "resolved_version": "1.0.0",
+    "defined": true
+   },
+   {
+    "define": "ENABLE_XR_MODULE",
+    "resource": "com.unity.modules.xr",
+    "expression": "1.0.0",
+    "resolved_version": "1.0.0",
+    "defined": true
+   }
+  ],
+  "compile_errors": [],
+  "api_summary": {
+   "types_apk": 138,
+   "types_cand": 137,
+   "types_matched": 135,
+   "fields_apk": 758,
+   "fields_cand": 755,
+   "fields_matched": 751,
+   "methods_apk": 595,
+   "methods_cand": 591,
+   "methods_matched": 587,
+   "props_apk": 76,
+   "props_cand": 73,
+   "events_apk": 0,
+   "events_cand": 0,
+   "props_matched": 73,
+   "mismatch_total": 23,
+   "mismatch_kinds": {
+    "field.apk_only": 5,
+    "field.custom_attrs": 1,
+    "type.attrs": 2,
+    "field.attrs": 1,
+    "method.attrs": 1,
+    "method.apk_only": 6,
+    "property.apk_only": 3,
+    "method.custom_attrs": 1,
+    "type.apk_only": 3
+   },
+   "absent_in_apk": {
+    "method_absent_in_apk": 2,
+    "field_absent_in_apk": 2,
+    "type_absent_in_apk": 2
+   }
+  },
+  "api_mismatches": [
+   {
+    "kind": "field.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.AmbientOcclusion::zBias",
+    "apk": "UnityEngine.Rendering.PostProcessing.FloatParameter",
+    "cand": null
+   },
+   {
+    "kind": "field.custom_attrs",
+    "where": "UnityEngine.Rendering.PostProcessing.FastApproximateAntialiasing::keepAlpha",
+    "apk": [
+     "{\"args\": [\"Keep alpha channel. This will slightly lower the effect quality but allows rendering against a transparent background.\\nThis setting has no effect if the camera render target has no alpha channel.\"], \"type\": \"UnityEngine.TooltipAttribute\"}"
+    ],
+    "cand": [
+     "{\"args\": [\"Keep alpha channel. This will slightly lower the effect quality but allows rendering against a transparent background.\"], \"type\": \"UnityEngine.TooltipAttribute\"}"
+    ]
+   },
+   {
+    "kind": "type.attrs",
+    "where": "UnityEngine.Rendering.PostProcessing.Monitor",
+    "apk": "AnsiClass, NotPublic, AutoLayout, Public, Abstract, Serializable, BeforeFieldInit",
+    "cand": "AnsiClass, NotPublic, AutoLayout, Public, Abstract, BeforeFieldInit"
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.MultiScaleVO::m_R8Format",
+    "apk": "UnityEngine.RenderTextureFormat",
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.MultiScaleVO::m_R16Format",
+    "apk": "UnityEngine.RenderTextureFormat",
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.MultiScaleVO::float4Texture",
+    "apk": "System.Boolean",
+    "cand": null
+   },
+   {
+    "kind": "type.attrs",
+    "where": "UnityEngine.Rendering.PostProcessing.ParameterOverride",
+    "apk": "AnsiClass, NotPublic, AutoLayout, Public, Abstract, Serializable, BeforeFieldInit",
+    "cand": "AnsiClass, NotPublic, AutoLayout, Public, Abstract, BeforeFieldInit"
+   },
+   {
+    "kind": "field.attrs",
+    "where": "UnityEngine.Rendering.PostProcessing.PostProcessLayer/SerializedBundleRef::bundle",
+    "apk": "Public, NotSerialized",
+    "cand": "Public"
+   },
+   {
+    "kind": "method.attrs",
+    "where": "UnityEngine.Rendering.PostProcessing.PostProcessRenderContext::set_xrActiveEye(System.Int32):System.Void",
+    "apk": "CompilerControlled, Public, HideBySig, SpecialName",
+    "cand": "CompilerControlled, Private, HideBySig, SpecialName"
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.PostProcessVolume::get_previousLayer():System.Int32",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "property.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.PostProcessVolume::previousLayer",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities::get_isOpenGLES():System.Boolean",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities::get_isWebNonWebGPU():System.Boolean",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities::hasAlpha(UnityEngine.RenderTextureFormat):System.Boolean",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities::IsDynamicResolutionEnabled(UnityEngine.Camera):System.Boolean",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.custom_attrs",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities::GetAllSceneObjects`1():System.Collections.Generic.IEnumerable`1<!!T>",
+    "apk": [
+     "{\"args\": [\"typeof(UnityEngine.Rendering.PostProcessing.RuntimeUtilities/<GetAllSceneObjects>d__88`1)\"], \"type\": \"System.Runtime.CompilerServices.IteratorStateMachineAttribute\"}"
+    ],
+    "cand": [
+     "{\"args\": [\"typeof(UnityEngine.Rendering.PostProcessing.RuntimeUtilities/<GetAllSceneObjects>d__82`1)\"], \"type\": \"System.Runtime.CompilerServices.IteratorStateMachineAttribute\"}"
+    ]
+   },
+   {
+    "kind": "property.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities::isOpenGLES",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "property.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities::isWebNonWebGPU",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities/<>c::<>9__95_0",
+    "apk": "System.Func`2<System.Reflection.Assembly,System.Collections.Generic.IEnumerable`1<System.Type>>",
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities/<>c::<GetAllAssemblyTypes>b__95_0(System.Reflection.Assembly):System.Collections.Generic.IEnumerable`1<System.Type>",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "type.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.PostProcessEffectRendererExtensions",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "type.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities/<>c__96`1",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "type.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities/<GetAllSceneObjects>d__88`1",
+    "apk": null,
+    "cand": null
+   }
+  ],
+  "present_in_candidate_absent_in_apk": [
+   {
+    "kind": "method_absent_in_apk",
+    "where": "UnityEngine.Rendering.PostProcessing.PostProcessLayer::HasAlpha(UnityEngine.RenderTextureFormat):System.Boolean"
+   },
+   {
+    "kind": "field_absent_in_apk",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities/<>c::<>9__89_0",
+    "cand": "System.Func`2<System.Reflection.Assembly,System.Collections.Generic.IEnumerable`1<System.Type>>",
+    "cand_attrs": "Public, Static"
+   },
+   {
+    "kind": "method_absent_in_apk",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities/<>c::<GetAllAssemblyTypes>b__89_0(System.Reflection.Assembly):System.Collections.Generic.IEnumerable`1<System.Type>"
+   },
+   {
+    "kind": "field_absent_in_apk",
+    "where": "UnityEngine.Rendering.PostProcessing.ShaderIDs::InverseProjectionMatrix",
+    "cand": "System.Int32",
+    "cand_attrs": "Assembly, Static, InitOnly"
+   },
+   {
+    "kind": "type_absent_in_apk",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities/<>c__90`1"
+   },
+   {
+    "kind": "type_absent_in_apk",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities/<GetAllSceneObjects>d__82`1"
+   }
+  ],
+  "string_literal_check": {
+   "methods_checked": 547,
+   "equal": 543,
+   "native_extra_explained_by_inlining": 0,
+   "mismatch": 4,
+   "no_code": 42,
+   "union_native": 281,
+   "union_il_of_present_methods": 282,
+   "union_native_minus_il": [
+    "_Float4"
+   ],
+   "union_il_minus_native": [
+    "SOURCE_GBUFFER",
+    "_InverseProjectionMatrix"
+   ]
+  },
+  "string_literal_mismatches": [
+   {
+    "method": "UnityEngine.Rendering.PostProcessing.MultiScaleVO::PushRenderCommands(UnityEngine.Rendering.CommandBuffer,System.Int32,System.Int32,UnityEngine.Vector3,System.Single,System.Boolean):System.Void",
+    "status": "mismatch",
+    "native_only": [
+     "_Float4"
+    ],
+    "il_only": [],
+    "rva": "0x17bc4ac"
+   },
+   {
+    "method": "UnityEngine.Rendering.PostProcessing.MultiScaleVO::PushUpsampleCommands(UnityEngine.Rendering.CommandBuffer,System.Int32,System.Int32,System.Int32,System.Nullable`1<System.Int32>,UnityEngine.Rendering.RenderTargetIdentifier,UnityEngine.Vector3,UnityEngine.Vector2,System.Boolean,System.Boolean):System.Void",
+    "status": "mismatch",
+    "native_only": [
+     "_Float4"
+    ],
+    "il_only": [],
+    "rva": "0x17bca84"
+   },
+   {
+    "method": "UnityEngine.Rendering.PostProcessing.PostProcessDebugLayer::RenderSpecialOverlays(UnityEngine.Rendering.PostProcessing.PostProcessRenderContext):System.Void",
+    "status": "mismatch",
+    "native_only": [],
+    "il_only": [
+     "SOURCE_GBUFFER"
+    ],
+    "rva": "0x17c60c8"
+   },
+   {
+    "method": "UnityEngine.Rendering.PostProcessing.ShaderIDs::.cctor():System.Void",
+    "status": "mismatch",
+    "native_only": [],
+    "il_only": [
+     "_InverseProjectionMatrix"
+    ],
+    "rva": "0x17d679c"
+   }
+  ],
+  "string_literal_inlined_extras": [],
+  "monoscript_table": {
+   "apk_files": 56,
+   "cand_files": 55,
+   "apk_only": [
+    "PostProcessing\\Runtime\\Utils\\PostProcessEffectRendererExtensions.cs"
+   ],
+   "cand_only": [],
+   "type_list_diffs": {},
+   "exact": false
+  }
+ },
+ {
+  "package": "com.unity.postprocessing",
+  "version": "3.2.0",
+  "assembly": "Unity.Postprocessing.Runtime",
+  "asmdef": "PostProcessing/Runtime/Unity.Postprocessing.Runtime.asmdef",
+  "sources": 57,
+  "version_defines": [
+   {
+    "define": "LWRP_1_0_0_OR_NEWER",
+    "resource": "com.unity.render-pipelines.lightweight",
+    "expression": "1.0.0",
+    "resolved_version": null,
+    "defined": false
+   },
+   {
+    "define": "UNIVERSAL_1_0_0_OR_NEWER",
+    "resource": "com.unity.render-pipelines.universal",
+    "expression": "1.0.0",
+    "resolved_version": null,
+    "defined": false
+   },
+   {
+    "define": "ENABLE_VR_MODULE",
+    "resource": "com.unity.modules.vr",
+    "expression": "1.0.0",
+    "resolved_version": "1.0.0",
+    "defined": true
+   },
+   {
+    "define": "ENABLE_XR_MODULE",
+    "resource": "com.unity.modules.xr",
+    "expression": "1.0.0",
+    "resolved_version": "1.0.0",
+    "defined": true
+   }
+  ],
+  "compile_errors": [],
+  "api_summary": {
+   "types_apk": 138,
+   "types_cand": 138,
+   "types_matched": 136,
+   "fields_apk": 758,
+   "fields_cand": 755,
+   "fields_matched": 752,
+   "methods_apk": 596,
+   "methods_cand": 593,
+   "methods_matched": 590,
+   "props_apk": 76,
+   "props_cand": 74,
+   "events_apk": 0,
+   "events_cand": 0,
+   "props_matched": 74,
+   "mismatch_total": 18,
+   "mismatch_kinds": {
+    "field.apk_only": 5,
+    "type.attrs": 2,
+    "field.attrs": 1,
+    "method.apk_only": 5,
+    "method.custom_attrs": 1,
+    "property.apk_only": 2,
+    "type.apk_only": 2
+   },
+   "absent_in_apk": {
+    "method_absent_in_apk": 2,
+    "field_absent_in_apk": 2,
+    "type_absent_in_apk": 2
+   }
+  },
+  "api_mismatches": [
+   {
+    "kind": "field.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.AmbientOcclusion::zBias",
+    "apk": "UnityEngine.Rendering.PostProcessing.FloatParameter",
+    "cand": null
+   },
+   {
+    "kind": "type.attrs",
+    "where": "UnityEngine.Rendering.PostProcessing.Monitor",
+    "apk": "AnsiClass, NotPublic, AutoLayout, Public, Abstract, Serializable, BeforeFieldInit",
+    "cand": "AnsiClass, NotPublic, AutoLayout, Public, Abstract, BeforeFieldInit"
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.MultiScaleVO::m_R8Format",
+    "apk": "UnityEngine.RenderTextureFormat",
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.MultiScaleVO::m_R16Format",
+    "apk": "UnityEngine.RenderTextureFormat",
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.MultiScaleVO::float4Texture",
+    "apk": "System.Boolean",
+    "cand": null
+   },
+   {
+    "kind": "type.attrs",
+    "where": "UnityEngine.Rendering.PostProcessing.ParameterOverride",
+    "apk": "AnsiClass, NotPublic, AutoLayout, Public, Abstract, Serializable, BeforeFieldInit",
+    "cand": "AnsiClass, NotPublic, AutoLayout, Public, Abstract, BeforeFieldInit"
+   },
+   {
+    "kind": "field.attrs",
+    "where": "UnityEngine.Rendering.PostProcessing.PostProcessLayer/SerializedBundleRef::bundle",
+    "apk": "Public, NotSerialized",
+    "cand": "Public"
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities::get_isOpenGLES():System.Boolean",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities::get_isWebNonWebGPU():System.Boolean",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities::hasAlpha(UnityEngine.RenderTextureFormat):System.Boolean",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities::IsDynamicResolutionEnabled(UnityEngine.Camera):System.Boolean",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.custom_attrs",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities::GetAllSceneObjects`1():System.Collections.Generic.IEnumerable`1<!!T>",
+    "apk": [
+     "{\"args\": [\"typeof(UnityEngine.Rendering.PostProcessing.RuntimeUtilities/<GetAllSceneObjects>d__88`1)\"], \"type\": \"System.Runtime.CompilerServices.IteratorStateMachineAttribute\"}"
+    ],
+    "cand": [
+     "{\"args\": [\"typeof(UnityEngine.Rendering.PostProcessing.RuntimeUtilities/<GetAllSceneObjects>d__82`1)\"], \"type\": \"System.Runtime.CompilerServices.IteratorStateMachineAttribute\"}"
+    ]
+   },
+   {
+    "kind": "property.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities::isOpenGLES",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "property.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities::isWebNonWebGPU",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities/<>c::<>9__95_0",
+    "apk": "System.Func`2<System.Reflection.Assembly,System.Collections.Generic.IEnumerable`1<System.Type>>",
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities/<>c::<GetAllAssemblyTypes>b__95_0(System.Reflection.Assembly):System.Collections.Generic.IEnumerable`1<System.Type>",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "type.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities/<>c__96`1",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "type.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities/<GetAllSceneObjects>d__88`1",
+    "apk": null,
+    "cand": null
+   }
+  ],
+  "present_in_candidate_absent_in_apk": [
+   {
+    "kind": "method_absent_in_apk",
+    "where": "UnityEngine.Rendering.PostProcessing.PostProcessLayer::HasAlpha(UnityEngine.RenderTextureFormat):System.Boolean"
+   },
+   {
+    "kind": "field_absent_in_apk",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities/<>c::<>9__89_0",
+    "cand": "System.Func`2<System.Reflection.Assembly,System.Collections.Generic.IEnumerable`1<System.Type>>",
+    "cand_attrs": "Public, Static"
+   },
+   {
+    "kind": "method_absent_in_apk",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities/<>c::<GetAllAssemblyTypes>b__89_0(System.Reflection.Assembly):System.Collections.Generic.IEnumerable`1<System.Type>"
+   },
+   {
+    "kind": "field_absent_in_apk",
+    "where": "UnityEngine.Rendering.PostProcessing.ShaderIDs::InverseProjectionMatrix",
+    "cand": "System.Int32",
+    "cand_attrs": "Assembly, Static, InitOnly"
+   },
+   {
+    "kind": "type_absent_in_apk",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities/<>c__90`1"
+   },
+   {
+    "kind": "type_absent_in_apk",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities/<GetAllSceneObjects>d__82`1"
+   }
+  ],
+  "string_literal_check": {
+   "methods_checked": 549,
+   "equal": 545,
+   "native_extra_explained_by_inlining": 0,
+   "mismatch": 4,
+   "no_code": 42,
+   "union_native": 281,
+   "union_il_of_present_methods": 282,
+   "union_native_minus_il": [
+    "_Float4"
+   ],
+   "union_il_minus_native": [
+    "SOURCE_GBUFFER",
+    "_InverseProjectionMatrix"
+   ]
+  },
+  "string_literal_mismatches": [
+   {
+    "method": "UnityEngine.Rendering.PostProcessing.MultiScaleVO::PushRenderCommands(UnityEngine.Rendering.CommandBuffer,System.Int32,System.Int32,UnityEngine.Vector3,System.Single,System.Boolean):System.Void",
+    "status": "mismatch",
+    "native_only": [
+     "_Float4"
+    ],
+    "il_only": [],
+    "rva": "0x17bc4ac"
+   },
+   {
+    "method": "UnityEngine.Rendering.PostProcessing.MultiScaleVO::PushUpsampleCommands(UnityEngine.Rendering.CommandBuffer,System.Int32,System.Int32,System.Int32,System.Nullable`1<System.Int32>,UnityEngine.Rendering.RenderTargetIdentifier,UnityEngine.Vector3,UnityEngine.Vector2,System.Boolean,System.Boolean):System.Void",
+    "status": "mismatch",
+    "native_only": [
+     "_Float4"
+    ],
+    "il_only": [],
+    "rva": "0x17bca84"
+   },
+   {
+    "method": "UnityEngine.Rendering.PostProcessing.PostProcessDebugLayer::RenderSpecialOverlays(UnityEngine.Rendering.PostProcessing.PostProcessRenderContext):System.Void",
+    "status": "mismatch",
+    "native_only": [],
+    "il_only": [
+     "SOURCE_GBUFFER"
+    ],
+    "rva": "0x17c60c8"
+   },
+   {
+    "method": "UnityEngine.Rendering.PostProcessing.ShaderIDs::.cctor():System.Void",
+    "status": "mismatch",
+    "native_only": [],
+    "il_only": [
+     "_InverseProjectionMatrix"
+    ],
+    "rva": "0x17d679c"
+   }
+  ],
+  "string_literal_inlined_extras": [],
+  "monoscript_table": {
+   "apk_files": 56,
+   "cand_files": 56,
+   "apk_only": [],
+   "cand_only": [],
+   "type_list_diffs": {},
+   "exact": true
+  }
+ },
+ {
+  "package": "com.unity.postprocessing",
+  "version": "3.2.1",
+  "assembly": "Unity.Postprocessing.Runtime",
+  "asmdef": "PostProcessing/Runtime/Unity.Postprocessing.Runtime.asmdef",
+  "sources": 57,
+  "version_defines": [
+   {
+    "define": "LWRP_1_0_0_OR_NEWER",
+    "resource": "com.unity.render-pipelines.lightweight",
+    "expression": "1.0.0",
+    "resolved_version": null,
+    "defined": false
+   },
+   {
+    "define": "UNIVERSAL_1_0_0_OR_NEWER",
+    "resource": "com.unity.render-pipelines.universal",
+    "expression": "1.0.0",
+    "resolved_version": null,
+    "defined": false
+   },
+   {
+    "define": "ENABLE_VR_MODULE",
+    "resource": "com.unity.modules.vr",
+    "expression": "1.0.0",
+    "resolved_version": "1.0.0",
+    "defined": true
+   },
+   {
+    "define": "ENABLE_XR_MODULE",
+    "resource": "com.unity.modules.xr",
+    "expression": "1.0.0",
+    "resolved_version": "1.0.0",
+    "defined": true
+   }
+  ],
+  "compile_errors": [],
+  "api_summary": {
+   "types_apk": 138,
+   "types_cand": 138,
+   "types_matched": 136,
+   "fields_apk": 758,
+   "fields_cand": 754,
+   "fields_matched": 752,
+   "methods_apk": 596,
+   "methods_cand": 593,
+   "methods_matched": 590,
+   "props_apk": 76,
+   "props_cand": 74,
+   "events_apk": 0,
+   "events_cand": 0,
+   "props_matched": 74,
+   "mismatch_total": 18,
+   "mismatch_kinds": {
+    "field.apk_only": 5,
+    "type.attrs": 2,
+    "field.attrs": 1,
+    "method.apk_only": 5,
+    "method.custom_attrs": 1,
+    "property.apk_only": 2,
+    "type.apk_only": 2
+   },
+   "absent_in_apk": {
+    "method_absent_in_apk": 2,
+    "field_absent_in_apk": 1,
+    "type_absent_in_apk": 2
+   }
+  },
+  "api_mismatches": [
+   {
+    "kind": "field.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.AmbientOcclusion::zBias",
+    "apk": "UnityEngine.Rendering.PostProcessing.FloatParameter",
+    "cand": null
+   },
+   {
+    "kind": "type.attrs",
+    "where": "UnityEngine.Rendering.PostProcessing.Monitor",
+    "apk": "AnsiClass, NotPublic, AutoLayout, Public, Abstract, Serializable, BeforeFieldInit",
+    "cand": "AnsiClass, NotPublic, AutoLayout, Public, Abstract, BeforeFieldInit"
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.MultiScaleVO::m_R8Format",
+    "apk": "UnityEngine.RenderTextureFormat",
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.MultiScaleVO::m_R16Format",
+    "apk": "UnityEngine.RenderTextureFormat",
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.MultiScaleVO::float4Texture",
+    "apk": "System.Boolean",
+    "cand": null
+   },
+   {
+    "kind": "type.attrs",
+    "where": "UnityEngine.Rendering.PostProcessing.ParameterOverride",
+    "apk": "AnsiClass, NotPublic, AutoLayout, Public, Abstract, Serializable, BeforeFieldInit",
+    "cand": "AnsiClass, NotPublic, AutoLayout, Public, Abstract, BeforeFieldInit"
+   },
+   {
+    "kind": "field.attrs",
+    "where": "UnityEngine.Rendering.PostProcessing.PostProcessLayer/SerializedBundleRef::bundle",
+    "apk": "Public, NotSerialized",
+    "cand": "Public"
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities::get_isOpenGLES():System.Boolean",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities::get_isWebNonWebGPU():System.Boolean",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities::hasAlpha(UnityEngine.RenderTextureFormat):System.Boolean",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities::IsDynamicResolutionEnabled(UnityEngine.Camera):System.Boolean",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.custom_attrs",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities::GetAllSceneObjects`1():System.Collections.Generic.IEnumerable`1<!!T>",
+    "apk": [
+     "{\"args\": [\"typeof(UnityEngine.Rendering.PostProcessing.RuntimeUtilities/<GetAllSceneObjects>d__88`1)\"], \"type\": \"System.Runtime.CompilerServices.IteratorStateMachineAttribute\"}"
+    ],
+    "cand": [
+     "{\"args\": [\"typeof(UnityEngine.Rendering.PostProcessing.RuntimeUtilities/<GetAllSceneObjects>d__82`1)\"], \"type\": \"System.Runtime.CompilerServices.IteratorStateMachineAttribute\"}"
+    ]
+   },
+   {
+    "kind": "property.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities::isOpenGLES",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "property.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities::isWebNonWebGPU",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities/<>c::<>9__95_0",
+    "apk": "System.Func`2<System.Reflection.Assembly,System.Collections.Generic.IEnumerable`1<System.Type>>",
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities/<>c::<GetAllAssemblyTypes>b__95_0(System.Reflection.Assembly):System.Collections.Generic.IEnumerable`1<System.Type>",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "type.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities/<>c__96`1",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "type.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities/<GetAllSceneObjects>d__88`1",
+    "apk": null,
+    "cand": null
+   }
+  ],
+  "present_in_candidate_absent_in_apk": [
+   {
+    "kind": "method_absent_in_apk",
+    "where": "UnityEngine.Rendering.PostProcessing.PostProcessLayer::HasAlpha(UnityEngine.RenderTextureFormat):System.Boolean"
+   },
+   {
+    "kind": "field_absent_in_apk",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities/<>c::<>9__89_0",
+    "cand": "System.Func`2<System.Reflection.Assembly,System.Collections.Generic.IEnumerable`1<System.Type>>",
+    "cand_attrs": "Public, Static"
+   },
+   {
+    "kind": "method_absent_in_apk",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities/<>c::<GetAllAssemblyTypes>b__89_0(System.Reflection.Assembly):System.Collections.Generic.IEnumerable`1<System.Type>"
+   },
+   {
+    "kind": "type_absent_in_apk",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities/<>c__90`1"
+   },
+   {
+    "kind": "type_absent_in_apk",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities/<GetAllSceneObjects>d__82`1"
+   }
+  ],
+  "string_literal_check": {
+   "methods_checked": 549,
+   "equal": 547,
+   "native_extra_explained_by_inlining": 0,
+   "mismatch": 2,
+   "no_code": 42,
+   "union_native": 281,
+   "union_il_of_present_methods": 280,
+   "union_native_minus_il": [
+    "_Float4"
+   ],
+   "union_il_minus_native": []
+  },
+  "string_literal_mismatches": [
+   {
+    "method": "UnityEngine.Rendering.PostProcessing.MultiScaleVO::PushRenderCommands(UnityEngine.Rendering.CommandBuffer,System.Int32,System.Int32,UnityEngine.Vector3,System.Single,System.Boolean):System.Void",
+    "status": "mismatch",
+    "native_only": [
+     "_Float4"
+    ],
+    "il_only": [],
+    "rva": "0x17bc4ac"
+   },
+   {
+    "method": "UnityEngine.Rendering.PostProcessing.MultiScaleVO::PushUpsampleCommands(UnityEngine.Rendering.CommandBuffer,System.Int32,System.Int32,System.Int32,System.Nullable`1<System.Int32>,UnityEngine.Rendering.RenderTargetIdentifier,UnityEngine.Vector3,UnityEngine.Vector2,System.Boolean,System.Boolean):System.Void",
+    "status": "mismatch",
+    "native_only": [
+     "_Float4"
+    ],
+    "il_only": [],
+    "rva": "0x17bca84"
+   }
+  ],
+  "string_literal_inlined_extras": [],
+  "monoscript_table": {
+   "apk_files": 56,
+   "cand_files": 56,
+   "apk_only": [],
+   "cand_only": [],
+   "type_list_diffs": {},
+   "exact": true
+  }
+ },
+ {
+  "package": "com.unity.postprocessing",
+  "version": "3.2.2",
+  "assembly": "Unity.Postprocessing.Runtime",
+  "asmdef": "PostProcessing/Runtime/Unity.Postprocessing.Runtime.asmdef",
+  "sources": 57,
+  "version_defines": [
+   {
+    "define": "LWRP_1_0_0_OR_NEWER",
+    "resource": "com.unity.render-pipelines.lightweight",
+    "expression": "1.0.0",
+    "resolved_version": null,
+    "defined": false
+   },
+   {
+    "define": "UNIVERSAL_1_0_0_OR_NEWER",
+    "resource": "com.unity.render-pipelines.universal",
+    "expression": "1.0.0",
+    "resolved_version": null,
+    "defined": false
+   },
+   {
+    "define": "ENABLE_VR_MODULE",
+    "resource": "com.unity.modules.vr",
+    "expression": "1.0.0",
+    "resolved_version": "1.0.0",
+    "defined": true
+   },
+   {
+    "define": "ENABLE_XR_MODULE",
+    "resource": "com.unity.modules.xr",
+    "expression": "1.0.0",
+    "resolved_version": "1.0.0",
+    "defined": true
+   }
+  ],
+  "compile_errors": [],
+  "api_summary": {
+   "types_apk": 138,
+   "types_cand": 138,
+   "types_matched": 136,
+   "fields_apk": 758,
+   "fields_cand": 754,
+   "fields_matched": 752,
+   "methods_apk": 596,
+   "methods_cand": 593,
+   "methods_matched": 591,
+   "props_apk": 76,
+   "props_cand": 74,
+   "events_apk": 0,
+   "events_cand": 0,
+   "props_matched": 74,
+   "mismatch_total": 17,
+   "mismatch_kinds": {
+    "field.apk_only": 5,
+    "type.attrs": 2,
+    "field.attrs": 1,
+    "method.apk_only": 4,
+    "method.custom_attrs": 1,
+    "property.apk_only": 2,
+    "type.apk_only": 2
+   },
+   "absent_in_apk": {
+    "field_absent_in_apk": 1,
+    "method_absent_in_apk": 1,
+    "type_absent_in_apk": 2
+   }
+  },
+  "api_mismatches": [
+   {
+    "kind": "field.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.AmbientOcclusion::zBias",
+    "apk": "UnityEngine.Rendering.PostProcessing.FloatParameter",
+    "cand": null
+   },
+   {
+    "kind": "type.attrs",
+    "where": "UnityEngine.Rendering.PostProcessing.Monitor",
+    "apk": "AnsiClass, NotPublic, AutoLayout, Public, Abstract, Serializable, BeforeFieldInit",
+    "cand": "AnsiClass, NotPublic, AutoLayout, Public, Abstract, BeforeFieldInit"
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.MultiScaleVO::m_R8Format",
+    "apk": "UnityEngine.RenderTextureFormat",
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.MultiScaleVO::m_R16Format",
+    "apk": "UnityEngine.RenderTextureFormat",
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.MultiScaleVO::float4Texture",
+    "apk": "System.Boolean",
+    "cand": null
+   },
+   {
+    "kind": "type.attrs",
+    "where": "UnityEngine.Rendering.PostProcessing.ParameterOverride",
+    "apk": "AnsiClass, NotPublic, AutoLayout, Public, Abstract, Serializable, BeforeFieldInit",
+    "cand": "AnsiClass, NotPublic, AutoLayout, Public, Abstract, BeforeFieldInit"
+   },
+   {
+    "kind": "field.attrs",
+    "where": "UnityEngine.Rendering.PostProcessing.PostProcessLayer/SerializedBundleRef::bundle",
+    "apk": "Public, NotSerialized",
+    "cand": "Public"
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities::get_isOpenGLES():System.Boolean",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities::get_isWebNonWebGPU():System.Boolean",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities::IsDynamicResolutionEnabled(UnityEngine.Camera):System.Boolean",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.custom_attrs",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities::GetAllSceneObjects`1():System.Collections.Generic.IEnumerable`1<!!T>",
+    "apk": [
+     "{\"args\": [\"typeof(UnityEngine.Rendering.PostProcessing.RuntimeUtilities/<GetAllSceneObjects>d__88`1)\"], \"type\": \"System.Runtime.CompilerServices.IteratorStateMachineAttribute\"}"
+    ],
+    "cand": [
+     "{\"args\": [\"typeof(UnityEngine.Rendering.PostProcessing.RuntimeUtilities/<GetAllSceneObjects>d__83`1)\"], \"type\": \"System.Runtime.CompilerServices.IteratorStateMachineAttribute\"}"
+    ]
+   },
+   {
+    "kind": "property.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities::isOpenGLES",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "property.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities::isWebNonWebGPU",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities/<>c::<>9__95_0",
+    "apk": "System.Func`2<System.Reflection.Assembly,System.Collections.Generic.IEnumerable`1<System.Type>>",
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities/<>c::<GetAllAssemblyTypes>b__95_0(System.Reflection.Assembly):System.Collections.Generic.IEnumerable`1<System.Type>",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "type.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities/<>c__96`1",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "type.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities/<GetAllSceneObjects>d__88`1",
+    "apk": null,
+    "cand": null
+   }
+  ],
+  "present_in_candidate_absent_in_apk": [
+   {
+    "kind": "field_absent_in_apk",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities/<>c::<>9__90_0",
+    "cand": "System.Func`2<System.Reflection.Assembly,System.Collections.Generic.IEnumerable`1<System.Type>>",
+    "cand_attrs": "Public, Static"
+   },
+   {
+    "kind": "method_absent_in_apk",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities/<>c::<GetAllAssemblyTypes>b__90_0(System.Reflection.Assembly):System.Collections.Generic.IEnumerable`1<System.Type>"
+   },
+   {
+    "kind": "type_absent_in_apk",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities/<>c__91`1"
+   },
+   {
+    "kind": "type_absent_in_apk",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities/<GetAllSceneObjects>d__83`1"
+   }
+  ],
+  "string_literal_check": {
+   "methods_checked": 550,
+   "equal": 548,
+   "native_extra_explained_by_inlining": 0,
+   "mismatch": 2,
+   "no_code": 42,
+   "union_native": 281,
+   "union_il_of_present_methods": 280,
+   "union_native_minus_il": [
+    "_Float4"
+   ],
+   "union_il_minus_native": []
+  },
+  "string_literal_mismatches": [
+   {
+    "method": "UnityEngine.Rendering.PostProcessing.MultiScaleVO::PushRenderCommands(UnityEngine.Rendering.CommandBuffer,System.Int32,System.Int32,UnityEngine.Vector3,System.Single,System.Boolean):System.Void",
+    "status": "mismatch",
+    "native_only": [
+     "_Float4"
+    ],
+    "il_only": [],
+    "rva": "0x17bc4ac"
+   },
+   {
+    "method": "UnityEngine.Rendering.PostProcessing.MultiScaleVO::PushUpsampleCommands(UnityEngine.Rendering.CommandBuffer,System.Int32,System.Int32,System.Int32,System.Nullable`1<System.Int32>,UnityEngine.Rendering.RenderTargetIdentifier,UnityEngine.Vector3,UnityEngine.Vector2,System.Boolean,System.Boolean):System.Void",
+    "status": "mismatch",
+    "native_only": [
+     "_Float4"
+    ],
+    "il_only": [],
+    "rva": "0x17bca84"
+   }
+  ],
+  "string_literal_inlined_extras": [],
+  "monoscript_table": {
+   "apk_files": 56,
+   "cand_files": 56,
+   "apk_only": [],
+   "cand_only": [],
+   "type_list_diffs": {},
+   "exact": true
+  }
+ },
+ {
+  "package": "com.unity.postprocessing",
+  "version": "3.3.0",
+  "assembly": "Unity.Postprocessing.Runtime",
+  "asmdef": "PostProcessing/Runtime/Unity.Postprocessing.Runtime.asmdef",
+  "sources": 57,
+  "version_defines": [
+   {
+    "define": "LWRP_1_0_0_OR_NEWER",
+    "resource": "com.unity.render-pipelines.lightweight",
+    "expression": "1.0.0",
+    "resolved_version": null,
+    "defined": false
+   },
+   {
+    "define": "UNIVERSAL_1_0_0_OR_NEWER",
+    "resource": "com.unity.render-pipelines.universal",
+    "expression": "1.0.0",
+    "resolved_version": null,
+    "defined": false
+   },
+   {
+    "define": "ENABLE_VR_MODULE",
+    "resource": "com.unity.modules.vr",
+    "expression": "1.0.0",
+    "resolved_version": "1.0.0",
+    "defined": true
+   },
+   {
+    "define": "ENABLE_XR_MODULE",
+    "resource": "com.unity.modules.xr",
+    "expression": "1.0.0",
+    "resolved_version": "1.0.0",
+    "defined": true
+   }
+  ],
+  "compile_errors": [],
+  "api_summary": {
+   "types_apk": 138,
+   "types_cand": 138,
+   "types_matched": 136,
+   "fields_apk": 758,
+   "fields_cand": 755,
+   "fields_matched": 753,
+   "methods_apk": 596,
+   "methods_cand": 594,
+   "methods_matched": 592,
+   "props_apk": 76,
+   "props_cand": 74,
+   "events_apk": 0,
+   "events_cand": 0,
+   "props_matched": 74,
+   "mismatch_total": 15,
+   "mismatch_kinds": {
+    "type.attrs": 2,
+    "field.apk_only": 4,
+    "field.attrs": 1,
+    "method.apk_only": 3,
+    "method.custom_attrs": 1,
+    "property.apk_only": 2,
+    "type.apk_only": 2
+   },
+   "absent_in_apk": {
+    "field_absent_in_apk": 1,
+    "method_absent_in_apk": 1,
+    "type_absent_in_apk": 2
+   }
+  },
+  "api_mismatches": [
+   {
+    "kind": "type.attrs",
+    "where": "UnityEngine.Rendering.PostProcessing.Monitor",
+    "apk": "AnsiClass, NotPublic, AutoLayout, Public, Abstract, Serializable, BeforeFieldInit",
+    "cand": "AnsiClass, NotPublic, AutoLayout, Public, Abstract, BeforeFieldInit"
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.MultiScaleVO::m_R8Format",
+    "apk": "UnityEngine.RenderTextureFormat",
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.MultiScaleVO::m_R16Format",
+    "apk": "UnityEngine.RenderTextureFormat",
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.MultiScaleVO::float4Texture",
+    "apk": "System.Boolean",
+    "cand": null
+   },
+   {
+    "kind": "type.attrs",
+    "where": "UnityEngine.Rendering.PostProcessing.ParameterOverride",
+    "apk": "AnsiClass, NotPublic, AutoLayout, Public, Abstract, Serializable, BeforeFieldInit",
+    "cand": "AnsiClass, NotPublic, AutoLayout, Public, Abstract, BeforeFieldInit"
+   },
+   {
+    "kind": "field.attrs",
+    "where": "UnityEngine.Rendering.PostProcessing.PostProcessLayer/SerializedBundleRef::bundle",
+    "apk": "Public, NotSerialized",
+    "cand": "Public"
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities::get_isOpenGLES():System.Boolean",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities::get_isWebNonWebGPU():System.Boolean",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.custom_attrs",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities::GetAllSceneObjects`1():System.Collections.Generic.IEnumerable`1<!!T>",
+    "apk": [
+     "{\"args\": [\"typeof(UnityEngine.Rendering.PostProcessing.RuntimeUtilities/<GetAllSceneObjects>d__88`1)\"], \"type\": \"System.Runtime.CompilerServices.IteratorStateMachineAttribute\"}"
+    ],
+    "cand": [
+     "{\"args\": [\"typeof(UnityEngine.Rendering.PostProcessing.RuntimeUtilities/<GetAllSceneObjects>d__84`1)\"], \"type\": \"System.Runtime.CompilerServices.IteratorStateMachineAttribute\"}"
+    ]
+   },
+   {
+    "kind": "property.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities::isOpenGLES",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "property.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities::isWebNonWebGPU",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities/<>c::<>9__95_0",
+    "apk": "System.Func`2<System.Reflection.Assembly,System.Collections.Generic.IEnumerable`1<System.Type>>",
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities/<>c::<GetAllAssemblyTypes>b__95_0(System.Reflection.Assembly):System.Collections.Generic.IEnumerable`1<System.Type>",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "type.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities/<>c__96`1",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "type.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities/<GetAllSceneObjects>d__88`1",
+    "apk": null,
+    "cand": null
+   }
+  ],
+  "present_in_candidate_absent_in_apk": [
+   {
+    "kind": "field_absent_in_apk",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities/<>c::<>9__91_0",
+    "cand": "System.Func`2<System.Reflection.Assembly,System.Collections.Generic.IEnumerable`1<System.Type>>",
+    "cand_attrs": "Public, Static"
+   },
+   {
+    "kind": "method_absent_in_apk",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities/<>c::<GetAllAssemblyTypes>b__91_0(System.Reflection.Assembly):System.Collections.Generic.IEnumerable`1<System.Type>"
+   },
+   {
+    "kind": "type_absent_in_apk",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities/<>c__92`1"
+   },
+   {
+    "kind": "type_absent_in_apk",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities/<GetAllSceneObjects>d__84`1"
+   }
+  ],
+  "string_literal_check": {
+   "methods_checked": 551,
+   "equal": 549,
+   "native_extra_explained_by_inlining": 0,
+   "mismatch": 2,
+   "no_code": 42,
+   "union_native": 281,
+   "union_il_of_present_methods": 280,
+   "union_native_minus_il": [
+    "_Float4"
+   ],
+   "union_il_minus_native": []
+  },
+  "string_literal_mismatches": [
+   {
+    "method": "UnityEngine.Rendering.PostProcessing.MultiScaleVO::PushRenderCommands(UnityEngine.Rendering.CommandBuffer,System.Int32,System.Int32,UnityEngine.Vector3,System.Single,System.Boolean):System.Void",
+    "status": "mismatch",
+    "native_only": [
+     "_Float4"
+    ],
+    "il_only": [],
+    "rva": "0x17bc4ac"
+   },
+   {
+    "method": "UnityEngine.Rendering.PostProcessing.MultiScaleVO::PushUpsampleCommands(UnityEngine.Rendering.CommandBuffer,System.Int32,System.Int32,System.Int32,System.Nullable`1<System.Int32>,UnityEngine.Rendering.RenderTargetIdentifier,UnityEngine.Vector3,UnityEngine.Vector2,System.Boolean,System.Boolean):System.Void",
+    "status": "mismatch",
+    "native_only": [
+     "_Float4"
+    ],
+    "il_only": [],
+    "rva": "0x17bca84"
+   }
+  ],
+  "string_literal_inlined_extras": [],
+  "monoscript_table": {
+   "apk_files": 56,
+   "cand_files": 56,
+   "apk_only": [],
+   "cand_only": [],
+   "type_list_diffs": {},
+   "exact": true
+  }
+ },
+ {
+  "package": "com.unity.postprocessing",
+  "version": "3.4.0",
+  "assembly": "Unity.Postprocessing.Runtime",
+  "asmdef": "PostProcessing/Runtime/Unity.Postprocessing.Runtime.asmdef",
+  "sources": 57,
+  "version_defines": [
+   {
+    "define": "LWRP_1_0_0_OR_NEWER",
+    "resource": "com.unity.render-pipelines.lightweight",
+    "expression": "1.0.0",
+    "resolved_version": null,
+    "defined": false
+   },
+   {
+    "define": "UNIVERSAL_1_0_0_OR_NEWER",
+    "resource": "com.unity.render-pipelines.universal",
+    "expression": "1.0.0",
+    "resolved_version": null,
+    "defined": false
+   },
+   {
+    "define": "ENABLE_VR_MODULE",
+    "resource": "com.unity.modules.vr",
+    "expression": "1.0.0",
+    "resolved_version": "1.0.0",
+    "defined": true
+   },
+   {
+    "define": "ENABLE_XR_MODULE",
+    "resource": "com.unity.modules.xr",
+    "expression": "1.0.0",
+    "resolved_version": "1.0.0",
+    "defined": true
+   }
+  ],
+  "compile_errors": [],
+  "api_summary": {
+   "types_apk": 138,
+   "types_cand": 138,
+   "types_matched": 136,
+   "fields_apk": 758,
+   "fields_cand": 758,
+   "fields_matched": 756,
+   "methods_apk": 596,
+   "methods_cand": 595,
+   "methods_matched": 593,
+   "props_apk": 76,
+   "props_cand": 75,
+   "events_apk": 0,
+   "events_cand": 0,
+   "props_matched": 75,
+   "mismatch_total": 10,
+   "mismatch_kinds": {
+    "type.attrs": 2,
+    "field.attrs": 1,
+    "method.apk_only": 2,
+    "method.custom_attrs": 1,
+    "property.apk_only": 1,
+    "field.apk_only": 1,
+    "type.apk_only": 2
+   },
+   "absent_in_apk": {
+    "field_absent_in_apk": 1,
+    "method_absent_in_apk": 1,
+    "type_absent_in_apk": 2
+   }
+  },
+  "api_mismatches": [
+   {
+    "kind": "type.attrs",
+    "where": "UnityEngine.Rendering.PostProcessing.Monitor",
+    "apk": "AnsiClass, NotPublic, AutoLayout, Public, Abstract, Serializable, BeforeFieldInit",
+    "cand": "AnsiClass, NotPublic, AutoLayout, Public, Abstract, BeforeFieldInit"
+   },
+   {
+    "kind": "type.attrs",
+    "where": "UnityEngine.Rendering.PostProcessing.ParameterOverride",
+    "apk": "AnsiClass, NotPublic, AutoLayout, Public, Abstract, Serializable, BeforeFieldInit",
+    "cand": "AnsiClass, NotPublic, AutoLayout, Public, Abstract, BeforeFieldInit"
+   },
+   {
+    "kind": "field.attrs",
+    "where": "UnityEngine.Rendering.PostProcessing.PostProcessLayer/SerializedBundleRef::bundle",
+    "apk": "Public, NotSerialized",
+    "cand": "Public"
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities::get_isOpenGLES():System.Boolean",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "method.custom_attrs",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities::GetAllSceneObjects`1():System.Collections.Generic.IEnumerable`1<!!T>",
+    "apk": [
+     "{\"args\": [\"typeof(UnityEngine.Rendering.PostProcessing.RuntimeUtilities/<GetAllSceneObjects>d__88`1)\"], \"type\": \"System.Runtime.CompilerServices.IteratorStateMachineAttribute\"}"
+    ],
+    "cand": [
+     "{\"args\": [\"typeof(UnityEngine.Rendering.PostProcessing.RuntimeUtilities/<GetAllSceneObjects>d__86`1)\"], \"type\": \"System.Runtime.CompilerServices.IteratorStateMachineAttribute\"}"
+    ]
+   },
+   {
+    "kind": "property.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities::isOpenGLES",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "field.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities/<>c::<>9__95_0",
+    "apk": "System.Func`2<System.Reflection.Assembly,System.Collections.Generic.IEnumerable`1<System.Type>>",
+    "cand": null
+   },
+   {
+    "kind": "method.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities/<>c::<GetAllAssemblyTypes>b__95_0(System.Reflection.Assembly):System.Collections.Generic.IEnumerable`1<System.Type>",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "type.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities/<>c__96`1",
+    "apk": null,
+    "cand": null
+   },
+   {
+    "kind": "type.apk_only",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities/<GetAllSceneObjects>d__88`1",
+    "apk": null,
+    "cand": null
+   }
+  ],
+  "present_in_candidate_absent_in_apk": [
+   {
+    "kind": "field_absent_in_apk",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities/<>c::<>9__93_0",
+    "cand": "System.Func`2<System.Reflection.Assembly,System.Collections.Generic.IEnumerable`1<System.Type>>",
+    "cand_attrs": "Public, Static"
+   },
+   {
+    "kind": "method_absent_in_apk",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities/<>c::<GetAllAssemblyTypes>b__93_0(System.Reflection.Assembly):System.Collections.Generic.IEnumerable`1<System.Type>"
+   },
+   {
+    "kind": "type_absent_in_apk",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities/<>c__94`1"
+   },
+   {
+    "kind": "type_absent_in_apk",
+    "where": "UnityEngine.Rendering.PostProcessing.RuntimeUtilities/<GetAllSceneObjects>d__86`1"
+   }
+  ],
+  "string_literal_check": {
+   "methods_checked": 552,
+   "equal": 552,
+   "native_extra_explained_by_inlining": 0,
+   "mismatch": 0,
+   "no_code": 42,
+   "union_native": 281,
+   "union_il_of_present_methods": 281,
+   "union_native_minus_il": [],
+   "union_il_minus_native": []
+  },
+  "string_literal_mismatches": [],
+  "string_literal_inlined_extras": [],
+  "monoscript_table": {
+   "apk_files": 56,
+   "cand_files": 56,
+   "apk_only": [],
+   "cand_only": [],
+   "type_list_diffs": {},
+   "exact": true
+  }
+ },
+ {
+  "package": "com.unity.postprocessing",
+  "version": "3.5.0",
+  "assembly": "Unity.Postprocessing.Runtime",
+  "asmdef": "PostProcessing/Runtime/Unity.Postprocessing.Runtime.asmdef",
+  "sources": 57,
+  "version_defines": [
+   {
+    "define": "LWRP_1_0_0_OR_NEWER",
+    "resource": "com.unity.render-pipelines.lightweight",
+    "expression": "1.0.0",
+    "resolved_version": null,
+    "defined": false
+   },
+   {
+    "define": "UNIVERSAL_1_0_0_OR_NEWER",
+    "resource": "com.unity.render-pipelines.universal",
+    "expression": "1.0.0",
+    "resolved_version": null,
+    "defined": false
+   },
+   {
+    "define": "ENABLE_VR_MODULE",
+    "resource": "com.unity.modules.vr",
+    "expression": "1.0.0",
+    "resolved_version": "1.0.0",
+    "defined": true
+   },
+   {
+    "define": "ENABLE_XR_MODULE",
+    "resource": "com.unity.modules.xr",
+    "expression": "1.0.0",
+    "resolved_version": "1.0.0",
+    "defined": true
+   }
+  ],
+  "compile_errors": [],
+  "api_summary": {
+   "types_apk": 138,
+   "types_cand": 138,
+   "types_matched": 138,
+   "fields_apk": 767,
+   "fields_cand": 767,
+   "fields_matched": 766,
+   "methods_apk": 608,
+   "methods_cand": 608,
+   "methods_matched": 608,
+   "props_apk": 78,
+   "props_cand": 78,
+   "events_apk": 0,
+   "events_cand": 0,
+   "props_matched": 78,
+   "mismatch_total": 3,
+   "mismatch_kinds": {
+    "type.attrs": 2,
+    "field.attrs": 1
+   },
+   "absent_in_apk": {}
+  },
+  "api_mismatches": [
+   {
+    "kind": "type.attrs",
+    "where": "UnityEngine.Rendering.PostProcessing.Monitor",
+    "apk": "AnsiClass, NotPublic, AutoLayout, Public, Abstract, Serializable, BeforeFieldInit",
+    "cand": "AnsiClass, NotPublic, AutoLayout, Public, Abstract, BeforeFieldInit"
+   },
+   {
+    "kind": "type.attrs",
+    "where": "UnityEngine.Rendering.PostProcessing.ParameterOverride",
+    "apk": "AnsiClass, NotPublic, AutoLayout, Public, Abstract, Serializable, BeforeFieldInit",
+    "cand": "AnsiClass, NotPublic, AutoLayout, Public, Abstract, BeforeFieldInit"
+   },
+   {
+    "kind": "field.attrs",
+    "where": "UnityEngine.Rendering.PostProcessing.PostProcessLayer/SerializedBundleRef::bundle",
+    "apk": "Public, NotSerialized",
+    "cand": "Public"
+   }
+  ],
+  "present_in_candidate_absent_in_apk": [],
+  "string_literal_check": {
+   "methods_checked": 554,
+   "equal": 554,
+   "native_extra_explained_by_inlining": 0,
+   "mismatch": 0,
+   "no_code": 54,
+   "union_native": 281,
+   "union_il_of_present_methods": 281,
+   "union_native_minus_il": [],
+   "union_il_minus_native": []
+  },
+  "string_literal_mismatches": [],
+  "string_literal_inlined_extras": [],
+  "monoscript_table": {
+   "apk_files": 56,
+   "cand_files": 56,
+   "apk_only": [],
+   "cand_only": [],
+   "type_list_diffs": {},
+   "exact": true
+  }
+ },
+ {
+  "package": "com.unity.postprocessing",
+  "version": "3.5.1",
+  "assembly": "Unity.Postprocessing.Runtime",
+  "asmdef": "PostProcessing/Runtime/Unity.Postprocessing.Runtime.asmdef",
+  "sources": 57,
+  "version_defines": [
+   {
+    "define": "LWRP_1_0_0_OR_NEWER",
+    "resource": "com.unity.render-pipelines.lightweight",
+    "expression": "1.0.0",
+    "resolved_version": null,
+    "defined": false
+   },
+   {
+    "define": "UNIVERSAL_1_0_0_OR_NEWER",
+    "resource": "com.unity.render-pipelines.universal",
+    "expression": "1.0.0",
+    "resolved_version": null,
+    "defined": false
+   },
+   {
+    "define": "ENABLE_VR_MODULE",
+    "resource": "com.unity.modules.vr",
+    "expression": "1.0.0",
+    "resolved_version": "1.0.0",
+    "defined": true
+   },
+   {
+    "define": "ENABLE_XR_MODULE",
+    "resource": "com.unity.modules.xr",
+    "expression": "1.0.0",
+    "resolved_version": "1.0.0",
+    "defined": true
+   }
+  ],
+  "compile_errors": [],
+  "api_summary": {
+   "types_apk": 138,
+   "types_cand": 138,
+   "types_matched": 138,
+   "fields_apk": 767,
+   "fields_cand": 767,
+   "fields_matched": 766,
+   "methods_apk": 608,
+   "methods_cand": 608,
+   "methods_matched": 608,
+   "props_apk": 78,
+   "props_cand": 78,
+   "events_apk": 0,
+   "events_cand": 0,
+   "props_matched": 78,
+   "mismatch_total": 3,
+   "mismatch_kinds": {
+    "type.attrs": 2,
+    "field.attrs": 1
+   },
+   "absent_in_apk": {}
+  },
+  "api_mismatches": [
+   {
+    "kind": "type.attrs",
+    "where": "UnityEngine.Rendering.PostProcessing.Monitor",
+    "apk": "AnsiClass, NotPublic, AutoLayout, Public, Abstract, Serializable, BeforeFieldInit",
+    "cand": "AnsiClass, NotPublic, AutoLayout, Public, Abstract, BeforeFieldInit"
+   },
+   {
+    "kind": "type.attrs",
+    "where": "UnityEngine.Rendering.PostProcessing.ParameterOverride",
+    "apk": "AnsiClass, NotPublic, AutoLayout, Public, Abstract, Serializable, BeforeFieldInit",
+    "cand": "AnsiClass, NotPublic, AutoLayout, Public, Abstract, BeforeFieldInit"
+   },
+   {
+    "kind": "field.attrs",
+    "where": "UnityEngine.Rendering.PostProcessing.PostProcessLayer/SerializedBundleRef::bundle",
+    "apk": "Public, NotSerialized",
+    "cand": "Public"
+   }
+  ],
+  "present_in_candidate_absent_in_apk": [],
+  "string_literal_check": {
+   "methods_checked": 554,
+   "equal": 554,
+   "native_extra_explained_by_inlining": 0,
+   "mismatch": 0,
+   "no_code": 54,
+   "union_native": 281,
+   "union_il_of_present_methods": 281,
+   "union_native_minus_il": [],
+   "union_il_minus_native": []
+  },
+  "string_literal_mismatches": [],
+  "string_literal_inlined_extras": [],
+  "monoscript_table": {
+   "apk_files": 56,
+   "cand_files": 56,
+   "apk_only": [],
+   "cand_only": [],
+   "type_list_diffs": {},
+   "exact": true
+  }
+ },
+ {
+  "package": "com.unity.postprocessing",
+  "version": "3.5.3",
+  "assembly": "Unity.Postprocessing.Runtime",
+  "asmdef": "PostProcessing/Runtime/Unity.Postprocessing.Runtime.asmdef",
+  "sources": 57,
+  "version_defines": [
+   {
+    "define": "LWRP_1_0_0_OR_NEWER",
+    "resource": "com.unity.render-pipelines.lightweight",
+    "expression": "1.0.0",
+    "resolved_version": null,
+    "defined": false
+   },
+   {
+    "define": "UNIVERSAL_1_0_0_OR_NEWER",
+    "resource": "com.unity.render-pipelines.universal",
+    "expression": "1.0.0",
+    "resolved_version": null,
+    "defined": false
+   },
+   {
+    "define": "ENABLE_VR_MODULE",
+    "resource": "com.unity.modules.vr",
+    "expression": "1.0.0",
+    "resolved_version": "1.0.0",
+    "defined": true
+   },
+   {
+    "define": "ENABLE_XR_MODULE",
+    "resource": "com.unity.modules.xr",
+    "expression": "1.0.0",
+    "resolved_version": "1.0.0",
+    "defined": true
+   }
+  ],
+  "compile_errors": [],
+  "api_summary": {
+   "types_apk": 138,
+   "types_cand": 138,
+   "types_matched": 138,
+   "fields_apk": 767,
+   "fields_cand": 767,
+   "fields_matched": 766,
+   "methods_apk": 608,
+   "methods_cand": 608,
+   "methods_matched": 608,
+   "props_apk": 78,
+   "props_cand": 78,
+   "events_apk": 0,
+   "events_cand": 0,
+   "props_matched": 78,
+   "mismatch_total": 3,
+   "mismatch_kinds": {
+    "type.attrs": 2,
+    "field.attrs": 1
+   },
+   "absent_in_apk": {}
+  },
+  "api_mismatches": [
+   {
+    "kind": "type.attrs",
+    "where": "UnityEngine.Rendering.PostProcessing.Monitor",
+    "apk": "AnsiClass, NotPublic, AutoLayout, Public, Abstract, Serializable, BeforeFieldInit",
+    "cand": "AnsiClass, NotPublic, AutoLayout, Public, Abstract, BeforeFieldInit"
+   },
+   {
+    "kind": "type.attrs",
+    "where": "UnityEngine.Rendering.PostProcessing.ParameterOverride",
+    "apk": "AnsiClass, NotPublic, AutoLayout, Public, Abstract, Serializable, BeforeFieldInit",
+    "cand": "AnsiClass, NotPublic, AutoLayout, Public, Abstract, BeforeFieldInit"
+   },
+   {
+    "kind": "field.attrs",
+    "where": "UnityEngine.Rendering.PostProcessing.PostProcessLayer/SerializedBundleRef::bundle",
+    "apk": "Public, NotSerialized",
+    "cand": "Public"
+   }
+  ],
+  "present_in_candidate_absent_in_apk": [],
+  "string_literal_check": {
+   "methods_checked": 554,
+   "equal": 554,
+   "native_extra_explained_by_inlining": 0,
+   "mismatch": 0,
+   "no_code": 54,
+   "union_native": 281,
+   "union_il_of_present_methods": 281,
+   "union_native_minus_il": [],
+   "union_il_minus_native": []
+  },
+  "string_literal_mismatches": [],
+  "string_literal_inlined_extras": [],
+  "monoscript_table": {
+   "apk_files": 56,
+   "cand_files": 56,
+   "apk_only": [],
+   "cand_only": [],
+   "type_list_diffs": {},
+   "exact": true
+  }
+ },
+ {
+  "package": "com.unity.postprocessing",
+  "version": "3.5.4",
+  "assembly": "Unity.Postprocessing.Runtime",
+  "asmdef": "PostProcessing/Runtime/Unity.Postprocessing.Runtime.asmdef",
+  "sources": 57,
+  "version_defines": [
+   {
+    "define": "LWRP_1_0_0_OR_NEWER",
+    "resource": "com.unity.render-pipelines.lightweight",
+    "expression": "1.0.0",
+    "resolved_version": null,
+    "defined": false
+   },
+   {
+    "define": "UNIVERSAL_1_0_0_OR_NEWER",
+    "resource": "com.unity.render-pipelines.universal",
+    "expression": "1.0.0",
+    "resolved_version": null,
+    "defined": false
+   },
+   {
+    "define": "ENABLE_VR_MODULE",
+    "resource": "com.unity.modules.vr",
+    "expression": "1.0.0",
+    "resolved_version": "1.0.0",
+    "defined": true
+   },
+   {
+    "define": "ENABLE_XR_MODULE",
+    "resource": "com.unity.modules.xr",
+    "expression": "1.0.0",
+    "resolved_version": "1.0.0",
+    "defined": true
+   }
+  ],
+  "compile_errors": [],
+  "api_summary": {
+   "types_apk": 138,
+   "types_cand": 138,
+   "types_matched": 138,
+   "fields_apk": 767,
+   "fields_cand": 767,
+   "fields_matched": 767,
+   "methods_apk": 608,
+   "methods_cand": 608,
+   "methods_matched": 608,
+   "props_apk": 78,
+   "props_cand": 78,
+   "events_apk": 0,
+   "events_cand": 0,
+   "props_matched": 78,
+   "mismatch_total": 0,
+   "mismatch_kinds": {},
+   "absent_in_apk": {}
+  },
+  "api_mismatches": [],
+  "present_in_candidate_absent_in_apk": [],
+  "string_literal_check": {
+   "methods_checked": 554,
+   "equal": 554,
+   "native_extra_explained_by_inlining": 0,
+   "mismatch": 0,
+   "no_code": 54,
+   "union_native": 281,
+   "union_il_of_present_methods": 281,
+   "union_native_minus_il": [],
+   "union_il_minus_native": []
+  },
+  "string_literal_mismatches": [],
+  "string_literal_inlined_extras": [],
+  "monoscript_table": {
+   "apk_files": 56,
+   "cand_files": 56,
+   "apk_only": [],
+   "cand_only": [],
+   "type_list_diffs": {},
+   "exact": true
+  }
+ }
+]

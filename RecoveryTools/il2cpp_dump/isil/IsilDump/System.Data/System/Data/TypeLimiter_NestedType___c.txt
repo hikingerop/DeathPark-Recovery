@@ -1,0 +1,95 @@
+Type: System.Data.TypeLimiter+<>c
+
+Method: System.Void .cctor()
+
+Disassembly:
+	0x01471944 BL 0x1497AB8
+	0x01471948 STR X0, [X31 + 0x18]
+	0x0147194C ADD X0, X31, 0x18
+	0x01471950 BL 0x1471DD8
+	0x01471954 CBZ X0, 0x1471DCC
+	0x01471958 LDR X21, [X0 + 0x90]
+	0x0147195C CBZ X21, 0x1471974
+	0x01471960 LDR X8, [X20]
+	0x01471964 MOV X0, X21
+	0x01471968 LDR X1, [X8 + 0x40]
+	0x0147196C BL 0xD1D6EC
+	0x01471970 CBZ X0, 0x1471DC0
+	0x01471974 LDR W8, [X20 + 0x18]
+	0x01471978 ANDS W31, W8, 0xFFFFFFFE
+	0x0147197C B.EQ 0x1471DBC
+	0x01471980 MOV X0, X19
+	0x01471984 MOV X1, X31
+	0x01471988 STR X21, [X20 + 0x28]
+	0x0147198C BL 0x1496404
+	0x01471990 MOV X21, X0
+	0x01471994 CBZ X0, 0x14719AC
+	0x01471998 LDR X8, [X20]
+	0x0147199C MOV X0, X21
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W8, [0xBEC1CE]
+	005 Move X20, [0x9D33C0]
+	006 Move TEMP, X8
+	007 And TEMP, TEMP, 1
+	008 Compare TEMP, 1
+	009 JumpIfEqual {14}
+	010 Move X0, [0x9D33C0]
+	011 Call 0xD215B4
+	012 Move W8, 1
+	013 Move [X19+462], W8
+	014 Move X0, [X20]
+	015 Call 0xD21804
+	016 Move X1, X31
+	017 Move X19, X0
+	018 Call Object..ctor, X0
+	019 Move X8, [X20]
+	020 Move X8, [X8+184]
+	021 Move [X8], X19
+	022 Move X20, [X31+16]
+	023 Move X19, [X31+24]
+	024 Move X30, [X31+32]
+	025 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x014719A0 LDR X1, [X8 + 0x40]
+	0x014719A4 BL 0xD1D6EC
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Type <GetPreviouslyDeclaredDataTypes>b__10_0(System.Data.DataColumn column)
+
+Disassembly:
+	0x014719A8 CBZ X0, 0x1471DC0
+	0x014719AC LDR W8, [X20 + 0x18]
+	0x014719B0 CMP W8, 0x2
+	0x014719B4 B.LS 0x1471DBC
+	0x014719B8 MOV X0, X19
+
+ISIL:
+	001 Compare X1, 0
+	002 JumpIfEqual {5}
+	003 Move X0, [X1+56]
+	004 Return X0
+	005 Move [X31-16], X30
+	006 Call 0xD21814
+
+Method: System.Collections.Generic.IEnumerable`1<System.Type> <GetPreviouslyDeclaredDataTypes>b__11_0(System.Data.DataTable table)
+
+Disassembly:
+	0x014719BC MOV X1, X31
+	0x014719C0 STR X21, [X20 + 0x30]
+
+ISIL:
+	001 Move X0, X1
+	002 Call TypeLimiter.GetPreviouslyDeclaredDataTypes, X0
+	003 Return X0
+

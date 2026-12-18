@@ -1,0 +1,63 @@
+Type: UnityEngine.RequireComponent
+
+Method: System.Void .ctor(System.Type requiredComponent)
+
+Disassembly:
+	0x01A30758 LDP V0, V2, [X31 + 0xD0]
+	0x01A3075C STP V0, V2, [X31 + 0x90]
+	0x01A30760 LDP V0, V1, [X31 + 0x70]
+	0x01A30764 LDP X22, X21, [X31 + 0x150]
+	0x01A30768 LDP X24, X23, [X31 + 0x140]
+	0x01A3076C STP V0, V1, [X19]
+	0x01A30770 LDP V0, V2, [X31 + 0x90]
+	0x01A30774 LDP X26, X25, [X31 + 0x130]
+	0x01A30778 LDP X28, X27, [X31 + 0x120]
+	0x01A3077C STP V0, V2, [X19 + 0x20]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Attribute..ctor, X0
+	008 Move [X20+16], X19
+	009 Move X20, [X31+16]
+	010 Move X19, [X31+24]
+	011 Move X30, [X31+32]
+	012 Return 
+
+Method: System.Void .ctor(System.Type requiredComponent, System.Type requiredComponent2)
+
+Disassembly:
+	0x01A30780 LDP X20, X19, [X31 + 0x160]
+	0x01A30784 LDP X29, X30, [X31 + 0x110]
+	0x01A30788 ADD X31, X31, 0x170
+	0x01A3078C RET
+	0x01A30790 LDR X0, [X24 + 0xE0]
+	0x01A30794 LDR X22, [X31 + 0xE0]
+	0x01A30798 LDR X19, [X24 + 0x70]
+	0x01A3079C LDR W8, [X0 + 0xE4]
+	0x01A307A0 CBNZ W8, 0x1A307A8
+	0x01A307A4 BL 0xD1D6E8
+	0x01A307A8 ADD X0, X19, 0x20
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X20, X1
+	006 Move X1, X31
+	007 Move X19, X2
+	008 Move X21, X0
+	009 Call Attribute..ctor, X0
+	010 Move [X21+16], X20
+	011 Move [X21+24], X19
+	012 Move X20, [X31+16]
+	013 Move X19, [X31+24]
+	014 Move X30, [X31+32]
+	015 Move X21, [X31+40]
+	016 Return 
+

@@ -1,0 +1,46 @@
+Type: UnityEngine.UIElements.StylePropertyAnimationSystem+Values`1+EmptyData
+
+Method: System.Void .cctor()
+
+Disassembly:
+	0x00FD7368 SUB X31, X31, 0x10
+	0x00FD736C MRS X22, 0xC000
+	0x00FD7370 MOV X19, X1
+	0x00FD7374 MOV X20, X0
+	0x00FD7378 LDR X8, [X22 + 0x28]
+	0x00FD737C STUR X8, [X29 - 0x8]
+	0x00FD7380 LDR X8, [X1 + 0x20]
+	0x00FD7384 ADD X9, X8, 0x135
+	0x00FD7388 LDRH W9, [X9]
+	0x00FD738C TBNZ X9, 0x0, 0xFD73A8
+	0x00FD7390 MOV X0, X8
+	0x00FD7394 BL 0xD54BD8
+	0x00FD7398 LDR X8, [X19 + 0x20]
+	0x00FD739C ADD X9, X8, 0x135
+	0x00FD73A0 LDRH W9, [X9]
+	0x00FD73A4 B 0xFD73AC
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+32]
+	003 Add X8, X0, 309
+	004 NotImplemented "Instruction LDRH not yet implemented."
+	005 Move TEMP, X8
+	006 And TEMP, TEMP, 1
+	007 Compare TEMP, 1
+	008 JumpIfEqual {10}
+	009 Call 0xD58BD8
+	010 Move X8, [X0+192]
+	011 Move X0, [X8+8]
+	012 Add X8, X0, 309
+	013 NotImplemented "Instruction LDRH not yet implemented."
+	014 Move TEMP, X8
+	015 And TEMP, TEMP, 1
+	016 Compare TEMP, 1
+	017 JumpIfEqual {19}
+	018 Call 0xD58BD8
+	019 Move X8, [X0+184]
+	020 Move [X8], W31
+	021 Move X30, [X31+16]
+	022 Return 
+

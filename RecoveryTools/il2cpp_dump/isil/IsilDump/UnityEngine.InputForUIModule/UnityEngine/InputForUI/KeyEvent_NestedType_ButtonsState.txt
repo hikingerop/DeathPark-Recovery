@@ -1,0 +1,505 @@
+Type: UnityEngine.InputForUI.KeyEvent+ButtonsState
+
+Method: System.Boolean ShouldBeProcessed(UnityEngine.KeyCode keyCode)
+
+Disassembly:
+	0x01A9E814 UNIMPLEMENTED
+	0x01A9E818 TBZ X10, 0x0, 0x1A9E824
+	0x01A9E81C ADD X10, X20, X8
+
+ISIL:
+	001 NotImplemented "Instruction CMP not yet implemented."
+	002 NotImplemented "Instruction CSET not yet implemented."
+	003 Return X0
+
+Method: System.Boolean GetUnchecked(System.UInt32 index)
+
+Disassembly:
+	0x01A9E820 STRB W31, [X10 + 0x1D]
+	0x01A9E824 UNIMPLEMENTED
+	0x00000000 INVALID
+	0x01A9E82C UNIMPLEMENTED
+	0x01A9E830 UNIMPLEMENTED
+	0x01A9E834 UNIMPLEMENTED
+	0x01A9E838 UNIMPLEMENTED
+
+ISIL:
+	001 Move W8, W1
+	002 And W9, W1, 7
+	003 Move X8, X8
+	004 ShiftRight X8, 3
+	005 And X8, X8, 0x7FFFFFFF
+	006 Move W8, [X8]
+	007 NotImplemented "Instruction LSRV not yet implemented."
+	008 And W0, W8, 1
+	009 Return X0
+
+Method: System.Void SetUnchecked(System.UInt32 index)
+
+Disassembly:
+	0x01A9E83C TBZ X10, 0x0, 0x1A9E848
+	0x01A9E840 ADD X10, X20, X8
+	0x01A9E844 STRB W31, [X10 + 0x1E]
+	0x01A9E848 UNIMPLEMENTED
+	0x00000000 INVALID
+	0x01A9E850 UNIMPLEMENTED
+	0x01A9E854 UNIMPLEMENTED
+	0x01A9E858 UNIMPLEMENTED
+	0x01A9E85C UNIMPLEMENTED
+
+ISIL:
+	001 Move W9, W1
+	002 Move W8, 1
+	003 And W10, W1, 7
+	004 Move X9, X9
+	005 ShiftRight X9, 3
+	006 And X9, X9, 0x7FFFFFFF
+	007 NotImplemented "Instruction LSLV not yet implemented."
+	008 Move W11, [X9]
+	009 Or W8, W11, W8
+	010 Move [X9], W8
+	011 Return 
+
+Method: System.Void ClearUnchecked(System.UInt32 index)
+
+Disassembly:
+	0x01A9E860 TBZ X10, 0x0, 0x1A9E86C
+	0x01A9E864 ADD X10, X20, X8
+	0x01A9E868 STRB W31, [X10 + 0x1F]
+	0x01A9E86C UNIMPLEMENTED
+	0x00000000 INVALID
+	0x01A9E874 UNIMPLEMENTED
+	0x01A9E878 UNIMPLEMENTED
+	0x01A9E87C UNIMPLEMENTED
+	0x01A9E880 UNIMPLEMENTED
+
+ISIL:
+	001 Move W9, W1
+	002 Move W8, 1
+	003 And W10, W1, 7
+	004 Move X9, X9
+	005 ShiftRight X9, 3
+	006 And X9, X9, 0x7FFFFFFF
+	007 NotImplemented "Instruction LSLV not yet implemented."
+	008 Move W11, [X9]
+	009 NotImplemented "Instruction BIC not yet implemented."
+	010 Move [X9], W8
+	011 Return 
+
+Method: System.Boolean IsPressed(UnityEngine.KeyCode keyCode)
+
+Disassembly:
+	0x01A9E884 TBZ X10, 0x0, 0x1A9E890
+	0x01A9E888 ADD X10, X20, X8
+	0x01A9E88C STRB W31, [X10 + 0x20]
+	0x01A9E890 UNIMPLEMENTED
+	0x00000000 INVALID
+	0x01A9E898 UNIMPLEMENTED
+	0x01A9E89C UNIMPLEMENTED
+	0x01A9E8A0 UNIMPLEMENTED
+	0x01A9E8A4 UNIMPLEMENTED
+	0x01A9E8A8 TBZ X10, 0x0, 0x1A9E8B4
+	0x01A9E8AC ADD X10, X20, X8
+
+ISIL:
+	001 NotImplemented "Instruction CMP not yet implemented."
+	002 Move W8, W1
+	003 And W9, W1, 7
+	004 Move X8, X8
+	005 ShiftRight X8, 3
+	006 And X8, X8, 0x7FFFFFFF
+	007 Move W8, [X8]
+	008 NotImplemented "Instruction LSRV not yet implemented."
+	009 And W0, W8, 1
+	010 Return X0
+	011 Move W0, W31
+	012 Return X0
+
+Method: System.Collections.Generic.IEnumerable`1<UnityEngine.KeyCode> GetAllPressed()
+
+Disassembly:
+	0x01A9E8B0 STRB W31, [X10 + 0x21]
+	0x01A9E8B4 UNIMPLEMENTED
+	0x00000000 INVALID
+	0x01A9E8BC UNIMPLEMENTED
+	0x01A9E8C0 UNIMPLEMENTED
+	0x01A9E8C4 UNIMPLEMENTED
+	0x01A9E8C8 UNIMPLEMENTED
+	0x01A9E8CC TBZ X10, 0x0, 0x1A9E8D8
+	0x01A9E8D0 ADD X10, X20, X8
+	0x01A9E8D4 STRB W31, [X10 + 0x22]
+	0x01A9E8D8 UNIMPLEMENTED
+	0x00000000 INVALID
+	0x01A9E8E0 UNIMPLEMENTED
+	0x01A9E8E4 UNIMPLEMENTED
+	0x01A9E8E8 UNIMPLEMENTED
+	0x01A9E8EC UNIMPLEMENTED
+	0x01A9E8F0 TBZ X10, 0x0, 0x1A9E8FC
+	0x01A9E8F4 ADD X10, X20, X8
+	0x01A9E8F8 STRB W31, [X10 + 0x23]
+	0x00000000 INVALID
+	0x00000000 INVALID
+	0x01A9E904 ADD X8, X8, 0x8
+	0x00000000 INVALID
+	0x00000000 INVALID
+	0x01A9E910 CMP X8, 0x28
+	0x01A9E914 B.NE 0x1A9E7E0
+	0x01A9E918 LDR X8, [X19 + 0x10]
+	0x01A9E91C STR W31, [X20 + 0x44]
+	0x01A9E920 CBZ X8, 0x1A9E988
+	0x01A9E924 LDR X0, [X22]
+	0x01A9E928 MOVZ W10, 0x1
+	0x01A9E92C STRB W10, [X8 + 0x48]
+	0x01A9E930 LDR W9, [X0 + 0xE4]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X19, X0
+	006 Move W8, [0x5C5B35]
+	007 Move X21, [0x3CA180]
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x3CA180]
+	013 Call 0xD215B4
+	014 Move W8, 1
+	015 Move [X20+2869], W8
+	016 Move X0, [X21]
+	017 Call 0xD21804
+	018 Move X1, X31
+	019 Move X20, X0
+	020 Call Object..ctor, X0
+	021 Move TEMP, 1
+	022 Not TEMP
+	023 Move W8, TEMP
+	024 Move X0, X31
+	025 Move [X20+16], W8
+	026 Call Environment.get_CurrentManagedThreadId
+	027 Move W8, W0
+	028 Move X0, X20
+	029 Move [X20+24], W8
+	030 Move V0, [X19]
+	031 Move V1, [X19+16]
+	032 Move X8, [X19+32]
+	033 Move [X20+100], X8
+	034 Move [X20+68], V0
+	035 Move [X20+84], V1
+	036 Move X20, [X31+16]
+	037 Move X19, [X31+24]
+	038 Move X30, [X31+32]
+	039 Move X21, [X31+40]
+	040 Return X0
+
+Method: System.Void SetPressed(UnityEngine.KeyCode keyCode, System.Boolean pressed)
+
+Disassembly:
+	0x01A9E968 LDR X1, [X21]
+	0x01A9E96C BL 0xFC4A60
+	0x01A9E970 ADD X0, X19, 0x108
+	0x01A9E974 STR W31, [X19 + 0x100]
+	0x01A9E978 LDP X20, X19, [X31 + 0x20]
+	0x01A9E97C LDP X22, X21, [X31 + 0x10]
+	0x01A9E980 LDR X30, [X31], #0x30
+	0x01A9E984 B 0x1A9E98C
+	0x01A9E988 BL 0xD1D814
+	0x01A9E98C STP X30, X21, [X31 - 0x20]!
+	0x01A9E990 STP X20, X19, [X31 + 0x10]
+	0x01A9E994 ADRP X21, 0x5C1000
+	0x01A9E998 ADRP X20, 0x3C6000
+	0x01A9E99C MOV X19, X0
+
+ISIL:
+	001 NotImplemented "Instruction CMP not yet implemented."
+	002 Move W8, W1
+	003 And W9, W1, 7
+	004 Move W10, 1
+	005 Move X8, X8
+	006 ShiftRight X8, 3
+	007 And X8, X8, 0x7FFFFFFF
+	008 NotImplemented "Instruction LSLV not yet implemented."
+	009 And W31, W2, 1
+	010 Move W11, [X8]
+	011 NotImplemented "Instruction BIC not yet implemented."
+	012 Or W9, W11, W9
+	013 NotImplemented "Instruction CSEL not yet implemented."
+	014 Move [X8], W9
+	015 Return 
+
+Method: System.Void Reset()
+
+Disassembly:
+	0x01A9E9A0 LDRB W8, [X21 + 0xB69]
+	0x01A9E9A4 LDR X20, [X20 + 0x408]
+	0x01A9E9A8 TBNZ X8, 0x0, 0x1A9E9CC
+	0x01A9E9AC ADRP X0, 0x3C3000
+	0x01A9E9B0 LDR X0, [X0 + 0x2D0]
+	0x01A9E9B4 BL 0xD1D5B4
+	0x01A9E9B8 ADRP X0, 0x3C6000
+	0x01A9E9BC LDR X0, [X0 + 0x408]
+	0x01A9E9C0 BL 0xD1D5B4
+	0x01A9E9C4 MOVZ W8, 0x1
+	0x01A9E9C8 STRB W8, [X21 + 0xB69]
+	0x01A9E9CC LDR X0, [X20]
+	0x01A9E9D0 ADRP X20, 0x3C3000
+	0x01A9E9D4 LDR W8, [X0 + 0xE4]
+	0x01A9E9D8 LDR X20, [X20 + 0x2D0]
+	0x01A9E9DC CBNZ W8, 0x1A9E9E4
+	0x01A9E9E0 BL 0xD1D6E8
+	0x01A9E9E4 LDR X0, [X20]
+	0x01A9E9E8 STR W31, [X19]
+	0x01A9E9EC LDR W8, [X0 + 0xE4]
+	0x01A9E9F0 CBNZ W8, 0x1A9E9FC
+	0x01A9E9F4 BL 0xD1D6E8
+	0x01A9E9F8 LDR X0, [X20]
+	0x01A9E9FC LDR X8, [X0 + 0xB8]
+	0x01A9EA00 ADRP X20, 0x5B8000
+	0x01A9EA04 LDRB W9, [X20 + 0x3D5]
+	0x01A9EA08 LDR X8, [X8]
+	0x01A9EA0C STR W31, [X19 + 0x10]
+	0x01A9EA10 STR X8, [X19 + 0x8]
+	0x01A9EA14 CBNZ W9, 0x1A9EA2C
+	0x01A9EA18 ADRP X0, 0x381000
+	0x01A9EA1C LDR X0, [X0 + 0xDE8]
+	0x01A9EA20 BL 0xD1D5B4
+	0x01A9EA24 MOVZ W8, 0x1
+	0x01A9EA28 STRB W8, [X20 + 0x3D5]
+	0x01A9EA2C ADRP X8, 0x381000
+	0x01A9EA30 LDR X8, [X8 + 0xDE8]
+	0x01A9EA34 LDR X8, [X8]
+	0x01A9EA38 LDR X8, [X8 + 0xB8]
+	0x01A9EA3C LDR D0, [X8]
+	0x01A9EA40 STR W31, [X19 + 0x1C]
+	0x01A9EA44 STRB W31, [X19 + 0x20]
+	0x01A9EA48 STUR D0, [X19 + 0x14]
+	0x01A9EA4C LDP X20, X19, [X31 + 0x10]
+	0x01A9EA50 LDP X30, X21, [X31], #0x20
+	0x01A9EA54 RET
+	0x01A9EA58 RET
+	0x01A9EA5C SUB X31, X31, 0x90
+	0x01A9EA60 STP X30, X23, [X31 + 0x60]
+	0x01A9EA64 STP X22, X21, [X31 + 0x70]
+	0x01A9EA68 STP X20, X19, [X31 + 0x80]
+	0x01A9EA6C ADRP X20, 0x5C1000
+	0x01A9EA70 MOV X19, X0
+	0x01A9EA74 LDRB W8, [X20 + 0xB50]
+	0x01A9EA78 TBNZ X8, 0x0, 0x1A9EAA8
+	0x01A9EA7C ADRP X0, 0x3C6000
+	0x01A9EA80 LDR X0, [X0 + 0x410]
+	0x01A9EA84 BL 0xD1D5B4
+	0x01A9EA88 ADRP X0, 0x3C6000
+	0x01A9EA8C LDR X0, [X0 + 0x418]
+	0x01A9EA90 BL 0xD1D5B4
+	0x01A9EA94 ADRP X0, 0x3C6000
+	0x01A9EA98 LDR X0, [X0 + 0x408]
+	0x01A9EA9C BL 0xD1D5B4
+	0x01A9EAA0 MOVZ W8, 0x1
+	0x01A9EAA4 STRB W8, [X20 + 0xB50]
+	0x01A9EAA8 MOVI V0.2D, 0x0
+	0x01A9EAAC LDR X0, [X19 + 0x10]
+	0x01A9EAB0 STR X31, [X31 + 0x50]
+	0x01A9EAB4 STP V0, V0, [X31 + 0x30]
+	0x01A9EAB8 CBZ X0, 0x1A9EDEC
+	0x01A9EABC BL 0x1A9D24C
+	0x01A9EAC0 LDR X20, [X19 + 0x60]
+	0x01A9EAC4 CBZ X20, 0x1A9EDEC
+	0x01A9EAC8 ADRP X10, 0x3C6000
+	0x01A9EACC LDR X8, [X20]
+	0x01A9EAD0 LDR X10, [X10 + 0x418]
+	0x01A9EAD4 LDRH W9, [X8 + 0x12E]
+	0x01A9EAD8 LDR X1, [X10]
+	0x01A9EADC CBZ X9, 0x1A9EB00
+	0x01A9EAE0 LDR X10, [X8 + 0xB0]
+	0x01A9EAE4 ADD X10, X10, 0x8
+	0x01A9EAE8 LDUR X11, [X10 - 0x8]
+	0x01A9EAEC CMP X11, X1
+	0x01A9EAF0 B.EQ 0x1A9EB10
+	0x01A9EAF4 SUBS X9, X9, 0x1
+	0x01A9EAF8 ADD X10, X10, 0x10
+	0x01A9EAFC B.NE 0x1A9EAE8
+	0x01A9EB00 MOV X0, X20
+	0x01A9EB04 MOV W2, W31
+	0x01A9EB08 BL 0xD54F0C
+
+ISIL:
+	001 Move W8, 40
+	002 Move V0, [21438227]
+	003 Move W9, 8
+	004 NotImplemented "Instruction UNIMPLEMENTED not yet implemented."
+	005 NotImplemented "Instruction UNIMPLEMENTED not yet implemented."
+	006 Move V3, [21438239]
+	007 Move V4, [21438265]
+	008 Move V5, [21438342]
+	009 Move X9, X31
+	010 NotImplemented "Instruction INVALID not yet implemented."
+	011 NotImplemented "Instruction UNIMPLEMENTED not yet implemented."
+	012 NotImplemented "Instruction UNIMPLEMENTED not yet implemented."
+	013 NotImplemented "Instruction UNIMPLEMENTED not yet implemented."
+	014 NotImplemented "Instruction UNIMPLEMENTED not yet implemented."
+	015 Move TEMP, X10
+	016 And TEMP, TEMP, 1
+	017 Compare TEMP, 1
+	018 JumpIfNotEqual {20}
+	019 Move [X0], W31
+	020 NotImplemented "Instruction UNIMPLEMENTED not yet implemented."
+	021 NotImplemented "Instruction INVALID not yet implemented."
+	022 NotImplemented "Instruction UNIMPLEMENTED not yet implemented."
+	023 NotImplemented "Instruction UNIMPLEMENTED not yet implemented."
+	024 NotImplemented "Instruction UNIMPLEMENTED not yet implemented."
+	025 NotImplemented "Instruction UNIMPLEMENTED not yet implemented."
+	026 Move TEMP, X10
+	027 And TEMP, TEMP, 1
+	028 Compare TEMP, 1
+	029 JumpIfNotEqual {32}
+	030 Add X10, X0, X9
+	031 Move [X10+1], W31
+	032 NotImplemented "Instruction UNIMPLEMENTED not yet implemented."
+	033 NotImplemented "Instruction INVALID not yet implemented."
+	034 NotImplemented "Instruction UNIMPLEMENTED not yet implemented."
+	035 NotImplemented "Instruction UNIMPLEMENTED not yet implemented."
+	036 NotImplemented "Instruction UNIMPLEMENTED not yet implemented."
+	037 NotImplemented "Instruction UNIMPLEMENTED not yet implemented."
+	038 Move TEMP, X10
+	039 And TEMP, TEMP, 1
+	040 Compare TEMP, 1
+	041 JumpIfNotEqual {44}
+	042 Add X10, X0, X9
+	043 Move [X10+2], W31
+	044 NotImplemented "Instruction UNIMPLEMENTED not yet implemented."
+	045 NotImplemented "Instruction INVALID not yet implemented."
+	046 NotImplemented "Instruction UNIMPLEMENTED not yet implemented."
+	047 NotImplemented "Instruction UNIMPLEMENTED not yet implemented."
+	048 NotImplemented "Instruction UNIMPLEMENTED not yet implemented."
+	049 NotImplemented "Instruction UNIMPLEMENTED not yet implemented."
+	050 Move TEMP, X10
+	051 And TEMP, TEMP, 1
+	052 Compare TEMP, 1
+	053 JumpIfNotEqual {56}
+	054 Add X10, X0, X9
+	055 Move [X10+3], W31
+	056 NotImplemented "Instruction UNIMPLEMENTED not yet implemented."
+	057 NotImplemented "Instruction INVALID not yet implemented."
+	058 NotImplemented "Instruction UNIMPLEMENTED not yet implemented."
+	059 NotImplemented "Instruction UNIMPLEMENTED not yet implemented."
+	060 NotImplemented "Instruction UNIMPLEMENTED not yet implemented."
+	061 NotImplemented "Instruction UNIMPLEMENTED not yet implemented."
+	062 Move TEMP, X10
+	063 And TEMP, TEMP, 1
+	064 Compare TEMP, 1
+	065 JumpIfNotEqual {68}
+	066 Add X10, X0, X9
+	067 Move [X10+4], W31
+	068 NotImplemented "Instruction UNIMPLEMENTED not yet implemented."
+	069 NotImplemented "Instruction INVALID not yet implemented."
+	070 NotImplemented "Instruction UNIMPLEMENTED not yet implemented."
+	071 NotImplemented "Instruction UNIMPLEMENTED not yet implemented."
+	072 NotImplemented "Instruction UNIMPLEMENTED not yet implemented."
+	073 NotImplemented "Instruction UNIMPLEMENTED not yet implemented."
+	074 Move TEMP, X10
+	075 And TEMP, TEMP, 1
+	076 Compare TEMP, 1
+	077 JumpIfNotEqual {80}
+	078 Add X10, X0, X9
+	079 Move [X10+5], W31
+	080 NotImplemented "Instruction UNIMPLEMENTED not yet implemented."
+	081 NotImplemented "Instruction INVALID not yet implemented."
+	082 NotImplemented "Instruction UNIMPLEMENTED not yet implemented."
+	083 NotImplemented "Instruction UNIMPLEMENTED not yet implemented."
+	084 NotImplemented "Instruction UNIMPLEMENTED not yet implemented."
+	085 NotImplemented "Instruction UNIMPLEMENTED not yet implemented."
+	086 Move TEMP, X10
+	087 And TEMP, TEMP, 1
+	088 Compare TEMP, 1
+	089 JumpIfNotEqual {92}
+	090 Add X10, X0, X9
+	091 Move [X10+6], W31
+	092 NotImplemented "Instruction UNIMPLEMENTED not yet implemented."
+	093 NotImplemented "Instruction INVALID not yet implemented."
+	094 NotImplemented "Instruction UNIMPLEMENTED not yet implemented."
+	095 NotImplemented "Instruction UNIMPLEMENTED not yet implemented."
+	096 NotImplemented "Instruction UNIMPLEMENTED not yet implemented."
+	097 NotImplemented "Instruction UNIMPLEMENTED not yet implemented."
+	098 Move TEMP, X10
+	099 And TEMP, TEMP, 1
+	100 Compare TEMP, 1
+	101 Invalid "Jump target not found in method."
+	102 Add X10, X0, X9
+	103 Move [X10+7], W31
+	104 NotImplemented "Instruction INVALID not yet implemented."
+	105 NotImplemented "Instruction INVALID not yet implemented."
+	106 Add X9, X9, 8
+	107 NotImplemented "Instruction INVALID not yet implemented."
+	108 NotImplemented "Instruction INVALID not yet implemented."
+	109 NotImplemented "Instruction CMP not yet implemented."
+	110 Return 
+
+Method: System.String ToString()
+
+Disassembly:
+	0x01A9EB0C B 0x1A9EB1C
+	0x01A9EB10 LDRSW X9, [X10]
+	0x01A9EB14 ADD X8, X8, X9, 0x4, LSL
+	0x01A9EB18 ADD X0, X8, 0x138
+	0x01A9EB1C LDP X8, X1, [X0]
+	0x01A9EB20 MOV X0, X20
+	0x01A9EB24 BLR X8
+	0x01A9EB28 MOV X2, X31
+	0x01A9EB2C BL 0x19ED9F0
+	0x01A9EB30 MOV X20, X0
+	0x01A9EB34 MOV X0, X19
+	0x01A9EB38 BL 0x1A9EDF0
+	0x01A9EB3C LDR X21, [X19 + 0x58]
+	0x01A9EB40 CBZ X21, 0x1A9EDEC
+	0x01A9EB44 ADRP X22, 0x3C6000
+	0x01A9EB48 LDR X8, [X21]
+	0x01A9EB4C LDR X22, [X22 + 0x410]
+	0x01A9EB50 LDRH W9, [X8 + 0x12E]
+	0x01A9EB54 LDR X1, [X22]
+	0x01A9EB58 CBZ X9, 0x1A9EB7C
+	0x01A9EB5C LDR X10, [X8 + 0xB0]
+	0x01A9EB60 ADD X10, X10, 0x8
+	0x01A9EB64 LDUR X11, [X10 - 0x8]
+	0x01A9EB68 CMP X11, X1
+	0x01A9EB6C B.EQ 0x1A9EB8C
+	0x01A9EB70 SUBS X9, X9, 0x1
+	0x01A9EB74 ADD X10, X10, 0x10
+	0x01A9EB78 B.NE 0x1A9EB64
+	0x01A9EB7C MOV X0, X21
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move W8, [0x5C5B36]
+	007 Move X20, [0x388BB8]
+	008 Move X21, [0x3CA188]
+	009 Move X19, X0
+	010 Move TEMP, X8
+	011 And TEMP, TEMP, 1
+	012 Compare TEMP, 1
+	013 JumpIfEqual {20}
+	014 Move X0, [0x3CA188]
+	015 Call 0xD215B4
+	016 Move X0, [0x388BB8]
+	017 Call 0xD215B4
+	018 Move W8, 1
+	019 Move [X22+2870], W8
+	020 Move X0, X19
+	021 Call ButtonsState.GetAllPressed, X0
+	022 Move X8, [X20]
+	023 Move X2, [X21]
+	024 Move X1, X0
+	025 Move X20, [X31+32]
+	026 Move X19, [X31+40]
+	027 Move X22, [X31+16]
+	028 Move X21, [X31+24]
+	029 Move X0, X8
+	030 Move X30, [X31+48]
+	031 Call 0xF56CBC, X0, X1
+	032 Return X0
+

@@ -1,0 +1,281 @@
+Type: System.ComponentModel.Design.DesignerOptionService+DesignerOptionCollection+WrappedPropertyDescriptor
+
+Method: System.Void .ctor(System.ComponentModel.PropertyDescriptor property, System.Object target)
+
+Disassembly:
+	0x01745FB4 LDR X0, [X0 + 0xDD8]
+	0x01745FB8 BL 0xD1D5B4
+	0x01745FBC ADRP X0, 0x6DB000
+	0x01745FC0 LDR X0, [X0 + 0x738]
+	0x01745FC4 BL 0xD1D5B4
+	0x01745FC8 MOVZ W8, 0x1
+	0x01745FCC STRB W8, [X24 + 0x74C]
+	0x01745FD0 MOVI V0.2D, 0xFFFFFFFFFFFFFFFF
+	0x01745FD4 LDR X0, [X23]
+	0x01745FD8 STR D0, [X19 + 0x28]
+	0x01745FDC LDR W8, [X0 + 0xE4]
+	0x01745FE0 CBNZ W8, 0x1745FE8
+	0x01745FE4 BL 0xD1D6E8
+	0x01745FE8 MOV X0, X19
+	0x01745FEC MOV X1, X31
+	0x01745FF0 BL 0x127FB10
+	0x01745FF4 CMP W22, 0x2
+	0x01745FF8 B.CS 0x1746060
+	0x01745FFC ADRP X8, 0x6DB000
+	0x01746000 MOVZ W1, 0x1
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Compare X1, 0
+	006 JumpIfEqual {27}
+	007 Move X8, [X1]
+	008 Move X21, X1
+	009 Move X20, X0
+	010 Move X0, X21
+	011 Move X19, X2
+	012 Move X9, [X8+424]
+	013 Move X1, [X8+432]
+	014 NotImplemented "Instruction BLR not yet implemented."
+	015 Move X1, X0
+	016 Move X0, X20
+	017 Move X2, X31
+	018 Move X3, X31
+	019 Call PropertyDescriptor..ctor, X0, X1, X2
+	020 Move [X20+136], X19
+	021 Move [X20+144], X21
+	022 Move X20, [X31+16]
+	023 Move X19, [X31+24]
+	024 Move X30, [X31+32]
+	025 Move X21, [X31+40]
+	026 Return 
+	027 Call 0xD21814
+
+Method: System.ComponentModel.AttributeCollection get_Attributes()
+
+Disassembly:
+	0x01746080 ADRP X0, 0x707000
+	0x01746084 LDR X0, [X0 + 0x5B8]
+	0x01746088 BL 0xD1D5B4
+	0x0174608C MOVZ W8, 0x1
+	0x01746090 STRB W8, [X20 + 0x74F]
+	0x01746094 MOVZ W8, 0x4
+	0x01746098 MOVN W9, 0x0
+
+ISIL:
+	001 Move X0, [X0+144]
+	002 Compare X0, 0
+	003 JumpIfEqual {8}
+	004 Move X8, [X0]
+	005 Move X2, [X8+408]
+	006 Move X1, [X8+416]
+	007 CallNoReturn X2
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+
+Method: System.Type get_ComponentType()
+
+Disassembly:
+	0x0174609C STR X31, [X19 + 0x18]
+	0x017460A0 STR W8, [X19 + 0x10]
+	0x017460A4 LDP X22, X21, [X31 + 0x20]
+	0x017460A8 STR W9, [X19 + 0x28]
+	0x017460AC LDP X20, X19, [X31 + 0x30]
+	0x017460B0 LDP X24, X23, [X31 + 0x10]
+	0x017460B4 LDR X30, [X31], #0x40
+	0x017460B8 RET
+
+ISIL:
+	001 Move X0, [X0+144]
+	002 Compare X0, 0
+	003 JumpIfEqual {8}
+	004 Move X8, [X0]
+	005 Move X1, [X8+528]
+	006 Move X2, [X8+520]
+	007 CallNoReturn X2
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+
+Method: System.Boolean get_IsReadOnly()
+
+Disassembly:
+	0x017460BC BL 0xD1D814
+	0x017460C0 BL 0xD1D81C
+	0x017460C4 BL 0xD1D838
+	0x017460C8 MOV X1, X31
+	0x017460CC BL 0xD1D6D8
+	0x017460D0 ADRP X0, 0x6DD000
+	0x017460D4 LDR X0, [X0 + 0x178]
+	0x017460D8 BL 0xD1D5C8
+
+ISIL:
+	001 Move X0, [X0+144]
+	002 Compare X0, 0
+	003 JumpIfEqual {8}
+	004 Move X8, [X0]
+	005 Move X1, [X8+560]
+	006 Move X2, [X8+552]
+	007 CallNoReturn X2
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+
+Method: System.Type get_PropertyType()
+
+Disassembly:
+	0x017460DC BL 0xD1D804
+	0x017460E0 MOV X19, X0
+	0x017460E4 ADRP X0, 0x707000
+	0x017460E8 LDR X0, [X0 + 0x680]
+	0x017460EC B 0x174612C
+	0x017460F0 ADRP X0, 0x6DD000
+	0x017460F4 LDR X0, [X0 + 0x178]
+	0x017460F8 BL 0xD1D5C8
+
+ISIL:
+	001 Move X0, [X0+144]
+	002 Compare X0, 0
+	003 JumpIfEqual {8}
+	004 Move X8, [X0]
+	005 Move X1, [X8+576]
+	006 Move X2, [X8+568]
+	007 CallNoReturn X2
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+
+Method: System.Boolean CanResetValue(System.Object component)
+
+Disassembly:
+	0x017460FC BL 0xD1D804
+	0x01746100 MOV X19, X0
+	0x01746104 ADRP X0, 0x707000
+	0x01746108 LDR X0, [X0 + 0x688]
+	0x0174610C B 0x174612C
+	0x01746110 ADRP X0, 0x6DD000
+	0x01746114 LDR X0, [X0 + 0x178]
+	0x01746118 BL 0xD1D5C8
+	0x0174611C BL 0xD1D804
+	0x01746120 MOV X19, X0
+
+ISIL:
+	001 Move X8, X0
+	002 Move X0, [X0+144]
+	003 Compare X0, 0
+	004 JumpIfEqual {10}
+	005 Move X9, [X0]
+	006 Move X1, [X8+136]
+	007 Move X2, [X9+592]
+	008 Move X3, [X9+584]
+	009 CallNoReturn X3
+	010 Move [X31-16], X30
+	011 Call 0xD21814
+
+Method: System.Object GetValue(System.Object component)
+
+Disassembly:
+	0x01746124 ADRP X0, 0x707000
+	0x01746128 LDR X0, [X0 + 0x690]
+	0x0174612C BL 0xD1D5C8
+	0x01746130 MOV X20, X0
+	0x01746134 ADRP X0, 0x6DE000
+	0x01746138 LDR X0, [X0 + 0xF10]
+	0x0174613C BL 0xD1D5C8
+	0x01746140 MOV X2, X0
+	0x01746144 MOV X0, X19
+	0x01746148 MOV X1, X20
+
+ISIL:
+	001 Move X8, X0
+	002 Move X0, [X0+144]
+	003 Compare X0, 0
+	004 JumpIfEqual {10}
+	005 Move X9, [X0]
+	006 Move X1, [X8+136]
+	007 Move X2, [X9+608]
+	008 Move X3, [X9+600]
+	009 CallNoReturn X3
+	010 Move [X31-16], X30
+	011 Call 0xD21814
+
+Method: System.Void ResetValue(System.Object component)
+
+Disassembly:
+	0x0174614C MOV X3, X31
+	0x01746150 BL 0x121E31C
+	0x01746154 ADRP X0, 0x707000
+	0x01746158 LDR X0, [X0 + 0x698]
+	0x0174615C BL 0xD1D5C8
+	0x01746160 MOV X1, X0
+	0x01746164 MOV X0, X19
+	0x01746168 BL 0xD1D6D8
+	0x0174616C CMP W1, 0x1
+	0x01746170 B.EQ 0x174617C
+
+ISIL:
+	001 Move X8, X0
+	002 Move X0, [X0+144]
+	003 Compare X0, 0
+	004 JumpIfEqual {10}
+	005 Move X9, [X0]
+	006 Move X1, [X8+136]
+	007 Move X2, [X9+640]
+	008 Move X3, [X9+632]
+	009 CallNoReturn X3
+	010 Move [X31-16], X30
+	011 Call 0xD21814
+
+Method: System.Void SetValue(System.Object component, System.Object value)
+
+Disassembly:
+	0x01746174 CBNZ W1, 0x1746180
+	0x01746178 B 0x1745EF8
+	0x0174617C B 0x1746550
+	0x01746180 RET
+	0x01746184 SUB X31, X31, 0x50
+	0x01746188 STP X30, X25, [X31 + 0x10]
+	0x0174618C STP X24, X23, [X31 + 0x20]
+	0x01746190 STP X22, X21, [X31 + 0x30]
+	0x01746194 STP X20, X19, [X31 + 0x40]
+	0x01746198 ADRP X25, 0x914000
+
+ISIL:
+	001 Move X8, X0
+	002 Move X0, [X0+144]
+	003 Compare X0, 0
+	004 JumpIfEqual {10}
+	005 Move X9, [X0]
+	006 Move X1, [X8+136]
+	007 Move X3, [X9+656]
+	008 Move X4, [X9+648]
+	009 CallNoReturn X4
+	010 Move [X31-16], X30
+	011 Call 0xD21814
+
+Method: System.Boolean ShouldSerializeValue(System.Object component)
+
+Disassembly:
+	0x0174619C ADRP X24, 0x6D8000
+	0x017461A0 MOV W19, W4
+	0x017461A4 LDRB W8, [X25 + 0x74D]
+	0x017461A8 LDR X24, [X24 + 0xDD8]
+	0x017461AC MOV X21, X3
+	0x017461B0 MOV X22, X2
+	0x017461B4 MOV W23, W1
+	0x017461B8 MOV X20, X0
+	0x017461BC TBNZ X8, 0x0, 0x17461E0
+	0x017461C0 ADRP X0, 0x6D8000
+
+ISIL:
+	001 Move X8, X0
+	002 Move X0, [X0+144]
+	003 Compare X0, 0
+	004 JumpIfEqual {10}
+	005 Move X9, [X0]
+	006 Move X1, [X8+136]
+	007 Move X2, [X9+672]
+	008 Move X3, [X9+664]
+	009 CallNoReturn X3
+	010 Move [X31-16], X30
+	011 Call 0xD21814
+

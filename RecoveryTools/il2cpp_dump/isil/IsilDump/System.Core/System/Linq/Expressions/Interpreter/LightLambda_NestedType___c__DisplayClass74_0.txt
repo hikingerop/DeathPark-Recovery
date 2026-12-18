@@ -1,0 +1,42 @@
+Type: System.Linq.Expressions.Interpreter.LightLambda+<>c__DisplayClass74_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x01406930 ADRP X0, 0xA37000
+	0x01406934 LDR X0, [X0 + 0x3C8]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Delegate <MakeRunDelegateCtor>b__0(System.Linq.Expressions.Interpreter.LightLambda lambda)
+
+Disassembly:
+	0x014085B0 BL 0xD1D6F4
+	0x014085B4 LDR X1, [X25 + 0x78]
+	0x014085B8 LDR X8, [X20]
+	0x014085BC LDR X8, [X8 + 0x40]
+	0x014085C0 LDR X9, [X1 + 0x40]
+	0x014085C4 CMP X8, X9
+	0x014085C8 B.NE 0x1408648
+	0x014085CC LDR S8, [X0]
+	0x014085D0 MOV X0, X20
+	0x014085D4 BL 0xD1D6F4
+	0x014085D8 LDR S0, [X0]
+
+ISIL:
+	001 Move X8, X0
+	002 Move X0, [X0+16]
+	003 Compare X0, 0
+	004 JumpIfEqual {11}
+	005 Move X9, [X0]
+	006 Move X2, X1
+	007 Move X1, [X8+24]
+	008 Move X3, [X9+1072]
+	009 Move X4, [X9+1064]
+	010 CallNoReturn X4
+	011 Move [X31-16], X30
+	012 Call 0xD21814
+

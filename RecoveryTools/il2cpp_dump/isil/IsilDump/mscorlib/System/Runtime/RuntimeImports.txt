@@ -1,0 +1,38 @@
+Type: System.Runtime.RuntimeImports
+
+Method: System.Void RhZeroMemory(ref System.Byte b, System.UInt64 byteLength)
+
+Disassembly:
+	0x0118FAF0 BL 0xD54F0C
+
+ISIL:
+	001 Call 0xD2DA50
+	002 Return 
+
+Method: System.Void ZeroMemory(System.Void* p, System.UInt32 byteLength)
+
+Disassembly:
+	0x0118FAF4 B 0x118FB04
+
+ISIL:
+	001 Call 0xD2DA50
+	002 Return 
+
+Method: System.Void Memmove(System.Byte* dest, System.Byte* src, System.UInt32 len)
+
+Disassembly:
+	0x0118FAF8 LDRSW X9, [X10]
+
+ISIL:
+	001 Call 0xD2D9E4
+	002 Return 
+
+Method: System.Void Memmove_wbarrier(System.Byte* dest, System.Byte* src, System.UInt32 len, System.IntPtr type_handle)
+
+Disassembly:
+	0x0118FAFC ADD X8, X8, X9, 0x4, LSL
+
+ISIL:
+	001 Call 0xD2D9EC
+	002 Return 
+

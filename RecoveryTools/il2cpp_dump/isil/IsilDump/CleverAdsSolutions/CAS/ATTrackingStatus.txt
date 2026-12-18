@@ -1,0 +1,43 @@
+Type: CAS.ATTrackingStatus
+
+Method: System.Void Request()
+
+Disassembly:
+	0x00EC3C34 LDR X20, [X8]
+
+ISIL:
+	001 Return 
+
+Method: System.Void Request(CAS.ATTrackingStatus+CompleteHandler callback)
+
+Disassembly:
+	0x00EC3C38 CBZ X20, 0xEC3CA8
+	0x00EC3C3C LDR X8, [X19]
+	0x00EC3C40 MOV X0, X19
+	0x00EC3C44 MOV X2, X21
+	0x00EC3C48 LDR X9, [X8 + 0x658]
+	0x00EC3C4C LDR X3, [X8 + 0x660]
+	0x00EC3C50 BLR X9
+	0x00EC3C54 MOV X1, X0
+
+ISIL:
+	001 Compare X0, 0
+	002 JumpIfEqual {9}
+	003 Move X8, [X0+64]
+	004 Move X2, [X0+40]
+	005 Move W1, W31
+	006 Move X3, [X0+24]
+	007 Move X0, X8
+	008 CallNoReturn X3
+	009 Return 
+
+Method: CAS.ATTrackingStatus+AuthorizationStatus GetStatus()
+
+Disassembly:
+	0x00EC3C58 LDR X0, [X20 + 0x40]
+	0x00EC3C5C LDR X2, [X20 + 0x28]
+
+ISIL:
+	001 Move W0, W31
+	002 Return X0
+

@@ -1,0 +1,33 @@
+Type: UnityEngine.CreateAssetMenuAttribute
+
+Method: System.Void set_menuName(System.String value)
+
+Disassembly:
+	0x01A30808 B.NE 0x1A30880
+	0x01A3080C MOV X0, X24
+
+ISIL:
+	001 Move [X0+16], X1
+	002 Return 
+
+Method: System.Void set_fileName(System.String value)
+
+Disassembly:
+	0x01A30810 BL 0x1D18610
+	0x01A30814 ADRP X8, 0x3EE000
+
+ISIL:
+	001 Move [X0+24], X1
+	002 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x01A30818 MOV X24, X0
+	0x01A3081C LDR X8, [X8 + 0x370]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Attribute..ctor, X0
+	003 Return 
+

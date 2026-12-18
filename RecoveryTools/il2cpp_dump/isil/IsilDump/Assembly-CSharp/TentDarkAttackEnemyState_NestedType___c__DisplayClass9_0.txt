@@ -1,0 +1,52 @@
+Type: TentDarkAttackEnemyState+<>c__DisplayClass9_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x00E2428C RET
+	0x00E24290 BL 0xD1D814
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Void <Attack>b__0()
+
+Disassembly:
+	0x00E2469C LDR X1, [X8]
+	0x00E246A0 BL 0xE56524
+	0x00E246A4 MOV X0, X19
+	0x00E246A8 BL 0xE245C0
+	0x00E246AC LDR X8, [X19 + 0x50]
+	0x00E246B0 CBZ X8, 0xE24710
+	0x00E246B4 LDR W9, [X8 + 0x18]
+	0x00E246B8 CBZ W9, 0xE24714
+	0x00E246BC LDR X0, [X21]
+	0x00E246C0 MOVZ W9, 0x1
+	0x00E246C4 STRB W9, [X8 + 0x20]
+	0x00E246C8 BL 0x104F344
+	0x00E246CC CBZ X0, 0xE24710
+	0x00E246D0 ADRP X8, 0xFFA000
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X8, X0
+	004 Move X0, [X0+24]
+	005 Compare X0, 0
+	006 JumpIfEqual {19}
+	007 Move X19, [X8+16]
+	008 Move X1, X19
+	009 Call TentDarkAttackEnemyState.EditPoint, X0, X1
+	010 Compare X19, 0
+	011 JumpIfEqual {19}
+	012 Move X1, X0
+	013 Move X0, X19
+	014 Move X2, X31
+	015 Move X30, [X31+16]
+	016 Move X19, [X31+24]
+	017 Call MonoBehaviour.StartCoroutine, X0, X1
+	018 Return 
+	019 Call 0xD21814
+

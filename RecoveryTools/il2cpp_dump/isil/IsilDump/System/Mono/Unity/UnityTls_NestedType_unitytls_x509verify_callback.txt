@@ -1,0 +1,105 @@
+Type: Mono.Unity.UnityTls+unitytls_x509verify_callback
+
+Method: System.Void .ctor(System.Object object, System.IntPtr method)
+
+Disassembly:
+	0x014292F4 LDP X30, X23, [X31], #0x30
+	0x014292F8 RET
+	0x014292FC STP X30, X23, [X31 - 0x30]!
+	0x01429300 STP X22, X21, [X31 + 0x10]
+	0x01429304 STP X20, X19, [X31 + 0x20]
+	0x01429308 ADRP X23, 0xC2F000
+	0x0142930C LDR X20, [X31 + 0x30]
+	0x01429310 MOV X21, X7
+	0x01429314 LDRB W8, [X23 + 0xF5E]
+	0x01429318 MOV X22, X6
+	0x0142931C MOV X19, X0
+	0x01429320 TBNZ X8, 0x0, 0x1429338
+	0x01429324 ADRP X0, 0xA15000
+	0x01429328 LDR X0, [X0 + 0x1C0]
+	0x0142932C BL 0xD1D5B4
+	0x01429330 MOVZ W8, 0x1
+	0x01429334 STRB W8, [X23 + 0xF5E]
+	0x01429338 LDR X8, [X19 + 0x98]
+	0x0142933C CBZ X8, 0x1429450
+	0x01429340 MOV X0, X19
+	0x01429344 MOV X1, X31
+	0x01429348 BL 0x14295B0
+	0x0142934C STR X0, [X19 + 0x90]
+	0x01429350 CBZ X0, 0x1429408
+	0x01429354 BL 0x1425060
+	0x01429358 CBZ X0, 0x142949C
+	0x0142935C LDR X8, [X0 + 0x88]
+	0x01429360 CBZ X8, 0x14294A0
+	0x01429364 LDUR X1, [X19 + 0x60]
+	0x01429368 LDR X0, [X8 + 0x40]
+	0x0142936C LDR X9, [X8 + 0x18]
+	0x01429370 LDR X2, [X8 + 0x28]
+	0x01429374 BLR X9
+	0x01429378 BL 0x1425060
+	0x0142937C CBZ X0, 0x14294A4
+	0x01429380 LDR X8, [X0 + 0x48]
+	0x01429384 CBZ X8, 0x14294A8
+	0x01429388 LDUR X1, [X19 + 0x68]
+	0x0142938C LDR X0, [X8 + 0x40]
+	0x01429390 LDR X9, [X8 + 0x18]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X8, [X2+8]
+	006 Move X19, X0
+	007 Move [X0+32], X1
+	008 Move [X0+40], X2
+	009 Move W21, [X2+82]
+	010 Move [X0+64], X0
+	011 Move X20, X1
+	012 Move [X0+16], X8
+	013 Move X0, X2
+	014 Call 0xD21670
+	015 Move TEMP, X0
+	016 And TEMP, TEMP, 1
+	017 Compare TEMP, 1
+	018 JumpIfNotEqual {21}
+	019 NotImplemented "Instruction CMP not yet implemented."
+	020 Add X8, X8, 208
+	021 NotImplemented "Instruction CMP not yet implemented."
+	022 Add X8, X8, 168
+	023 Move [X19+24], X8
+	024 Compare X20, 0
+	025 Invalid "Jump target not found in method."
+	026 Move X8, [X19+16]
+	027 Move X9, [X19+32]
+	028 Move [X19+24], X8
+	029 Move [X19+64], X9
+	030 Add X8, X8, 48
+	031 Move [X19+56], X8
+	032 Move X20, [X31+16]
+	033 Move X19, [X31+24]
+	034 Move X30, [X31+32]
+	035 Move X21, [X31+40]
+	036 Return 
+	037 Add X1, X1, 2348
+	038 Move X0, X31
+	039 Call 0xD21830
+	040 Move X1, X31
+	041 Call 0xD216D8
+
+Method: Mono.Unity.UnityTls+unitytls_x509verify_result Invoke(System.Void* userData, Mono.Unity.UnityTls+unitytls_x509_ref cert, Mono.Unity.UnityTls+unitytls_x509verify_result result, Mono.Unity.UnityTls+unitytls_errorstate* errorState)
+
+Disassembly:
+	0x01429394 LDR X2, [X8 + 0x28]
+	0x01429398 BLR X9
+	0x0142939C LDR X0, [X19 + 0x90]
+	0x014293A0 ADD X2, X19, 0x60
+	0x014293A4 ADD X3, X19, 0x68
+
+ISIL:
+	001 Move X8, [X0+64]
+	002 Move X6, [X0+24]
+	003 Move X5, [X0+40]
+	004 Move X0, X8
+	005 CallNoReturn X6
+

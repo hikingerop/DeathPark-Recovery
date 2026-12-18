@@ -1,0 +1,107 @@
+Type: NormalPlayerSettings
+
+Method: System.Void .ctor(PlayerSettings settings)
+
+Disassembly:
+	0x00E87E60 BL 0xD1D814
+	0x00E87E64 STR X30, [X31 - 0x40]!
+	0x00E87E68 STP X24, X23, [X31 + 0x10]
+	0x00E87E6C STP X22, X21, [X31 + 0x20]
+	0x00E87E70 STP X20, X19, [X31 + 0x30]
+	0x00E87E74 ADRP X23, 0x11CF000
+	0x00E87E78 MOV W19, W3
+	0x00E87E7C MOV W21, W2
+	0x00E87E80 LDRB W8, [X23 + 0x52A]
+	0x00E87E84 MOV X22, X1
+	0x00E87E88 MOV X20, X0
+	0x00E87E8C TBNZ X8, 0x0, 0xE87EA4
+	0x00E87E90 ADRP X0, 0xF9A000
+	0x00E87E94 LDR X0, [X0 + 0x980]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Compare X1, 0
+	006 JumpIfEqual {19}
+	007 Move X19, X1
+	008 Move W21, [X1+16]
+	009 Move X1, X31
+	010 Move X20, X0
+	011 Call Object..ctor, X0
+	012 Move [X20+16], W21
+	013 Move [X20+24], X19
+	014 Move X20, [X31+16]
+	015 Move X19, [X31+24]
+	016 Move X30, [X31+32]
+	017 Move X21, [X31+40]
+	018 Return 
+	019 Call 0xD21814
+
+Method: System.Single get_LookDistance()
+
+Disassembly:
+	0x00E88660 LDR X9, [X20]
+	0x00E88664 ADRP X21, 0x11CE000
+	0x00E88668 LDR X9, [X9 + 0xB8]
+	0x00E8866C LDR D0, [X9 + 0x28]
+	0x00E88670 LDRB W9, [X21 + 0x3D5]
+	0x00E88674 STR D0, [X19 + 0x30]
+	0x00E88678 CBNZ W9, 0xE88694
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Compare X0, 0
+	003 JumpIfEqual {8}
+	004 Move X8, [X0]
+	005 Move X2, [X8+376]
+	006 Move X1, [X8+384]
+	007 CallNoReturn X2
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+
+Method: System.Single get_StepsDistance()
+
+Disassembly:
+	0x00E8867C ADRP X0, 0xF97000
+	0x00E88680 LDR X0, [X0 + 0xDE8]
+	0x00E88684 BL 0xD1D5B4
+	0x00E88688 LDR X8, [X19 + 0x18]
+	0x00E8868C MOVZ W9, 0x1
+	0x00E88690 STRB W9, [X21 + 0x3D5]
+	0x00E88694 ANDS X31, X8, 0xFFFFFFFF
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Compare X0, 0
+	003 JumpIfEqual {8}
+	004 Move X8, [X0]
+	005 Move X2, [X8+392]
+	006 Move X1, [X8+400]
+	007 CallNoReturn X2
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+
+Method: System.Single get_HearbeatDistance()
+
+Disassembly:
+	0x00E88698 B.EQ 0xE886FC
+	0x00E8869C LDR X8, [X20]
+	0x00E886A0 ADRP X20, 0xF99000
+	0x00E886A4 ADRP X9, 0xF99000
+	0x00E886A8 LDR X8, [X8 + 0xB8]
+	0x00E886AC LDR D0, [X8]
+	0x00E886B0 LDR X20, [X20 + 0x9D0]
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Compare X0, 0
+	003 JumpIfEqual {8}
+	004 Move X8, [X0]
+	005 Move X2, [X8+408]
+	006 Move X1, [X8+416]
+	007 CallNoReturn X2
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+

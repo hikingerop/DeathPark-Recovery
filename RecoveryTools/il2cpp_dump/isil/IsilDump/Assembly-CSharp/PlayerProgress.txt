@@ -1,0 +1,412 @@
+Type: PlayerProgress
+
+Method: System.Int32 get_Lives()
+
+Disassembly:
+	0x00E48320 LDR X0, [X19 + 0x58]
+	0x00E48324 CBZ X0, 0xE4838C
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+
+Method: System.Void set_Lives(System.Int32 value)
+
+Disassembly:
+	0x00E48328 ADRP X21, 0xFD7000
+	0x00E4832C ADD X1, X31, 0x8
+
+ISIL:
+	001 Move [X0+16], W1
+	002 Return 
+
+Method: System.Int32 get_Saves()
+
+Disassembly:
+	0x00E48330 LDR X21, [X21 + 0x6A8]
+	0x00E48334 LDR X2, [X21]
+
+ISIL:
+	001 Move W0, [X0+20]
+	002 Return X0
+
+Method: System.Void set_Saves(System.Int32 value)
+
+Disassembly:
+	0x00E48338 BL 0xF07840
+	0x00E4833C LDR X0, [X31 + 0x8]
+
+ISIL:
+	001 Move [X0+20], W1
+	002 Return 
+
+Method: System.Boolean get_KnowsHorseCode()
+
+Disassembly:
+	0x00E48340 CBZ X0, 0xE4838C
+	0x00E48344 EOR W20, W20, 0x1
+
+ISIL:
+	001 Move W0, [X0+24]
+	002 Return X0
+
+Method: System.Void set_KnowsHorseCode(System.Boolean value)
+
+Disassembly:
+	0x00E48348 MOV X2, X31
+	0x00E4834C AND W1, W20, 0x1
+
+ISIL:
+	001 Move [X0+24], W1
+	002 Return 
+
+Method: System.Boolean get_UsedHorseCode()
+
+Disassembly:
+	0x00E48350 BL 0x1CF59F8
+	0x00E48354 LDR X0, [X19 + 0x60]
+
+ISIL:
+	001 Move W0, [X0+25]
+	002 Return X0
+
+Method: System.Void set_UsedHorseCode(System.Boolean value)
+
+Disassembly:
+	0x00E48358 CBZ X0, 0xE4838C
+	0x00E4835C LDR X2, [X21]
+
+ISIL:
+	001 Move [X0+25], W1
+	002 Return 
+
+Method: System.Boolean get_SawAllSlides()
+
+Disassembly:
+	0x00E48360 ADD X1, X31, 0x8
+	0x00E48364 BL 0xF07840
+
+ISIL:
+	001 Move W0, [X0+26]
+	002 Return X0
+
+Method: System.Void set_SawAllSlides(System.Boolean value)
+
+Disassembly:
+	0x00E48368 LDR X0, [X31 + 0x8]
+	0x00E4836C CBZ X0, 0xE4838C
+
+ISIL:
+	001 Move [X0+26], W1
+	002 Return 
+
+Method: System.Boolean get_UsedCodeFromSlides()
+
+Disassembly:
+	0x00E48370 AND W1, W20, 0x1
+	0x00E48374 MOV X2, X31
+
+ISIL:
+	001 Move W0, [X0+27]
+	002 Return X0
+
+Method: System.Void set_UsedCodeFromSlides(System.Boolean value)
+
+Disassembly:
+	0x00E48378 BL 0x1CF59F8
+	0x00E4837C LDP X20, X19, [X31 + 0x20]
+
+ISIL:
+	001 Move [X0+27], W1
+	002 Return 
+
+Method: System.Boolean get_SawClownInBedroom()
+
+Disassembly:
+	0x00E48380 LDP X30, X21, [X31 + 0x10]
+	0x00E48384 ADD X31, X31, 0x30
+
+ISIL:
+	001 Move W0, [X0+28]
+	002 Return X0
+
+Method: System.Void set_SawClownInBedroom(System.Boolean value)
+
+Disassembly:
+	0x00E48388 RET
+	0x00E4838C BL 0xD1D814
+
+ISIL:
+	001 Move [X0+28], W1
+	002 Return 
+
+Method: System.Boolean get_PickedUpBoards()
+
+Disassembly:
+	0x00E48390 LDR X0, [X0 + 0x40]
+	0x00E48394 CBZ X0, 0xE4839C
+
+ISIL:
+	001 Move W0, [X0+29]
+	002 Return X0
+
+Method: System.Void set_PickedUpBoards(System.Boolean value)
+
+Disassembly:
+	0x00E48398 B 0xE483A4
+	0x00E4839C STR X30, [X31 - 0x10]!
+
+ISIL:
+	001 Move [X0+29], W1
+	002 Return 
+
+Method: System.Boolean get_BrokeFence()
+
+Disassembly:
+	0x00E483A0 BL 0xD1D814
+	0x00E483A4 STR X30, [X31 - 0x20]!
+
+ISIL:
+	001 Move W0, [X0+30]
+	002 Return X0
+
+Method: System.Void set_BrokeFence(System.Boolean value)
+
+Disassembly:
+	0x00E483A8 STP X20, X19, [X31 + 0x10]
+	0x00E483AC ADRP X20, 0x120E000
+
+ISIL:
+	001 Move [X0+30], W1
+	002 Return 
+
+Method: System.Boolean get_TurnedOffFog()
+
+Disassembly:
+	0x00E483B0 MOV X19, X0
+	0x00E483B4 LDRB W8, [X20 + 0x2B5]
+
+ISIL:
+	001 Move W0, [X0+31]
+	002 Return X0
+
+Method: System.Void set_TurnedOffFog(System.Boolean value)
+
+Disassembly:
+	0x00E483B8 TBNZ X8, 0x0, 0xE483DC
+	0x00E483BC ADRP X0, 0xFD7000
+
+ISIL:
+	001 Move [X0+31], W1
+	002 Return 
+
+Method: System.Int32 get_TentLives()
+
+Disassembly:
+	0x00E483C0 LDR X0, [X0 + 0x868]
+	0x00E483C4 BL 0xD1D5B4
+
+ISIL:
+	001 Move W0, [X0+32]
+	002 Return X0
+
+Method: System.Void set_TentLives(System.Int32 value)
+
+Disassembly:
+	0x00E483C8 ADRP X0, 0xFD5000
+	0x00E483CC LDR X0, [X0 + 0xA10]
+
+ISIL:
+	001 Move [X0+32], W1
+	002 Return 
+
+Method: System.Boolean get_KilledClown()
+
+Disassembly:
+	0x00E483D0 BL 0xD1D5B4
+	0x00E483D4 MOVZ W8, 0x1
+
+ISIL:
+	001 Move W0, [X0+36]
+	002 Return X0
+
+Method: System.Void set_KilledClown(System.Boolean value)
+
+Disassembly:
+	0x00E483D8 STRB W8, [X20 + 0x2B5]
+	0x00E483DC LDR X0, [X19 + 0x20]
+
+ISIL:
+	001 Move [X0+36], W1
+	002 Return 
+
+Method: System.Boolean get_FinalBattleStart()
+
+Disassembly:
+	0x00E483E0 CBZ X0, 0xE4847C
+	0x00E483E4 ADRP X8, 0xFD7000
+
+ISIL:
+	001 Move W0, [X0+37]
+	002 Return X0
+
+Method: System.Void set_FinalBattleStart(System.Boolean value)
+
+Disassembly:
+	0x00E483E8 ADRP X20, 0xFD5000
+	0x00E483EC ADD X1, X31, 0x8
+
+ISIL:
+	001 Move [X0+37], W1
+	002 Return 
+
+Method: System.Boolean get_UsedExtraLife()
+
+Disassembly:
+	0x00E483F0 LDR X8, [X8 + 0x868]
+	0x00E483F4 LDR X20, [X20 + 0xA10]
+
+ISIL:
+	001 Move W0, [X0+38]
+	002 Return X0
+
+Method: System.Void set_UsedExtraLife(System.Boolean value)
+
+Disassembly:
+	0x00E483F8 LDR X2, [X8]
+	0x00E483FC BL 0xF07840
+
+ISIL:
+	001 Move [X0+38], W1
+	002 Return 
+
+Method: System.Boolean get_TrainingMode()
+
+Disassembly:
+	0x00E48400 LDR X19, [X31 + 0x8]
+	0x00E48404 BL 0xE4A2AC
+
+ISIL:
+	001 Move W0, [X0+39]
+	002 Return X0
+
+Method: System.Void set_TrainingMode(System.Boolean value)
+
+Disassembly:
+	0x00E48408 LDR X8, [X20]
+	0x00E4840C MOV X20, X0
+
+ISIL:
+	001 Move [X0+39], W1
+	002 Return 
+
+Method: System.Collections.Generic.Dictionary`2<PerkType, System.Int32> get_CurrentPerks()
+
+Disassembly:
+	0x00E48410 LDR W9, [X8 + 0xE4]
+	0x00E48414 CBNZ W9, 0xE48420
+
+ISIL:
+	001 Move X0, [X0+40]
+	002 Return X0
+
+Method: System.Void set_CurrentPerks(System.Collections.Generic.Dictionary`2<PerkType, System.Int32> value)
+
+Disassembly:
+	0x00E48418 MOV X0, X8
+	0x00E4841C BL 0xD1D6E8
+
+ISIL:
+	001 Move [X0+40], X1
+	002 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x00E48420 MOV X0, X20
+	0x00E48424 MOV X1, X31
+	0x00E48428 MOV X2, X31
+	0x00E4842C BL 0x1A31904
+	0x00E48430 MOVI D2, 0x0
+	0x00E48434 TBZ X0, 0x0, 0xE48458
+	0x00E48438 BL 0xE4A2AC
+	0x00E4843C CBZ X0, 0xE4847C
+	0x00E48440 MOVI D0, 0x0
+	0x00E48444 MOVZ W9, 0x43340000
+	0x00E48448 LDRB W8, [X0 + 0xB0]
+	0x00E4844C FMOV S1, W9
+	0x00E48450 CMP W8, 0x0
+	0x00E48454 FCSEL S2, S0, S1, EQ
+	0x00E48458 CBZ X19, 0xE4847C
+	0x00E4845C MOVI D0, 0x0
+	0x00E48460 MOVI D1, 0x0
+	0x00E48464 MOV X0, X19
+	0x00E48468 MOV X1, X31
+	0x00E4846C BL 0x1A3F904
+	0x00E48470 LDP X20, X19, [X31 + 0x10]
+	0x00E48474 LDR X30, [X31], #0x20
+	0x00E48478 RET
+	0x00E4847C BL 0xD1D814
+	0x00E48480 LDR X0, [X0 + 0x50]
+	0x00E48484 CBZ X0, 0xE4848C
+	0x00E48488 B 0xE48494
+	0x00E4848C STR X30, [X31 - 0x10]!
+	0x00E48490 BL 0xD1D814
+	0x00E48494 STP X30, X21, [X31 - 0x20]!
+	0x00E48498 STP X20, X19, [X31 + 0x10]
+	0x00E4849C ADRP X21, 0x120E000
+	0x00E484A0 ADRP X20, 0xFD5000
+	0x00E484A4 MOV X19, X0
+	0x00E484A8 LDRB W8, [X21 + 0x2A5]
+	0x00E484AC LDR X20, [X20 + 0xA78]
+	0x00E484B0 TBNZ X8, 0x0, 0xE484C8
+	0x00E484B4 ADRP X0, 0xFD5000
+	0x00E484B8 LDR X0, [X0 + 0xA78]
+	0x00E484BC BL 0xD1D5B4
+	0x00E484C0 MOVZ W8, 0x1
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move W8, [0x1212276]
+	007 Move X21, [0xFDB688]
+	008 Move X20, [0xFDB690]
+	009 Move X19, X0
+	010 Move TEMP, X8
+	011 And TEMP, TEMP, 1
+	012 Compare TEMP, 1
+	013 JumpIfEqual {20}
+	014 Move X0, [0xFDB690]
+	015 Call 0xD215B4
+	016 Move X0, [0xFDB688]
+	017 Call 0xD215B4
+	018 Move W8, 1
+	019 Move [X22+630], W8
+	020 Move X0, X19
+	021 Move X1, X31
+	022 Call Object..ctor, X0
+	023 Move X0, X31
+	024 Call DifficultySettings.GetPlayerLives
+	025 Move [X19+16], W0
+	026 Move X0, X31
+	027 Call DifficultySettings.GetPlayerSaves
+	028 Move X8, [X21]
+	029 Move W9, 1
+	030 Move [X19+20], W0
+	031 Move [X19+39], W9
+	032 Move X0, X8
+	033 Call 0xD21804
+	034 Move X1, [X20]
+	035 Move X20, X0
+	036 Call 0xFC7118, X0
+	037 Move [X19+40], X20
+	038 Move X20, [X31+32]
+	039 Move X19, [X31+40]
+	040 Move X22, [X31+16]
+	041 Move X21, [X31+24]
+	042 Move X30, [X31+48]
+	043 Return 
+

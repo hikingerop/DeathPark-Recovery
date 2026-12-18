@@ -1,0 +1,82 @@
+Type: System.Linq.Expressions.Interpreter.NotInstruction+NotInt32
+
+Method: System.Int32 Run(System.Linq.Expressions.Interpreter.InterpretedFrame frame)
+
+Disassembly:
+	0x01410A68 LDR X0, [X0 + 0x868]
+	0x01410A6C BL 0xD1D5B4
+	0x01410A70 MOVZ W8, 0x1
+	0x01410A74 STRB W8, [X19 + 0xE64]
+	0x01410A78 LDR X0, [X20]
+	0x01410A7C LDP X20, X19, [X31 + 0x10]
+	0x01410A80 LDR X30, [X31], #0x20
+	0x01410A84 RET
+	0x01410A88 STP X30, X21, [X31 - 0x20]!
+	0x01410A8C STP X20, X19, [X31 + 0x10]
+	0x01410A90 CBZ X1, 0x1410B0C
+	0x01410A94 LDRSW X20, [X1 + 0x48]
+	0x01410A98 LDR X8, [X1 + 0x10]
+	0x01410A9C LDR X21, [X1 + 0x38]
+	0x01410AA0 ADD W9, W20, 0x1
+	0x01410AA4 STR W9, [X1 + 0x48]
+	0x01410AA8 CBZ X8, 0x1410B0C
+	0x01410AAC LDR X8, [X8 + 0x38]
+	0x01410AB0 CBZ X8, 0x1410B0C
+	0x01410AB4 LDR W9, [X0 + 0x10]
+	0x01410AB8 LDR W10, [X8 + 0x18]
+	0x01410ABC CMP W9, W10
+	0x01410AC0 B.CS 0x1410B10
+	0x01410AC4 CBZ X21, 0x1410B0C
+	0x01410AC8 ADD X8, X8, X9, 0x3, LSL
+	0x01410ACC LDR X19, [X8 + 0x20]
+	0x01410AD0 CBZ X19, 0x1410AE8
+	0x01410AD4 LDR X8, [X21]
+	0x01410AD8 MOV X0, X19
+	0x01410ADC LDR X1, [X8 + 0x40]
+	0x01410AE0 BL 0xD1D6EC
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Compare X1, 0
+	004 JumpIfEqual {31}
+	005 Move X19, X1
+	006 Move X0, X1
+	007 Move X1, X31
+	008 Call InterpretedFrame.Pop, X0
+	009 Compare X0, 0
+	010 JumpIfEqual {23}
+	011 Move X8, [0xA12370]
+	012 Move X1, [X8+72]
+	013 Move X8, [X0]
+	014 Move X8, [X8+64]
+	015 Move X9, [X1+64]
+	016 NotImplemented "Instruction CMP not yet implemented."
+	017 Call 0xD216F4
+	018 Move W8, [X0]
+	019 Move X0, X19
+	020 Move X2, X31
+	021 NotImplemented "Instruction ORN not yet implemented."
+	022 Call InterpretedFrame.Push, X0, X1
+	023 Move X0, X19
+	024 Move X1, X31
+	025 Move X2, X31
+	026 Call InterpretedFrame.Push, X0, X1
+	027 Move W0, 1
+	028 Move X30, [X31+16]
+	029 Move X19, [X31+24]
+	030 Return X0
+	031 Call 0xD21814
+	032 Call 0xD21B94
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0141091C CBZ X19, 0x1410934
+	0x01410920 LDR X8, [X21]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Instruction..ctor, X0
+	003 Return 
+

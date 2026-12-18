@@ -1,0 +1,705 @@
+Type: UnityEngine.Rendering.RenderPipelineAsset
+
+Method: UnityEngine.Rendering.RenderPipeline InternalCreatePipeline()
+
+Disassembly:
+	0x01A6898C LDRB W9, [X24 + 0xFA]
+	0x01A68990 LDR X23, [X23 + 0x628]
+	0x01A68994 MOV X21, X1
+	0x01A68998 MOV X22, X0
+	0x01A6899C MOV X19, X8
+	0x01A689A0 TBNZ X9, 0x0, 0x1A689B8
+	0x01A689A4 ADRP X0, 0x3F5000
+	0x01A689A8 LDR X0, [X0 + 0x628]
+	0x01A689AC BL 0xD1D5B4
+	0x01A689B0 MOVZ W8, 0x1
+	0x01A689B4 STRB W8, [X24 + 0xFA]
+	0x01A689B8 LDR X0, [X23]
+	0x01A689BC STP X31, X31, [X31 + 0x8]
+	0x01A689C0 STR X31, [X31 + 0x18]
+	0x01A689C4 LDR W8, [X0 + 0xE4]
+	0x01A689C8 CBNZ W8, 0x1A689D0
+	0x01A689CC BL 0xD1D6E8
+	0x01A689D0 ADD X8, X31, 0x8
+	0x01A689D4 MOV X0, X22
+	0x01A689D8 MOV X1, X21
+	0x01A689DC MOV W2, W20
+	0x01A689E0 BL 0x1A67B40
+	0x01A689E4 LDP X8, X30, [X31 + 0x18]
+	0x01A689E8 LDUR V0, [X31 + 0x8]
+	0x01A689EC LDP X22, X21, [X31 + 0x40]
+	0x01A689F0 STR V0, [X19]
+	0x01A689F4 LDP X24, X23, [X31 + 0x30]
+	0x01A689F8 STR X8, [X19 + 0x10]
+	0x01A689FC LDP X20, X19, [X31 + 0x50]
+	0x01A68A00 ADD X31, X31, 0x60
+	0x01A68A04 RET
+	0x01A68A08 SUB X31, X31, 0x60
+	0x01A68A0C STR X30, [X31 + 0x20]
+	0x01A68A10 STP X24, X23, [X31 + 0x30]
+	0x01A68A14 STP X22, X21, [X31 + 0x40]
+	0x01A68A18 STP X20, X19, [X31 + 0x50]
+	0x01A68A1C ADRP X24, 0x5F7000
+	0x01A68A20 ADRP X23, 0x3F5000
+	0x01A68A24 MOV W20, W2
+	0x01A68A28 LDRB W9, [X24 + 0xFB]
+	0x01A68A2C LDR X23, [X23 + 0x628]
+	0x01A68A30 MOV X21, X1
+	0x01A68A34 MOV X22, X0
+	0x01A68A38 MOV X19, X8
+	0x01A68A3C TBNZ X9, 0x0, 0x1A68A54
+	0x01A68A40 ADRP X0, 0x3F5000
+	0x01A68A44 LDR X0, [X0 + 0x628]
+	0x01A68A48 BL 0xD1D5B4
+	0x01A68A4C MOVZ W8, 0x1
+	0x01A68A50 STRB W8, [X24 + 0xFB]
+	0x01A68A54 LDR X0, [X23]
+	0x01A68A58 STP X31, X31, [X31 + 0x8]
+	0x01A68A5C STR X31, [X31 + 0x18]
+	0x01A68A60 LDR W8, [X0 + 0xE4]
+	0x01A68A64 CBNZ W8, 0x1A68A6C
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X8, [X0]
+	004 Move X1, [X8+704]
+	005 Move X9, [X8+696]
+	006 NotImplemented "Instruction BLR not yet implemented."
+	007 Move X30, [X31+16]
+	008 Move X19, [X31+24]
+	009 Return X0
+	010 NotImplemented "Instruction CMP not yet implemented."
+	011 Move X19, X0
+	012 Move X0, X19
+	013 Call 0x1D1C610
+	014 Move X19, X0
+	015 Move X0, [0x3FEFE8]
+	016 Call 0xD215C8
+	017 Move X8, [X19]
+	018 Move X1, [X8]
+	019 Call 0xD21C1C
+	020 Move TEMP, X0
+	021 And TEMP, TEMP, 1
+	022 Compare TEMP, 1
+	023 Invalid "Jump target not found in method."
+	024 Call 0x1D1C620
+	025 Move X0, [0x3BA578]
+	026 Call 0xD215C8
+	027 Move X8, [X19]
+	028 Move X1, [X8]
+	029 Call 0xD21C1C
+	030 Move TEMP, X0
+	031 And TEMP, TEMP, 1
+	032 Compare TEMP, 1
+	033 JumpIfNotEqual {46}
+	034 Move X19, [X19]
+	035 Call 0x1D1C620
+	036 Move X0, [0x3B9A20]
+	037 Call 0xD215C8
+	038 Move W8, [X0+228]
+	039 Compare W8, 0
+	040 JumpIfNotEqual {42}
+	041 Call 0xD216E8
+	042 Move X0, X19
+	043 Move X1, X31
+	044 Call Debug.LogException, X0
+	045 Move X0, X31
+	046 Move W0, 8
+	047 Call 0x1D1C640
+	048 Move X8, [X19]
+	049 Move [X0], X8
+	050 Add X1, X1, 2632
+	051 Move X2, X31
+	052 Call 0x1D1C650
+	053 Move X19, X0
+	054 Call 0x1D1C620
+	055 Move X0, X19
+	056 Call 0xE0DEDC
+	057 Call 0xC48470
+
+Method: UnityEngine.Material get_defaultMaterial()
+
+Disassembly:
+	0x01A68A68 BL 0xD1D6E8
+	0x01A68A6C ADD X8, X31, 0x8
+
+ISIL:
+	001 Move X0, X31
+	002 Return X0
+
+Method: UnityEngine.Shader get_autodeskInteractiveShader()
+
+Disassembly:
+	0x01A68A70 MOV X0, X22
+	0x01A68A74 MOV X1, X21
+
+ISIL:
+	001 Move X0, X31
+	002 Return X0
+
+Method: UnityEngine.Shader get_autodeskInteractiveTransparentShader()
+
+Disassembly:
+	0x01A68A78 MOV W2, W20
+	0x01A68A7C BL 0x1A67CB0
+
+ISIL:
+	001 Move X0, X31
+	002 Return X0
+
+Method: UnityEngine.Shader get_autodeskInteractiveMaskedShader()
+
+Disassembly:
+	0x01A68A80 LDP X8, X30, [X31 + 0x18]
+	0x01A68A84 LDUR V0, [X31 + 0x8]
+
+ISIL:
+	001 Move X0, X31
+	002 Return X0
+
+Method: UnityEngine.Shader get_terrainDetailLitShader()
+
+Disassembly:
+	0x01A68A88 LDP X22, X21, [X31 + 0x40]
+	0x01A68A8C STR V0, [X19]
+
+ISIL:
+	001 Move X0, X31
+	002 Return X0
+
+Method: UnityEngine.Shader get_terrainDetailGrassShader()
+
+Disassembly:
+	0x01A68A90 LDP X24, X23, [X31 + 0x30]
+	0x01A68A94 STR X8, [X19 + 0x10]
+
+ISIL:
+	001 Move X0, X31
+	002 Return X0
+
+Method: UnityEngine.Shader get_terrainDetailGrassBillboardShader()
+
+Disassembly:
+	0x01A68A98 LDP X20, X19, [X31 + 0x50]
+	0x01A68A9C ADD X31, X31, 0x60
+
+ISIL:
+	001 Move X0, X31
+	002 Return X0
+
+Method: UnityEngine.Material get_defaultParticleMaterial()
+
+Disassembly:
+	0x01A68AA0 RET
+	0x01A68AA4 SUB X31, X31, 0x50
+
+ISIL:
+	001 Move X0, X31
+	002 Return X0
+
+Method: UnityEngine.Material get_defaultLineMaterial()
+
+Disassembly:
+	0x01A68AA8 STP X30, X23, [X31 + 0x20]
+	0x01A68AAC STP X22, X21, [X31 + 0x30]
+
+ISIL:
+	001 Move X0, X31
+	002 Return X0
+
+Method: UnityEngine.Material get_defaultTerrainMaterial()
+
+Disassembly:
+	0x01A68AB0 STP X20, X19, [X31 + 0x40]
+	0x01A68AB4 ADRP X23, 0x5F7000
+
+ISIL:
+	001 Move X0, X31
+	002 Return X0
+
+Method: UnityEngine.Material get_defaultUIMaterial()
+
+Disassembly:
+	0x01A68AB8 ADRP X22, 0x3F5000
+	0x01A68ABC MOV X20, X1
+
+ISIL:
+	001 Move X0, X31
+	002 Return X0
+
+Method: UnityEngine.Material get_defaultUIOverdrawMaterial()
+
+Disassembly:
+	0x01A68AC0 LDRB W9, [X23 + 0xFC]
+	0x01A68AC4 LDR X22, [X22 + 0x628]
+
+ISIL:
+	001 Move X0, X31
+	002 Return X0
+
+Method: UnityEngine.Material get_defaultUIETC1SupportedMaterial()
+
+Disassembly:
+	0x01A68AC8 MOV X21, X0
+	0x01A68ACC MOV X19, X8
+
+ISIL:
+	001 Move X0, X31
+	002 Return X0
+
+Method: UnityEngine.Material get_default2DMaterial()
+
+Disassembly:
+	0x01A68AD0 TBNZ X9, 0x0, 0x1A68AE8
+	0x01A68AD4 ADRP X0, 0x3F5000
+
+ISIL:
+	001 Move X0, X31
+	002 Return X0
+
+Method: UnityEngine.Material get_default2DMaskMaterial()
+
+Disassembly:
+	0x01A68AD8 LDR X0, [X0 + 0x628]
+	0x01A68ADC BL 0xD1D5B4
+
+ISIL:
+	001 Move X0, X31
+	002 Return X0
+
+Method: UnityEngine.Shader get_defaultShader()
+
+Disassembly:
+	0x01A68AE0 MOVZ W8, 0x1
+	0x01A68AE4 STRB W8, [X23 + 0xFC]
+
+ISIL:
+	001 Move X0, X31
+	002 Return X0
+
+Method: UnityEngine.Shader get_defaultSpeedTree7Shader()
+
+Disassembly:
+	0x01A68AE8 LDR X0, [X22]
+	0x01A68AEC STP X31, X31, [X31 + 0x8]
+
+ISIL:
+	001 Move X0, X31
+	002 Return X0
+
+Method: UnityEngine.Shader get_defaultSpeedTree8Shader()
+
+Disassembly:
+	0x01A68AF0 STR X31, [X31 + 0x18]
+	0x01A68AF4 LDR W8, [X0 + 0xE4]
+
+ISIL:
+	001 Move X0, X31
+	002 Return X0
+
+Method: UnityEngine.Shader get_defaultSpeedTree9Shader()
+
+Disassembly:
+	0x01A68AF8 CBNZ W8, 0x1A68B00
+	0x01A68AFC BL 0xD1D6E8
+
+ISIL:
+	001 Move X0, X31
+	002 Return X0
+
+Method: System.String get_renderPipelineShaderTag()
+
+Disassembly:
+	0x01A68B00 ADD X8, X31, 0x8
+	0x01A68B04 MOV X0, X21
+	0x01A68B08 MOV X1, X20
+	0x01A68B0C BL 0x1A67E20
+	0x01A68B10 LDUR V0, [X31 + 0x8]
+	0x01A68B14 LDR X8, [X31 + 0x18]
+	0x01A68B18 LDP X22, X21, [X31 + 0x30]
+	0x01A68B1C STR V0, [X19]
+	0x01A68B20 LDP X30, X23, [X31 + 0x20]
+	0x01A68B24 STR X8, [X19 + 0x10]
+	0x01A68B28 LDP X20, X19, [X31 + 0x40]
+	0x01A68B2C ADD X31, X31, 0x50
+	0x01A68B30 RET
+	0x01A68B34 STR X30, [X31 - 0x30]!
+	0x01A68B38 STP X22, X21, [X31 + 0x10]
+	0x01A68B3C STP X20, X19, [X31 + 0x20]
+	0x01A68B40 ADRP X21, 0x5F7000
+	0x01A68B44 ADRP X22, 0x3F5000
+	0x01A68B48 MOV X19, X1
+	0x01A68B4C LDRB W8, [X21 + 0xFD]
+	0x01A68B50 LDR X22, [X22 + 0x628]
+	0x01A68B54 MOV X20, X0
+	0x01A68B58 TBNZ X8, 0x0, 0x1A68B70
+	0x01A68B5C ADRP X0, 0x3F5000
+	0x01A68B60 LDR X0, [X0 + 0x628]
+	0x01A68B64 BL 0xD1D5B4
+	0x01A68B68 MOVZ W8, 0x1
+	0x01A68B6C STRB W8, [X21 + 0xFD]
+	0x01A68B70 LDR X0, [X22]
+	0x01A68B74 LDR W8, [X0 + 0xE4]
+	0x01A68B78 CBNZ W8, 0x1A68B80
+	0x01A68B7C BL 0xD1D6E8
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W8, [0x5FB09D]
+	005 Move X19, [0x3B9A20]
+	006 Move TEMP, X8
+	007 And TEMP, TEMP, 1
+	008 Compare TEMP, 1
+	009 JumpIfEqual {16}
+	010 Move X0, [0x3B9A20]
+	011 Call 0xD215B4
+	012 Move X0, [0x3FEFF0]
+	013 Call 0xD215B4
+	014 Move W8, 1
+	015 Move [X20+157], W8
+	016 Move X0, [X19]
+	017 Move W8, [X0+228]
+	018 Move X19, [0x3FEFF0]
+	019 Compare W8, 0
+	020 JumpIfNotEqual {22}
+	021 Call 0xD216E8
+	022 Move X0, [X19]
+	023 Move X1, X31
+	024 Call Debug.LogWarning, X0
+	025 Move X8, [0x3BA370]
+	026 Move X20, [X31+16]
+	027 Move X19, [X31+24]
+	028 Move X8, [X8+144]
+	029 Move X8, [X8+184]
+	030 Move X0, [X8]
+	031 Move X30, [X31+32]
+	032 Return X0
+
+Method: UnityEngine.Rendering.RenderPipeline CreatePipeline()
+
+Disassembly:
+	
+
+ISIL:
+No ISIL was generated
+Method: System.Type get_pipelineType()
+
+Disassembly:
+	0x01A68B80 ADRP X21, 0x5F7000
+	0x01A68B84 LDR X2, [X21 + 0xE8]
+	0x01A68B88 CBNZ X2, 0x1A68BA0
+	0x01A68B8C ADRP X0, 0xFFFFFFFFFEBE9000
+	0x01A68B90 ADD X0, X0, 0xA38
+	0x01A68B94 BL 0xD1D578
+	0x01A68B98 MOV X2, X0
+	0x01A68B9C STR X0, [X21 + 0xE8]
+	0x01A68BA0 MOV X0, X20
+	0x01A68BA4 MOV X1, X19
+	0x01A68BA8 LDP X20, X19, [X31 + 0x20]
+	0x01A68BAC LDP X22, X21, [X31 + 0x10]
+	0x01A68BB0 LDR X30, [X31], #0x30
+	0x01A68BB4 BR X2
+	0x01A68BB8 SUB X31, X31, 0x70
+	0x01A68BBC STR X30, [X31 + 0x40]
+	0x01A68BC0 STP X22, X21, [X31 + 0x50]
+	0x01A68BC4 STP X20, X19, [X31 + 0x60]
+	0x01A68BC8 ADRP X22, 0x5F7000
+	0x01A68BCC ADRP X21, 0x3F5000
+	0x01A68BD0 MOV X20, X1
+	0x01A68BD4 LDRB W8, [X22 + 0xFE]
+	0x01A68BD8 LDR X21, [X21 + 0x628]
+	0x01A68BDC MOV X19, X0
+	0x01A68BE0 TBNZ X8, 0x0, 0x1A68BF8
+	0x01A68BE4 ADRP X0, 0x3F5000
+	0x01A68BE8 LDR X0, [X0 + 0x628]
+	0x01A68BEC BL 0xD1D5B4
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W8, [0x5FB09E]
+	005 Move X19, [0x3B9A20]
+	006 Move TEMP, X8
+	007 And TEMP, TEMP, 1
+	008 Compare TEMP, 1
+	009 JumpIfEqual {16}
+	010 Move X0, [0x3B9A20]
+	011 Call 0xD215B4
+	012 Move X0, [0x3FEFF8]
+	013 Call 0xD215B4
+	014 Move W8, 1
+	015 Move [X20+158], W8
+	016 Move X0, [X19]
+	017 Move W8, [X0+228]
+	018 Move X19, [0x3FEFF8]
+	019 Compare W8, 0
+	020 JumpIfNotEqual {22}
+	021 Call 0xD216E8
+	022 Move X0, [X19]
+	023 Move X1, X31
+	024 Call Debug.LogWarning, X0
+	025 Move X20, [X31+16]
+	026 Move X19, [X31+24]
+	027 Move X0, X31
+	028 Move X30, [X31+32]
+	029 Return X0
+
+Method: System.String get_pipelineTypeFullName()
+
+Disassembly:
+	0x01A68BF0 MOVZ W8, 0x1
+	0x01A68BF4 STRB W8, [X22 + 0xFE]
+	0x01A68BF8 LDR X0, [X21]
+	0x01A68BFC LDR V0, [X20]
+	0x01A68C00 LDR X8, [X20 + 0x10]
+	0x01A68C04 LDR W9, [X0 + 0xE4]
+	0x01A68C08 STR V0, [X31 + 0x2]
+	0x01A68C0C STR X8, [X31 + 0x30]
+	0x01A68C10 CBNZ W9, 0x1A68C18
+	0x01A68C14 BL 0xD1D6E8
+	0x01A68C18 LDR V0, [X31 + 0x2]
+	0x01A68C1C LDR X8, [X31 + 0x30]
+	0x01A68C20 ADD X1, X31, 0x0
+	0x01A68C24 MOV X0, X19
+	0x01A68C28 STR V0, [X31]
+	0x01A68C2C STR X8, [X31 + 0x10]
+	0x01A68C30 BL 0x1A67FC0
+	0x01A68C34 LDP X20, X19, [X31 + 0x60]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X8, [X0]
+	003 Move X9, [X8+712]
+	004 Move X1, [X8+720]
+	005 NotImplemented "Instruction BLR not yet implemented."
+	006 Compare X0, 0
+	007 Invalid "Jump target not found in method."
+	008 Move X8, [X0]
+	009 Move X9, [X8+760]
+	010 Move X1, [X8+768]
+	011 NotImplemented "Instruction BLR not yet implemented."
+	012 Compare X0, 0
+	013 JumpIfNotEqual {18}
+	014 Move X8, [0x3BA370]
+	015 Move X8, [X8+144]
+	016 Move X8, [X8+184]
+	017 Move X0, [X8]
+	018 Move X30, [X31+16]
+	019 Return X0
+
+Method: System.Void EnsureGlobalSettings()
+
+Disassembly:
+	0x01A68C38 LDR X30, [X31 + 0x40]
+
+ISIL:
+	001 Return 
+
+Method: System.Void OnValidate()
+
+Disassembly:
+	0x01A68C3C LDP X22, X21, [X31 + 0x50]
+	0x01A68C40 ADD X31, X31, 0x70
+	0x01A68C44 RET
+	0x01A68C48 STP X30, X21, [X31 - 0x20]!
+	0x01A68C4C STP X20, X19, [X31 + 0x10]
+	0x01A68C50 ADRP X20, 0x5F7000
+	0x01A68C54 ADRP X21, 0x3FB000
+	0x01A68C58 ADRP X19, 0x3F5000
+	0x01A68C5C LDRB W8, [X20 + 0xFF]
+	0x01A68C60 LDR X21, [X21 + 0x168]
+	0x01A68C64 LDR X19, [X19 + 0x628]
+	0x01A68C68 TBNZ X8, 0x0, 0x1A68C8C
+	0x01A68C6C ADRP X0, 0x3F5000
+	0x01A68C70 LDR X0, [X0 + 0x628]
+	0x01A68C74 BL 0xD1D5B4
+	0x01A68C78 ADRP X0, 0x3FB000
+	0x01A68C7C LDR X0, [X0 + 0x168]
+	0x01A68C80 BL 0xD1D5B4
+	0x01A68C84 MOVZ W8, 0x1
+	0x01A68C88 STRB W8, [X20 + 0xFF]
+	0x01A68C8C LDR X0, [X21]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X19, X0
+	006 Move W8, [0x5FB09F]
+	007 Move X21, [0x3FD518]
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x3FD518]
+	013 Call 0xD215B4
+	014 Move W8, 1
+	015 Move [X20+159], W8
+	016 Move X0, [X21]
+	017 Move W8, [X0+228]
+	018 Compare W8, 0
+	019 JumpIfNotEqual {21}
+	020 Call 0xD216E8
+	021 Move X0, X19
+	022 Move X20, [X31+16]
+	023 Move X19, [X31+24]
+	024 Move X30, [X31+32]
+	025 Move X21, [X31+40]
+
+Method: System.Void OnDisable()
+
+Disassembly:
+	0x01A68D48 CMP W0, W1
+	0x01A68D4C CSET W0, NE
+	0x01A68D50 RET
+	0x01A68D54 STP X29, X30, [X31 - 0x30]!
+	0x01A68D58 STP X22, X21, [X31 + 0x10]
+	0x01A68D5C STP X20, X19, [X31 + 0x20]
+	0x01A68D60 SUB X31, X31, 0x230
+	0x01A68D64 MRS X21, 0xC000
+	0x01A68D68 ADRP X22, 0x5F7000
+	0x01A68D6C MOV X20, X1
+	0x01A68D70 LDR X8, [X21 + 0x28]
+	0x01A68D74 MOV X19, X0
+	0x01A68D78 STR X8, [X31 + 0x228]
+	0x01A68D7C LDRB W8, [X22 + 0x151]
+	0x01A68D80 TBNZ X8, 0x0, 0x1A68DA4
+	0x01A68D84 ADRP X0, 0x3FB000
+	0x01A68D88 LDR X0, [X0 + 0x178]
+	0x01A68D8C BL 0xD1D5B4
+	0x01A68D90 ADRP X0, 0x3FB000
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W8, [0x5FB0A0]
+	005 Move X20, [0x3FD518]
+	006 Move TEMP, X8
+	007 And TEMP, TEMP, 1
+	008 Compare TEMP, 1
+	009 JumpIfEqual {14}
+	010 Move X0, [0x3FD518]
+	011 Call 0xD215B4
+	012 Move W8, 1
+	013 Move [X19+160], W8
+	014 Move X0, [X20]
+	015 Move W8, [X0+228]
+	016 Compare W8, 0
+	017 JumpIfNotEqual {19}
+	018 Call 0xD216E8
+	019 Move X20, [X31+16]
+	020 Move X19, [X31+24]
+	021 Move X30, [X31+32]
+
+Method: System.Boolean get_requiresCompatibleRenderPipelineGlobalSettings()
+
+Disassembly:
+	0x01A68F44 CMP W21, W8
+	0x01A68F48 B.GE 0x1A68FC4
+
+ISIL:
+	001 Move W0, [X0+24]
+	002 Return X0
+
+Method: System.Type get_renderPipelineType()
+
+Disassembly:
+	0x01A68F4C LDR X0, [X22]
+	0x01A68F50 LDR W8, [X0 + 0xE4]
+	0x01A68F54 CBNZ W8, 0x1A68F5C
+	0x01A68F58 BL 0xD1D6E8
+	0x01A68F5C MOV X0, X20
+	0x01A68F60 MOV W1, W21
+	0x01A68F64 BL 0x1A69238
+	0x01A68F68 MOV X0, X19
+	0x01A68F6C MOV W1, W21
+	0x01A68F70 FMOV S8, S0
+	0x01A68F74 FMOV S9, S1
+	0x01A68F78 FMOV S10, S2
+	0x01A68F7C FMOV S11, S3
+	0x01A68F80 BL 0x1A69238
+	0x01A68F84 LDR X0, [X23]
+	0x01A68F88 ADD X1, X31, 0x20
+	0x01A68F8C STP S0, S1, [X31 + 0x20]
+	0x01A68F90 STP S2, S3, [X31 + 0x28]
+	0x01A68F94 BL 0xD1D6F0
+	0x01A68F98 LDR X8, [X23]
+	0x01A68F9C MOV X1, X0
+	0x01A68FA0 ADD X0, X31, 0x0
+	0x01A68FA4 MOV X2, X31
+	0x01A68FA8 STP S8, S9, [X31 + 0x10]
+	0x01A68FAC STP X8, X24, [X31]
+	0x01A68FB0 STP S10, S11, [X31 + 0x18]
+	0x01A68FB4 BL 0x12EEBF4
+	0x01A68FB8 ADD W21, W21, 0x1
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W8, [0x5FB0A1]
+	005 Move X19, [0x3B9A20]
+	006 Move TEMP, X8
+	007 And TEMP, TEMP, 1
+	008 Compare TEMP, 1
+	009 JumpIfEqual {16}
+	010 Move X0, [0x3B9A20]
+	011 Call 0xD215B4
+	012 Move X0, [0x3FF008]
+	013 Call 0xD215B4
+	014 Move W8, 1
+	015 Move [X20+161], W8
+	016 Move X0, [X19]
+	017 Move W8, [X0+228]
+	018 Move X19, [0x3FF008]
+	019 Compare W8, 0
+	020 JumpIfNotEqual {22}
+	021 Call 0xD216E8
+	022 Move X0, [X19]
+	023 Move X1, X31
+	024 Call Debug.LogWarning, X0
+	025 Move X20, [X31+16]
+	026 Move X19, [X31+24]
+	027 Move X0, X31
+	028 Move X30, [X31+32]
+	029 Return X0
+
+Method: System.String[] get_renderingLayerMaskNames()
+
+Disassembly:
+	0x01A68FBC TBNZ X0, 0x0, 0x1A68F30
+	0x01A68FC0 B 0x1A69008
+
+ISIL:
+	001 Move X0, X31
+	002 Return X0
+
+Method: System.String[] get_prefixedRenderingLayerMaskNames()
+
+Disassembly:
+	0x01A68FC4 LDR S0, [X19 + 0xA4]
+	0x01A68FC8 LDR S1, [X20 + 0xA4]
+
+ISIL:
+	001 Move X0, X31
+	002 Return X0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x01A68FCC FCMP S1, S0
+	0x01A68FD0 B.NE 0x1A69008
+	0x01A68FD4 LDR S0, [X19 + 0xA8]
+
+ISIL:
+	001 Move X1, X31
+	002 Move [X0+24], W31
+	003 Call ScriptableObject..ctor, X0
+	004 Return 
+

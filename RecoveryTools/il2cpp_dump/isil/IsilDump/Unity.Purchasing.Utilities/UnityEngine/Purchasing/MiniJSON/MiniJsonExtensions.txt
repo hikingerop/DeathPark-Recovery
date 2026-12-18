@@ -1,0 +1,97 @@
+Type: UnityEngine.Purchasing.MiniJSON.MiniJsonExtensions
+
+Method: System.String toJson(System.Collections.Generic.Dictionary`2<System.String, System.Object> obj)
+
+Disassembly:
+	0x018D8F34 LDR X8, [X8 + 0xAC0]
+
+ISIL:
+	001 Call Serializer.Serialize, X0
+	002 Return X0
+
+Method: System.Collections.Generic.List`1<System.Object> ArrayListFromJson(System.String json)
+
+Disassembly:
+	0x018D8F38 LDR X1, [X31 + 0x8]
+	0x018D8F3C LDR X2, [X8]
+	0x018D8F40 BL 0x105C928
+	0x018D8F44 LDP X20, X19, [X31 + 0x20]
+	0x018D8F48 LDR X0, [X31 + 0x8]
+	0x018D8F4C LDP X30, X21, [X31 + 0x10]
+	0x018D8F50 ADD X31, X31, 0x30
+	0x018D8F54 RET
+	0x018D8F58 BL 0xD1D814
+	0x018D8F5C STR X30, [X31 - 0x20]!
+	0x018D8F60 STP X20, X19, [X31 + 0x10]
+	0x018D8F64 ADRP X20, 0x783000
+	0x018D8F68 MOV X19, X0
+	0x018D8F6C LDRB W8, [X20 + 0x2B5]
+	0x018D8F70 TBNZ X8, 0x0, 0x18D8F88
+	0x018D8F74 ADRP X0, 0x581000
+	0x018D8F78 LDR X0, [X0 + 0xAC8]
+	0x018D8F7C BL 0xD1D5B4
+	0x018D8F80 MOVZ W8, 0x1
+	0x018D8F84 STRB W8, [X20 + 0x2B5]
+	0x018D8F88 LDR X0, [X19 + 0x10]
+	0x018D8F8C CBZ X0, 0x18D8FB4
+	0x018D8F90 ADRP X8, 0x581000
+	0x018D8F94 ADD X1, X31, 0x8
+	0x018D8F98 LDR X8, [X8 + 0xAC8]
+	0x018D8F9C LDR X2, [X8]
+	0x018D8FA0 BL 0x105C590
+	0x018D8FA4 LDP X20, X19, [X31 + 0x10]
+	0x018D8FA8 LDR X0, [X31 + 0x8]
+	0x018D8FAC LDR X30, [X31], #0x20
+	0x018D8FB0 RET
+	0x018D8FB4 BL 0xD1D814
+	0x018D8FB8 STR X30, [X31 - 0x20]!
+	0x018D8FBC STP X20, X19, [X31 + 0x10]
+	0x018D8FC0 ADRP X20, 0x783000
+	0x018D8FC4 MOV X19, X0
+	0x018D8FC8 LDRB W8, [X20 + 0x2B6]
+	0x018D8FCC TBNZ X8, 0x0, 0x18D8FFC
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X0
+	005 Move W8, [0x787292]
+	006 Move TEMP, X8
+	007 And TEMP, TEMP, 1
+	008 Compare TEMP, 1
+	009 JumpIfEqual {14}
+	010 Move X0, [0x558CC8]
+	011 Call 0xD215B4
+	012 Move W8, 1
+	013 Move [X20+658], W8
+	014 Move X0, X19
+	015 Move X1, X31
+	016 Call String.IsNullOrEmpty, X0
+	017 Move W8, W0
+	018 Move X0, X31
+	019 Move TEMP, X8
+	020 And TEMP, TEMP, 1
+	021 Compare TEMP, 1
+	022 JumpIfEqual {39}
+	023 Move X0, X19
+	024 Call Parser.Parse, X0
+	025 Compare X0, 0
+	026 JumpIfEqual {39}
+	027 Move X8, [0x558CC8]
+	028 Move X9, [X0]
+	029 Move X8, [X8]
+	030 Move W11, [X9+304]
+	031 Move W10, [X8+304]
+	032 NotImplemented "Instruction CMP not yet implemented."
+	033 Move X0, X31
+	034 Move X9, [X9+200]
+	035 Add X9, X9, X10
+	036 NotImplemented "Instruction LDUR not yet implemented."
+	037 NotImplemented "Instruction CMP not yet implemented."
+	038 NotImplemented "Instruction CSEL not yet implemented."
+	039 Move X20, [X31+16]
+	040 Move X19, [X31+24]
+	041 Move X30, [X31+32]
+	042 Return X0
+

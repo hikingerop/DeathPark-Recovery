@@ -1,0 +1,213 @@
+Type: UnityEngine.Purchasing.Security.AppleInAppPurchaseReceipt
+
+Method: System.Void set_quantity(System.Int32 value)
+
+Disassembly:
+	0x018A8364 LDUR X11, [X10 - 0x8]
+	0x018A8368 CMP X11, X1
+
+ISIL:
+	001 Move [X0+16], W1
+	002 Return 
+
+Method: System.String get_productID()
+
+Disassembly:
+	0x018A836C B.EQ 0x18A83A4
+	0x018A8370 SUBS X9, X9, 0x1
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Void set_productID(System.String value)
+
+Disassembly:
+	0x018A8374 ADD X10, X10, 0x10
+	0x018A8378 B.NE 0x18A8364
+
+ISIL:
+	001 Move [X0+24], X1
+	002 Return 
+
+Method: System.String get_transactionID()
+
+Disassembly:
+	0x018A837C MOV X0, X21
+	0x018A8380 MOV W2, W31
+
+ISIL:
+	001 Move X0, [X0+32]
+	002 Return X0
+
+Method: System.Void set_transactionID(System.String value)
+
+Disassembly:
+	0x018A8384 BL 0xD54F0C
+	0x018A8388 B 0x18A83B0
+
+ISIL:
+	001 Move [X0+32], X1
+	002 Return 
+
+Method: System.String get_originalTransactionIdentifier()
+
+Disassembly:
+	0x018A838C LDR X8, [X19 + 0x48]
+	0x018A8390 MOVN W9, 0x0
+
+ISIL:
+	001 Move X0, [X0+40]
+	002 Return X0
+
+Method: System.Void set_originalTransactionIdentifier(System.String value)
+
+Disassembly:
+	0x018A8394 STR X31, [X19 + 0x48]
+	0x018A8398 STR W9, [X19]
+
+ISIL:
+	001 Move [X0+40], X1
+	002 Return 
+
+Method: System.DateTime get_purchaseDate()
+
+Disassembly:
+	0x018A839C STR X8, [X31 + 0x18]
+	0x018A83A0 B 0x18A83F0
+
+ISIL:
+	001 Move X0, [X0+48]
+	002 Return X0
+
+Method: System.Void set_purchaseDate(System.DateTime value)
+
+Disassembly:
+	0x018A83A4 LDRSW X9, [X10]
+	0x018A83A8 ADD X8, X8, X9, 0x4, LSL
+
+ISIL:
+	001 Move [X0+48], X1
+	002 Return 
+
+Method: System.Void set_originalPurchaseDate(System.DateTime value)
+
+Disassembly:
+	0x018A83AC ADD X0, X8, 0x138
+	0x018A83B0 LDP X8, X2, [X0]
+
+ISIL:
+	001 Move [X0+56], X1
+	002 Return 
+
+Method: System.DateTime get_subscriptionExpirationDate()
+
+Disassembly:
+	0x018A83B4 MOV X0, X21
+	0x018A83B8 MOV X1, X22
+
+ISIL:
+	001 Move X0, [X0+64]
+	002 Return X0
+
+Method: System.Void set_subscriptionExpirationDate(System.DateTime value)
+
+Disassembly:
+	0x018A83BC BLR X8
+	0x018A83C0 CBZ X0, 0x18A8480
+
+ISIL:
+	001 Move [X0+64], X1
+	002 Return 
+
+Method: System.DateTime get_cancellationDate()
+
+Disassembly:
+	0x018A83C4 ADRP X8, 0x5B0000
+	0x018A83C8 LDR X8, [X8 + 0x1A8]
+
+ISIL:
+	001 Move X0, [X0+72]
+	002 Return X0
+
+Method: System.Void set_cancellationDate(System.DateTime value)
+
+Disassembly:
+	0x018A83CC LDR X1, [X8]
+	0x018A83D0 BL 0x1062D4C
+
+ISIL:
+	001 Move [X0+72], X1
+	002 Return 
+
+Method: System.Int32 get_isFreeTrial()
+
+Disassembly:
+	0x018A83D4 ADRP X8, 0x5B0000
+	0x018A83D8 LDR X8, [X8 + 0x1A0]
+
+ISIL:
+	001 Move W0, [X0+80]
+	002 Return X0
+
+Method: System.Void set_isFreeTrial(System.Int32 value)
+
+Disassembly:
+	0x018A83DC STR X0, [X31 + 0x18]
+	0x018A83E0 LDR X1, [X8]
+
+ISIL:
+	001 Move [X0+80], W1
+	002 Return 
+
+Method: System.Int32 get_productType()
+
+Disassembly:
+	0x018A83E4 ADD X0, X31, 0x18
+	0x018A83E8 BL 0x106067C
+
+ISIL:
+	001 Move W0, [X0+84]
+	002 Return X0
+
+Method: System.Void set_productType(System.Int32 value)
+
+Disassembly:
+	0x018A83EC TBZ X0, 0x0, 0x18A8438
+	0x018A83F0 ADRP X8, 0x5B0000
+
+ISIL:
+	001 Move [X0+84], W1
+	002 Return 
+
+Method: System.Int32 get_isIntroductoryPricePeriod()
+
+Disassembly:
+	0x018A83F4 LDR X8, [X8 + 0x198]
+	0x018A83F8 LDR X2, [X8]
+
+ISIL:
+	001 Move W0, [X0+88]
+	002 Return X0
+
+Method: System.Void set_isIntroductoryPricePeriod(System.Int32 value)
+
+Disassembly:
+	0x018A83FC ADD X0, X31, 0x18
+	0x018A8400 ADD X1, X31, 0x28
+
+ISIL:
+	001 Move [X0+88], W1
+	002 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x018A8404 BL 0x10606A8
+	0x018A8408 CBZ X20, 0x18A8474
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

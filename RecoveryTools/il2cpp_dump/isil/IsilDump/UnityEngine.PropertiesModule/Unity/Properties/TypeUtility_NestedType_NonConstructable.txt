@@ -1,0 +1,65 @@
+Type: Unity.Properties.TypeUtility+NonConstructable
+
+Method: System.Boolean Unity.Properties.TypeUtility.ITypeConstructor.get_CanBeInstantiated()
+
+Disassembly:
+	0x01AC3C20 LDRB W8, [X21 + 0xC2]
+	0x01AC3C24 TBNZ X8, 0x0, 0x1AC3C3C
+
+ISIL:
+	001 Move W0, W31
+	002 Return X0
+
+Method: System.Object Instantiate()
+
+Disassembly:
+	0x01AC3C28 ADRP X0, 0x35C000
+	0x01AC3C2C LDR X0, [X0 + 0x6E8]
+	0x01AC3C30 BL 0xD1D5B4
+	0x01AC3C34 MOVZ W8, 0x1
+	0x01AC3C38 STRB W8, [X21 + 0xC2]
+	0x01AC3C3C MOV X0, X20
+	0x01AC3C40 MOV X1, X31
+	0x01AC3C44 BL 0x12BF880
+	0x01AC3C48 CBZ X19, 0x1AC3C78
+	0x01AC3C4C ADRP X8, 0x35C000
+	0x01AC3C50 MOV X0, X19
+	0x01AC3C54 MOV X2, X31
+	0x01AC3C58 LDR X8, [X8 + 0x6E8]
+	0x01AC3C5C LDR X1, [X8]
+	0x01AC3C60 BL 0x1142EA4
+	0x01AC3C64 TBNZ X0, 0x0, 0x1AC3CAC
+	0x01AC3C68 STR X19, [X20 + 0x10]
+	0x01AC3C6C LDP X20, X19, [X31 + 0x10]
+	0x01AC3C70 LDP X30, X21, [X31], #0x20
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X0, [0x3650E0]
+	004 Call 0xD215C8
+	005 Call 0xD21804
+	006 Move X19, X0
+	007 Move X0, [0x3A6570]
+	008 Call 0xD215C8
+	009 Move X1, X0
+	010 Move X0, X19
+	011 Move X2, X31
+	012 Call InvalidOperationException..ctor, X0, X1
+	013 Move X0, [0x3A6578]
+	014 Call 0xD215C8
+	015 Move X1, X0
+	016 Move X0, X19
+	017 Call 0xD216D8
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x01AC3824 BL 0x12D8828
+	0x01AC3828 MOV X0, X31
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

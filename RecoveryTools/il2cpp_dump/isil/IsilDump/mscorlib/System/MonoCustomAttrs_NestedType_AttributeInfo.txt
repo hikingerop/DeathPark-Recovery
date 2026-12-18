@@ -1,0 +1,34 @@
+Type: System.MonoCustomAttrs+AttributeInfo
+
+Method: System.Void .ctor(System.AttributeUsageAttribute usage, System.Int32 inheritanceLevel)
+
+Disassembly:
+	0x012E6A98 TBNZ X19, 0x0, 0x12E6C08
+	0x012E6A9C MOV X21, X31
+	0x012E6AA0 B 0x12E6BBC
+
+ISIL:
+	001 Move [X0+16], X1
+	002 Move [X0+24], W2
+	003 Return 
+
+Method: System.AttributeUsageAttribute get_Usage()
+
+Disassembly:
+	0x012E9058 CMP W9, 0x2
+	0x012E905C B.LS 0x12E90A8
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Int32 get_InheritanceLevel()
+
+Disassembly:
+	0x012E9060 MOV X2, X0
+	0x012E9064 CBZ X0, 0x12E90AC
+
+ISIL:
+	001 Move W0, [X0+24]
+	002 Return X0
+

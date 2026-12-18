@@ -1,0 +1,101 @@
+Type: System.Threading.InternalThread
+
+Method: System.Void Thread_free_internal()
+
+Disassembly:
+	0x0130A6A4 LDR X0, [X0 + 0xDC0]
+
+ISIL:
+	001 Call 0xD2DEA0
+	002 Return 
+
+Method: System.Void Finalize()
+
+Disassembly:
+	0x0130A6A8 BL 0xD1D5B4
+	0x0130A6AC ADRP X0, 0xB16000
+	0x0130A6B0 LDR X0, [X0 + 0x310]
+	0x0130A6B4 BL 0xD1D5B4
+	0x0130A6B8 MOVZ W8, 0x1
+	0x0130A6BC STRB W8, [X20 + 0xCE7]
+	0x0130A6C0 ADRP X20, 0xB16000
+	0x0130A6C4 LDR X20, [X20 + 0x310]
+	0x0130A6C8 LDR X0, [X20]
+	0x0130A6CC LDR W8, [X0 + 0xE4]
+	0x0130A6D0 CBNZ W8, 0x130A6DC
+	0x0130A6D4 BL 0xD1D6E8
+	0x0130A6D8 LDR X0, [X20]
+	0x0130A6DC LDR X8, [X0 + 0xB8]
+	0x0130A6E0 LDRB W8, [X8 + 0x10]
+	0x0130A6E4 CBZ W8, 0x130A700
+	0x0130A6E8 LDR X0, [X22]
+	0x0130A6EC LDR W8, [X0 + 0xE4]
+	0x0130A6F0 CBNZ W8, 0x130A6F8
+	0x0130A6F4 BL 0xD1D6E8
+	0x0130A6F8 MOV X0, X19
+	0x0130A6FC BL 0x13093CC
+	0x0130A700 MOV X0, X19
+	0x0130A704 LDP X20, X19, [X31 + 0x20]
+	0x0130A708 LDP X22, X21, [X31 + 0x10]
+	0x0130A70C LDR X30, [X31], #0x30
+	0x0130A710 B 0x130C7D4
+	0x0130A714 MOV W2, W31
+	0x0130A718 B 0x130B960
+	0x0130A71C SUB X31, X31, 0x50
+	0x0130A720 STR X30, [X31 + 0x20]
+	0x0130A724 STP X22, X21, [X31 + 0x30]
+	0x0130A728 STP X20, X19, [X31 + 0x40]
+
+ISIL:
+	001 Subtract X31, X31, 48
+	002 Move [X31+32], X30
+	003 Move [X31+40], X19
+	004 Add X8, X31, 24
+	005 Move [X31+24], X0
+	006 Move [X31+8], X31
+	007 Move [X31+16], X8
+	008 Call 0xD2DEA0
+	009 Move X0, [X31+24]
+	010 Move X1, X31
+	011 Call CriticalFinalizerObject.Finalize, X0
+	012 Move X30, [X31+32]
+	013 Move X19, [X31+40]
+	014 Add X31, X31, 48
+	015 Return 
+	016 NotImplemented "Instruction CMP not yet implemented."
+	017 Move X19, X0
+	018 Move X0, X19
+	019 Call 0x1D1C610
+	020 Move X19, [X0]
+	021 Move [X31+8], X19
+	022 Call 0x1D1C620
+	023 Move X8, [X31+16]
+	024 Move X1, X31
+	025 Move X0, [X8]
+	026 Call CriticalFinalizerObject.Finalize, X0
+	027 Compare X19, 0
+	028 JumpIfEqual {12}
+	029 Move X0, X19
+	030 Call 0xD2180C
+	031 Move X19, X0
+	032 Add X0, X31, 8
+	033 Call 0xCDAA14
+	034 Move X0, X19
+	035 Call 0xE0DEDC
+	036 Call 0xC48470
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0130A72C ADRP X21, 0xD4E000
+	0x0130A730 MOV W20, W1
+	0x0130A734 MOV X19, X0
+	0x0130A738 LDRB W8, [X21 + 0x530]
+
+ISIL:
+	001 Move W8, 2
+	002 Move X1, X31
+	003 Move [X0+224], W8
+	004 Call CriticalFinalizerObject..ctor, X0
+	005 Return 
+

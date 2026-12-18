@@ -1,0 +1,295 @@
+Type: UnityEngine.ProBuilder.Poly2Tri.FixedBitArray3
+
+Method: System.Boolean get_Item(System.Int32 index)
+
+Disassembly:
+	0x017EF438 LDR X20, [X25]
+	0x017EF43C LDR X0, [X20 + 0x20]
+	0x017EF440 ADD X8, X0, 0x135
+	0x017EF444 LDRH W9, [X8]
+	0x017EF448 TBNZ X9, 0x0, 0x17EF464
+	0x017EF44C BL 0xD54BD8
+	0x017EF450 MOV X8, X0
+	0x017EF454 LDR X0, [X20 + 0x20]
+	0x017EF458 ADD X9, X0, 0x135
+	0x017EF45C LDRH W9, [X9]
+	0x017EF460 B 0x17EF468
+	0x017EF464 MOV X8, X0
+	0x017EF468 LDR X8, [X8 + 0xC0]
+	0x017EF46C LDR X8, [X8 + 0x10]
+	0x017EF470 LDR W20, [X8 + 0xFC]
+	0x017EF474 TBNZ X9, 0x0, 0x17EF47C
+	0x017EF478 BL 0xD54BD8
+	0x017EF47C LDR X8, [X0 + 0xC0]
+	0x017EF480 LDR X8, [X8 + 0x8]
+	0x017EF484 LDR X8, [X8 + 0x80]
+	0x017EF488 ADD X0, X31, 0x18
+	0x017EF48C ADD X1, X8, 0x60
+	0x017EF490 BL 0xD1D5D8
+	0x017EF494 MOV X1, X0
+
+ISIL:
+	001 Compare W1, 0
+	002 JumpIfEqual {7}
+	003 NotImplemented "Instruction CMP not yet implemented."
+	004 NotImplemented "Instruction CMP not yet implemented."
+	005 Add X0, X0, 1
+	006 Add X0, X0, 2
+	007 Move W0, [X0]
+	008 Return X0
+	009 Move [X31-16], X30
+	010 Move [X31-8], X19
+	011 Move X0, [0x639730]
+	012 Call 0xD215C8
+	013 Call 0xD21804
+	014 Move X1, X31
+	015 Move X19, X0
+	016 Call IndexOutOfRangeException..ctor, X0
+	017 Move X0, [0x668910]
+	018 Call 0xD215C8
+	019 Move X1, X0
+	020 Move X0, X19
+	021 Call 0xD216D8
+
+Method: System.Void set_Item(System.Int32 index, System.Boolean value)
+
+Disassembly:
+	0x017EF368 STRB W8, [X21 + 0xC03]
+	0x017EF36C MOV X0, X19
+	0x017EF370 MOV X1, X20
+	0x017EF374 STP X31, X31, [X31 + 0x18]
+	0x017EF378 STR X31, [X31 + 0x28]
+	0x017EF37C BL 0x17EF5DC
+	0x017EF380 LDR X0, [X19 + 0x20]
+	0x017EF384 CBZ X0, 0x17EF580
+	0x017EF388 ADRP X20, 0x664000
+	0x017EF38C ADD X2, X31, 0x8
+	0x017EF390 MOV W1, W31
+	0x017EF394 LDR X20, [X20 + 0x898]
+	0x017EF398 LDR X3, [X20]
+	0x017EF39C BL 0x10121CC
+	0x017EF3A0 LDR X8, [X31 + 0x8]
+	0x017EF3A4 CBZ X8, 0x17EF580
+	0x017EF3A8 LDR X0, [X19 + 0x20]
+	0x017EF3AC CBZ X0, 0x17EF580
+	0x017EF3B0 LDR X3, [X20]
+	0x017EF3B4 LDR D8, [X8 + 0x18]
+	0x017EF3B8 ADD X2, X31, 0x8
+	0x017EF3BC MOV W1, W31
+	0x017EF3C0 BL 0x10121CC
+	0x017EF3C4 LDR X8, [X31 + 0x8]
+	0x017EF3C8 CBZ X8, 0x17EF580
+
+ISIL:
+	001 Compare W1, 0
+	002 JumpIfEqual {7}
+	003 NotImplemented "Instruction CMP not yet implemented."
+	004 NotImplemented "Instruction CMP not yet implemented."
+	005 Add X0, X0, 1
+	006 Add X0, X0, 2
+	007 And W8, W2, 1
+	008 Move [X0], W8
+	009 Return 
+	010 Move [X31-16], X30
+	011 Move [X31-8], X19
+	012 Move X0, [0x639730]
+	013 Call 0xD215C8
+	014 Call 0xD21804
+	015 Move X1, X31
+	016 Move X19, X0
+	017 Call IndexOutOfRangeException..ctor, X0
+	018 Move X0, [0x668908]
+	019 Call 0xD215C8
+	020 Move X1, X0
+	021 Move X0, X19
+	022 Call 0xD216D8
+
+Method: System.Void Clear()
+
+Disassembly:
+	0x017F27D4 MOV W2, W31
+	0x017F27D8 BL 0xD54F0C
+	0x017F27DC B 0x17F27EC
+
+ISIL:
+	001 Move [X0+2], W31
+	002 NotImplemented "Instruction STRH not yet implemented."
+	003 Return 
+
+Method: System.Collections.Generic.IEnumerable`1<System.Boolean> Enumerate()
+
+Disassembly:
+	0x017F4004 MOV X3, X31
+	0x017F4008 LDR X8, [X8]
+	0x017F400C STR X8, [X20 + 0x30]
+	0x017F4010 LDR D0, [X19 + 0x18]
+	0x017F4014 STR D0, [X31 + 0x8]
+	0x017F4018 BL 0x1807CB8
+	0x017F401C LDR W8, [X20 + 0x18]
+	0x017F4020 CMP W8, 0x3
+	0x017F4024 B.LS 0x17F4060
+	0x017F4028 CMP W8, 0x4
+	0x017F402C STR X0, [X20 + 0x38]
+	0x017F4030 B.EQ 0x17F4060
+	0x017F4034 ADRP X8, 0x62E000
+	0x017F4038 MOV X0, X20
+	0x017F403C MOV X1, X31
+	0x017F4040 LDR X8, [X8 + 0xD90]
+	0x017F4044 LDR X8, [X8]
+	0x017F4048 STR X8, [X20 + 0x40]
+	0x017F404C BL 0x114500C
+	0x017F4050 LDP X20, X19, [X31 + 0x20]
+	0x017F4054 LDP X30, X21, [X31 + 0x10]
+	0x017F4058 ADD X31, X31, 0x30
+	0x017F405C RET
+	0x017F4060 BL 0xD1D81C
+	0x017F4064 BL 0xD1D814
+	0x017F4068 STP X30, X23, [X31 - 0x30]!
+	0x017F406C STP X22, X21, [X31 + 0x10]
+	0x017F4070 STP X20, X19, [X31 + 0x20]
+	0x017F4074 ADRP X19, 0x866000
+	0x017F4078 ADRP X21, 0x65F000
+	0x017F407C LDRB W8, [X19 + 0xC2E]
+	0x017F4080 LDR X21, [X21 + 0xBB0]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X19, X0
+	006 Move W8, [0x86AC17]
+	007 Move X21, [0x663AA0]
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x663AA0]
+	013 Call 0xD215B4
+	014 Move W8, 1
+	015 Move [X20+3095], W8
+	016 Move X0, [X21]
+	017 Call 0xD21804
+	018 Move X1, X31
+	019 Move X20, X0
+	020 Call Object..ctor, X0
+	021 Move TEMP, 1
+	022 Not TEMP
+	023 Move W8, TEMP
+	024 Move X0, X31
+	025 Move [X20+16], W8
+	026 Call Environment.get_CurrentManagedThreadId
+	027 Move W8, W0
+	028 Move X0, X20
+	029 Move [X20+24], W8
+	030 Move W8, [X19+2]
+	031 NotImplemented "Instruction LDRH not yet implemented."
+	032 Move [X20+33], W8
+	033 NotImplemented "Instruction STURH not yet implemented."
+	034 Move X20, [X31+16]
+	035 Move X19, [X31+24]
+	036 Move X30, [X31+32]
+	037 Move X21, [X31+40]
+	038 Return X0
+
+Method: System.Collections.Generic.IEnumerator`1<System.Boolean> GetEnumerator()
+
+Disassembly:
+	0x017F40B8 ADRP X0, 0x65F000
+	0x017F40BC LDR X0, [X0 + 0xBC0]
+	0x017F40C0 BL 0xD1D5B4
+	0x017F40C4 ADRP X0, 0x65F000
+	0x017F40C8 LDR X0, [X0 + 0xBC8]
+	0x017F40CC BL 0xD1D5B4
+	0x017F40D0 ADRP X0, 0x65F000
+	0x017F40D4 LDR X0, [X0 + 0xBD0]
+	0x017F40D8 BL 0xD1D5B4
+	0x017F40DC ADRP X0, 0x65F000
+	0x017F40E0 LDR X0, [X0 + 0xBD8]
+	0x017F40E4 BL 0xD1D5B4
+	0x017F40E8 ADRP X0, 0x65F000
+	0x017F40EC LDR X0, [X0 + 0xBE0]
+	0x017F40F0 BL 0xD1D5B4
+	0x017F40F4 ADRP X0, 0x65F000
+	0x017F40F8 LDR X0, [X0 + 0xBE8]
+	0x017F40FC BL 0xD1D5B4
+	0x017F4100 MOVZ W8, 0x1
+	0x017F4104 STRB W8, [X19 + 0xC2E]
+	0x017F4108 LDR X0, [X21]
+	0x017F410C LDR W8, [X0 + 0xE4]
+	0x017F4110 CBNZ W8, 0x17F411C
+	0x017F4114 BL 0xD1D6E8
+	0x017F4118 LDR X0, [X21]
+	0x017F411C LDR X8, [X0 + 0xB8]
+	0x017F4120 LDRB W9, [X8]
+	0x017F4124 CBNZ W9, 0x17F4478
+	0x017F4128 LDR W9, [X0 + 0xE4]
+	0x017F412C CBNZ W9, 0x17F413C
+	0x017F4130 BL 0xD1D6E8
+	0x017F4134 LDR X8, [X21]
+	0x017F4138 LDR X8, [X8 + 0xB8]
+	0x017F413C ADRP X9, 0x65F000
+	0x017F4140 MOVZ W10, 0x1
+	0x017F4144 MOV X1, X31
+	0x017F4148 LDR X9, [X9 + 0xBC8]
+	0x017F414C STRB W10, [X8]
+	0x017F4150 LDR X0, [X9]
+	0x017F4154 BL 0x1A07480
+	0x017F4158 ADRP X22, 0x629000
+	0x017F415C MOV X19, X0
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X0
+	005 Move W8, [0x86AC18]
+	006 Move TEMP, X8
+	007 And TEMP, TEMP, 1
+	008 Compare TEMP, 1
+	009 JumpIfEqual {14}
+	010 Move X0, [0x663AA8]
+	011 Call 0xD215B4
+	012 Move W8, 1
+	013 Move [X20+3096], W8
+	014 Move X0, X19
+	015 Call FixedBitArray3.Enumerate, X0
+	016 Compare X0, 0
+	017 JumpIfEqual {44}
+	018 Move X8, [X0]
+	019 Move X19, X0
+	020 Move X10, [0x663AA8]
+	021 NotImplemented "Instruction LDRH not yet implemented."
+	022 Move X1, [X10]
+	023 Compare X9, 0
+	024 JumpIfEqual {31}
+	025 Move X10, [X8+176]
+	026 Add X10, X10, 8
+	027 NotImplemented "Instruction LDUR not yet implemented."
+	028 NotImplemented "Instruction CMP not yet implemented."
+	029 Subtract X9, X9, 1
+	030 Add X10, X10, 16
+	031 Move X0, X19
+	032 Move W2, W31
+	033 Call 0xD58F0C
+	034 NotImplemented "Instruction LDRSW not yet implemented."
+	035 Add X8, X8, X9
+	036 Add X0, X8, 312
+	037 Move X2, [X0]
+	038 Move X1, [X0+8]
+	039 Move X0, X19
+	040 Move X20, [X31+16]
+	041 Move X19, [X31+24]
+	042 Move X30, [X31+32]
+	043 CallNoReturn X2
+	044 Call 0xD21814
+
+Method: System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator()
+
+Disassembly:
+	0x017F4160 LDR X22, [X22 + 0xA10]
+
+ISIL:
+	001 Call FixedBitArray3.GetEnumerator, X0
+	002 Return X0
+

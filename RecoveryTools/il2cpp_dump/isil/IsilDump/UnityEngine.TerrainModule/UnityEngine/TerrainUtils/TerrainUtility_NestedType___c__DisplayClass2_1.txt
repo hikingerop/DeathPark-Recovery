@@ -1,0 +1,86 @@
+Type: UnityEngine.TerrainUtils.TerrainUtility+<>c__DisplayClass2_1
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x01ACA4CC LDR X2, [X20]
+	0x01ACA4D0 ADD X0, X31, 0x8
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <CollectTerrains>b__0(UnityEngine.Terrain x)
+
+Disassembly:
+	0x01ACA9FC LDR X8, [X8 + 0xB8]
+	0x01ACAA00 STR X0, [X8]
+	0x01ACAA04 LDR X0, [X23]
+	0x01ACAA08 BL 0xD1D658
+	0x01ACAA0C LDR X8, [X20]
+	0x01ACAA10 MOVZ W1, 0x10
+	0x01ACAA14 LDR X9, [X8 + 0xB8]
+	0x01ACAA18 LDR X8, [X23]
+	0x01ACAA1C STR X0, [X9 + 0x10]
+	0x01ACAA20 MOV X0, X8
+	0x01ACAA24 BL 0xD1D658
+	0x01ACAA28 LDR X8, [X20]
+	0x01ACAA2C MOVZ W1, 0x10
+	0x01ACAA30 LDR X9, [X8 + 0xB8]
+	0x01ACAA34 LDR X8, [X22]
+	0x01ACAA38 STR X0, [X9 + 0x18]
+	0x01ACAA3C MOV X0, X8
+	0x01ACAA40 BL 0xD1D658
+	0x01ACAA44 LDR X8, [X20]
+	0x01ACAA48 MOVZ W1, 0x10
+	0x01ACAA4C LDR X9, [X8 + 0xB8]
+	0x01ACAA50 LDR X8, [X22]
+	0x01ACAA54 STR X0, [X9 + 0x20]
+	0x01ACAA58 MOV X0, X8
+	0x01ACAA5C BL 0xD1D658
+	0x01ACAA60 LDR X8, [X20]
+	0x01ACAA64 LDR X9, [X8 + 0xB8]
+	0x01ACAA68 LDR X8, [X21]
+	0x01ACAA6C STR X0, [X9 + 0x28]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Compare X1, 0
+	006 JumpIfEqual {38}
+	007 Move X20, X0
+	008 Move X0, X1
+	009 Move X19, X1
+	010 Call Terrain.get_groupingID, X0
+	011 Move X8, [X20+16]
+	012 Compare X8, 0
+	013 JumpIfEqual {38}
+	014 Move W21, W0
+	015 Move X0, X8
+	016 Call Terrain.get_groupingID, X0
+	017 NotImplemented "Instruction CMP not yet implemented."
+	018 Move X8, [X20+24]
+	019 Compare X8, 0
+	020 JumpIfEqual {38}
+	021 Move W8, [X8+16]
+	022 Compare W8, 0
+	023 JumpIfEqual {32}
+	024 Move X0, X19
+	025 Move X20, [X31+16]
+	026 Move X19, [X31+24]
+	027 Move X30, [X31+32]
+	028 Move X21, [X31+40]
+	029 Call Terrain.get_allowAutoConnect, X0
+	030 Return X0
+	031 Move W0, W31
+	032 Move W0, 1
+	033 Move X20, [X31+16]
+	034 Move X19, [X31+24]
+	035 Move X30, [X31+32]
+	036 Move X21, [X31+40]
+	037 Return X0
+	038 Call 0xD21814
+

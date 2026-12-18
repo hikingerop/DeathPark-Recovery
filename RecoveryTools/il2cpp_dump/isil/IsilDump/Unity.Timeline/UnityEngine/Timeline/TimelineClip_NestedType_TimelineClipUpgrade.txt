@@ -1,0 +1,35 @@
+Type: UnityEngine.Timeline.TimelineClip+TimelineClipUpgrade
+
+Method: System.Void UpgradeClipInFromGlobalToLocal(UnityEngine.Timeline.TimelineClip clip)
+
+Disassembly:
+	0x019AF020 LDR X0, [X22]
+	0x019AF024 LDR W8, [X0 + 0xE4]
+	0x019AF028 CBNZ W8, 0x19AF030
+	0x019AF02C BL 0xD1D6E8
+	0x019AF030 MOV X0, X20
+	0x019AF034 MOV X1, X19
+	0x019AF038 MOV X2, X31
+	0x019AF03C LDP X20, X19, [X31 + 0x20]
+	0x019AF040 LDP X22, X21, [X31 + 0x10]
+	0x019AF044 LDR X30, [X31], #0x30
+	0x019AF048 B 0x1298834
+	0x019AF04C STR X30, [X31 - 0x40]!
+	0x019AF050 STP X24, X23, [X31 + 0x10]
+	0x019AF054 STP X22, X21, [X31 + 0x20]
+
+ISIL:
+	001 Compare X0, 0
+	002 JumpIfEqual {12}
+	003 Move D0, [X0+32]
+	004 NotImplemented "Instruction FCMP not yet implemented."
+	005 Move X8, 0x36A00000
+	006 Move D1, [X0+56]
+	007 Move D2, X8
+	008 NotImplemented "Instruction FCMP not yet implemented."
+	009 Multiply D0, D0, D1
+	010 Move [X0+32], D0
+	011 Return 
+	012 Move [X31-16], X30
+	013 Call 0xD21814
+

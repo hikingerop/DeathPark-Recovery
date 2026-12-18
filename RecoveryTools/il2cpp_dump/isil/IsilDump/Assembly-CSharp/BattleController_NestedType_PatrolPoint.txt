@@ -1,0 +1,53 @@
+Type: BattleController+PatrolPoint
+
+Method: UnityEngine.GameObject get_Point()
+
+Disassembly:
+	0x00E1418C LDR X0, [X22]
+	0x00E14190 LDR X21, [X19 + 0x28]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Void set_Point(UnityEngine.GameObject value)
+
+Disassembly:
+	0x00E14194 LDR W8, [X0 + 0xE4]
+	0x00E14198 CBNZ W8, 0xE141A0
+
+ISIL:
+	001 Move [X0+16], X1
+	002 Return 
+
+Method: System.Single get_DistanceToPlayer()
+
+Disassembly:
+	0x00E1419C BL 0xD1D6E8
+	0x00E141A0 MOV X0, X21
+
+ISIL:
+	001 Move S0, [X0+24]
+	002 Return V0
+
+Method: System.Void set_DistanceToPlayer(System.Single value)
+
+Disassembly:
+	0x00E141A4 MOV X1, X31
+	0x00E141A8 MOV X2, X31
+
+ISIL:
+	001 Move [X0+24], S0
+	002 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x00E13AC4 BL 0xE56524
+	0x00E13AC8 LDR X0, [X20 + 0x78]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

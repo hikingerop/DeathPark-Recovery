@@ -1,0 +1,107 @@
+Type: UnityEngine.Transform+Enumerator
+
+Method: System.Void .ctor(UnityEngine.Transform outer)
+
+Disassembly:
+	0x01A45528 RET
+	0x01A4552C STP X30, X21, [X31 - 0x20]!
+	0x01A45530 STP X20, X19, [X31 + 0x10]
+	0x01A45534 ADRP X21, 0x619000
+	0x01A45538 MOV X20, X1
+	0x01A4553C MOV X19, X0
+	0x01A45540 LDRB W8, [X21 + 0x772]
+	0x01A45544 TBNZ X8, 0x0, 0x1A4555C
+	0x01A45548 ADRP X0, 0x417000
+	0x01A4554C LDR X0, [X0 + 0x30]
+	0x01A45550 BL 0xD1D5B4
+	0x01A45554 MOVZ W8, 0x1
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X1
+	005 Move TEMP, 0
+	006 Not TEMP
+	007 Move W8, TEMP
+	008 Move X1, X31
+	009 Move X20, X0
+	010 Move [X0+24], W8
+	011 Call Object..ctor, X0
+	012 Move [X20+16], X19
+	013 Move X20, [X31+16]
+	014 Move X19, [X31+24]
+	015 Move X30, [X31+32]
+	016 Return 
+
+Method: System.Object get_Current()
+
+Disassembly:
+	0x01A4563C CBNZ W8, 0x1A45654
+	0x01A45640 ADRP X0, 0x3E1000
+	0x01A45644 LDR X0, [X0 + 0xB90]
+	0x01A45648 BL 0xD1D5B4
+	0x01A4564C MOVZ W8, 0x1
+	0x01A45650 STRB W8, [X22 + 0x4CF]
+	0x01A45654 MOV X0, X21
+
+ISIL:
+	001 Move X8, [X0+16]
+	002 Compare X8, 0
+	003 JumpIfEqual {8}
+	004 Move W1, [X0+24]
+	005 Move X0, X8
+	006 Call Transform.GetChild, X0, X1
+	007 Return X0
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+
+Method: System.Boolean MoveNext()
+
+Disassembly:
+	0x01A45658 MOV X1, X31
+	0x01A4565C BL 0x1141854
+	0x01A45660 ADRP X8, 0x41B000
+	0x01A45664 LDR X8, [X8 + 0xAC8]
+	0x01A45668 LDR W9, [X21 + 0x10]
+	0x01A4566C LDR X1, [X8]
+	0x01A45670 STP X0, X9, [X31 + 0x80]
+	0x01A45674 ADD X0, X31, 0x80
+	0x01A45678 BL 0x1043F20
+	0x01A4567C LDR W8, [X31 + 0x88]
+	0x01A45680 STR X0, [X31 + 0x78]
+	0x01A45684 STR X0, [X31 + 0x68]
+	0x01A45688 STR W8, [X31 + 0x70]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X0
+	004 Move X0, [X0+16]
+	005 Compare X0, 0
+	006 JumpIfEqual {16}
+	007 Call Transform.get_childCount, X0
+	008 Move W8, [X19+24]
+	009 Add W8, W8, 1
+	010 NotImplemented "Instruction CMP not yet implemented."
+	011 Move [X19+24], W8
+	012 NotImplemented "Instruction CSET not yet implemented."
+	013 Move X30, [X31+16]
+	014 Move X19, [X31+24]
+	015 Return X0
+	016 Call 0xD21814
+
+Method: System.Void Reset()
+
+Disassembly:
+	0x01A4568C B 0x1A456B0
+	0x01A45690 STP X31, X31, [X31 + 0x68]
+	0x01A45694 B 0x1A456B0
+
+ISIL:
+	001 Move TEMP, 0
+	002 Not TEMP
+	003 Move W8, TEMP
+	004 Move [X0+24], W8
+	005 Return 
+

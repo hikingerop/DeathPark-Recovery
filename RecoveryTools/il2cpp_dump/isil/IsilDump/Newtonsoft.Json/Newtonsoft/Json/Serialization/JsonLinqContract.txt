@@ -1,0 +1,24 @@
+Type: Newtonsoft.Json.Serialization.JsonLinqContract
+
+Method: System.Void .ctor(System.Type underlyingType)
+
+Disassembly:
+	0x0135CA6C BL 0x12AFA48
+	0x0135CA70 TBZ X0, 0x0, 0x135CA84
+	0x0135CA74 LDP X20, X19, [X31 + 0x10]
+	0x0135CA78 MOV X0, X31
+	0x0135CA7C LDR X30, [X31], #0x20
+	0x0135CA80 RET
+	0x0135CA84 MOV X0, X20
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X0
+	004 Call JsonContract..ctor, X0, X1
+	005 Move W8, 8
+	006 Move [X19+36], W8
+	007 Move X30, [X31+16]
+	008 Move X19, [X31+24]
+	009 Return 
+

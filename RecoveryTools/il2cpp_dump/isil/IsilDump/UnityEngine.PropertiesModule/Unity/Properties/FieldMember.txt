@@ -1,0 +1,135 @@
+Type: Unity.Properties.FieldMember
+
+Method: System.Void .ctor(System.Reflection.FieldInfo fieldInfo)
+
+Disassembly:
+	0x01AB4428 ADRP X0, 0x3B0000
+	0x01AB442C LDR X0, [X0 + 0xC70]
+	0x01AB4430 BL 0xD1D5B4
+	0x01AB4434 ADRP X0, 0x3B0000
+	0x01AB4438 LDR X0, [X0 + 0xC78]
+	0x01AB443C BL 0xD1D5B4
+	0x01AB4440 ADRP X0, 0x3B0000
+	0x01AB4444 LDR X0, [X0 + 0xC80]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X0
+	004 Move [X0], X1
+	005 Move X0, X1
+	006 Call ReflectionUtilities.SanitizeMemberName, X0
+	007 Move [X19+8], X0
+	008 Move X30, [X31+16]
+	009 Move X19, [X31+24]
+	010 Return 
+
+Method: System.String get_Name()
+
+Disassembly:
+	0x01AB453C STR X22, [X8 + 0x190]
+	0x01AB4540 LDR X0, [X26]
+
+ISIL:
+	001 Move X0, [X0+8]
+	002 Return X0
+
+Method: System.Boolean get_IsReadOnly()
+
+Disassembly:
+	0x01AB4544 LDR W8, [X0 + 0xE4]
+	0x01AB4548 CBNZ W8, 0x1AB4550
+	0x01AB454C BL 0xD1D6E8
+	0x01AB4550 MOV X0, X21
+	0x01AB4554 MOV X1, X19
+	0x01AB4558 MOV X2, X20
+
+ISIL:
+	001 Move X0, [X0]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X1, X31
+	005 Call FieldInfo.get_IsInitOnly, X0
+	006 Return X0
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Type get_ValueType()
+
+Disassembly:
+	0x01AB455C MOV X3, X22
+	0x01AB4560 BL 0x1AB09F0
+	0x01AB4564 LDR X0, [X24]
+	0x01AB4568 LDR W8, [X0 + 0xE4]
+	0x01AB456C CBNZ W8, 0x1AB4574
+	0x01AB4570 BL 0xD1D6E8
+	0x01AB4574 LDR X0, [X27 + 0xE0]
+	0x01AB4578 LDR X19, [X27 + 0x18]
+
+ISIL:
+	001 Move X0, [X0]
+	002 Compare X0, 0
+	003 JumpIfEqual {8}
+	004 Move X8, [X0]
+	005 Move X1, [X8+624]
+	006 Move X2, [X8+616]
+	007 CallNoReturn X2
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+
+Method: System.Object GetValue(System.Object obj)
+
+Disassembly:
+	0x01AB457C LDR W8, [X0 + 0xE4]
+	0x01AB4580 CBNZ W8, 0x1AB4588
+	0x01AB4584 BL 0xD1D6E8
+	0x01AB4588 ADD X0, X19, 0x20
+	0x01AB458C MOV X1, X31
+	0x01AB4590 BL 0x12A6C78
+	0x01AB4594 LDR X8, [X27 + 0x88]
+	0x01AB4598 MOV X19, X0
+
+ISIL:
+	001 Move X0, [X0]
+	002 Compare X0, 0
+	003 JumpIfEqual {8}
+	004 Move X8, [X0]
+	005 Move X2, [X8+752]
+	006 Move X3, [X8+744]
+	007 CallNoReturn X3
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+
+Method: System.Void SetValue(System.Object obj, System.Object value)
+
+Disassembly:
+	0x01AB459C MOV X1, X31
+	0x01AB45A0 ADD X0, X8, 0x20
+	0x01AB45A4 BL 0x12A6C78
+	0x01AB45A8 LDR X8, [X25]
+	0x01AB45AC MOV X20, X0
+	0x01AB45B0 LDR W9, [X8 + 0xE4]
+
+ISIL:
+	001 Move X0, [X0]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X3, X31
+	005 Call FieldInfo.SetValue, X0, X1, X2
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Collections.Generic.IEnumerable`1<System.Attribute> GetCustomAttributes()
+
+Disassembly:
+	0x01AB45B4 CBNZ W9, 0x1AB45C4
+	0x01AB45B8 MOV X0, X8
+	0x01AB45BC BL 0xD1D6E8
+
+ISIL:
+	001 Move X0, [X0]
+	002 Move X1, X31
+	003 Call CustomAttributeExtensions.GetCustomAttributes, X0
+	004 Return X0
+

@@ -1,0 +1,79 @@
+Type: System.Runtime.CompilerServices.ConfiguredTaskAwaitable+ConfiguredTaskAwaiter
+
+Method: System.Void .ctor(System.Threading.Tasks.Task task, System.Boolean continueOnCapturedContext)
+
+Disassembly:
+	0x011DF5F0 STP X24, X23, [X31 + 0x10]
+	0x011DF5F4 STP X22, X21, [X31 + 0x20]
+	0x011DF5F8 STP X20, X19, [X31 + 0x30]
+
+ISIL:
+	001 Move [X0], X1
+	002 Move [X0+8], W2
+	003 Return 
+
+Method: System.Boolean get_IsCompleted()
+
+Disassembly:
+	0x011DF608 ADRP X22, 0xC4F000
+	0x011DF60C ADRP X21, 0xC4F000
+	0x011DF610 LDR X23, [X23 + 0xBB0]
+	0x011DF614 LDR X20, [X20 + 0xBB8]
+	0x011DF618 LDRB W8, [X24 + 0x9C6]
+	0x011DF61C LDR X22, [X22 + 0xB88]
+
+ISIL:
+	001 Move X0, [X0]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X1, X31
+	005 Call Task.get_IsCompleted, X0
+	006 Return X0
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void OnCompleted(System.Action continuation)
+
+Disassembly:
+	0x011DF620 LDR X21, [X21 + 0xB90]
+	0x011DF624 MOV X19, X0
+	0x011DF628 TBNZ X8, 0x0, 0x11DF688
+	0x011DF62C ADRP X0, 0xC4F000
+	0x011DF630 LDR X0, [X0 + 0xB88]
+
+ISIL:
+	001 Move X8, [X0]
+	002 Move W2, [X0+8]
+	003 Move W3, 1
+	004 Move X0, X8
+	005 Call TaskAwaiter.OnCompletedInternal, X0, X1, X2, X3
+	006 Return 
+
+Method: System.Void UnsafeOnCompleted(System.Action continuation)
+
+Disassembly:
+	0x011DF634 BL 0xD1D5B4
+	0x011DF638 ADRP X0, 0xC4F000
+	0x011DF63C LDR X0, [X0 + 0xBB8]
+	0x011DF640 BL 0xD1D5B4
+	0x011DF644 ADRP X0, 0xC4F000
+
+ISIL:
+	001 Move X8, [X0]
+	002 Move W2, [X0+8]
+	003 Move W3, W31
+	004 Move X0, X8
+	005 Call TaskAwaiter.OnCompletedInternal, X0, X1, X2, X3
+	006 Return 
+
+Method: System.Void GetResult()
+
+Disassembly:
+	0x011DF648 LDR X0, [X0 + 0xBB0]
+	0x011DF64C BL 0xD1D5B4
+
+ISIL:
+	001 Move X0, [X0]
+	002 Call TaskAwaiter.ValidateEnd, X0
+	003 Return 
+

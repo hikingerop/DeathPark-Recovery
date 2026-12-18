@@ -1,0 +1,40 @@
+Type: RuStore.PayClient.GracePeriod
+
+Method: System.String get_duration()
+
+Disassembly:
+	0x013A4A94 ADD X10, X10, 0x10
+	0x013A4A98 B.NE 0x13A4A84
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Void .ctor(System.String duration)
+
+Disassembly:
+	0x013A4A9C MOV X0, X21
+	0x013A4AA0 MOV W2, W31
+	0x013A4AA4 BL 0xD54F0C
+	0x013A4AA8 B 0x13A4AB8
+	0x013A4AAC LDRSW X9, [X10]
+	0x013A4AB0 ADD X8, X8, X9, 0x4, LSL
+	0x013A4AB4 ADD X0, X8, 0x138
+	0x013A4AB8 LDP X8, X1, [X0]
+	0x013A4ABC MOV X0, X21
+	0x013A4AC0 BLR X8
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Object..ctor, X0
+	008 Move [X20+16], X19
+	009 Move X20, [X31+16]
+	010 Move X19, [X31+24]
+	011 Move X30, [X31+32]
+	012 Return 
+

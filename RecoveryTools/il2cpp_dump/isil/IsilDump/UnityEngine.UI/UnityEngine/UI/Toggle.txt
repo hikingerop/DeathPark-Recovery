@@ -1,0 +1,1107 @@
+Type: UnityEngine.UI.Toggle
+
+Method: UnityEngine.UI.ToggleGroup get_group()
+
+Disassembly:
+	0x01CFF110 MOV X0, X31
+	0x01CFF114 LDP S2, S3, [X20 + 0x30]
+
+ISIL:
+	001 Move X0, [X0+272]
+	002 Return X0
+
+Method: System.Void set_group(UnityEngine.UI.ToggleGroup value)
+
+Disassembly:
+	0x01CFF118 LDR W22, [X21 + 0x18]
+	0x01CFF11C BL 0xE385B0
+	0x01CFF120 LDP S0, S1, [X20 + 0x38]
+	0x01CFF124 MOV W2, W0
+	0x01CFF128 LDR W4, [X21 + 0x18]
+	0x01CFF12C MOV X0, X20
+	0x01CFF130 MOV X1, X21
+	0x01CFF134 MOV W3, W23
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move W2, 1
+	004 Move X19, X0
+	005 Call Toggle.SetToggleGroup, X0, X1, X2
+	006 Move X0, X19
+	007 Move W1, 1
+	008 Move X30, [X31+16]
+	009 Move X19, [X31+24]
+	010 Call Toggle.PlayEffect, X0, X1
+	011 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x01CFF338 MOV X1, X31
+	0x01CFF33C STP S11, S10, [X19 + 0x28]
+	0x01CFF340 STP S9, S8, [X19 + 0x30]
+	0x01CFF344 BL 0x1CFEB98
+	0x01CFF348 LDR X8, [X20]
+	0x01CFF34C MOV X20, X0
+	0x01CFF350 LDR W9, [X8 + 0xE4]
+	0x01CFF354 CBNZ W9, 0x1CFF360
+	0x01CFF358 MOV X0, X8
+	0x01CFF35C BL 0xD1D6E8
+	0x01CFF360 MOV X0, X20
+	0x01CFF364 MOV X1, X31
+	0x01CFF368 MOV X2, X31
+	0x01CFF36C BL 0x1A31904
+	0x01CFF370 TBZ X0, 0x0, 0x1CFF3A4
+	0x01CFF374 MOV X0, X19
+	0x01CFF378 MOV X1, X31
+	0x01CFF37C BL 0x1CFEB98
+	0x01CFF380 CBZ X0, 0x1CFF3B8
+	0x01CFF384 LDR X8, [X0]
+	0x01CFF388 LDP X20, X19, [X31 + 0x30]
+	0x01CFF38C LDP X30, X21, [X31 + 0x20]
+	0x01CFF390 LDP D9, D8, [X31 + 0x10]
+	0x01CFF394 LDR X1, [X8 + 0x300]
+	0x01CFF398 LDR X2, [X8 + 0x2F8]
+	0x01CFF39C LDP D11, D10, [X31], #0x40
+	0x01CFF3A0 BR X2
+	0x01CFF3A4 LDP X20, X19, [X31 + 0x30]
+	0x01CFF3A8 LDP X30, X21, [X31 + 0x20]
+	0x01CFF3AC LDP D9, D8, [X31 + 0x10]
+	0x01CFF3B0 LDP D11, D10, [X31], #0x40
+	0x01CFF3B4 RET
+	0x01CFF3B8 BL 0xD1D814
+	0x01CFF3BC LDP S0, S1, [X0 + 0x38]
+	0x01CFF3C0 RET
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move W8, [0x366E69]
+	007 Move X20, [0x17A4F0]
+	008 Move X21, [0x16C668]
+	009 Move X19, X0
+	010 Move TEMP, X8
+	011 And TEMP, TEMP, 1
+	012 Compare TEMP, 1
+	013 JumpIfEqual {20}
+	014 Move X0, [0x16C668]
+	015 Call 0xD215B4
+	016 Move X0, [0x17A4F0]
+	017 Call 0xD215B4
+	018 Move W8, 1
+	019 Move [X22+3689], W8
+	020 Move X0, [X20]
+	021 Move W8, 1
+	022 Move [X19+256], W8
+	023 Call 0xD21804
+	024 Move X20, X0
+	025 Call ToggleEvent..ctor, X0
+	026 Move X0, [X21]
+	027 Move [X19+280], X20
+	028 Move W8, [X0+228]
+	029 Compare W8, 0
+	030 JumpIfNotEqual {32}
+	031 Call 0xD216E8
+	032 Move X0, X19
+	033 Move X20, [X31+32]
+	034 Move X19, [X31+40]
+	035 Move X22, [X31+16]
+	036 Move X21, [X31+24]
+	037 Move X30, [X31+48]
+	038 Call Selectable..ctor, X0
+	039 Return 
+
+Method: System.Void Rebuild(UnityEngine.UI.CanvasUpdate executing)
+
+Disassembly:
+	0x00000000 INVALID
+
+ISIL:
+	001 Return 
+
+Method: System.Void LayoutComplete()
+
+Disassembly:
+	0x00000000 INVALID
+
+ISIL:
+	001 Return 
+
+Method: System.Void GraphicUpdateComplete()
+
+Disassembly:
+	0x01CFF414 UNIMPLEMENTED
+
+ISIL:
+	001 Return 
+
+Method: System.Void OnDestroy()
+
+Disassembly:
+	0x01CFF418 ADRP X8, 0xFFFFFFFFFE929000
+	0x00000000 INVALID
+	0x00000000 INVALID
+	0x01CFF424 LDR D1, [X19 + 0x38]
+	0x01CFF428 LDR S2, [X8 + 0x3C]
+	0x01CFF42C FSUB V1.2S, V1.2S, V0.2S
+	0x00000000 INVALID
+	0x01CFF434 FADDP S1, V1.2S
+	0x01CFF438 FCMP S1, S2
+	0x01CFF43C B.MI 0x1CFF4B0
+	0x01CFF440 ADRP X20, 0x11E000
+	0x01CFF444 MOV X0, X19
+	0x01CFF448 MOV X1, X31
+	0x01CFF44C LDR X20, [X20 + 0xA10]
+	0x01CFF450 STR D0, [X19 + 0x38]
+	0x01CFF454 BL 0x1CFEB98
+	0x01CFF458 LDR X8, [X20]
+	0x01CFF45C MOV X20, X0
+	0x01CFF460 LDR W9, [X8 + 0xE4]
+	0x01CFF464 CBNZ W9, 0x1CFF470
+	0x01CFF468 MOV X0, X8
+	0x01CFF46C BL 0xD1D6E8
+	0x01CFF470 MOV X0, X20
+	0x01CFF474 MOV X1, X31
+	0x01CFF478 MOV X2, X31
+	0x01CFF47C BL 0x1A31904
+	0x01CFF480 TBZ X0, 0x0, 0x1CFF4B0
+	0x01CFF484 MOV X0, X19
+	0x01CFF488 MOV X1, X31
+	0x01CFF48C BL 0x1CFEB98
+	0x01CFF490 CBZ X0, 0x1CFF4C0
+	0x01CFF494 LDR X8, [X0]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X19, X0
+	006 Move W8, [0x366E6A]
+	007 Move X20, [0x122A10]
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x122A10]
+	013 Call 0xD215B4
+	014 Move W8, 1
+	015 Move [X21+3690], W8
+	016 Move X0, [X20]
+	017 Move X20, [X19+272]
+	018 Move W8, [X0+228]
+	019 Compare W8, 0
+	020 JumpIfNotEqual {22}
+	021 Call 0xD216E8
+	022 Move X0, X20
+	023 Move X1, X31
+	024 Move X2, X31
+	025 Call Object.op_Inequality, X0, X1
+	026 Move TEMP, X0
+	027 And TEMP, TEMP, 1
+	028 Compare TEMP, 1
+	029 JumpIfNotEqual {34}
+	030 Move X0, [X19+272]
+	031 Compare X0, 0
+	032 JumpIfEqual {42}
+	033 Call ToggleGroup.EnsureValidState, X0
+	034 Move X0, X19
+	035 Move X20, [X31+16]
+	036 Move X19, [X31+24]
+	037 Move X1, X31
+	038 Move X30, [X31+32]
+	039 Move X21, [X31+40]
+	040 Call UIBehaviour.OnDestroy, X0
+	041 Return 
+	042 Call 0xD21814
+
+Method: System.Void OnEnable()
+
+Disassembly:
+	0x01CFF858 BL 0xD1D5B4
+	0x01CFF85C ADRP X0, 0x122000
+	0x01CFF860 LDR X0, [X0 + 0xA48]
+	0x01CFF864 BL 0xD1D5B4
+	0x01CFF868 MOVZ W8, 0x1
+	0x01CFF86C STRB W8, [X21 + 0xE9E]
+	0x01CFF870 LDR X8, [X20]
+	0x01CFF874 MOV X0, X20
+	0x01CFF878 LDP X9, X1, [X8 + 0x1C8]
+	0x01CFF87C BLR X9
+	0x01CFF880 TBZ X0, 0x0, 0x1CFF92C
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X0
+	004 Call Selectable.OnEnable, X0
+	005 Move X1, [X19+272]
+	006 Move X0, X19
+	007 Move W2, W31
+	008 Call Toggle.SetToggleGroup, X0, X1, X2
+	009 Move X0, X19
+	010 Move W1, 1
+	011 Move X30, [X31+16]
+	012 Move X19, [X31+24]
+	013 Call Toggle.PlayEffect, X0, X1
+	014 Return 
+
+Method: System.Void OnDisable()
+
+Disassembly:
+	0x01CFF884 ADRP X8, 0x176000
+	0x01CFF888 ADRP X21, 0x176000
+	0x01CFF88C LDR X8, [X8 + 0x710]
+	0x01CFF890 LDR X0, [X8]
+	0x01CFF894 LDR W8, [X0 + 0xE4]
+	0x01CFF898 LDR X21, [X21 + 0x700]
+	0x01CFF89C CBNZ W8, 0x1CFF8A4
+	0x01CFF8A0 BL 0xD1D6E8
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X1, X31
+	004 Move W2, W31
+	005 Move X19, X0
+	006 Call Toggle.SetToggleGroup, X0, X1, X2
+	007 Move X0, X19
+	008 Move X30, [X31+16]
+	009 Move X19, [X31+24]
+	010 Call Selectable.OnDisable, X0
+	011 Return 
+
+Method: System.Void OnDidApplyAnimationProperties()
+
+Disassembly:
+	0x01CFF8A4 LDR X0, [X21]
+	0x01CFF8A8 BL 0xFA499C
+	0x01CFF8AC CBZ X19, 0x1CFF938
+	0x01CFF8B0 MOV X21, X0
+	0x01CFF8B4 MOV X0, X19
+	0x01CFF8B8 MOV X2, X31
+	0x01CFF8BC MOV X1, X21
+	0x01CFF8C0 BL 0x1CFEAA8
+	0x01CFF8C4 LDP S0, S1, [X20 + 0x28]
+	0x01CFF8C8 MOV X0, X31
+	0x01CFF8CC LDP S2, S3, [X20 + 0x30]
+	0x01CFF8D0 BL 0xE385B0
+	0x01CFF8D4 CBZ X21, 0x1CFF938
+	0x01CFF8D8 LDP S0, S1, [X20 + 0x38]
+	0x01CFF8DC MOV W2, W0
+	0x01CFF8E0 LDR W4, [X21 + 0x18]
+	0x01CFF8E4 MOV X0, X20
+	0x01CFF8E8 MOV X1, X21
+	0x01CFF8EC MOV W3, W31
+	0x01CFF8F0 BL 0x1CFF584
+	0x01CFF8F4 MOV X0, X19
+	0x01CFF8F8 MOV X1, X31
+	0x01CFF8FC BL 0x1CEDFC0
+	0x01CFF900 MOV X0, X19
+	0x01CFF904 MOV X1, X21
+	0x01CFF908 MOV X2, X31
+	0x01CFF90C BL 0x1CFEA58
+	0x01CFF910 ADRP X8, 0x176000
+	0x01CFF914 MOV X0, X21
+	0x01CFF918 LDR X8, [X8 + 0x708]
+	0x01CFF91C LDP X20, X19, [X31 + 0x10]
+	0x01CFF920 LDR X1, [X8]
+	0x01CFF924 LDP X30, X21, [X31], #0x20
+	0x01CFF928 B 0xFA4B04
+	0x01CFF92C LDP X20, X19, [X31 + 0x10]
+	0x01CFF930 LDP X30, X21, [X31], #0x20
+	0x01CFF934 RET
+	0x01CFF938 BL 0xD1D814
+	0x01CFF93C LDP S0, S1, [X0 + 0x8]
+	0x01CFF940 LDP S2, S3, [X0 + 0x10]
+	0x01CFF944 RET
+	0x01CFF948 STP S0, S1, [X0 + 0x8]
+	0x01CFF94C STP S2, S3, [X0 + 0x10]
+	0x01CFF950 RET
+	0x01CFF954 LDP S0, S1, [X0 + 0x18]
+	0x01CFF958 LDP S2, S3, [X0 + 0x20]
+	0x01CFF95C RET
+	0x01CFF960 STP S0, S1, [X0 + 0x18]
+	0x01CFF964 STP S2, S3, [X0 + 0x20]
+	0x01CFF968 RET
+	0x01CFF96C LDR W0, [X0 + 0x28]
+	0x01CFF970 RET
+	0x01CFF974 STR W1, [X0 + 0x28]
+	0x01CFF978 RET
+	0x01CFF97C LDR S0, [X0 + 0x2C]
+	0x01CFF980 RET
+	0x01CFF984 STR S0, [X0 + 0x2C]
+	0x01CFF988 RET
+	0x01CFF98C LDRB W0, [X0 + 0x30]
+	0x01CFF990 RET
+	0x01CFF994 STRB W1, [X0 + 0x30]
+	0x01CFF998 RET
+	0x01CFF99C SUB X31, X31, 0x30
+	0x01CFF9A0 STR D8, [X31 + 0x10]
+	0x01CFF9A4 STR X30, [X31 + 0x18]
+	0x01CFF9A8 STP X20, X19, [X31 + 0x20]
+	0x01CFF9AC FMOV S8, S0
+	0x01CFF9B0 ADRP X20, 0x362000
+	0x01CFF9B4 MOV X19, X0
+	0x01CFF9B8 LDRB W8, [X20 + 0xEA1]
+	0x01CFF9BC TBNZ X8, 0x0, 0x1CFF9D4
+	0x01CFF9C0 ADRP X0, 0x176000
+	0x01CFF9C4 LDR X0, [X0 + 0x728]
+
+ISIL:
+	001 Move [X31-48], D8
+	002 Move [X31+16], X30
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move X19, X0
+	007 Move W8, [0x366E6B]
+	008 Move X20, [0x122A10]
+	009 Move TEMP, X8
+	010 And TEMP, TEMP, 1
+	011 Compare TEMP, 1
+	012 JumpIfEqual {17}
+	013 Move X0, [0x122A10]
+	014 Call 0xD215B4
+	015 Move W8, 1
+	016 Move [X21+3691], W8
+	017 Move X0, [X20]
+	018 Move X20, [X19+264]
+	019 Move W8, [X0+228]
+	020 Compare W8, 0
+	021 JumpIfNotEqual {23}
+	022 Call 0xD216E8
+	023 Move X0, X20
+	024 Move X1, X31
+	025 Move X2, X31
+	026 Call Object.op_Inequality, X0, X1
+	027 Move TEMP, X0
+	028 And TEMP, TEMP, 1
+	029 Compare TEMP, 1
+	030 JumpIfNotEqual {72}
+	031 Move X0, [X19+264]
+	032 Compare X0, 0
+	033 JumpIfEqual {80}
+	034 Move X1, X31
+	035 Call Graphic.get_canvasRenderer, X0
+	036 Compare X0, 0
+	037 JumpIfEqual {80}
+	038 Move X1, X31
+	039 Call CanvasRenderer.GetColor, X0
+	040 Move S8, S3
+	041 Move W8, [0x35B5B4]
+	042 Compare W8, 0
+	043 Invalid "Jump target not found in method."
+	044 Move X0, [0x1269D8]
+	045 Call 0xD215B4
+	046 Move W8, 1
+	047 Move [X20+1460], W8
+	048 NotImplemented "Instruction FABS not yet implemented."
+	049 NotImplemented "Instruction MOVI not yet implemented."
+	050 Move X8, [0x1269D8]
+	051 Move S2, 8
+	052 Move S4, [23932252]
+	053 Move W9, [X19+288]
+	054 Move X8, [X8]
+	055 NotImplemented "Instruction FMAXNM not yet implemented."
+	056 NotImplemented "Instruction FABD not yet implemented."
+	057 Move X8, [X8+184]
+	058 Move S3, [X8]
+	059 Multiply S0, S0, S4
+	060 Multiply S2, S3, S2
+	061 NotImplemented "Instruction FCMP not yet implemented."
+	062 NotImplemented "Instruction FCSEL not yet implemented."
+	063 NotImplemented "Instruction FCMP not yet implemented."
+	064 NotImplemented "Instruction CSET not yet implemented."
+	065 NotImplemented "Instruction CMP not yet implemented."
+	066 NotImplemented "Instruction FCMP not yet implemented."
+	067 Move X0, X19
+	068 Move W2, 1
+	069 Move [X19+288], W8
+	070 NotImplemented "Instruction CSET not yet implemented."
+	071 Call Toggle.Set, X0, X1, X2
+	072 Move X0, X19
+	073 Move X20, [X31+32]
+	074 Move X19, [X31+40]
+	075 Move X30, [X31+16]
+	076 Move X21, [X31+24]
+	077 Move V8, [X31+48]
+	078 Call Selectable.OnSetProperty, X0
+	079 Return 
+	080 Call 0xD21814
+
+Method: System.Void SetToggleGroup(UnityEngine.UI.ToggleGroup newGroup, System.Boolean setMemberValue)
+
+Disassembly:
+	0x01CFF138 MOV X5, X31
+	0x01CFF13C FNEG S0, S0
+	0x01CFF140 BL 0x1CFF584
+	0x01CFF144 LDP S0, S1, [X20 + 0x28]
+	0x01CFF148 MOV X0, X31
+	0x01CFF14C LDP S2, S3, [X20 + 0x30]
+	0x01CFF150 BL 0xE385B0
+	0x01CFF154 LDP S0, S1, [X20 + 0x38]
+	0x01CFF158 MOV W2, W0
+	0x01CFF15C LDR W4, [X21 + 0x18]
+	0x01CFF160 MOV X0, X20
+	0x01CFF164 MOV X1, X21
+	0x01CFF168 MOV W3, W22
+	0x01CFF16C MOV X5, X31
+	0x01CFF170 FNEG S0, S0
+	0x01CFF174 FNEG S1, S1
+	0x01CFF178 BL 0x1CFF584
+	0x01CFF17C MOV X0, X19
+	0x01CFF180 BL 0x1CEDFC0
+	0x01CFF184 MOV X0, X19
+	0x01CFF188 MOV X1, X21
+	0x01CFF18C BL 0x1CFEA58
+	0x01CFF190 LDR X0, [X24]
+	0x01CFF194 LDR W8, [X0 + 0xE4]
+	0x01CFF198 CBNZ W8, 0x1CFF1A0
+	0x01CFF19C BL 0xD1D6E8
+	0x01CFF1A0 ADRP X8, 0x176000
+	0x01CFF1A4 MOV X0, X21
+	0x01CFF1A8 LDR X8, [X8 + 0x708]
+	0x01CFF1AC LDP X20, X19, [X31 + 0x30]
+	0x01CFF1B0 LDP X22, X21, [X31 + 0x20]
+	0x01CFF1B4 LDP X24, X23, [X31 + 0x10]
+	0x01CFF1B8 LDR X1, [X8]
+	0x01CFF1BC LDR X30, [X31], #0x40
+	0x01CFF1C0 B 0xFA4B04
+	0x01CFF1C4 LDP X20, X19, [X31 + 0x30]
+	0x01CFF1C8 LDP X22, X21, [X31 + 0x20]
+	0x01CFF1CC LDP X24, X23, [X31 + 0x10]
+	0x01CFF1D0 LDR X30, [X31], #0x40
+	0x01CFF1D4 RET
+	0x01CFF1D8 BL 0xD1D814
+	0x01CFF1DC MOV X1, X31
+	0x01CFF1E0 B 0x1D023C4
+	0x01CFF1E4 SUB X31, X31, 0x120
+	0x01CFF1E8 STP X29, X30, [X31 + 0xE0]
+	0x01CFF1EC STP X24, X23, [X31 + 0xF0]
+	0x01CFF1F0 STP X22, X21, [X31 + 0x100]
+	0x01CFF1F4 STP X20, X19, [X31 + 0x110]
+	0x01CFF1F8 MOVI V0.2D, 0x0
+	0x01CFF1FC ADD X22, X31, 0x70
+	0x01CFF200 STUR V0, [X22 + 0x5C]
+	0x01CFF204 STP V0, V0, [X22 + 0x20]
+	0x01CFF208 STP V0, V0, [X22 + 0x40]
+	0x01CFF20C STP V0, V0, [X31 + 0x70]
+	0x01CFF210 CBZ X1, 0x1CFF2B0
+	0x01CFF214 ADRP X21, 0x155000
+	0x01CFF218 MOV X19, X1
+	0x01CFF21C MOV W20, W31
+	0x01CFF220 LDR X21, [X21 + 0xD88]
+	0x01CFF224 ADRP X23, 0x362000
+	0x01CFF228 MOVZ W24, 0x1
+	0x01CFF22C LDRB W8, [X23 + 0xE89]
+	0x01CFF230 TBNZ X8, 0x0, 0x1CFF240
+	0x01CFF234 MOV X0, X21
+	0x01CFF238 BL 0xD1D5B4
+	0x01CFF23C STRB W24, [X23 + 0xE89]
+	0x01CFF240 LDR X8, [X19 + 0x10]
+	0x01CFF244 CBZ X8, 0x1CFF24C
+	0x01CFF248 LDR W8, [X8 + 0x18]
+	0x01CFF24C CMP W20, W8
+	0x01CFF250 B.GE 0x1CFF298
+	0x01CFF254 ADD X1, X31, 0x70
+	0x01CFF258 MOV X0, X19
+	0x01CFF25C MOV W2, W20
+	0x01CFF260 BL 0x1CFE1A8
+	0x01CFF264 LDR D0, [X31 + 0x70]
+	0x01CFF268 ADD X0, X31, 0x4
+	0x01CFF26C ADD X1, X31, 0x70
+	0x01CFF270 MOVZ W2, 0x6C
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31-40], X23
+	003 Move [X31+16], X22
+	004 Move [X31+24], X21
+	005 Move [X31+32], X20
+	006 Move [X31+40], X19
+	007 Move W21, W2
+	008 Move W8, [0x366E6C]
+	009 Move X23, [0x122A10]
+	010 Move X19, X1
+	011 Move X20, X0
+	012 Move TEMP, X8
+	013 And TEMP, TEMP, 1
+	014 Compare TEMP, 1
+	015 JumpIfEqual {20}
+	016 Move X0, [0x122A10]
+	017 Call 0xD215B4
+	018 Move W8, 1
+	019 Move [X22+3692], W8
+	020 Move X0, [X23]
+	021 Move X22, [X20+272]
+	022 Move W8, [X0+228]
+	023 Compare W8, 0
+	024 JumpIfNotEqual {26}
+	025 Call 0xD216E8
+	026 Move X0, X22
+	027 Move X1, X31
+	028 Move X2, X31
+	029 Call Object.op_Inequality, X0, X1
+	030 Move TEMP, X0
+	031 And TEMP, TEMP, 1
+	032 Compare TEMP, 1
+	033 JumpIfNotEqual {39}
+	034 Move X0, [X20+272]
+	035 Compare X0, 0
+	036 JumpIfEqual {116}
+	037 Move X1, X20
+	038 Call ToggleGroup.UnregisterToggle, X0, X1
+	039 Move TEMP, X21
+	040 And TEMP, TEMP, 1
+	041 Compare TEMP, 1
+	042 JumpIfNotEqual {44}
+	043 Move [X20+272], X19
+	044 Move X0, [X23]
+	045 Move W8, [X0+228]
+	046 Compare W8, 0
+	047 JumpIfNotEqual {49}
+	048 Call 0xD216E8
+	049 Move X0, X19
+	050 Move X1, X31
+	051 Move X2, X31
+	052 Call Object.op_Inequality, X0, X1
+	053 Move TEMP, X0
+	054 And TEMP, TEMP, 1
+	055 Compare TEMP, 1
+	056 JumpIfNotEqual {71}
+	057 Move X8, [X20]
+	058 Move X0, X20
+	059 Move X9, [X8+456]
+	060 Move X1, [X8+464]
+	061 NotImplemented "Instruction BLR not yet implemented."
+	062 Move TEMP, X0
+	063 And TEMP, TEMP, 1
+	064 Compare TEMP, 1
+	065 JumpIfNotEqual {71}
+	066 Compare X19, 0
+	067 JumpIfEqual {116}
+	068 Move X0, X19
+	069 Move X1, X20
+	070 Call ToggleGroup.RegisterToggle, X0, X1
+	071 Move X0, [X23]
+	072 Move W8, [X0+228]
+	073 Compare W8, 0
+	074 JumpIfNotEqual {76}
+	075 Call 0xD216E8
+	076 Move X0, X19
+	077 Move X1, X31
+	078 Move X2, X31
+	079 Call Object.op_Inequality, X0, X1
+	080 Move TEMP, X0
+	081 And TEMP, TEMP, 1
+	082 Compare TEMP, 1
+	083 JumpIfNotEqual {109}
+	084 Move W8, [X20+288]
+	085 Compare W8, 0
+	086 JumpIfEqual {109}
+	087 Move X8, [X20]
+	088 Move X0, X20
+	089 Move X9, [X8+456]
+	090 Move X1, [X8+464]
+	091 NotImplemented "Instruction BLR not yet implemented."
+	092 Move TEMP, X0
+	093 And TEMP, TEMP, 1
+	094 Compare TEMP, 1
+	095 JumpIfNotEqual {109}
+	096 Compare X19, 0
+	097 JumpIfEqual {116}
+	098 Move X0, X19
+	099 Move X1, X20
+	100 Move W2, 1
+	101 Move X20, [X31+32]
+	102 Move X19, [X31+40]
+	103 Move X22, [X31+16]
+	104 Move X21, [X31+24]
+	105 Move X30, [X31+48]
+	106 Move X23, [X31+56]
+	107 Call ToggleGroup.NotifyToggleOn, X0, X1, X2
+	108 Return 
+	109 Move X20, [X31+32]
+	110 Move X19, [X31+40]
+	111 Move X22, [X31+16]
+	112 Move X21, [X31+24]
+	113 Move X30, [X31+48]
+	114 Move X23, [X31+56]
+	115 Return 
+	116 Call 0xD21814
+
+Method: System.Boolean get_isOn()
+
+Disassembly:
+	0x01CFFD9C LDP X30, X21, [X31], #0x20
+	0x01CFFDA0 B 0x1CFFF6C
+
+ISIL:
+	001 Move W0, [X0+288]
+	002 Return X0
+
+Method: System.Void set_isOn(System.Boolean value)
+
+Disassembly:
+	0x01CFFDA4 LDP X20, X19, [X31 + 0x10]
+	0x01CFFDA8 LDP X30, X21, [X31], #0x20
+
+ISIL:
+	001 Move W2, 1
+	002 Call Toggle.Set, X0, X1, X2
+	003 Return 
+
+Method: System.Void SetIsOnWithoutNotify(System.Boolean value)
+
+Disassembly:
+	0x01CFFDAC RET
+	0x01CFFDB0 MOV X0, X19
+
+ISIL:
+	001 Move W2, W31
+	002 Call Toggle.Set, X0, X1, X2
+	003 Return 
+
+Method: System.Void Set(System.Boolean value, System.Boolean sendCallback = True)
+
+Disassembly:
+	0x01CFF9C8 BL 0xD1D5B4
+	0x01CFF9CC MOVZ W8, 0x1
+	0x01CFF9D0 STRB W8, [X20 + 0xEA1]
+	0x01CFF9D4 LDR X0, [X19]
+	0x01CFF9D8 CBZ X0, 0x1CFFA44
+	0x01CFF9DC FMOV S0, 1
+	0x01CFF9E0 MOVI D2, 0x0
+	0x01CFF9E4 LDUR V1, [X19 + 0x8]
+	0x01CFF9E8 LDUR V3, [X19 + 0x18]
+	0x01CFF9EC LDR W9, [X19 + 0x28]
+	0x01CFF9F0 ADRP X8, 0x176000
+	0x01CFF9F4 LDR X8, [X8 + 0x728]
+	0x01CFF9F8 FCMP S8, S0
+	0x01CFF9FC FCSEL S0, S0, S8, GT
+	0x01CFFA00 FCMP S8, 0x0
+	0x01CFFA04 FCSEL S0, S2, S0, MI
+	0x01CFFA08 FSUB V2.4S, V3.4S, V1.4S
+	0x01CFFA0C CMP W9, 0x2
+	0x00000000 INVALID
+	0x01CFFA14 FADD V0.4S, V1.4S, V0.4S
+	0x01CFFA18 B.EQ 0x1CFFA2C
+	0x01CFFA1C CMP W9, 0x1
+	0x01CFFA20 B.NE 0x1CFFA34
+	0x01CFFA24 MOV V0.S[3], V1.S[3]
+	0x01CFFA28 B 0x1CFFA34
+	0x01CFFA2C MOV V1.S[3], V0.S[3]
+	0x01CFFA30 MOV V0.16B, V1.16B
+	0x01CFFA34 LDR X2, [X8]
+	0x01CFFA38 ADD X1, X31, 0x0
+	0x01CFFA3C STR V0, [X31]
+	0x01CFFA40 BL 0x107E9C8
+	0x01CFFA44 LDP X20, X19, [X31 + 0x20]
+	0x01CFFA48 LDR X30, [X31 + 0x18]
+	0x01CFFA4C LDR D8, [X31 + 0x10]
+	0x01CFFA50 ADD X31, X31, 0x30
+	0x01CFFA54 RET
+	0x01CFFA58 LDR X8, [X0]
+	0x01CFFA5C CMP X8, 0x0
+	0x01CFFA60 CSET W0, NE
+	0x01CFFA64 RET
+	0x01CFFA68 STP X30, X21, [X31 - 0x20]!
+	0x01CFFA6C STP X20, X19, [X31 + 0x10]
+	0x01CFFA70 ADRP X21, 0x362000
+	0x01CFFA74 MOV X19, X1
+	0x01CFFA78 MOV X20, X0
+	0x01CFFA7C LDRB W8, [X21 + 0xEA2]
+	0x01CFFA80 TBNZ X8, 0x0, 0x1CFFAA4
+	0x01CFFA84 ADRP X0, 0x176000
+	0x01CFFA88 LDR X0, [X0 + 0x730]
+	0x01CFFA8C BL 0xD1D5B4
+	0x01CFFA90 ADRP X0, 0x176000
+	0x01CFFA94 LDR X0, [X0 + 0x738]
+	0x01CFFA98 BL 0xD1D5B4
+	0x01CFFA9C MOVZ W8, 0x1
+	0x01CFFAA0 STRB W8, [X21 + 0xEA2]
+	0x01CFFAA4 LDR X21, [X20]
+	0x01CFFAA8 CBNZ X21, 0x1CFFACC
+	0x01CFFAAC ADRP X8, 0x176000
+	0x01CFFAB0 LDR X8, [X8 + 0x730]
+	0x01CFFAB4 LDR X0, [X8]
+	0x01CFFAB8 BL 0xD1D804
+	0x01CFFABC MOV X21, X0
+	0x01CFFAC0 BL 0x1CFFAF0
+	0x01CFFAC4 STR X21, [X20]
+	0x01CFFAC8 CBZ X21, 0x1CFFAEC
+	0x01CFFACC ADRP X8, 0x176000
+	0x01CFFAD0 MOV X1, X19
+	0x01CFFAD4 MOV X0, X21
+	0x01CFFAD8 LDR X8, [X8 + 0x738]
+	0x01CFFADC LDP X20, X19, [X31 + 0x10]
+	0x01CFFAE0 LDR X2, [X8]
+	0x01CFFAE4 LDP X30, X21, [X31], #0x20
+	0x01CFFAE8 B 0x107E778
+	0x01CFFAEC BL 0xD1D814
+	0x01CFFAF0 STP X30, X21, [X31 - 0x20]!
+	0x01CFFAF4 STP X20, X19, [X31 + 0x10]
+	0x01CFFAF8 ADRP X20, 0x362000
+	0x01CFFAFC ADRP X21, 0x176000
+	0x01CFFB00 MOV X19, X0
+	0x01CFFB04 LDRB W8, [X20 + 0xEA3]
+	0x01CFFB08 LDR X21, [X21 + 0x740]
+	0x01CFFB0C TBNZ X8, 0x0, 0x1CFFB24
+	0x01CFFB10 ADRP X0, 0x176000
+	0x01CFFB14 LDR X0, [X0 + 0x740]
+	0x01CFFB18 BL 0xD1D5B4
+	0x01CFFB1C MOVZ W8, 0x1
+	0x01CFFB20 STRB W8, [X20 + 0xEA3]
+	0x01CFFB24 MOV X0, X19
+	0x01CFFB28 LDP X20, X19, [X31 + 0x10]
+	0x01CFFB2C LDR X1, [X21]
+	0x01CFFB30 LDP X30, X21, [X31], #0x20
+	0x01CFFB34 B 0x107E76C
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move W20, W2
+	007 Move X19, X0
+	008 Move W8, ""
+	009 And W22, W1, 1
+	010 Move TEMP, X8
+	011 And TEMP, TEMP, 1
+	012 Compare TEMP, 1
+	013 JumpIfEqual {22}
+	014 Move X0, [0x122A10]
+	015 Call 0xD215B4
+	016 Move X0, [0x128F68]
+	017 Call 0xD215B4
+	018 Move X0, [0x17A520]
+	019 Call 0xD215B4
+	020 Move W8, 1
+	021 Move [X21+3693], W8
+	022 Move W8, [X19+288]
+	023 NotImplemented "Instruction CMP not yet implemented."
+	024 Move X8, [0x122A10]
+	025 Move X21, [X19+272]
+	026 Move [X19+288], W22
+	027 Move X0, [X8]
+	028 Move W8, [X0+228]
+	029 Compare W8, 0
+	030 JumpIfNotEqual {32}
+	031 Call 0xD216E8
+	032 Move X0, X21
+	033 Move X1, X31
+	034 Move X2, X31
+	035 Call Object.op_Inequality, X0, X1
+	036 Move TEMP, X0
+	037 And TEMP, TEMP, 1
+	038 Compare TEMP, 1
+	039 JumpIfNotEqual {82}
+	040 Move X0, [X19+272]
+	041 Compare X0, 0
+	042 JumpIfEqual {113}
+	043 Move X1, X31
+	044 Call Behaviour.get_isActiveAndEnabled, X0
+	045 Move TEMP, X0
+	046 And TEMP, TEMP, 1
+	047 Compare TEMP, 1
+	048 JumpIfNotEqual {82}
+	049 Move X8, [X19]
+	050 Move X0, X19
+	051 Move X9, [X8+456]
+	052 Move X1, [X8+464]
+	053 NotImplemented "Instruction BLR not yet implemented."
+	054 Move TEMP, X0
+	055 And TEMP, TEMP, 1
+	056 Compare TEMP, 1
+	057 JumpIfNotEqual {82}
+	058 Move W8, [X19+288]
+	059 Move X0, [X19+272]
+	060 Compare W8, 0
+	061 JumpIfEqual {69}
+	062 Move W8, 1
+	063 Move [X19+288], W8
+	064 Compare X0, 0
+	065 JumpIfEqual {113}
+	066 And W2, W20, 1
+	067 Move X1, X19
+	068 Call ToggleGroup.NotifyToggleOn, X0, X1, X2
+	069 Compare X0, 0
+	070 JumpIfEqual {113}
+	071 Call ToggleGroup.AnyTogglesOn, X0
+	072 Move TEMP, X0
+	073 And TEMP, TEMP, 1
+	074 Compare TEMP, 1
+	075 JumpIfEqual {82}
+	076 Move X0, [X19+272]
+	077 Compare X0, 0
+	078 JumpIfEqual {113}
+	079 Move W8, [X0+32]
+	080 Compare W8, 0
+	081 JumpIfEqual {111}
+	082 Move W8, [X19+256]
+	083 Move X0, X19
+	084 NotImplemented "Instruction CMP not yet implemented."
+	085 NotImplemented "Instruction CSET not yet implemented."
+	086 Call Toggle.PlayEffect, X0, X1
+	087 Move TEMP, X20
+	088 And TEMP, TEMP, 1
+	089 Compare TEMP, 1
+	090 JumpIfNotEqual {105}
+	091 Move X1, X19
+	092 Move X2, X31
+	093 Move X8, [0x17A520]
+	094 Move X0, [X8]
+	095 Call UISystemProfilerApi.AddMarker, X0, X1
+	096 Move X0, [X19+280]
+	097 Compare X0, 0
+	098 JumpIfEqual {113}
+	099 Add X1, X31, 12
+	100 Move X8, [0x128F68]
+	101 Move W9, [X19+288]
+	102 Move X2, [X8]
+	103 Move [X31+12], W9
+	104 Call 0x10829C8, X0, X1
+	105 Move X20, [X31+32]
+	106 Move X19, [X31+40]
+	107 Move X22, [X31+16]
+	108 Move X21, [X31+24]
+	109 Move X30, [X31+48]
+	110 Return 
+	111 Move W8, 1
+	112 Move [X19+288], W8
+	113 Call 0xD21814
+
+Method: System.Void PlayEffect(System.Boolean instant)
+
+Disassembly:
+	0x01CFF274 STP W31, W31, [X31 + 0xB4]
+	0x01CFF278 STUR D0, [X22 + 0x3C]
+	0x01CFF27C BL 0x1D185E0
+	0x01CFF280 ADD X1, X31, 0x4
+	0x01CFF284 MOV X0, X19
+	0x01CFF288 MOV W2, W20
+	0x01CFF28C BL 0x1CFE344
+	0x01CFF290 ADD W20, W20, 0x1
+	0x01CFF294 B 0x1CFF22C
+	0x01CFF298 LDP X20, X19, [X31 + 0x110]
+	0x01CFF29C LDP X22, X21, [X31 + 0x100]
+	0x01CFF2A0 LDP X24, X23, [X31 + 0xF0]
+	0x01CFF2A4 LDP X29, X30, [X31 + 0xE0]
+	0x01CFF2A8 ADD X31, X31, 0x120
+	0x01CFF2AC RET
+	0x01CFF2B0 BL 0xD1D814
+	0x01CFF2B4 ADRP X8, 0xFFFFFFFFFE929000
+	0x01CFF2B8 ADRP X9, 0xFFFFFFFFFE92A000
+	0x01CFF2BC MOV X1, X31
+	0x01CFF2C0 LDR V0, [X8 + 0xA4]
+	0x01CFF2C4 LDR D1, [X9 + 0x9B8]
+	0x01CFF2C8 MOVZ W8, 0x1
+	0x01CFF2CC STRB W8, [X0 + 0x40]
+	0x01CFF2D0 STUR V0, [X0 + 0x28]
+	0x01CFF2D4 STR D1, [X0 + 0x38]
+	0x01CFF2D8 B 0x1CFEF8C
+	0x01CFF2DC LDP S0, S1, [X0 + 0x28]
+	0x01CFF2E0 LDP S2, S3, [X0 + 0x30]
+	0x01CFF2E4 RET
+	0x01CFF2E8 STP D11, D10, [X31 - 0x40]!
+	0x01CFF2EC STP D9, D8, [X31 + 0x10]
+	0x01CFF2F0 STP X30, X21, [X31 + 0x20]
+	0x01CFF2F4 STP X20, X19, [X31 + 0x30]
+	0x01CFF2F8 FMOV S8, S3
+	0x01CFF2FC FMOV S9, S2
+	0x01CFF300 ADRP X21, 0x362000
+	0x01CFF304 FMOV S10, S1
+	0x01CFF308 FMOV S11, S0
+	0x01CFF30C ADRP X20, 0x11E000
+	0x01CFF310 LDRB W8, [X21 + 0xE9A]
+	0x01CFF314 LDR X20, [X20 + 0xA10]
+	0x01CFF318 MOV X19, X0
+	0x01CFF31C TBNZ X8, 0x0, 0x1CFF334
+	0x01CFF320 ADRP X0, 0x11E000
+	0x01CFF324 LDR X0, [X0 + 0xA10]
+	0x01CFF328 BL 0xD1D5B4
+	0x01CFF32C MOVZ W8, 0x1
+	0x01CFF330 STRB W8, [X21 + 0xE9A]
+	0x01CFF334 MOV X0, X19
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move W19, W1
+	007 Move W8, [0x366E6E]
+	008 Move X21, [0x122A10]
+	009 Move X20, X0
+	010 Move TEMP, X8
+	011 And TEMP, TEMP, 1
+	012 Compare TEMP, 1
+	013 JumpIfEqual {18}
+	014 Move X0, [0x122A10]
+	015 Call 0xD215B4
+	016 Move W8, 1
+	017 Move [X22+3694], W8
+	018 Move X0, [X21]
+	019 Move X21, [X20+264]
+	020 Move W8, [X0+228]
+	021 Compare W8, 0
+	022 JumpIfNotEqual {24}
+	023 Call 0xD216E8
+	024 Move X0, X21
+	025 Move X1, X31
+	026 Move X2, X31
+	027 Call Object.op_Equality, X0, X1
+	028 Move TEMP, X0
+	029 And TEMP, TEMP, 1
+	030 Compare TEMP, 1
+	031 JumpIfNotEqual {38}
+	032 Move X20, [X31+32]
+	033 Move X19, [X31+40]
+	034 Move X22, [X31+16]
+	035 Move X21, [X31+24]
+	036 Move X30, [X31+48]
+	037 Return 
+	038 Move X0, [X20+264]
+	039 Compare X0, 0
+	040 JumpIfEqual {59}
+	041 NotImplemented "Instruction MOVI not yet implemented."
+	042 Move W8, [X20+288]
+	043 Move S0, 1
+	044 Move X22, [X31+16]
+	045 Move X21, [X31+24]
+	046 NotImplemented "Instruction CMP not yet implemented."
+	047 Move X8, [X0]
+	048 Move S2, [23932344]
+	049 Move W1, 1
+	050 NotImplemented "Instruction FCSEL not yet implemented."
+	051 And W31, W19, 1
+	052 Move X2, [X8+1104]
+	053 Move X20, [X31+32]
+	054 Move X19, [X31+40]
+	055 Move X3, [X8+1096]
+	056 NotImplemented "Instruction FCSEL not yet implemented."
+	057 Move X30, [X31+48]
+	058 CallNoReturn X3
+	059 Call 0xD21814
+
+Method: System.Void Start()
+
+Disassembly:
+	0x01CFFEF4 ADRP X21, 0x176000
+	0x01CFFEF8 LDR X20, [X20 + 0x628]
+
+ISIL:
+	001 Move W1, 1
+	002 Call Toggle.PlayEffect, X0, X1
+	003 Return 
+
+Method: System.Void InternalToggle()
+
+Disassembly:
+	0x01CFFEFC LDR X8, [X0]
+	0x01CFFF00 LDR X21, [X21 + 0x778]
+	0x01CFFF04 LDR X9, [X8 + 0x3C8]
+	0x01CFFF08 LDR X1, [X8 + 0x3D0]
+	0x01CFFF0C BLR X9
+	0x01CFFF10 LDR X8, [X20]
+	0x01CFFF14 MOV X20, X0
+	0x01CFFF18 MOV X0, X8
+	0x01CFFF1C BL 0xD1D804
+	0x01CFFF20 LDR X2, [X21]
+	0x01CFFF24 MOV X1, X19
+	0x01CFFF28 MOV X3, X31
+	0x01CFFF2C MOV X21, X0
+	0x01CFFF30 BL 0xFE6EA0
+	0x01CFFF34 CBZ X20, 0x1CFFF68
+	0x01CFFF38 ADRP X8, 0x176000
+	0x01CFFF3C MOV X0, X20
+	0x01CFFF40 MOV X1, X21
+	0x01CFFF44 LDR X8, [X8 + 0x760]
+	0x01CFFF48 LDP X20, X19, [X31 + 0x10]
+	0x01CFFF4C MOVZ W2, 0x1
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X8, [X0]
+	004 Move X19, X0
+	005 Move X9, [X8+456]
+	006 Move X1, [X8+464]
+	007 NotImplemented "Instruction BLR not yet implemented."
+	008 Move TEMP, X0
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfNotEqual {30}
+	012 Move X8, [X19]
+	013 Move X0, X19
+	014 Move X9, [X8+696]
+	015 Move X1, [X8+704]
+	016 NotImplemented "Instruction BLR not yet implemented."
+	017 Move TEMP, X0
+	018 And TEMP, TEMP, 1
+	019 Compare TEMP, 1
+	020 JumpIfNotEqual {30}
+	021 Move W8, [X19+288]
+	022 Move X0, X19
+	023 Move W2, 1
+	024 NotImplemented "Instruction CMP not yet implemented."
+	025 NotImplemented "Instruction CSET not yet implemented."
+	026 Move X30, [X31+16]
+	027 Move X19, [X31+24]
+	028 Call Toggle.Set, X0, X1, X2
+	029 Return 
+	030 Move X30, [X31+16]
+	031 Move X19, [X31+24]
+	032 Return 
+
+Method: System.Void OnPointerClick(UnityEngine.EventSystems.PointerEventData eventData)
+
+Disassembly:
+	0x01CFFF50 LDR X3, [X8]
+	0x01CFFF54 LDP X30, X21, [X31], #0x20
+	0x01CFFF58 B 0xF04784
+	0x01CFFF5C LDP X20, X19, [X31 + 0x10]
+	0x01CFFF60 LDP X30, X21, [X31], #0x20
+	0x01CFFF64 RET
+	0x01CFFF68 BL 0xD1D814
+
+ISIL:
+	001 Compare X1, 0
+	002 JumpIfEqual {9}
+	003 Move W8, [X1+328]
+	004 Compare W8, 0
+	005 JumpIfEqual {7}
+	006 Return 
+	007 Call Toggle.InternalToggle, X0
+	008 Return 
+	009 Move [X31-16], X30
+	010 Call 0xD21814
+
+Method: System.Void OnSubmit(UnityEngine.EventSystems.BaseEventData eventData)
+
+Disassembly:
+	0x01CFFF6C STP X30, X21, [X31 - 0x20]!
+
+ISIL:
+	001 Call Toggle.InternalToggle, X0
+	002 Return 
+
+Method: UnityEngine.Transform UnityEngine.UI.ICanvasElement.get_transform()
+
+Disassembly:
+	0x01CFFF70 STP X20, X19, [X31 + 0x10]
+	0x01CFFF74 ADRP X20, 0x362000
+
+ISIL:
+	001 Move X1, X31
+	002 Call Component.get_transform, X0
+	003 Return X0
+

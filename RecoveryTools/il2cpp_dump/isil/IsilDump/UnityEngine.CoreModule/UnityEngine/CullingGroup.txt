@@ -1,0 +1,59 @@
+Type: UnityEngine.CullingGroup
+
+Method: System.Void SendEvents(UnityEngine.CullingGroup cullingGroup, System.IntPtr eventsPtr, System.Int32 count)
+
+Disassembly:
+	0x019FCF30 LDR X3, [X23]
+	0x019FCF34 STR V0, [X20 + 0x1]
+	0x019FCF38 LDR X1, [X8]
+	0x019FCF3C BL 0xFC4078
+	0x019FCF40 LDR X0, [X22]
+	0x019FCF44 BL 0xD1D804
+	0x019FCF48 MOV X1, X31
+	0x019FCF4C MOV X20, X0
+	0x019FCF50 BL 0x12D8828
+	0x019FCF54 ADRP X8, 0xFFFFFFFFFEC2D000
+	0x019FCF58 MOV X0, X19
+	0x019FCF5C MOV X2, X20
+	0x019FCF60 LDR V0, [X8 + 0x20]
+	0x019FCF64 ADRP X8, 0x465000
+	0x019FCF68 LDR X8, [X8 + 0x688]
+	0x019FCF6C LDR X3, [X23]
+	0x019FCF70 STR V0, [X20 + 0x1]
+	0x019FCF74 LDR X1, [X8]
+	0x019FCF78 BL 0xFC4078
+	0x019FCF7C LDR X0, [X22]
+	0x019FCF80 BL 0xD1D804
+	0x019FCF84 MOV X1, X31
+	0x019FCF88 MOV X20, X0
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Compare X0, 0
+	006 JumpIfEqual {28}
+	007 Move X8, [X0+24]
+	008 Move X19, X0
+	009 Compare X8, 0
+	010 JumpIfEqual {23}
+	011 NotImplemented "Instruction CMP not yet implemented."
+	012 Move X20, X1
+	013 Move W21, W2
+	014 Move X8, [X19+24]
+	015 Compare X8, 0
+	016 JumpIfEqual {28}
+	017 Move X1, [X20+8]
+	018 Move X9, [X8+24]
+	019 Move X0, [X8+64]
+	020 Move X2, [X8+40]
+	021 NotImplemented "Instruction BLR not yet implemented."
+	022 Subtract X21, X21, 1
+	023 Move X20, [X31+16]
+	024 Move X19, [X31+24]
+	025 Move X30, [X31+32]
+	026 Move X21, [X31+40]
+	027 Return 
+	028 Call 0xD21814
+

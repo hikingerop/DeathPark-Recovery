@@ -1,0 +1,121 @@
+Type: UnityEngine.NativeClassAttribute
+
+Method: System.Void set_QualifiedNativeName(System.String value)
+
+Disassembly:
+	0x01AC7A80 LDR X8, [X8 + 0xAC8]
+	0x01AC7A84 LDR W9, [X21 + 0x10]
+
+ISIL:
+	001 Move [X0+16], X1
+	002 Return 
+
+Method: System.Void set_Declaration(System.String value)
+
+Disassembly:
+	0x01AC7A88 LDR X1, [X8]
+	0x01AC7A8C STP X0, X9, [X31 + 0x30]
+
+ISIL:
+	001 Move [X0+24], X1
+	002 Return 
+
+Method: System.Void .ctor(System.String qualifiedCppName)
+
+Disassembly:
+	0x01AC7A90 ADD X0, X31, 0x30
+	0x01AC7A94 BL 0x1043F20
+	0x01AC7A98 MOV X1, X0
+	0x01AC7A9C LDR W2, [X31 + 0x38]
+	0x01AC7AA0 ADD X0, X31, 0x20
+	0x01AC7AA4 MOV X3, X31
+	0x01AC7AA8 BL 0x1A3A8DC
+	0x01AC7AAC B 0x1AC7AB4
+	0x01AC7AB0 STP X31, X31, [X31 + 0x20]
+	0x01AC7AB4 CBZ X20, 0x1AC7B58
+	0x01AC7AB8 LDR W8, [X20 + 0x10]
+	0x01AC7ABC CBZ W8, 0x1AC7B60
+	0x01AC7AC0 ADRP X21, 0x590000
+	0x01AC7AC4 LDRB W8, [X21 + 0x4CF]
+	0x01AC7AC8 CBNZ W8, 0x1AC7AE0
+	0x01AC7ACC ADRP X0, 0x35F000
+	0x01AC7AD0 LDR X0, [X0 + 0xB90]
+	0x01AC7AD4 BL 0xD1D5B4
+	0x01AC7AD8 MOVZ W8, 0x1
+	0x01AC7ADC STRB W8, [X21 + 0x4CF]
+	0x01AC7AE0 MOV X0, X20
+	0x01AC7AE4 MOV X1, X31
+	0x01AC7AE8 BL 0x1141854
+	0x01AC7AEC ADRP X8, 0x399000
+	0x01AC7AF0 LDR X8, [X8 + 0xAC8]
+	0x01AC7AF4 LDR W9, [X20 + 0x10]
+	0x01AC7AF8 LDR X1, [X8]
+	0x01AC7AFC STP X0, X9, [X31 + 0x10]
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move X20, X1
+	007 Move W8, [0x59D0C0]
+	008 Move X21, [0x3A29E8]
+	009 Move X19, X0
+	010 Move TEMP, X8
+	011 And TEMP, TEMP, 1
+	012 Compare TEMP, 1
+	013 JumpIfEqual {18}
+	014 Move X0, [0x3A29E8]
+	015 Call 0xD215B4
+	016 Move W8, 1
+	017 Move [X22+192], W8
+	018 Move X0, X19
+	019 Move X1, X31
+	020 Call Attribute..ctor, X0
+	021 Move X0, [X21]
+	022 Move X1, X20
+	023 Move X2, X31
+	024 Move [X19+16], X20
+	025 Call String.Concat, X0, X1
+	026 Move [X19+24], X0
+	027 Move X20, [X31+32]
+	028 Move X19, [X31+40]
+	029 Move X22, [X31+16]
+	030 Move X21, [X31+24]
+	031 Move X30, [X31+48]
+	032 Return 
+
+Method: System.Void .ctor(System.String qualifiedCppName, System.String declaration)
+
+Disassembly:
+	0x01AC7B00 ADD X0, X31, 0x10
+	0x01AC7B04 BL 0x1043F20
+	0x01AC7B08 MOV X1, X0
+	0x01AC7B0C LDR W2, [X31 + 0x18]
+	0x01AC7B10 ADD X0, X31, 0x0
+	0x01AC7B14 MOV X3, X31
+	0x01AC7B18 BL 0x1A3A8DC
+	0x01AC7B1C B 0x1AC7B94
+	0x01AC7B20 MOVZ W0, 0x1
+	0x01AC7B24 MOV X1, X31
+	0x01AC7B28 BL 0x12EE9FC
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X20, X1
+	006 Move X1, X31
+	007 Move X19, X2
+	008 Move X21, X0
+	009 Call Attribute..ctor, X0
+	010 Move [X21+16], X20
+	011 Move [X21+24], X19
+	012 Move X20, [X31+16]
+	013 Move X19, [X31+24]
+	014 Move X30, [X31+32]
+	015 Move X21, [X31+40]
+	016 Return 
+

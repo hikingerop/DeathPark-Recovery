@@ -1,0 +1,40 @@
+Type: LabyrinthEnemySettings
+
+Method: System.Void .ctor(LocationType settingsType)
+
+Disassembly:
+	0x00E88860 FMUL S0, S0, S3
+	0x00E88864 FCMP S0, S1
+	0x00E88868 FCSEL S0, S0, S1, GT
+	0x00E8886C FABD S1, S8, S8
+	0x00E88870 FCMP S1, S0
+	0x00E88874 B.PL 0xE88888
+	0x00E88878 LDP X20, X19, [X31 + 0x20]
+	0x00E8887C LDR X30, [X31 + 0x10]
+	0x00E88880 LDP D9, D8, [X31], #0x30
+	0x00E88884 RET
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W19, W1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Object..ctor, X0
+	008 Move [X20+16], W19
+	009 Move X20, [X31+16]
+	010 Move X19, [X31+24]
+	011 Move X30, [X31+32]
+	012 Return 
+
+Method: System.Single get_StepsDistance()
+
+Disassembly:
+	0x00E88988 STP D9, D8, [X31 - 0x30]!
+	0x00E8898C STR X30, [X31 + 0x10]
+
+ISIL:
+	001 Move S0, 10
+	002 Return V0
+

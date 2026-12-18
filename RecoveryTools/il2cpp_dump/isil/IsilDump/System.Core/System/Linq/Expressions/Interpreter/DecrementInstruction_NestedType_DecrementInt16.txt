@@ -1,0 +1,82 @@
+Type: System.Linq.Expressions.Interpreter.DecrementInstruction+DecrementInt16
+
+Method: System.Int32 Run(System.Linq.Expressions.Interpreter.InterpretedFrame frame)
+
+Disassembly:
+	0x013E60EC STR X19, [X20 + 0x10]
+	0x013E60F0 LDP X20, X19, [X31 + 0x10]
+	0x013E60F4 LDR X30, [X31], #0x20
+	0x013E60F8 RET
+	0x013E60FC STR X30, [X31 - 0x20]!
+	0x013E6100 STP X20, X19, [X31 + 0x10]
+	0x013E6104 ADRP X19, 0xC72000
+	0x013E6108 ADRP X20, 0xA56000
+	0x013E610C LDRB W8, [X19 + 0xD1B]
+	0x013E6110 LDR X20, [X20 + 0x5D0]
+	0x013E6114 TBNZ X8, 0x0, 0x13E612C
+	0x013E6118 ADRP X0, 0xA56000
+	0x013E611C LDR X0, [X0 + 0x5D0]
+	0x013E6120 BL 0xD1D5B4
+	0x013E6124 MOVZ W8, 0x1
+	0x013E6128 STRB W8, [X19 + 0xD1B]
+	0x013E612C LDR X0, [X20]
+	0x013E6130 LDP X20, X19, [X31 + 0x10]
+	0x013E6134 LDR X30, [X31], #0x20
+	0x013E6138 RET
+	0x013E613C MOVZ W0, 0x2
+	0x013E6140 RET
+	0x013E6144 STP X30, X21, [X31 - 0x20]!
+	0x013E6148 STP X20, X19, [X31 + 0x10]
+	0x013E614C CBZ X1, 0x13E6198
+	0x013E6150 MOV X20, X0
+	0x013E6154 MOV X0, X1
+	0x013E6158 MOV X21, X1
+	0x013E615C BL 0x13E5868
+	0x013E6160 MOV X19, X0
+	0x013E6164 MOV X0, X21
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Compare X1, 0
+	004 JumpIfEqual {31}
+	005 Move X19, X1
+	006 Move X0, X1
+	007 Move X1, X31
+	008 Call InterpretedFrame.Pop, X0
+	009 Compare X0, 0
+	010 JumpIfEqual {23}
+	011 Move X8, [0xA3C370]
+	012 Move X1, [X8+56]
+	013 Move X8, [X0]
+	014 Move X8, [X8+64]
+	015 Move X9, [X1+64]
+	016 NotImplemented "Instruction CMP not yet implemented."
+	017 Call 0xD216F4
+	018 NotImplemented "Instruction LDRH not yet implemented."
+	019 Move X0, X19
+	020 Move X2, X31
+	021 Subtract W1, W8, 1
+	022 Call InterpretedFrame.Push, X0, X1
+	023 Move X0, X19
+	024 Move X1, X31
+	025 Move X2, X31
+	026 Call InterpretedFrame.Push, X0, X1
+	027 Move W0, 1
+	028 Move X30, [X31+16]
+	029 Move X19, [X31+24]
+	030 Return X0
+	031 Call 0xD21814
+	032 Call 0xD21B94
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x013E60AC BL 0x13E58A4
+	0x013E60B0 LDP X20, X19, [X31 + 0x10]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Instruction..ctor, X0
+	003 Return 
+

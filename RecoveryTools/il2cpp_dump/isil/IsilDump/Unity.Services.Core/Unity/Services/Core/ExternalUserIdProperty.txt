@@ -1,0 +1,46 @@
+Type: Unity.Services.Core.ExternalUserIdProperty
+
+Method: System.String get_UserId()
+
+Disassembly:
+	0x0199D9C4 CBZ X22, 0x199DC00
+	0x0199D9C8 MOV X0, X22
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Void set_UserId(System.String value)
+
+Disassembly:
+	0x0199D9CC MOV X2, X31
+	0x0199D9D0 BL 0x1373D2C
+	0x0199D9D4 B 0x199D938
+	0x0199D9D8 ADRP X8, 0x4C2000
+	0x0199D9DC ADD X0, X31, 0x40
+	0x0199D9E0 LDR X8, [X8 + 0x1F8]
+	0x0199D9E4 LDR X1, [X8]
+	0x0199D9E8 BL 0xFE2E0C
+
+ISIL:
+	001 Move X8, [X0+16]
+	002 Move [X0+24], X1
+	003 Compare X8, 0
+	004 JumpIfEqual {9}
+	005 Move X0, [X8+64]
+	006 Move X2, [X8+40]
+	007 Move X3, [X8+24]
+	008 CallNoReturn X3
+	009 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0199D9EC LDR X0, [X28]
+	0x0199D9F0 BL 0xD1D804
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

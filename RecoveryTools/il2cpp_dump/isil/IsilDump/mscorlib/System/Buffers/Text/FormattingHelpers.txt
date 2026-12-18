@@ -1,0 +1,224 @@
+Type: System.Buffers.Text.FormattingHelpers
+
+Method: System.Int32 CountDigits(System.UInt64 value)
+
+Disassembly:
+	0x01259650 STR W31, [X31 + 0x10]
+	0x01259654 LDR W8, [X0 + 0xE4]
+	0x01259658 CBNZ W8, 0x1259660
+	0x0125965C BL 0xD1D6E8
+	0x01259660 ADD X0, X31, 0x28
+	0x01259664 MOV X1, X31
+	0x01259668 BL 0x12F71FC
+	0x0125966C TBZ X0, 0x0, 0x12596B4
+	0x01259670 ADRP X8, 0xBC7000
+	0x01259674 LDR X8, [X8 + 0x310]
+	0x01259678 LDR X19, [X31 + 0x28]
+	0x0125967C LDR X0, [X8]
+	0x01259680 LDR W8, [X0 + 0xE4]
+	0x01259684 CBNZ W8, 0x125968C
+	0x01259688 BL 0xD1D6E8
+	0x0125968C MOV X0, X19
+	0x01259690 MOV X1, X31
+	0x01259694 BL 0x1308B64
+	0x01259698 MOV X19, X0
+	0x0125969C CBNZ X0, 0x12596AC
+	0x012596A0 MOVZ W0, 0x26
+	0x012596A4 MOV X1, X31
+	0x012596A8 BL 0x12A984C
+	0x012596AC MOVZ W1, 0x10000
+	0x012596B0 B 0x125974C
+	0x012596B4 ADRP X8, 0xBDA000
+	0x012596B8 LDR X8, [X8 + 0x130]
+	0x012596BC LDR X3, [X8]
+	0x012596C0 ADD X2, X31, 0x18
+	0x012596C4 MOV X0, X21
+	0x012596C8 MOV X1, X20
+	0x012596CC BL 0xF3E6A4
+	0x012596D0 TBZ X0, 0x0, 0x125970C
+	0x012596D4 ADRP X8, 0xBDA000
+	0x012596D8 LDR X8, [X8 + 0x128]
+	0x012596DC LDR X0, [X8]
+	0x012596E0 LDR W8, [X0 + 0xE4]
+	0x012596E4 CBNZ W8, 0x12596EC
+	0x012596E8 BL 0xD1D6E8
+	0x012596EC LDR X8, [X19]
+	0x012596F0 LDR X1, [X31 + 0x18]
+	0x012596F4 LDP W2, W3, [X31 + 0x20]
+	0x012596F8 LDR X9, [X8 + 0x348]
+	0x012596FC LDR X4, [X8 + 0x350]
+	0x01259700 MOV X0, X19
+	0x01259704 BLR X9
+	0x01259708 B 0x1259744
+	0x0125970C ADRP X8, 0xBDA000
+	0x01259710 LDR X8, [X8 + 0x198]
+	0x01259714 LDR X1, [X8]
+	0x01259718 ADD X0, X31, 0x30
+	0x0125971C BL 0x1049788
+	0x01259720 LDR X8, [X19]
+	0x01259724 MOV X2, X0
+	0x01259728 MOV X4, X1
+
+ISIL:
+	001 Move W9, 0x9680
+	002 Move X8, X0
+	003 NotImplemented "Instruction MOVK not yet implemented."
+	004 NotImplemented "Instruction CMP not yet implemented."
+	005 Move X9, 0x4000
+	006 NotImplemented "Instruction MOVK not yet implemented."
+	007 NotImplemented "Instruction MOVK not yet implemented."
+	008 NotImplemented "Instruction CMP not yet implemented."
+	009 Move X9, 0xCD81
+	010 Move W0, 15
+	011 NotImplemented "Instruction MOVK not yet implemented."
+	012 NotImplemented "Instruction MOVK not yet implemented."
+	013 NotImplemented "Instruction MOVK not yet implemented."
+	014 NotImplemented "Instruction INVALID not yet implemented."
+	015 Move X8, X8
+	016 ShiftRight X8, 42
+	017 And X8, X8, 0x7FFFFFFF
+	018 Move W0, 1
+	019 Move X9, 0x42BD
+	020 Move W0, 8
+	021 NotImplemented "Instruction MOVK not yet implemented."
+	022 NotImplemented "Instruction MOVK not yet implemented."
+	023 NotImplemented "Instruction MOVK not yet implemented."
+	024 NotImplemented "Instruction INVALID not yet implemented."
+	025 Move X8, X8
+	026 ShiftRight X8, 23
+	027 And X8, X8, 0x7FFFFFFF
+	028 NotImplemented "Instruction CMP not yet implemented."
+	029 NotImplemented "Instruction CMP not yet implemented."
+	030 Add W0, W0, 1
+	031 Return X0
+	032 NotImplemented "Instruction CMP not yet implemented."
+	033 Add W0, W0, 2
+	034 Return X0
+	035 Move W9, W8
+	036 ShiftRight W9, 4
+	037 And W9, W9, 0x7FFFFFFF
+	038 NotImplemented "Instruction CMP not yet implemented."
+	039 Add W0, W0, 3
+	040 Return X0
+	041 Move W9, W8
+	042 ShiftRight W9, 5
+	043 And W9, W9, 0x7FFFFFFF
+	044 NotImplemented "Instruction CMP not yet implemented."
+	045 Add W0, W0, 4
+	046 Return X0
+	047 Move W9, 0x423F
+	048 NotImplemented "Instruction MOVK not yet implemented."
+	049 NotImplemented "Instruction CMP not yet implemented."
+	050 Add W0, W0, 5
+	051 Return X0
+	052 Add W0, W0, 6
+	053 Return X0
+
+Method: System.Int32 CountDigits(System.UInt32 value)
+
+Disassembly:
+	0x0125972C LDR X9, [X8 + 0x358]
+	0x01259730 LDR X3, [X8 + 0x360]
+	0x01259734 MOV X0, X19
+	0x01259738 MOV X1, X2
+	0x0125973C MOV X2, X4
+	0x01259740 BLR X9
+	0x01259744 MOV X1, X31
+	0x01259748 MOV X19, X31
+	0x0125974C MOV X0, X19
+	0x01259750 LDP X20, X19, [X31 + 0x60]
+	0x01259754 LDP X22, X21, [X31 + 0x50]
+	0x01259758 LDP X30, X23, [X31 + 0x40]
+	0x0125975C ADD X31, X31, 0x70
+	0x01259760 RET
+	0x01259764 B 0x1259774
+	0x01259768 B 0x1259774
+	0x0125976C B 0x1259774
+	0x01259770 B 0x1259774
+	0x01259774 MOV X19, X0
+	0x01259778 CMP W1, 0x1
+	0x0125977C B.NE 0x1259898
+	0x01259780 MOV X0, X19
+	0x01259784 BL 0x1D18610
+	0x01259788 MOV X19, X0
+	0x0125978C ADRP X0, 0xBC7000
+	0x01259790 LDR X0, [X0 + 0x7F8]
+
+ISIL:
+	001 Move W8, W0
+	002 ShiftRight W8, 5
+	003 And W8, W8, 0x7FFFFFFF
+	004 Move W9, 0x5AC5
+	005 Move W10, 6
+	006 NotImplemented "Instruction MOVK not yet implemented."
+	007 NotImplemented "Instruction UMADDL not yet implemented."
+	008 NotImplemented "Instruction CMP not yet implemented."
+	009 Move X9, X9
+	010 ShiftRight X9, 39
+	011 And X9, X9, 0x7FFFFFFF
+	012 NotImplemented "Instruction CSEL not yet implemented."
+	013 NotImplemented "Instruction CSINC not yet implemented."
+	014 NotImplemented "Instruction CMP not yet implemented."
+	015 NotImplemented "Instruction CMP not yet implemented."
+	016 Add W0, W0, 1
+	017 Return X0
+	018 NotImplemented "Instruction CMP not yet implemented."
+	019 Add W0, W0, 2
+	020 Return X0
+	021 Move W8, W8
+	022 ShiftRight W8, 4
+	023 And W8, W8, 0x7FFFFFFF
+	024 NotImplemented "Instruction CMP not yet implemented."
+	025 Add W0, W0, 3
+	026 Return X0
+	027 Add W0, W0, 4
+	028 Return X0
+
+Method: System.Int32 CountHexDigits(System.UInt64 value)
+
+Disassembly:
+	0x01259794 BL 0xD1D5C8
+	0x01259798 LDR X8, [X19]
+	0x0125979C LDR X1, [X8]
+	0x012597A0 BL 0xD1DC1C
+	0x012597A4 TBZ X0, 0x0, 0x12597F8
+	0x012597A8 LDRSW X20, [X31 + 0x10]
+	0x012597AC LDR X19, [X19]
+	0x012597B0 ADD X8, X31, 0x8
+	0x012597B4 STR X19, [X8, X20, LSL #3]
+	0x012597B8 ADD W8, W20, 0x1
+	0x012597BC STR W8, [X31 + 0x10]
+	0x012597C0 BL 0x1D18620
+	0x012597C4 ADRP X0, 0xBC7000
+	0x012597C8 LDR X0, [X0 + 0x310]
+	0x012597CC BL 0xD1D5C8
+	0x012597D0 LDR W8, [X0 + 0xE4]
+	0x012597D4 CBNZ W8, 0x12597DC
+	0x012597D8 BL 0xD1D6E8
+
+ISIL:
+	001 Move X9, X0
+	002 ShiftRight X9, 32
+	003 And X9, X9, 0x7FFFFFFF
+	004 Move W8, 9
+	005 NotImplemented "Instruction CMP not yet implemented."
+	006 NotImplemented "Instruction CSEL not yet implemented."
+	007 NotImplemented "Instruction CSINC not yet implemented."
+	008 Move X10, X9
+	009 ShiftRight X10, 16
+	010 And X10, X10, 0x7FFFFFFF
+	011 NotImplemented "Instruction CMP not yet implemented."
+	012 NotImplemented "Instruction CSEL not yet implemented."
+	013 Or W10, W8, 4
+	014 Move X11, X9
+	015 ShiftRight X11, 8
+	016 And X11, X11, 0x7FFFFFFF
+	017 NotImplemented "Instruction CSEL not yet implemented."
+	018 NotImplemented "Instruction CMP not yet implemented."
+	019 Or W10, W8, 2
+	020 NotImplemented "Instruction CSEL not yet implemented."
+	021 NotImplemented "Instruction CSEL not yet implemented."
+	022 NotImplemented "Instruction CMP not yet implemented."
+	023 NotImplemented "Instruction CINC not yet implemented."
+	024 Return X0
+

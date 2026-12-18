@@ -1,0 +1,74 @@
+Type: Unity.Properties.TypeUtility+TypeConstructorVisitor
+
+Method: System.Void Visit()
+
+Disassembly:
+	0x00F668B8 LDR X0, [X8]
+	0x00F668BC ADD X8, X0, 0x135
+	0x00F668C0 LDRH W8, [X8]
+	0x00F668C4 TBNZ X8, 0x0, 0xF668CC
+	0x00F668C8 BL 0xD54BD8
+	0x00F668CC BL 0xD1D804
+	0x00F668D0 LDR X8, [X19 + 0x20]
+	0x00F668D4 MOV X20, X0
+	0x00F668D8 ADD X9, X8, 0x135
+	0x00F668DC LDRH W9, [X9]
+	0x00F668E0 TBNZ X9, 0x0, 0xF668EC
+	0x00F668E4 MOV X0, X8
+	0x00F668E8 BL 0xD54BD8
+	0x00F668EC MOV X0, X20
+	0x00F668F0 MOV X1, X31
+	0x00F668F4 BL 0x12D8828
+	0x00F668F8 LDR X0, [X19 + 0x20]
+	0x00F668FC ADD X8, X0, 0x135
+	0x00F66900 LDRH W8, [X8]
+	0x00F66904 TBNZ X8, 0x0, 0xF6690C
+	0x00F66908 BL 0xD54BD8
+	0x00F6690C LDR X8, [X0 + 0xC0]
+	0x00F66910 LDR X0, [X8 + 0x10]
+	0x00F66914 ADD X8, X0, 0x135
+	0x00F66918 LDRH W8, [X8]
+	0x00F6691C TBNZ X8, 0x0, 0xF66924
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X8, [X1+56]
+	005 Move X20, X1
+	006 Move X19, X0
+	007 Compare X8, 0
+	008 Invalid "Jump target not found in method."
+	009 Move X0, [0xEC2D80]
+	010 Call 0xD215B4
+	011 Move X8, [X20+56]
+	012 Compare X8, 0
+	013 Invalid "Jump target not found in method."
+	014 Move X0, X20
+	015 Call 0xD58C34
+	016 Move X8, [0xEC2D80]
+	017 Move X0, [X8]
+	018 Move W8, [X0+228]
+	019 Compare W8, 0
+	020 JumpIfNotEqual {22}
+	021 Call 0xD216E8
+	022 Move X8, [X20+56]
+	023 Move X0, [X8]
+	024 Call 0xF5E6D4
+	025 Move [X19+16], X0
+	026 Move X20, [X31+16]
+	027 Move X19, [X31+24]
+	028 Move X30, [X31+32]
+	029 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x01AC381C MOV X1, X31
+	0x01AC3820 MOV X20, X0
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

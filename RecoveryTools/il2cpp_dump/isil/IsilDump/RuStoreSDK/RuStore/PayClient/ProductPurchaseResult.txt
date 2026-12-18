@@ -1,0 +1,157 @@
+Type: RuStore.PayClient.ProductPurchaseResult
+
+Method: RuStore.PayClient.InvoiceId get_invoiceId()
+
+Disassembly:
+	0x013A43F8 LDR X0, [X0 + 0xBE0]
+	0x013A43FC BL 0xD1D5B4
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: RuStore.PayClient.OrderId get_orderId()
+
+Disassembly:
+	0x013A4400 ADRP X0, 0xA96000
+	0x013A4404 LDR X0, [X0 + 0xBE8]
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: RuStore.PayClient.ProductId get_productId()
+
+Disassembly:
+	0x013A4408 BL 0xD1D5B4
+	0x013A440C ADRP X0, 0xA7B000
+
+ISIL:
+	001 Move X0, [X0+32]
+	002 Return X0
+
+Method: RuStore.PayClient.ProductType get_productType()
+
+Disassembly:
+	0x013A4410 LDR X0, [X0 + 0x6E8]
+	0x013A4414 BL 0xD1D5B4
+
+ISIL:
+	001 Move W0, [X0+40]
+	002 Return X0
+
+Method: RuStore.PayClient.PurchaseId get_purchaseId()
+
+Disassembly:
+	0x013A4418 MOVZ W8, 0x1
+	0x013A441C STRB W8, [X21 + 0xA04]
+
+ISIL:
+	001 Move X0, [X0+48]
+	002 Return X0
+
+Method: RuStore.PayClient.PurchaseType get_purchaseType()
+
+Disassembly:
+	0x013A4420 LDR X21, [X22]
+	0x013A4424 LDR X20, [X20]
+
+ISIL:
+	001 Move W0, [X0+56]
+	002 Return X0
+
+Method: RuStore.PayClient.Quantity get_quantity()
+
+Disassembly:
+	0x013A4428 STP X31, X31, [X31 + 0x18]
+	0x013A442C LDR X8, [X21 + 0x38]
+
+ISIL:
+	001 Move X0, [X0+64]
+	002 Return X0
+
+Method: System.Boolean get_sandbox()
+
+Disassembly:
+	0x013A4430 CBNZ X8, 0x13A4440
+	0x013A4434 MOV X0, X21
+
+ISIL:
+	001 Move W0, [X0+72]
+	002 Return X0
+
+Method: System.Void .ctor(RuStore.PayClient.InvoiceId invoiceId, RuStore.PayClient.OrderId orderId, RuStore.PayClient.ProductId productId, RuStore.PayClient.ProductType productType, RuStore.PayClient.PurchaseId purchaseId, RuStore.PayClient.PurchaseType purchaseType, RuStore.PayClient.Quantity quantity, System.Boolean sandbox)
+
+Disassembly:
+	0x013A4438 BL 0xD54C34
+	0x013A443C LDR X8, [X21 + 0x38]
+	0x013A4440 LDR X0, [X8 + 0x10]
+	0x013A4444 ADD X8, X0, 0x135
+	0x013A4448 LDRH W8, [X8]
+	0x013A444C TBNZ X8, 0x0, 0x13A4454
+	0x013A4450 BL 0xD54BD8
+	0x013A4454 LDR W8, [X0 + 0xE4]
+	0x013A4458 CBNZ W8, 0x13A4460
+	0x013A445C BL 0xD1D6E8
+	0x013A4460 LDR X8, [X21 + 0x38]
+	0x013A4464 LDR X0, [X8 + 0x10]
+	0x013A4468 ADD X8, X0, 0x135
+	0x013A446C LDRH W8, [X8]
+	0x013A4470 TBNZ X8, 0x0, 0x13A4478
+	0x013A4474 BL 0xD54BD8
+	0x013A4478 CBZ X19, 0x13A475C
+	0x013A447C ADRP X8, 0xA84000
+	0x013A4480 ADRP X9, 0xA7F000
+	0x013A4484 ADD X3, X31, 0x8
+	0x013A4488 LDR X8, [X8 + 0x128]
+	0x013A448C LDR X9, [X9 + 0xC70]
+	0x013A4490 LDR X10, [X0 + 0xB8]
+	0x013A4494 MOV X0, X19
+	0x013A4498 LDR X2, [X10]
+	0x013A449C LDR X1, [X8]
+	0x013A44A0 LDR X4, [X9]
+	0x013A44A4 BL 0xEF1D2C
+	0x013A44A8 LDR X22, [X22]
+
+ISIL:
+	001 Move [X31-80], X30
+	002 Move [X31-72], X27
+	003 Move [X31+16], X26
+	004 Move [X31+24], X25
+	005 Move [X31+32], X24
+	006 Move [X31+40], X23
+	007 Move [X31+48], X22
+	008 Move [X31+56], X21
+	009 Move [X31+64], X20
+	010 Move [X31+72], X19
+	011 Move X25, X1
+	012 Move W27, [X31+80]
+	013 Move X1, X31
+	014 Move X19, X7
+	015 Move W20, W6
+	016 Move X21, X5
+	017 Move W22, W4
+	018 Move X23, X3
+	019 Move X24, X2
+	020 Move X26, X0
+	021 Call Object..ctor, X0
+	022 Move [X26+16], X25
+	023 Move [X26+24], X24
+	024 Move [X26+32], X23
+	025 Move X24, [X31+32]
+	026 Move X23, [X31+40]
+	027 Move [X26+40], W22
+	028 Move [X26+48], X21
+	029 Move X22, [X31+48]
+	030 Move X21, [X31+56]
+	031 Move [X26+56], W20
+	032 Move [X26+64], X19
+	033 Move X20, [X31+64]
+	034 Move X19, [X31+72]
+	035 Move [X26+72], W27
+	036 Move X26, [X31+16]
+	037 Move X25, [X31+24]
+	038 Move X30, [X31+80]
+	039 Move X27, [X31+88]
+	040 Return 
+

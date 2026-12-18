@@ -1,0 +1,89 @@
+Type: System.Xml.XmlWellFormedWriter+AttrName
+
+Method: System.Void Set(System.String prefix, System.String localName, System.String namespaceUri)
+
+Disassembly:
+	0x01628830 LDR X25, [X25 + 0xCD8]
+	0x01628834 MOV X19, X3
+	0x01628838 MOV X23, X2
+	0x0162883C MOV X22, X1
+
+ISIL:
+	001 Move [X0], X1
+	002 Move [X0+8], X3
+	003 Move [X0+16], X2
+	004 Move [X0+24], W31
+	005 Return 
+
+Method: System.Boolean IsDuplicate(System.String prefix, System.String localName, System.String namespaceUri)
+
+Disassembly:
+	0x01628840 MOV X21, X0
+	0x01628844 TBNZ X8, 0x0, 0x1628880
+	0x01628848 ADRP X0, 0x81B000
+	0x0162884C LDR X0, [X0 + 0x488]
+	0x01628850 BL 0xD1D5B4
+	0x01628854 ADRP X0, 0x81B000
+	0x01628858 LDR X0, [X0 + 0x90]
+	0x0162885C BL 0xD1D5B4
+	0x01628860 ADRP X0, 0x812000
+	0x01628864 LDR X0, [X0 + 0x448]
+	0x01628868 BL 0xD1D5B4
+	0x0162886C ADRP X0, 0x819000
+	0x01628870 LDR X0, [X0 + 0xCD8]
+	0x01628874 BL 0xD1D5B4
+	0x01628878 MOVZ W8, 0x1
+	0x0162887C STRB W8, [X24 + 0xE54]
+	0x01628880 ADRP X26, 0x81B000
+	0x01628884 ADRP X24, 0x81B000
+	0x01628888 MOV X0, X31
+	0x0162888C LDR X26, [X26 + 0x90]
+	0x01628890 LDR X24, [X24 + 0x488]
+	0x01628894 BL 0x164F0B8
+	0x01628898 MOV X8, X0
+	0x0162889C LDR X0, [X25]
+	0x016288A0 STR X8, [X21 + 0x108]
+	0x016288A4 LDR W8, [X0 + 0xE4]
+	0x016288A8 CBNZ W8, 0x16288B0
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X20, X0
+	006 Move X0, [X0+16]
+	007 Move X21, X1
+	008 Move X1, X2
+	009 Move X2, X31
+	010 Move X19, X3
+	011 Call String.op_Equality, X0, X1
+	012 Move TEMP, X0
+	013 And TEMP, TEMP, 1
+	014 Compare TEMP, 1
+	015 JumpIfNotEqual {25}
+	016 Move X0, [X20]
+	017 Move X1, X21
+	018 Move X2, X31
+	019 Call String.op_Equality, X0, X1
+	020 Move TEMP, X0
+	021 And TEMP, TEMP, 1
+	022 Compare TEMP, 1
+	023 JumpIfNotEqual {31}
+	024 Move W0, 1
+	025 Move W0, W31
+	026 Move X20, [X31+16]
+	027 Move X19, [X31+24]
+	028 Move X30, [X31+32]
+	029 Move X21, [X31+40]
+	030 Return X0
+	031 Move X0, [X20+8]
+	032 Move X1, X19
+	033 Move X2, X31
+	034 Move X20, [X31+16]
+	035 Move X19, [X31+24]
+	036 Move X30, [X31+32]
+	037 Move X21, [X31+40]
+	038 Call String.op_Equality, X0, X1
+	039 Return X0
+

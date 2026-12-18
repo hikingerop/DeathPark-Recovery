@@ -1,0 +1,38 @@
+Type: GooglePlayGames.PlayGamesPlatform+<>c__DisplayClass68_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x010D5B40 BL 0x1D18610
+	0x010D5B44 LDR X8, [X0]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Void <HandleLoadingScores>b__0(GooglePlayGames.BasicApi.LeaderboardScoreData nextScoreData)
+
+Disassembly:
+	0x010D65B0 LDR X19, [X0]
+	0x010D65B4 STR X19, [X31 + 0x8]
+	0x010D65B8 BL 0x1D18620
+	0x010D65BC LDR X8, [X31 + 0x10]
+	0x010D65C0 B 0x10D6468
+	0x010D65C4 MOV X20, X1
+	0x010D65C8 MOV X19, X0
+	0x010D65CC ADD X0, X31, 0x8
+
+ISIL:
+	001 Move X8, [X0+16]
+	002 Compare X8, 0
+	003 JumpIfEqual {10}
+	004 Move X2, X1
+	005 Move X1, [X0+24]
+	006 Move X3, [X0+32]
+	007 Move X0, X8
+	008 Call PlayGamesPlatform.HandleLoadingScores, X0, X1, X2, X3
+	009 Return 
+	010 Move [X31-16], X30
+	011 Call 0xD21814
+

@@ -1,0 +1,57 @@
+Type: System.Net.Sockets.Socket+<>c__DisplayClass355_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x016D21CC B.NE 0x16D21EC
+	0x016D21D0 MOV X0, X19
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Void <QueueIOSelectorJob>b__0(System.Threading.Tasks.Task t)
+
+Disassembly:
+	0x016D7244 B.LT 0x16D7274
+	0x016D7248 ADD X8, X19, 0xE
+	0x016D724C SUB W9, W9, 0x1
+	0x016D7250 SUB W10, W31, W10
+	0x016D7254 LDRH W11, [X19, W9, SXTW]
+	0x016D7258 STRH W11, [X8], #0xFFFFFFFFFFFFFFFE
+	0x016D725C STRH W31, [X19, W9, SXTW]
+	0x016D7260 SUB W9, W9, 0x1
+	0x016D7264 ADD W11, W10, W9
+	0x016D7268 ADD W11, W11, 0x2
+	0x016D726C CMP W11, 0x1
+	0x016D7270 B.HI 0x16D7254
+	0x016D7274 LDP X20, X19, [X31 + 0x80]
+	0x016D7278 LDP X22, X21, [X31 + 0x70]
+	0x016D727C LDP X24, X23, [X31 + 0x60]
+	0x016D7280 LDP X26, X25, [X31 + 0x50]
+	0x016D7284 LDP X28, X27, [X31 + 0x40]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X8, [X0+16]
+	003 Compare X8, 0
+	004 JumpIfEqual {21}
+	005 Move W8, [X8+84]
+	006 NotImplemented "Instruction CMP not yet implemented."
+	007 Move X0, [X0+24]
+	008 Compare X0, 0
+	009 JumpIfEqual {21}
+	010 Move X1, X31
+	011 Move X30, [X31+16]
+	012 Call IOSelectorJob.MarkDisposed, X0
+	013 Return 
+	014 Move X1, [X0+24]
+	015 Move X8, [X0+32]
+	016 Move X2, X31
+	017 Move X0, X8
+	018 Move X30, [X31+16]
+	019 Call IOSelector.Add, X0, X1
+	020 Return 
+	021 Call 0xD21814
+

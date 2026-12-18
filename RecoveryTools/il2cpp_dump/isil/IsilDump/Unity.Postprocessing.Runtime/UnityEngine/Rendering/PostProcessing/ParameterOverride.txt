@@ -1,0 +1,153 @@
+Type: UnityEngine.Rendering.PostProcessing.ParameterOverride
+
+Method: System.Void Interp(UnityEngine.Rendering.PostProcessing.ParameterOverride from, UnityEngine.Rendering.PostProcessing.ParameterOverride to, System.Single t)
+
+Disassembly:
+	
+
+ISIL:
+No ISIL was generated
+Method: System.Int32 GetHash()
+
+Disassembly:
+	
+
+ISIL:
+No ISIL was generated
+Method: T GetValue()
+
+Disassembly:
+	0x00F472C4 CBZ X23, 0xF47388
+	0x00F472C8 LDR X8, [X31 + 0x30]
+	0x00F472CC LDR X3, [X26]
+	0x00F472D0 STR X8, [X23 + 0x38]
+	0x00F472D4 ADD X2, X31, 0x38
+	0x00F472D8 MOV X0, X24
+	0x00F472DC MOV W1, W22
+	0x00F472E0 BL 0x10121CC
+	0x00F472E4 LDR X0, [X31 + 0x38]
+	0x00F472E8 CBZ X0, 0xF47390
+	0x00F472EC LDR X8, [X0]
+	0x00F472F0 LDR X1, [X31 + 0x10]
+	0x00F472F4 LDP X9, X2, [X8 + 0x188]
+	0x00F472F8 BLR X9
+	0x00F472FC MOV X23, X31
+	0x00F47300 MOVZ W28, 0x13
+	0x00F47304 ADD X8, X31, 0x10
+	0x00F47308 LDR X25, [X8]
+	0x00F4730C CBZ X25, 0xF47368
+	0x00F47310 LDR X8, [X25]
+	0x00F47314 LDR X1, [X27]
+	0x00F47318 LDRH W9, [X8 + 0x12E]
+	0x00F4731C CBZ X9, 0xF47340
+	0x00F47320 LDR X10, [X8 + 0xB0]
+	0x00F47324 ADD X10, X10, 0x8
+	0x00F47328 LDUR X11, [X10 - 0x8]
+	0x00F4732C CMP X11, X1
+	0x00F47330 B.EQ 0xF47350
+	0x00F47334 SUBS X9, X9, 0x1
+	0x00F47338 ADD X10, X10, 0x10
+	0x00F4733C B.NE 0xF47328
+	0x00F47340 MOV X0, X25
+	0x00F47344 MOV W2, W31
+	0x00F47348 BL 0xD54F0C
+	0x00F4734C B 0xF4735C
+	0x00F47350 LDRSW X9, [X10]
+	0x00F47354 ADD X8, X8, X9, 0x4, LSL
+	0x00F47358 ADD X0, X8, 0x138
+	0x00F4735C LDP X8, X1, [X0]
+	0x00F47360 MOV X0, X25
+	0x00F47364 BLR X8
+	0x00F47368 CBNZ X23, 0xF4741C
+	0x00F4736C CMP W28, 0x13
+	0x00F47370 B.EQ 0xF47378
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move X8, [X2+56]
+	007 Move X21, X2
+	008 Move X19, X1
+	009 Move X20, X0
+	010 Compare X8, 0
+	011 JumpIfNotEqual {15}
+	012 Move X0, X21
+	013 Call 0xD58C34
+	014 Move X8, [X21+56]
+	015 Move X1, [X8]
+	016 Move X8, [X8+8]
+	017 Add X9, X1, 309
+	018 Move W22, [X8+252]
+	019 NotImplemented "Instruction LDRH not yet implemented."
+	020 Move TEMP, X9
+	021 And TEMP, TEMP, 1
+	022 Compare TEMP, 1
+	023 JumpIfEqual {27}
+	024 Move X0, X1
+	025 Call 0xD58BD8
+	026 Move X1, X0
+	027 Compare X20, 0
+	028 JumpIfEqual {37}
+	029 Move X8, [X20]
+	030 Move W9, [X1+304]
+	031 Move W10, [X8+304]
+	032 NotImplemented "Instruction CMP not yet implemented."
+	033 Move X8, [X8+200]
+	034 Add X8, X8, X9
+	035 NotImplemented "Instruction LDUR not yet implemented."
+	036 NotImplemented "Instruction CMP not yet implemented."
+	037 Move X8, [X21+56]
+	038 Move X0, X20
+	039 Move X8, [X8]
+	040 Move X1, [X8+128]
+	041 Call 0xD215D8
+	042 Move X1, X0
+	043 Move X0, X19
+	044 Move X2, X22
+	045 Move X20, [X31+32]
+	046 Move X19, [X31+40]
+	047 Move X22, [X31+16]
+	048 Move X21, [X31+24]
+	049 Move X30, [X31+48]
+	050 Call 0x1D1C660
+	051 Return X0
+	052 Move X0, X20
+	053 Call 0xD21B94
+
+Method: System.Void OnEnable()
+
+Disassembly:
+	0x017C3AA4 MOV X0, X21
+
+ISIL:
+	001 Return 
+
+Method: System.Void OnDisable()
+
+Disassembly:
+	0x017C3AA8 MOV X1, X22
+
+ISIL:
+	001 Return 
+
+Method: System.Void SetValue(UnityEngine.Rendering.PostProcessing.ParameterOverride parameter)
+
+Disassembly:
+	
+
+ISIL:
+No ISIL was generated
+Method: System.Void .ctor()
+
+Disassembly:
+	0x017C3AAC BL 0x17C08F8
+	0x017C3AB0 LDR X0, [X19 + 0xA8]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

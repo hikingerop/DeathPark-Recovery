@@ -1,0 +1,49 @@
+Type: System.Threading.LockHolder
+
+Method: System.Threading.LockHolder Hold(System.Threading.Lock l)
+
+Disassembly:
+	0x012FF0B4 LDR X8, [X0]
+	0x012FF0B8 CBZ X8, 0x12FF0C4
+	0x012FF0BC LDR X0, [X8 + 0x18]
+	0x012FF0C0 RET
+	0x012FF0C4 MOV X0, X31
+	0x012FF0C8 RET
+	0x012FF0CC EOR W8, W2, 0x1
+	0x012FF0D0 STR X1, [X0 + 0x30]
+	0x012FF0D4 STRB W8, [X0 + 0x38]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Compare X0, 0
+	004 JumpIfEqual {12}
+	005 Move X19, X0
+	006 Move X0, [X0+16]
+	007 Call 0xD2DF44
+	008 Move X0, X19
+	009 Move X30, [X31+16]
+	010 Move X19, [X31+24]
+	011 Return X0
+	012 Call 0xD21814
+
+Method: System.Void Dispose()
+
+Disassembly:
+	0x012FF0E0 STP X20, X19, [X31 + 0x10]
+	0x012FF0E4 ADRP X20, 0xD59000
+	0x012FF0E8 MOV X19, X0
+	0x012FF0EC LDRB W8, [X20 + 0x492]
+	0x012FF0F0 TBNZ X8, 0x0, 0x12FF114
+	0x012FF0F4 ADRP X0, 0xB25000
+
+ISIL:
+	001 Move X8, [X0]
+	002 Compare X8, 0
+	003 JumpIfEqual {7}
+	004 Move X0, [X8+16]
+	005 Call 0xD2DF64
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+

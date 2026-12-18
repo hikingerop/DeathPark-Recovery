@@ -1,0 +1,149 @@
+Type: System.Xml.Schema.DatatypeImplementation+SchemaDatatypeMap
+
+Method: System.Void .ctor(System.String name, System.Xml.Schema.DatatypeImplementation type)
+
+Disassembly:
+	0x016A11A8 RET
+	0x016A11AC MOVZ W0, 0xA
+	0x016A11B0 RET
+	0x016A11B4 STR X30, [X31 - 0x20]!
+	0x016A11B8 STP X20, X19, [X31 + 0x10]
+	0x016A11BC ADRP X20, 0x9B9000
+	0x016A11C0 ADRP X19, 0x7A3000
+	0x016A11C4 LDRB W8, [X20 + 0x1D4]
+	0x016A11C8 LDR X19, [X19 + 0xF50]
+	0x016A11CC TBNZ X8, 0x0, 0x16A11E4
+	0x016A11D0 ADRP X0, 0x7A3000
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X20, X1
+	006 Move X1, X31
+	007 Move X19, X2
+	008 Move X21, X0
+	009 Call Object..ctor, X0
+	010 Move [X21+16], X20
+	011 Move [X21+24], X19
+	012 Move X20, [X31+16]
+	013 Move X19, [X31+24]
+	014 Move X30, [X31+32]
+	015 Move X21, [X31+40]
+	016 Return 
+
+Method: System.Void .ctor(System.String name, System.Xml.Schema.DatatypeImplementation type, System.Int32 parentIndex)
+
+Disassembly:
+	0x016A11D4 LDR X0, [X0 + 0xF50]
+	0x016A11D8 BL 0xD1D5B4
+	0x016A11DC MOVZ W8, 0x1
+	0x016A11E0 STRB W8, [X20 + 0x1D4]
+	0x016A11E4 LDR X0, [X19]
+	0x016A11E8 LDR W8, [X0 + 0xE4]
+	0x016A11EC CBNZ W8, 0x16A11F8
+	0x016A11F0 BL 0xD1D6E8
+	0x016A11F4 LDR X0, [X19]
+	0x016A11F8 LDR X8, [X0 + 0xB8]
+	0x016A11FC LDP X20, X19, [X31 + 0x10]
+	0x016A1200 LDR X0, [X8]
+	0x016A1204 LDR X30, [X31], #0x20
+	0x016A1208 RET
+	0x016A120C MOV W0, W31
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move X21, X1
+	007 Move X1, X31
+	008 Move W19, W3
+	009 Move X20, X2
+	010 Move X22, X0
+	011 Call Object..ctor, X0
+	012 Move [X22+16], X21
+	013 Move [X22+24], X20
+	014 Move [X22+32], W19
+	015 Move X20, [X31+32]
+	016 Move X19, [X31+40]
+	017 Move X22, [X31+16]
+	018 Move X21, [X31+24]
+	019 Move X30, [X31+48]
+	020 Return 
+
+Method: System.Xml.Schema.DatatypeImplementation op_Explicit(System.Xml.Schema.DatatypeImplementation+SchemaDatatypeMap sdm)
+
+Disassembly:
+	0x016A3508 BL 0x1D18620
+	0x016A350C MOV X0, X19
+	0x016A3510 STR W20, [X31 + 0x8]
+	0x016A3514 B 0x16A3484
+	0x016A3518 MOVZ W0, 0x8
+
+ISIL:
+	001 Compare X0, 0
+	002 JumpIfEqual {5}
+	003 Move X0, [X0+24]
+	004 Return X0
+	005 Move [X31-16], X30
+	006 Call 0xD21814
+
+Method: System.String get_Name()
+
+Disassembly:
+	0x016A351C BL 0x1D18640
+	0x016A3520 LDR X8, [X19]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Int32 get_ParentIndex()
+
+Disassembly:
+	0x016A3524 STR X8, [X0]
+	0x016A3528 ADRP X1, 0x67B000
+
+ISIL:
+	001 Move W0, [X0+32]
+	002 Return X0
+
+Method: System.Int32 CompareTo(System.Object obj)
+
+Disassembly:
+	0x016A352C ADD X1, X1, 0xA48
+	0x016A3530 MOV X2, X31
+	0x016A3534 BL 0x1D18650
+	0x016A3538 MOV X19, X0
+	0x016A353C BL 0x1D18620
+	0x016A3540 MOV X0, X19
+	0x016A3544 BL 0xE09EDC
+	0x016A3548 BL 0xC44470
+	0x016A354C STP X30, X21, [X31 - 0x20]!
+	0x016A3550 STP X20, X19, [X31 + 0x10]
+	0x016A3554 ADRP X20, 0x9B7000
+	0x016A3558 ADRP X19, 0x78B000
+	0x016A355C LDRB W8, [X20 + 0x215]
+	0x016A3560 LDR X19, [X19 + 0x1B0]
+	0x016A3564 TBNZ X8, 0x0, 0x16A3594
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X1, 0
+	003 JumpIfEqual {8}
+	004 Move X8, [0x77F370]
+	005 Move X9, [X1]
+	006 Move X8, [X8+144]
+	007 NotImplemented "Instruction CMP not yet implemented."
+	008 Move W2, 4
+	009 Move X3, X31
+	010 Call String.Compare, X0, X1, X2
+	011 Return X0
+	012 Move [X31-16], X30
+	013 Move X0, X1
+	014 Move X1, X8
+	015 Call 0xD21B94
+

@@ -1,0 +1,245 @@
+Type: System.Threading.Interlocked
+
+Method: System.Int32 CompareExchange(ref System.Int32 location1, System.Int32 value, System.Int32 comparand)
+
+Disassembly:
+	0x01307580 ADRP X20, 0xD51000
+
+ISIL:
+	001 Call 0xD58850
+	002 Return X0
+
+Method: System.Int32 CompareExchange(ref System.Int32 location1, System.Int32 value, System.Int32 comparand, ref System.Boolean succeeded)
+
+Disassembly:
+	0x01309628 MOV X0, X20
+
+ISIL:
+	001 Call 0xD58A00
+	002 Return X0
+
+Method: System.Void CompareExchange(ref System.Object location1, ref System.Object value, ref System.Object comparand, ref System.Object result)
+
+Disassembly:
+	0x0130962C MOV X1, X31
+
+ISIL:
+	001 Call 0xD587F4
+	002 Return 
+
+Method: System.Object CompareExchange(ref System.Object location1, System.Object value, System.Object comparand)
+
+Disassembly:
+	0x01309630 BL 0x12D8828
+	0x01309634 BL 0xD1D630
+	0x01309638 TBZ X22, 0x0, 0x130968C
+	0x0130963C ADRP X8, 0xB2D000
+	0x01309640 MOVZ W9, 0x500000
+	0x01309644 LDR X8, [X8 + 0xD50]
+	0x01309648 ORR W9, W21, W9, 0x0
+	0x0130964C STR W9, [X20 + 0x38]
+	0x01309650 LDR X0, [X8]
+	0x01309654 BL 0xD1D804
+	0x01309658 MOV X21, X0
+
+ISIL:
+	001 Subtract X31, X31, 32
+	002 Move [X31+16], X30
+	003 Move [X31+24], X1
+	004 Move [X31], X31
+	005 Move [X31+8], X2
+	006 Add X1, X31, 24
+	007 Add X2, X31, 8
+	008 Add X3, X31, 0
+	009 Call 0xD587F4
+	010 Move X0, [X31]
+	011 Move X30, [X31+16]
+	012 Add X31, X31, 32
+	013 Return X0
+
+Method: System.Single CompareExchange(ref System.Single location1, System.Single value, System.Single comparand)
+
+Disassembly:
+	0x0130965C BL 0xD1D630
+
+ISIL:
+	001 Call 0xD588B8
+	002 Return V0
+
+Method: System.Int32 Decrement(ref System.Int32 location)
+
+Disassembly:
+	0x01309660 MOVZ W22, 0x1
+
+ISIL:
+	001 Call 0xD5891C
+	002 Return X0
+
+Method: System.Int32 Increment(ref System.Int32 location)
+
+Disassembly:
+	0x01309664 MOV X0, X21
+
+ISIL:
+	001 Call 0xD588DC
+	002 Return X0
+
+Method: System.Int64 Increment(ref System.Int64 location)
+
+Disassembly:
+	0x01309668 MOV X1, X31
+
+ISIL:
+	001 Call 0xD588FC
+	002 Return X0
+
+Method: System.Int32 Exchange(ref System.Int32 location1, System.Int32 value)
+
+Disassembly:
+	0x0130966C STR W22, [X21 + 0x3C]
+
+ISIL:
+	001 Call 0xD5897C
+	002 Return X0
+
+Method: System.Void Exchange(ref System.Object location1, ref System.Object value, ref System.Object result)
+
+Disassembly:
+	0x01309670 BL 0x12D8828
+
+ISIL:
+	001 Call 0xD5899C
+	002 Return 
+
+Method: System.Object Exchange(ref System.Object location1, System.Object value)
+
+Disassembly:
+	0x01309674 BL 0xD1D630
+	0x01309678 STR X21, [X20 + 0x48]
+	0x0130967C STR X19, [X21 + 0x28]
+	0x01309680 BL 0xD1D630
+	0x01309684 STR W22, [X21 + 0x38]
+	0x01309688 B 0x1309694
+	0x0130968C ORR W8, W21, 0x1000000
+	0x01309690 STR W8, [X20 + 0x38]
+	0x01309694 LDP X20, X19, [X31 + 0x20]
+
+ISIL:
+	001 Subtract X31, X31, 32
+	002 Move [X31+8], X31
+	003 Move [X31+16], X30
+	004 Move [X31+24], X1
+	005 Add X1, X31, 24
+	006 Add X2, X31, 8
+	007 Call 0xD5899C
+	008 Move X0, [X31+8]
+	009 Move X30, [X31+16]
+	010 Add X31, X31, 32
+	011 Return X0
+
+Method: System.Single Exchange(ref System.Single location1, System.Single value)
+
+Disassembly:
+	0x01309698 LDP X22, X21, [X31 + 0x10]
+
+ISIL:
+	001 Call 0xD589C4
+	002 Return V0
+
+Method: System.Int64 CompareExchange(ref System.Int64 location1, System.Int64 value, System.Int64 comparand)
+
+Disassembly:
+	0x0130969C LDP X30, X23, [X31], #0x30
+
+ISIL:
+	001 Call 0xD58830
+	002 Return X0
+
+Method: System.IntPtr CompareExchange(ref System.IntPtr location1, System.IntPtr value, System.IntPtr comparand)
+
+Disassembly:
+	0x013096A0 RET
+
+ISIL:
+	001 Call 0xD58830
+	002 Return X0
+
+Method: System.Double CompareExchange(ref System.Double location1, System.Double value, System.Double comparand)
+
+Disassembly:
+	0x013096A4 STP X30, X19, [X31 - 0x10]!
+
+ISIL:
+	001 Call 0xD58894
+	002 Return V0
+
+Method: T CompareExchange(ref T location1, T value, T comparand)
+
+Disassembly:
+	
+
+ISIL:
+No ISIL was generated
+Method: System.Int64 Exchange(ref System.Int64 location1, System.Int64 value)
+
+Disassembly:
+	0x013096A8 MOV X19, X0
+
+ISIL:
+	001 Call 0xD5895C
+	002 Return X0
+
+Method: System.IntPtr Exchange(ref System.IntPtr location1, System.IntPtr value)
+
+Disassembly:
+	0x013096AC BL 0xD1D630
+
+ISIL:
+	001 Call 0xD5895C
+	002 Return X0
+
+Method: System.Double Exchange(ref System.Double location1, System.Double value)
+
+Disassembly:
+	0x013096B0 MOVZ W8, 0x1
+
+ISIL:
+	001 Call 0xD5893C
+	002 Return V0
+
+Method: T Exchange(ref T location1, T value)
+
+Disassembly:
+	
+
+ISIL:
+No ISIL was generated
+Method: System.Int64 Read(ref System.Int64 location)
+
+Disassembly:
+	0x013096B4 MOV X0, X19
+
+ISIL:
+	001 Call 0xD589E4
+	002 Return X0
+
+Method: System.Int32 Add(ref System.Int32 location1, System.Int32 value)
+
+Disassembly:
+	0x013096B8 MOV X1, X31
+
+ISIL:
+	001 Call 0xD58870
+	002 Return X0
+
+Method: System.Void MemoryBarrier()
+
+Disassembly:
+	0x013096BC STR W8, [X19 + 0x3C]
+	0x013096C0 LDP X30, X19, [X31], #0x10
+
+ISIL:
+	001 Move X0, X31
+	002 Call Thread.MemoryBarrier
+	003 Return 
+

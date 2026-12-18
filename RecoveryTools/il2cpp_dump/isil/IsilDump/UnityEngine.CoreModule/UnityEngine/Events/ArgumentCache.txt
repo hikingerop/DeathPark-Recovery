@@ -1,0 +1,117 @@
+Type: UnityEngine.Events.ArgumentCache
+
+Method: UnityEngine.Object get_unityObjectArgument()
+
+Disassembly:
+	0x01A467B0 LDR X22, [X22 + 0x210]
+	0x01A467B4 MOV X20, X0
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.String get_unityObjectArgumentAssemblyTypeName()
+
+Disassembly:
+	0x01A467B8 TBNZ X8, 0x0, 0x1A467D0
+	0x01A467BC ADRP X0, 0x3DA000
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Int32 get_intArgument()
+
+Disassembly:
+	0x01A467C0 LDR X0, [X0 + 0x210]
+	0x01A467C4 BL 0xD1D5B4
+
+ISIL:
+	001 Move W0, [X0+32]
+	002 Return X0
+
+Method: System.Single get_floatArgument()
+
+Disassembly:
+	0x01A467C8 MOVZ W8, 0x1
+	0x01A467CC STRB W8, [X21 + 0x7BE]
+
+ISIL:
+	001 Move S0, [X0+36]
+	002 Return V0
+
+Method: System.String get_stringArgument()
+
+Disassembly:
+	0x01A467D0 LDR X0, [X22]
+	0x01A467D4 LDR W8, [X0 + 0xE4]
+
+ISIL:
+	001 Move X0, [X0+40]
+	002 Return X0
+
+Method: System.Boolean get_boolArgument()
+
+Disassembly:
+	0x01A467D8 CBNZ W8, 0x1A467E0
+	0x01A467DC BL 0xD1D6E8
+
+ISIL:
+	001 Move W0, [X0+48]
+	002 Return X0
+
+Method: System.Void OnBeforeSerialize()
+
+Disassembly:
+	0x01A467E0 MOV X0, X20
+	0x01A467E4 MOV X2, X19
+	0x01A467E8 MOVN W1, 0x0
+	0x01A467EC LDP X20, X19, [X31 + 0x20]
+	0x01A467F0 MOV W3, W31
+	0x01A467F4 LDP X22, X21, [X31 + 0x10]
+	0x01A467F8 LDR X30, [X31], #0x30
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X0
+	004 Move X0, [X0+24]
+	005 Call UnityEventTools.TidyAssemblyTypeName, X0
+	006 Move [X19+24], X0
+	007 Move X30, [X31+16]
+	008 Move X19, [X31+24]
+	009 Return 
+
+Method: System.Void OnAfterDeserialize()
+
+Disassembly:
+	0x01A467FC B 0x1A46114
+	0x01A46800 SUB X31, X31, 0x30
+	0x01A46804 STP X30, X21, [X31 + 0x10]
+	0x01A46808 STP X20, X19, [X31 + 0x20]
+	0x01A4680C ADRP X21, 0x618000
+	0x01A46810 ADRP X20, 0x3DA000
+	0x01A46814 MOV X19, X0
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X0
+	004 Move X0, [X0+24]
+	005 Call UnityEventTools.TidyAssemblyTypeName, X0
+	006 Move [X19+24], X0
+	007 Move X30, [X31+16]
+	008 Move X19, [X31+24]
+	009 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x01A46818 LDRB W8, [X21 + 0x7BF]
+	0x01A4681C LDR X20, [X20 + 0x210]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

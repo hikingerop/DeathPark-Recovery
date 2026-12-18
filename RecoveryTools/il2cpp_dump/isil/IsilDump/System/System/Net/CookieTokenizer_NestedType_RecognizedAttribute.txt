@@ -1,0 +1,48 @@
+Type: System.Net.CookieTokenizer+RecognizedAttribute
+
+Method: System.Void .ctor(System.String name, System.Net.CookieToken token)
+
+Disassembly:
+	0x0176FA6C ADRP X0, 0x6B0000
+	0x0176FA70 LDR X0, [X0 + 0x6D8]
+	0x0176FA74 BL 0xD1D5B4
+
+ISIL:
+	001 Move [X0], X1
+	002 Move [X0+8], W2
+	003 Return 
+
+Method: System.Net.CookieToken get_Token()
+
+Disassembly:
+	0x0176FA78 ADRP X0, 0x6B0000
+	0x0176FA7C LDR X0, [X0 + 0xF58]
+
+ISIL:
+	001 Move W0, [X0+8]
+	002 Return X0
+
+Method: System.Boolean IsEqualTo(System.String value)
+
+Disassembly:
+	0x0176F738 LDR X0, [X0 + 0x10]
+	0x0176F73C CBZ X0, 0x176F750
+	0x0176F740 LDR X8, [X0]
+	0x0176F744 LDR X1, [X8 + 0x2A0]
+	0x0176F748 LDR X2, [X8 + 0x298]
+	0x0176F74C BR X2
+	0x0176F750 STR X30, [X31 - 0x10]!
+	0x0176F754 BL 0xD1D814
+	0x0176F758 STR X30, [X31 - 0x30]!
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0]
+	003 Move W2, 5
+	004 Move X3, X31
+	005 Call String.Compare, X0, X1, X2
+	006 NotImplemented "Instruction CMP not yet implemented."
+	007 NotImplemented "Instruction CSET not yet implemented."
+	008 Move X30, [X31+16]
+	009 Return X0
+

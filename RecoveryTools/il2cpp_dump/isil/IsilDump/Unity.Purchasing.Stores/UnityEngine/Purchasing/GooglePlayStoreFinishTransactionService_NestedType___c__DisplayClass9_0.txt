@@ -1,0 +1,39 @@
+Type: UnityEngine.Purchasing.GooglePlayStoreFinishTransactionService+<>c__DisplayClass9_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x018BB578 LDR X8, [X8 + 0x538]
+	0x018BB57C LDR X1, [X8]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Void <FinishTransaction>b__0(UnityEngine.Purchasing.Models.IGoogleBillingResult billingResult, UnityEngine.Purchasing.Interfaces.IGooglePurchase googlePurchase)
+
+Disassembly:
+	0x018BB580 BL 0x1142EA4
+	0x018BB584 TBZ X0, 0x0, 0x18BB6EC
+	0x018BB588 MOV X0, X20
+	0x018BB58C MOV X1, X19
+	0x018BB590 LDP X20, X19, [X31 + 0x30]
+	0x018BB594 LDP X22, X21, [X31 + 0x20]
+	0x018BB598 LDP X30, X23, [X31 + 0x10]
+	0x018BB59C ADD X31, X31, 0x40
+	0x018BB5A0 B 0x18BB8F4
+
+ISIL:
+	001 Move X8, [X0+16]
+	002 Compare X8, 0
+	003 JumpIfEqual {10}
+	004 Move X3, X2
+	005 Move X2, X1
+	006 Move X1, [X0+24]
+	007 Move X0, X8
+	008 Call GooglePlayStoreFinishTransactionService.HandleFinishTransaction, X0, X1, X2, X3
+	009 Return 
+	010 Move [X31-16], X30
+	011 Call 0xD21814
+

@@ -1,0 +1,56 @@
+Type: UnityEngine.Bindings.StringMarshaller
+
+Method: System.Boolean TryMarshalEmptyOrNullString(System.String s, ref UnityEngine.Bindings.ManagedSpanWrapper managedSpanWrapper)
+
+Disassembly:
+	0x01A48BE8 LDR V0, [X31 + 0x1]
+	0x01A48BEC LDR X3, [X24]
+	0x01A48BF0 STR V0, [X31 + 0x1]
+	0x01A48BF4 ADD X1, X31, 0x10
+	0x01A48BF8 MOV X0, X21
+	0x01A48BFC MOV X2, X20
+	0x01A48C00 BL 0xFC4078
+	0x01A48C04 LDR X20, [X31 + 0x28]
+	0x01A48C08 CBNZ X20, 0x1A48B08
+	0x01A48C0C BL 0xD1D814
+	0x01A48C10 MOV X19, X31
+	0x01A48C14 ADD X8, X31, 0x28
+	0x01A48C18 LDR X20, [X8]
+	0x01A48C1C CBZ X20, 0x1A48C80
+	0x01A48C20 ADRP X10, 0x3D7000
+	0x01A48C24 LDR X8, [X20]
+	0x01A48C28 LDR X10, [X10 + 0x6D8]
+	0x01A48C2C LDRH W9, [X8 + 0x12E]
+	0x01A48C30 LDR X1, [X10]
+	0x01A48C34 CBZ X9, 0x1A48C58
+	0x01A48C38 LDR X10, [X8 + 0xB0]
+	0x01A48C3C ADD X10, X10, 0x8
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X1
+	005 Compare X0, 0
+	006 JumpIfEqual {11}
+	007 Move W8, [X0+16]
+	008 Compare W8, 0
+	009 JumpIfEqual {14}
+	010 Move W20, W31
+	011 Move [X19], X31
+	012 Move [X19+8], X31
+	013 Move W20, 1
+	014 Move W0, 1
+	015 Move X1, X31
+	016 Move W20, 1
+	017 Call UIntPtr.op_Explicit, X0
+	018 Move X1, X31
+	019 Call UIntPtr.op_Explicit, X0
+	020 Move [X19], X0
+	021 Move [X19+8], X31
+	022 Move W0, W20
+	023 Move X20, [X31+16]
+	024 Move X19, [X31+24]
+	025 Move X30, [X31+32]
+	026 Return X0
+

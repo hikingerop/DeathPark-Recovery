@@ -1,0 +1,106 @@
+Type: GooglePlayGames.BasicApi.ScorePageToken
+
+Method: System.Void .ctor(System.Object internalObject, System.String id, GooglePlayGames.BasicApi.LeaderboardCollection collection, GooglePlayGames.BasicApi.LeaderboardTimeSpan timespan, GooglePlayGames.BasicApi.ScorePageDirection direction)
+
+Disassembly:
+	0x010F6934 MOV X2, X31
+	0x010F6938 BL 0x121E2B0
+	0x010F693C ADRP X0, 0xD32000
+	0x010F6940 LDR X0, [X0 + 0xFE8]
+	0x010F6944 BL 0xD1D5C8
+	0x010F6948 MOV X1, X0
+	0x010F694C MOV X0, X19
+	0x010F6950 BL 0xD1D6D8
+	0x010F6954 BL 0xD1D814
+	0x010F6958 STP X30, X23, [X31 - 0x30]!
+	0x010F695C STP X22, X21, [X31 + 0x10]
+	0x010F6960 STP X20, X19, [X31 + 0x20]
+	0x010F6964 ADRP X21, 0xF61000
+	0x010F6968 MOV X20, X1
+	0x010F696C MOV X19, X0
+	0x010F6970 LDRB W8, [X21 + 0x20D]
+	0x010F6974 TBNZ X8, 0x0, 0x10F698C
+	0x010F6978 ADRP X0, 0xD32000
+	0x010F697C LDR X0, [X0 + 0xFF0]
+	0x010F6980 BL 0xD1D5B4
+
+ISIL:
+	001 Move [X31-64], X30
+	002 Move [X31+16], X24
+	003 Move [X31+24], X23
+	004 Move [X31+32], X22
+	005 Move [X31+40], X21
+	006 Move [X31+48], X20
+	007 Move [X31+56], X19
+	008 Move X23, X1
+	009 Move X1, X31
+	010 Move W19, W5
+	011 Move W20, W4
+	012 Move W21, W3
+	013 Move X22, X2
+	014 Move X24, X0
+	015 Call Object..ctor, X0
+	016 Move [X24+16], X22
+	017 Move [X24+24], X23
+	018 Move [X24+32], W21
+	019 Move [X24+36], W20
+	020 Move X22, [X31+32]
+	021 Move X21, [X31+40]
+	022 Move [X24+40], W19
+	023 Move X20, [X31+48]
+	024 Move X19, [X31+56]
+	025 Move X24, [X31+16]
+	026 Move X23, [X31+24]
+	027 Move X30, [X31+64]
+	028 Return 
+
+Method: GooglePlayGames.BasicApi.LeaderboardCollection get_Collection()
+
+Disassembly:
+	0x010F6984 MOVZ W8, 0x1
+	0x010F6988 STRB W8, [X21 + 0x20D]
+
+ISIL:
+	001 Move W0, [X0+32]
+	002 Return X0
+
+Method: GooglePlayGames.BasicApi.LeaderboardTimeSpan get_TimeSpan()
+
+Disassembly:
+	0x010F698C MOV X0, X19
+	0x010F6990 BL 0x10F6CC8
+
+ISIL:
+	001 Move W0, [X0+36]
+	002 Return X0
+
+Method: GooglePlayGames.BasicApi.ScorePageDirection get_Direction()
+
+Disassembly:
+	0x010F6994 CBZ X20, 0x10F6C58
+	0x010F6998 MOV X0, X20
+
+ISIL:
+	001 Move W0, [X0+40]
+	002 Return X0
+
+Method: System.String get_LeaderboardId()
+
+Disassembly:
+	0x010F699C MOV W1, W31
+	0x010F69A0 BL 0x10F47E0
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Object get_InternalObject()
+
+Disassembly:
+	0x010F69A4 CBZ X0, 0x10F6C58
+	0x010F69A8 LDRB W8, [X0 + 0x10]
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+

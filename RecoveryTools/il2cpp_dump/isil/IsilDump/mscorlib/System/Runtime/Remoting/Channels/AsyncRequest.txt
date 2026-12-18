@@ -1,0 +1,35 @@
+Type: System.Runtime.Remoting.Channels.AsyncRequest
+
+Method: System.Void .ctor(System.Runtime.Remoting.Messaging.IMessage msgRequest, System.Runtime.Remoting.Messaging.IMessageSink replySink)
+
+Disassembly:
+	0x011AB9C4 LDR X22, [X22 + 0x860]
+	0x011AB9C8 LDR X23, [X23 + 0x848]
+	0x011AB9CC LDR X24, [X24 + 0x370]
+	0x011AB9D0 AND X8, X8, 0x0
+	0x011AB9D4 MOVZ W25, 0x4
+	0x011AB9D8 SUB X26, X25, 0x4
+	0x011AB9DC CMP X26, W8, UXTW
+	0x011AB9E0 B.CS 0x11ABA70
+	0x011AB9E4 LDR X0, [X24 + 0xE0]
+	0x011AB9E8 LDR X21, [X19, X25, LSL #3]
+	0x011AB9EC LDR W8, [X0 + 0xE4]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X20, X1
+	006 Move X1, X31
+	007 Move X19, X2
+	008 Move X21, X0
+	009 Call Object..ctor, X0
+	010 Move [X21+16], X19
+	011 Move [X21+24], X20
+	012 Move X20, [X31+16]
+	013 Move X19, [X31+24]
+	014 Move X30, [X31+32]
+	015 Move X21, [X31+40]
+	016 Return 
+

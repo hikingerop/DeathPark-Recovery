@@ -1,0 +1,96 @@
+Type: System.Data.Index+IndexTree
+
+Method: System.Void .ctor(System.Data.Index index)
+
+Disassembly:
+	0x014A4A8C MOV X0, X21
+	0x014A4A90 MOV X2, X31
+	0x014A4A94 LDR X24, [X24 + 0x708]
+	0x014A4A98 LDR X1, [X19 + 0x18]
+	0x014A4A9C BL 0x143C9F0
+	0x014A4AA0 ADD X3, X31, 0xC
+	0x014A4AA4 ADD X4, X31, 0x8
+	0x014A4AA8 MOV X1, X20
+	0x014A4AAC MOV W2, W31
+	0x014A4AB0 BL 0x14A5F30
+	0x014A4AB4 LDR X0, [X24]
+	0x014A4AB8 LDR W24, [X31 + 0xC]
+	0x014A4ABC LDR W8, [X0 + 0xE4]
+	0x014A4AC0 CBNZ W8, 0x14A4AC8
+	0x014A4AC4 BL 0xD1D6E8
+	0x014A4AC8 MOV W0, W24
+	0x014A4ACC MOV X1, X31
+	0x014A4AD0 BL 0x12F3D30
+	0x014A4AD4 LDR W8, [X31 + 0x8]
+	0x014A4AD8 STP X0, X1, [X21 + 0x108]
+	0x014A4ADC MOV X1, X31
+	0x014A4AE0 MOV W0, W8
+	0x014A4AE4 BL 0x12F3D30
+	0x014A4AE8 STP X0, X1, [X21 + 0x118]
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move X19, X1
+	007 Move W8, [0xBB9351]
+	008 Move X22, [0x9A12F8]
+	009 Move X20, X0
+	010 Move TEMP, X8
+	011 And TEMP, TEMP, 1
+	012 Compare TEMP, 1
+	013 JumpIfEqual {18}
+	014 Move X0, [0x9A12F8]
+	015 Call 0xD215B4
+	016 Move W8, 1
+	017 Move [X21+849], W8
+	018 Move X2, [X22]
+	019 Move X0, X20
+	020 Move W1, 1
+	021 Call 0x103B52C, X0, X1
+	022 Move [X20+64], X19
+	023 Move X20, [X31+32]
+	024 Move X19, [X31+40]
+	025 Move X22, [X31+16]
+	026 Move X21, [X31+24]
+	027 Move X30, [X31+48]
+	028 Return 
+
+Method: System.Int32 CompareNode(System.Int32 record1, System.Int32 record2)
+
+Disassembly:
+	0x014A5380 LDR X20, [X0 + 0x28]
+	0x014A5384 LDR X0, [X21]
+	0x014A5388 LDR W8, [X0 + 0xE4]
+	0x014A538C CBNZ W8, 0x14A5394
+	0x014A5390 BL 0xD1D6E8
+
+ISIL:
+	001 Move X0, [X0+64]
+	002 Compare X0, 0
+	003 JumpIfEqual {6}
+	004 Call Index.CompareRecords, X0, X1, X2
+	005 Return X0
+	006 Move [X31-16], X30
+	007 Call 0xD21814
+
+Method: System.Int32 CompareSateliteTreeNode(System.Int32 record1, System.Int32 record2)
+
+Disassembly:
+	0x014A5394 MOV X0, X20
+	0x014A5398 BL 0x14A5220
+	0x014A539C LDR X8, [X21]
+	0x014A53A0 LDR X8, [X8 + 0xB8]
+	0x014A53A4 LDR X8, [X8 + 0x10]
+
+ISIL:
+	001 Move X0, [X0+64]
+	002 Compare X0, 0
+	003 JumpIfEqual {6}
+	004 Call Index.CompareDuplicateRecords, X0, X1, X2
+	005 Return X0
+	006 Move [X31-16], X30
+	007 Call 0xD21814
+

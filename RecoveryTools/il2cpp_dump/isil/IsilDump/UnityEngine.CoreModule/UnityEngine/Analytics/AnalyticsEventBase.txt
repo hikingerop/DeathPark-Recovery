@@ -1,0 +1,50 @@
+Type: UnityEngine.Analytics.AnalyticsEventBase
+
+Method: System.Void .ctor(System.String eventName, System.Int32 eventVersion, UnityEngine.Analytics.SendEventOptions sendEventOptions = 0, System.String eventPrefix = )
+
+Disassembly:
+	0x01A50A4C MOV W19, W3
+	0x01A50A50 MOV W20, W2
+	0x01A50A54 LDRB W8, [X23 + 0xB41]
+	0x01A50A58 MOV X21, X1
+	0x01A50A5C MOV X22, X0
+	0x01A50A60 TBNZ X8, 0x0, 0x1A50A84
+	0x01A50A64 ADRP X0, 0x412000
+	0x01A50A68 LDR X0, [X0 + 0x4D8]
+	0x01A50A6C BL 0xD1D5B4
+	0x01A50A70 ADRP X0, 0x412000
+	0x01A50A74 LDR X0, [X0 + 0xBA0]
+	0x01A50A78 BL 0xD1D5B4
+	0x01A50A7C MOVZ W8, 0x1
+	0x01A50A80 STRB W8, [X23 + 0xB41]
+	0x01A50A84 CBZ X21, 0x1A50ADC
+	0x01A50A88 CBZ X22, 0x1A50AE8
+	0x01A50A8C LDR X23, [X22 + 0x10]
+	0x01A50A90 CBZ X23, 0x1A50AEC
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31-40], X23
+	003 Move [X31+16], X22
+	004 Move [X31+24], X21
+	005 Move [X31+32], X20
+	006 Move [X31+40], X19
+	007 Move X22, X1
+	008 Move X1, X31
+	009 Move X19, X4
+	010 Move W20, W3
+	011 Move W21, W2
+	012 Move X23, X0
+	013 Call Object..ctor, X0
+	014 Move [X23+16], X22
+	015 Move [X23+24], W21
+	016 Move X22, [X31+16]
+	017 Move X21, [X31+24]
+	018 Move [X23+40], W20
+	019 Move [X23+32], X19
+	020 Move X20, [X31+32]
+	021 Move X19, [X31+40]
+	022 Move X30, [X31+48]
+	023 Move X23, [X31+56]
+	024 Return 
+

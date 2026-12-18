@@ -1,0 +1,413 @@
+Type: Newtonsoft.Json.JsonReaderException
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x01325658 ADRP X8, 0xB12000
+
+ISIL:
+	001 Call JsonException..ctor, X0
+	002 Return 
+
+Method: System.Void .ctor(System.Runtime.Serialization.SerializationInfo info, System.Runtime.Serialization.StreamingContext context)
+
+Disassembly:
+	0x0132565C MOV X21, X25
+
+ISIL:
+	001 Call JsonException..ctor, X0, X1, X2
+	002 Return 
+
+Method: System.Void .ctor(System.String message, System.String path, System.Int32 lineNumber, System.Int32 linePosition, System.Exception innerException)
+
+Disassembly:
+	0x01325660 LDR X8, [X8 + 0x900]
+	0x01325664 LDR X0, [X8]
+	0x01325668 BL 0xD1D804
+	0x0132566C MOV X1, X19
+	0x01325670 MOV X2, X31
+	0x01325674 MOV X24, X0
+	0x01325678 BL 0x1370870
+	0x0132567C B 0x1325688
+	0x01325680 MOV X21, X25
+	0x01325684 MOV X24, X31
+	0x01325688 ADRP X8, 0xB12000
+	0x0132568C LDR X8, [X8 + 0x8B8]
+	0x01325690 LDR X0, [X8]
+	0x01325694 BL 0xD1D804
+	0x01325698 MOV X1, X20
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move X21, X2
+	007 Move X2, X5
+	008 Move W19, W4
+	009 Move W20, W3
+	010 Move X22, X0
+	011 Call JsonException..ctor, X0, X1, X2
+	012 Move [X22+152], X21
+	013 Move [X22+140], W20
+	014 Move [X22+144], W19
+	015 Move X20, [X31+32]
+	016 Move X19, [X31+40]
+	017 Move X22, [X31+16]
+	018 Move X21, [X31+24]
+	019 Move X30, [X31+48]
+	020 Return 
+
+Method: Newtonsoft.Json.JsonReaderException Create(Newtonsoft.Json.JsonReader reader, System.String message)
+
+Disassembly:
+	0x01321E48 BL 0xD1D5C8
+	0x01321E4C MOV X1, X0
+
+ISIL:
+	001 Move X2, X31
+	002 Call JsonReaderException.Create, X0, X1, X2
+	003 Return X0
+
+Method: Newtonsoft.Json.JsonReaderException Create(Newtonsoft.Json.JsonReader reader, System.String message, System.Exception ex)
+
+Disassembly:
+	0x01322460 LDR X0, [X21]
+	0x01322464 LDR X8, [X0 + 0xB8]
+	0x01322468 LDP X22, X21, [X31 + 0x10]
+	0x0132246C LDR X8, [X8]
+	0x01322470 STR X8, [X19 + 0x40]
+	0x01322474 LDP X20, X19, [X31 + 0x20]
+	0x01322478 LDR X30, [X31], #0x30
+	0x0132247C RET
+	0x01322480 STR X30, [X31 - 0x20]!
+	0x01322484 STP X20, X19, [X31 + 0x10]
+	0x01322488 ADRP X19, 0xD36000
+	0x0132248C ADRP X20, 0xB15000
+	0x01322490 LDRB W8, [X19 + 0x611]
+	0x01322494 LDR X20, [X20 + 0x758]
+	0x01322498 TBNZ X8, 0x0, 0x13224B0
+	0x0132249C ADRP X0, 0xB15000
+	0x013224A0 LDR X0, [X0 + 0x758]
+	0x013224A4 BL 0xD1D5B4
+	0x013224A8 MOVZ W8, 0x1
+	0x013224AC STRB W8, [X19 + 0x611]
+	0x013224B0 LDR X0, [X20]
+	0x013224B4 BL 0xD1D804
+	0x013224B8 MOV X19, X0
+	0x013224BC BL 0x1322350
+	0x013224C0 MOV X0, X19
+	0x013224C4 LDP X20, X19, [X31 + 0x10]
+	0x013224C8 LDR X30, [X31], #0x20
+	0x013224CC RET
+	0x013224D0 STR X30, [X31 - 0x20]!
+	0x013224D4 STP X20, X19, [X31 + 0x10]
+	0x013224D8 MOV X20, X0
+	0x013224DC BL 0x1322480
+	0x013224E0 MOV X19, X0
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move X19, X2
+	007 Move X20, X1
+	008 Move W8, [0xD3A607]
+	009 Move X21, X0
+	010 Move TEMP, X8
+	011 And TEMP, TEMP, 1
+	012 Compare TEMP, 1
+	013 JumpIfEqual {18}
+	014 Move X0, [0xB19460]
+	015 Call 0xD215B4
+	016 Move W8, 1
+	017 Move [X22+1543], W8
+	018 Compare X21, 0
+	019 JumpIfEqual {40}
+	020 Move X8, [X21]
+	021 Move X0, X21
+	022 Move X22, [0xB19460]
+	023 Move X9, [X8+456]
+	024 Move X1, [X8+464]
+	025 NotImplemented "Instruction BLR not yet implemented."
+	026 Move X1, [X22]
+	027 Move X22, X0
+	028 Move X0, X21
+	029 Call 0xD216EC
+	030 Move X1, X22
+	031 Move X2, X20
+	032 Move X3, X19
+	033 Move X20, [X31+32]
+	034 Move X19, [X31+40]
+	035 Move X22, [X31+16]
+	036 Move X21, [X31+24]
+	037 Move X30, [X31+48]
+	038 Call JsonReaderException.Create, X0, X1, X2, X3
+	039 Return X0
+	040 Call 0xD21814
+
+Method: Newtonsoft.Json.JsonReaderException Create(Newtonsoft.Json.IJsonLineInfo lineInfo, System.String path, System.String message, System.Exception ex)
+
+Disassembly:
+	0x0132569C MOV X2, X31
+	0x013256A0 MOV X25, X0
+	0x013256A4 BL 0x1366FEC
+	0x013256A8 CBZ X25, 0x1325B6C
+	0x013256AC CMP X24, 0x0
+	0x013256B0 MOV X0, X25
+	0x013256B4 MOV X2, X26
+	0x013256B8 CSEL X1, X19, X24, EQ
+	0x013256BC MOV X3, X22
+	0x013256C0 MOV X4, X31
+	0x013256C4 BL 0x136706C
+	0x013256C8 MOV X25, X21
+	0x013256CC CBZ X24, 0x1325760
+	0x013256D0 LDR X8, [X20]
+	0x013256D4 MOV X0, X20
+	0x013256D8 LDP X9, X1, [X8 + 0x1B8]
+	0x013256DC BLR X9
+	0x013256E0 MOV X21, X0
+	0x013256E4 MOV X0, X24
+	0x013256E8 MOV X1, X31
+	0x013256EC BL 0x1370A38
+	0x013256F0 CBZ X21, 0x1325B6C
+	0x013256F4 LDR X8, [X21]
+	0x013256F8 LDR X1, [X23]
+	0x013256FC MOV X22, X0
+	0x01325700 LDRH W9, [X8 + 0x12E]
+	0x01325704 CBZ X9, 0x1325728
+	0x01325708 LDR X10, [X8 + 0xB0]
+	0x0132570C ADD X10, X10, 0x8
+	0x01325710 LDUR X11, [X10 - 0x8]
+	0x01325714 CMP X11, X1
+	0x01325718 B.EQ 0x1325738
+	0x0132571C SUBS X9, X9, 0x1
+	0x01325720 ADD X10, X10, 0x10
+	0x01325724 B.NE 0x1325710
+	0x01325728 MOV X0, X21
+	0x0132572C MOVZ W2, 0x1
+	0x01325730 BL 0xD54F0C
+	0x01325734 B 0x1325748
+	0x01325738 LDR W9, [X10]
+	0x0132573C ADD W9, W9, 0x1
+	0x01325740 ADD X8, X8, W9, 0x4, SXTW
+	0x01325744 ADD X0, X8, 0x138
+	0x01325748 LDP X8, X4, [X0]
+	0x0132574C MOV X0, X21
+	0x01325750 MOVZ W1, 0x4
+	0x01325754 MOV X2, X22
+	0x01325758 MOV X3, X31
+	0x0132575C BLR X8
+	0x01325760 LDR X8, [X25]
+	0x01325764 LDR X0, [X8 + 0x20]
+	0x01325768 ADD X8, X0, 0x135
+	0x0132576C LDRH W8, [X8]
+	0x01325770 TBNZ X8, 0x0, 0x1325778
+	0x01325774 BL 0xD54BD8
+	0x01325778 LDR X8, [X0 + 0xC0]
+	0x0132577C ADD X0, X31, 0x60
+	0x01325780 LDR X8, [X8 + 0x8]
+	0x01325784 LDR X1, [X8 + 0x80]
+	0x01325788 BL 0xD1D5D8
+	0x0132578C LDRB W8, [X0]
+	0x01325790 CBZ W8, 0x1325818
+	0x01325794 LDR X21, [X27]
+	0x01325798 LDR X8, [X21 + 0x20]
+	0x0132579C ADD X9, X8, 0x135
+	0x013257A0 LDRH W9, [X9]
+	0x013257A4 TBNZ X9, 0x0, 0x13257C0
+	0x013257A8 MOV X0, X8
+	0x013257AC BL 0xD54BD8
+	0x013257B0 LDR X8, [X21 + 0x20]
+	0x013257B4 ADD X9, X8, 0x135
+	0x013257B8 LDRH W9, [X9]
+	0x013257BC B 0x13257C4
+	0x013257C0 MOV X0, X8
+	0x013257C4 LDR X10, [X0 + 0xC0]
+	0x013257C8 LDR X10, [X10]
+	0x013257CC LDR W21, [X10 + 0xFC]
+	0x013257D0 TBNZ X9, 0x0, 0x13257E0
+	0x013257D4 MOV X0, X8
+	0x013257D8 BL 0xD54BD8
+	0x013257DC MOV X8, X0
+	0x013257E0 LDR X8, [X8 + 0xC0]
+	0x013257E4 ADD X0, X31, 0x60
+	0x013257E8 LDR X8, [X8 + 0x8]
+	0x013257EC LDR X8, [X8 + 0x80]
+	0x013257F0 ADD X1, X8, 0x20
+	0x013257F4 BL 0xD1D5D8
+	0x013257F8 MOV X1, X0
+	0x013257FC ADD X0, X31, 0x6C
+	0x01325800 MOV X2, X21
+	0x01325804 BL 0x1D185E0
+	0x01325808 CBZ X19, 0x1325B6C
+	0x0132580C LDR W1, [X31 + 0x6C]
+	0x01325810 MOV X0, X19
+	0x01325814 BL 0x1325B70
+	0x01325818 LDR X8, [X28]
+	0x0132581C LDR X0, [X8 + 0x20]
+	0x01325820 ADD X8, X0, 0x135
+	0x01325824 LDRH W8, [X8]
+	0x01325828 TBNZ X8, 0x0, 0x1325830
+	0x0132582C BL 0xD54BD8
+	0x01325830 LDR X8, [X0 + 0xC0]
+	0x01325834 ADD X0, X31, 0x58
+	0x01325838 LDR X8, [X8 + 0x8]
+	0x0132583C LDR X1, [X8 + 0x80]
+	0x01325840 BL 0xD1D5D8
+	0x01325844 LDRB W8, [X0]
+	0x01325848 CBZ W8, 0x13258D0
+	0x0132584C LDR X21, [X29]
+	0x01325850 LDR X8, [X21 + 0x20]
+	0x01325854 ADD X9, X8, 0x135
+	0x01325858 LDRH W9, [X9]
+	0x0132585C TBNZ X9, 0x0, 0x1325878
+	0x01325860 MOV X0, X8
+	0x01325864 BL 0xD54BD8
+	0x01325868 LDR X8, [X21 + 0x20]
+	0x0132586C ADD X9, X8, 0x135
+	0x01325870 LDRH W9, [X9]
+	0x01325874 B 0x132587C
+	0x01325878 MOV X0, X8
+	0x0132587C LDR X10, [X0 + 0xC0]
+	0x01325880 LDR X10, [X10]
+	0x01325884 LDR W21, [X10 + 0xFC]
+	0x01325888 TBNZ X9, 0x0, 0x1325898
+	0x0132588C MOV X0, X8
+	0x01325890 BL 0xD54BD8
+
+ISIL:
+	001 Move [X31-64], X30
+	002 Move [X31+16], X24
+	003 Move [X31+24], X23
+	004 Move [X31+32], X22
+	005 Move [X31+40], X21
+	006 Move [X31+48], X20
+	007 Move [X31+56], X19
+	008 Move X20, X3
+	009 Move W8, [0xD37608]
+	010 Move X24, [0xB163F8]
+	011 Move X22, X2
+	012 Move X19, X1
+	013 Move X21, X0
+	014 Move TEMP, X8
+	015 And TEMP, TEMP, 1
+	016 Compare TEMP, 1
+	017 JumpIfEqual {26}
+	018 Move X0, [0xB16460]
+	019 Call 0xD215B4
+	020 Move X0, [0xB163F8]
+	021 Call 0xD215B4
+	022 Move X0, [0xB166B0]
+	023 Call 0xD215B4
+	024 Move W8, 1
+	025 Move [X23+1544], W8
+	026 Move X0, [X24]
+	027 Move W8, [X0+228]
+	028 Compare W8, 0
+	029 Invalid "Jump target not found in method."
+	030 Call 0xD216E8
+	031 Move X0, X21
+	032 Move X1, X19
+	033 Move X24, [0xB166B0]
+	034 Move X2, X22
+	035 Call JsonPosition.FormatMessage, X0, X1, X2
+	036 Move X22, X0
+	037 Compare X21, 0
+	038 JumpIfEqual {80}
+	039 Move X8, [X21]
+	040 Move X23, [0xB16460]
+	041 NotImplemented "Instruction LDRH not yet implemented."
+	042 Move X1, [X23]
+	043 Compare X9, 0
+	044 JumpIfEqual {51}
+	045 Move X10, [X8+176]
+	046 Add X10, X10, 8
+	047 NotImplemented "Instruction LDUR not yet implemented."
+	048 NotImplemented "Instruction CMP not yet implemented."
+	049 Subtract X9, X9, 1
+	050 Add X10, X10, 16
+	051 Move X0, X21
+	052 Move W2, W31
+	053 Call 0xD58F0C
+	054 NotImplemented "Instruction LDRSW not yet implemented."
+	055 Add X8, X8, X9
+	056 Add X0, X8, 312
+	057 Move X8, [X0]
+	058 Move X1, [X0+8]
+	059 Move X0, X21
+	060 NotImplemented "Instruction BLR not yet implemented."
+	061 Move TEMP, X0
+	062 And TEMP, TEMP, 1
+	063 Compare TEMP, 1
+	064 JumpIfNotEqual {79}
+	065 Move X8, [X21]
+	066 Move X1, [X23]
+	067 NotImplemented "Instruction LDRH not yet implemented."
+	068 Compare X9, 0
+	069 JumpIfEqual {76}
+	070 Move X10, [X8+176]
+	071 Add X10, X10, 8
+	072 NotImplemented "Instruction LDUR not yet implemented."
+	073 NotImplemented "Instruction CMP not yet implemented."
+	074 Subtract X9, X9, 1
+	075 Add X10, X10, 16
+	076 Move X0, X21
+	077 Move W2, 1
+	078 Call 0xD58F0C
+	079 Move W21, W31
+	080 Move W23, W31
+	081 Move W9, [X10]
+	082 Add W9, W9, 1
+	083 Add X8, X8, W9
+	084 Add X0, X8, 312
+	085 Move X8, [X0]
+	086 Move X1, [X0+8]
+	087 Move X0, X21
+	088 NotImplemented "Instruction BLR not yet implemented."
+	089 Move X8, [X21]
+	090 Move X1, [X23]
+	091 Move W23, W0
+	092 NotImplemented "Instruction LDRH not yet implemented."
+	093 Compare X9, 0
+	094 JumpIfEqual {101}
+	095 Move X10, [X8+176]
+	096 Add X10, X10, 8
+	097 NotImplemented "Instruction LDUR not yet implemented."
+	098 NotImplemented "Instruction CMP not yet implemented."
+	099 Subtract X9, X9, 1
+	100 Add X10, X10, 16
+	101 Move X0, X21
+	102 Move W2, 2
+	103 Call 0xD58F0C
+	104 Move W9, [X10]
+	105 Add W9, W9, 2
+	106 Add X8, X8, W9
+	107 Add X0, X8, 312
+	108 Move X8, [X0]
+	109 Move X1, [X0+8]
+	110 Move X0, X21
+	111 NotImplemented "Instruction BLR not yet implemented."
+	112 Move W21, W0
+	113 Move X0, [X24]
+	114 Call 0xD21804
+	115 Move X1, X22
+	116 Move X2, X20
+	117 Move X24, X0
+	118 Call JsonException..ctor, X0, X1, X2
+	119 Move [X24+152], X19
+	120 Move X0, X24
+	121 Move [X24+140], W23
+	122 Move [X24+144], W21
+	123 Move X20, [X31+48]
+	124 Move X19, [X31+56]
+	125 Move X22, [X31+32]
+	126 Move X21, [X31+40]
+	127 Move X24, [X31+16]
+	128 Move X23, [X31+24]
+	129 Move X30, [X31+64]
+	130 Return X0
+

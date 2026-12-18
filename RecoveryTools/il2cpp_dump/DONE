@@ -1,0 +1,33 @@
+IL2CPP base dump of Death Park (com.eg.deathpark), Unity 6000.0.66f2, metadata v31, libil2cpp.so arm64-v8a.
+Created 2026-11-25 by the stage371-gamecode agent. Inputs read-only from /home/user/park/apk/apkdata.
+
+Contents
+  il2cppdumper/            Il2CppDumper 6.7.46 (net6 build, run with Unity's bundled .NET 6 runtime)
+    dump.cs                all types/fields/methods with field offsets and method VAs ("RVA" = VA here)
+    script.json            ScriptMethod (71,782 method VAs + C signatures), ScriptString (15,998 literals),
+                           ScriptMetadata (4,004 TypeInfo slots), ScriptMetadataMethod (18,961 MethodInfo slots)
+    stringliteral.json     string literals
+    il2cpp.h               C structs for Ghidra/IDA (NOTE: explicit-layout structs such as UnityEngine.Color32
+                           are emitted as plain structs: Color32_Fields is 8 bytes instead of 4; see il2cpp_ghidra.h)
+    il2cpp_ghidra.h        header converted for Ghidra's C parser (explicit-layout structs fixed)
+    DummyDll/              87 dummy assemblies with [Token]/[Address]/[FieldOffset] attributes
+  diffable-cs/             Cpp2IL 2022.1.0-pre-release.21 "diffable C#" with custom attributes decoded
+                           (SerializeField, Header, Range, Tooltip, HideInInspector, ...).
+                           WARNING: Cpp2IL prints the FILE OFFSET as "RVA"; VA = file offset + 0x4000 for code.
+  isil/                    Cpp2IL ISIL dump. WARNING: unreliable for this binary (disassembles from a wrong
+                           address because of the segment VA/offset delta); do not use for code reading.
+  ghidra_decomp/<Class>.c  Ghidra 11.4.2 headless decompilations (one file per class, all methods incl. nested
+                           compiler-generated types), produced by tools/ghidra_scripts/DecompileIl2CppClasses.java
+  readable/<Class>.txt     post-processed copies: string literals inlined (STR("...")), inferred TypeInfo names
+  scrambled_typeinfo_inferred.json
+                           6,390 TypeInfo slots (VA 0x1ED4038..0x1EE07E0) hold scrambled values in the APK file
+                           (the library links libpairipcore.so; Il2CppDumper cannot label them). Their types were
+                           inferred from the code that uses them (object_new + .ctor, .cctor/accessor static
+                           access, class-init + static call vote); see the "rule"/"share" fields. Not decoded.
+
+Address facts
+  .text/il2cpp code: VA = file offset + 0x4000; .data.rel.ro/.got: VA = offset + 0x8000; .data/.bss: + 0xC000.
+  CodeRegistration 0x1D22BC8, MetadataRegistration 0x1D78990.
+
+Tools: /home/user/park/tools/{cpp2il,il2cppdumper,ghidra,ghidra_scripts,il2cpp_scripts}; Ghidra project
+/home/user/park/tools/ghidra_proj (program "libil2cpp.so", header types + names applied, no auto-analysis).

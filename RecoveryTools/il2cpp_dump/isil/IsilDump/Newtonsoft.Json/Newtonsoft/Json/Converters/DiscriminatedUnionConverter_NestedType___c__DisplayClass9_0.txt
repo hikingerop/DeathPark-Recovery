@@ -1,0 +1,37 @@
+Type: Newtonsoft.Json.Converters.DiscriminatedUnionConverter+<>c__DisplayClass9_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x01390498 LDRB W8, [X20 + 0x95E]
+	0x0139049C LDR X21, [X21 + 0x590]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <ReadJson>b__0(Newtonsoft.Json.Converters.DiscriminatedUnionConverter+UnionCase c)
+
+Disassembly:
+	0x013908CC LDR X8, [X8 + 0x40]
+	0x013908D0 LDR X9, [X1 + 0x40]
+	0x013908D4 CMP X8, X9
+	0x013908D8 B.NE 0x1390ABC
+	0x013908DC BL 0xD1D6F4
+	0x013908E0 LDR X24, [X0]
+	0x013908E4 STR X24, [X31 + 0x38]
+	0x013908E8 B 0x1390938
+
+ISIL:
+	001 Compare X1, 0
+	002 JumpIfEqual {9}
+	003 Move X8, [X1+24]
+	004 Move X1, [X0+16]
+	005 Move X2, X31
+	006 Move X0, X8
+	007 Call String.op_Equality, X0, X1
+	008 Return X0
+	009 Move [X31-16], X30
+	010 Call 0xD21814
+

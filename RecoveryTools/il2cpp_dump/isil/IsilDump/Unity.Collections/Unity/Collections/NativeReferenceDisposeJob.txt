@@ -1,0 +1,30 @@
+Type: Unity.Collections.NativeReferenceDisposeJob
+
+Method: System.Void Execute()
+
+Disassembly:
+	0x017AD948 LDR X0, [X21]
+	0x017AD94C LDR W9, [X0 + 0xE4]
+	0x017AD950 CBNZ W9, 0x17AD958
+	0x017AD954 BL 0xD1D6E8
+	0x017AD958 MOV X0, X20
+	0x017AD95C MOV X1, X31
+	0x017AD960 BL 0x1A36FB0
+	0x017AD964 TBZ X0, 0x0, 0x17AD9A0
+	0x017AD968 LDR X8, [X19 + 0x78]
+	0x017AD96C CBZ X8, 0x17AD9B0
+
+ISIL:
+	001 Move X8, X0
+	002 Move X0, [X0]
+	003 Compare X0, 0
+	004 JumpIfEqual {12}
+	005 Move W3, [X8+8]
+	006 Move W1, 1
+	007 Move X2, X31
+	008 Move W4, 1
+	009 Move W5, 1
+	010 Call Array.Resize, X0, X1, X2, X3, X4, X5
+	011 Return 
+	012 Return 
+

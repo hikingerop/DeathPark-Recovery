@@ -1,0 +1,30 @@
+Type: System.Diagnostics.DebuggableAttribute
+
+Method: System.Void .ctor(System.Diagnostics.DebuggableAttribute+DebuggingModes modes)
+
+Disassembly:
+	0x01246864 LDP X2, X1, [X8 + 0x158]
+	0x01246868 LDP X30, X21, [X31], #0x20
+	0x0124686C BR X2
+	0x01246870 LDRSW X9, [X10]
+	0x01246874 ADD X8, X8, X9, 0x4, LSL
+	0x01246878 ADD X0, X8, 0x138
+	0x0124687C LDP X3, X2, [X0]
+	0x01246880 MOV X0, X20
+	0x01246884 MOV X1, X19
+	0x01246888 LDP X20, X19, [X31 + 0x10]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W19, W1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Attribute..ctor, X0
+	008 Move [X20+16], W19
+	009 Move X20, [X31+16]
+	010 Move X19, [X31+24]
+	011 Move X30, [X31+32]
+	012 Return 
+

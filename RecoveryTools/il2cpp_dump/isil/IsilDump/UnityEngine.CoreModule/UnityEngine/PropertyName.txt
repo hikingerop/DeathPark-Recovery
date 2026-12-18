@@ -1,0 +1,229 @@
+Type: UnityEngine.PropertyName
+
+Method: System.Void .ctor(System.String name)
+
+Disassembly:
+	0x01A2E684 ADRP X21, 0x62F000
+	0x01A2E688 MOV W19, W1
+	0x01A2E68C MOV X20, X0
+	0x01A2E690 LDR X2, [X21 + 0xF30]
+	0x01A2E694 CBNZ X2, 0x1A2E6AC
+	0x01A2E698 ADRP X0, 0xFFFFFFFFFEC1C000
+	0x01A2E69C ADD X0, X0, 0xB51
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X0
+	004 Move X0, X1
+	005 Call PropertyNameUtils.PropertyNameFromString, X0
+	006 Move [X19], W0
+	007 Move X30, [X31+16]
+	008 Move X19, [X31+24]
+	009 Return 
+
+Method: System.Void .ctor(UnityEngine.PropertyName other)
+
+Disassembly:
+	0x01A2E6A0 BL 0xD1D578
+	0x01A2E6A4 MOV X2, X0
+
+ISIL:
+	001 Move [X0], W1
+	002 Return 
+
+Method: System.Boolean IsNullOrEmpty(UnityEngine.PropertyName prop)
+
+Disassembly:
+	0x01A2E6A8 STR X0, [X21 + 0xF30]
+	0x01A2E6AC AND W1, W19, 0x1
+	0x01A2E6B0 MOV X0, X20
+
+ISIL:
+	001 NotImplemented "Instruction CMP not yet implemented."
+	002 NotImplemented "Instruction CSET not yet implemented."
+	003 Return X0
+
+Method: System.Boolean op_Equality(UnityEngine.PropertyName lhs, UnityEngine.PropertyName rhs)
+
+Disassembly:
+	0x01A2E6B4 LDP X20, X19, [X31 + 0x10]
+	0x01A2E6B8 LDP X30, X21, [X31], #0x20
+	0x01A2E6BC BR X2
+
+ISIL:
+	001 NotImplemented "Instruction CMP not yet implemented."
+	002 NotImplemented "Instruction CSET not yet implemented."
+	003 Return X0
+
+Method: System.Int32 GetHashCode()
+
+Disassembly:
+	0x01A2E6C0 STR X30, [X31 - 0x20]!
+	0x01A2E6C4 STP X20, X19, [X31 + 0x10]
+
+ISIL:
+	001 Move W0, [X0]
+	002 Return X0
+
+Method: System.Boolean Equals(System.Object other)
+
+Disassembly:
+	0x01A2E6C8 ADRP X19, 0x62F000
+	0x01A2E6CC MOV X20, X0
+	0x01A2E6D0 LDRB W8, [X19 + 0xF24]
+	0x01A2E6D4 TBNZ X8, 0x0, 0x1A2E6EC
+	0x01A2E6D8 ADRP X0, 0x434000
+	0x01A2E6DC LDR X0, [X0 + 0xF0]
+	0x01A2E6E0 BL 0xD1D5B4
+	0x01A2E6E4 MOVZ W8, 0x1
+	0x01A2E6E8 STRB W8, [X19 + 0xF24]
+	0x01A2E6EC CBZ X20, 0x1A2E734
+	0x01A2E6F0 LDR X19, [X20 + 0x10]
+	0x01A2E6F4 CBNZ X19, 0x1A2E704
+	0x01A2E6F8 MOV X0, X20
+	0x01A2E6FC MOV X1, X31
+	0x01A2E700 BL 0x1A3A2E4
+	0x01A2E704 ADRP X20, 0x62F000
+	0x01A2E708 LDR X1, [X20 + 0xF38]
+	0x01A2E70C CBNZ X1, 0x1A2E724
+	0x01A2E710 ADRP X0, 0xFFFFFFFFFEC29000
+	0x01A2E714 ADD X0, X0, 0xC02
+	0x01A2E718 BL 0xD1D578
+	0x01A2E71C MOV X1, X0
+	0x01A2E720 STR X0, [X20 + 0xF38]
+	0x01A2E724 MOV X0, X19
+	0x01A2E728 LDP X20, X19, [X31 + 0x10]
+	0x01A2E72C LDR X30, [X31], #0x20
+	0x01A2E730 BR X1
+	0x01A2E734 BL 0xD1D814
+	0x01A2E738 STR X30, [X31 - 0x20]!
+	0x01A2E73C STP X20, X19, [X31 + 0x10]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X20, X1
+	006 Move X19, X0
+	007 Move W8, [0x633DF8]
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x437F60]
+	013 Call 0xD215B4
+	014 Move W8, 1
+	015 Move [X21+3576], W8
+	016 Compare X20, 0
+	017 JumpIfEqual {22}
+	018 Move X8, [0x437F60]
+	019 Move X9, [X20]
+	020 Move X8, [X8]
+	021 NotImplemented "Instruction CMP not yet implemented."
+	022 Move W0, W31
+	023 Move X0, X20
+	024 Call 0xD216F4
+	025 Move W8, [X19]
+	026 Move W9, [X0]
+	027 NotImplemented "Instruction CMP not yet implemented."
+	028 NotImplemented "Instruction CSET not yet implemented."
+	029 Move X20, [X31+16]
+	030 Move X19, [X31+24]
+	031 Move X30, [X31+32]
+	032 Move X21, [X31+40]
+	033 Return X0
+
+Method: System.Boolean Equals(UnityEngine.PropertyName other)
+
+Disassembly:
+	0x01A2E740 ADRP X20, 0x62F000
+	0x01A2E744 MOV X19, X0
+	0x01A2E748 LDR X1, [X20 + 0xF38]
+	0x01A2E74C CBNZ X1, 0x1A2E764
+
+ISIL:
+	001 Move W8, [X0]
+	002 NotImplemented "Instruction CMP not yet implemented."
+	003 NotImplemented "Instruction CSET not yet implemented."
+	004 Return X0
+
+Method: UnityEngine.PropertyName op_Implicit(System.String name)
+
+Disassembly:
+	0x01A2E750 ADRP X0, 0xFFFFFFFFFEC29000
+
+ISIL:
+	001 Call PropertyNameUtils.PropertyNameFromString, X0
+	002 Return X0
+
+Method: System.String ToString()
+
+Disassembly:
+	0x01A2E754 ADD X0, X0, 0xC02
+	0x01A2E758 BL 0xD1D578
+	0x01A2E75C MOV X1, X0
+	0x01A2E760 STR X0, [X20 + 0xF38]
+	0x01A2E764 MOV X0, X19
+	0x01A2E768 LDP X20, X19, [X31 + 0x10]
+	0x01A2E76C LDR X30, [X31], #0x20
+	0x01A2E770 BR X1
+	0x01A2E774 B 0x1A2E778
+	0x01A2E778 STP X30, X21, [X31 - 0x20]!
+	0x01A2E77C STP X20, X19, [X31 + 0x10]
+	0x01A2E780 ADRP X20, 0x62F000
+	0x01A2E784 ADRP X21, 0x3EF000
+	0x01A2E788 MOV X19, X0
+	0x01A2E78C LDRB W8, [X20 + 0xF4A]
+	0x01A2E790 LDR X21, [X21 + 0xA10]
+	0x01A2E794 TBNZ X8, 0x0, 0x1A2E7AC
+	0x01A2E798 ADRP X0, 0x3EF000
+	0x01A2E79C LDR X0, [X0 + 0xA10]
+	0x01A2E7A0 BL 0xD1D5B4
+	0x01A2E7A4 MOVZ W8, 0x1
+	0x01A2E7A8 STRB W8, [X20 + 0xF4A]
+	0x01A2E7AC LDR X0, [X21]
+	0x01A2E7B0 LDR W8, [X0 + 0xE4]
+	0x01A2E7B4 CBNZ W8, 0x1A2E7BC
+	0x01A2E7B8 BL 0xD1D6E8
+	0x01A2E7BC MOV X0, X19
+	0x01A2E7C0 LDP X20, X19, [X31 + 0x10]
+	0x01A2E7C4 MOV X1, X31
+	0x01A2E7C8 LDP X30, X21, [X31], #0x20
+
+ISIL:
+	001 Subtract X31, X31, 48
+	002 Move [X31+16], X30
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move X19, X0
+	007 Move W8, [0x633DF9]
+	008 Move X20, [0x437F68]
+	009 Move TEMP, X8
+	010 And TEMP, TEMP, 1
+	011 Compare TEMP, 1
+	012 Invalid "Jump target not found in method."
+	013 Move X0, [0x437F68]
+	014 Call 0xD215B4
+	015 Move W8, 1
+	016 Move [X21+3577], W8
+	017 Add X1, X31, 12
+	018 Move X8, [0x3F4370]
+	019 Move W9, [X19]
+	020 Move X0, [X8+72]
+	021 Move [X31+12], W9
+	022 Call 0xD216F0
+	023 Move X8, [X20]
+	024 Move X1, X0
+	025 Move X2, X31
+	026 Move X0, X8
+	027 Call String.Format, X0, X1
+	028 Move X20, [X31+32]
+	029 Move X19, [X31+40]
+	030 Move X30, [X31+16]
+	031 Move X21, [X31+24]
+	032 Add X31, X31, 48
+	033 Return X0
+

@@ -1,0 +1,98 @@
+Type: UnityEngine.Purchasing.UnityPurchasingCallback
+
+Method: System.Void .ctor(System.Object object, System.IntPtr method)
+
+Disassembly:
+	0x0189B7DC MOV X0, X21
+	0x0189B7E0 BL 0xE09EDC
+	0x0189B7E4 BL 0xC44470
+	0x0189B7E8 LDR X8, [X0 + 0x10]
+	0x0189B7EC CBZ X8, 0x189B7FC
+	0x0189B7F0 LDP X1, X2, [X0 + 0x18]
+	0x0189B7F4 MOV X0, X8
+	0x0189B7F8 B 0x189B648
+	0x0189B7FC STR X30, [X31 - 0x10]!
+	0x0189B800 BL 0xD1D814
+	0x0189B804 STR X30, [X31 - 0x30]!
+	0x0189B808 STP X22, X21, [X31 + 0x10]
+	0x0189B80C STP X20, X19, [X31 + 0x20]
+	0x0189B810 ADRP X21, 0x7C0000
+	0x0189B814 ADRP X22, 0x583000
+	0x0189B818 MOV X19, X1
+	0x0189B81C LDRB W8, [X21 + 0x8F]
+	0x0189B820 LDR X22, [X22 + 0x578]
+	0x0189B824 MOV X20, X0
+	0x0189B828 TBNZ X8, 0x0, 0x189B840
+	0x0189B82C ADRP X0, 0x583000
+	0x0189B830 LDR X0, [X0 + 0x578]
+	0x0189B834 BL 0xD1D5B4
+	0x0189B838 MOVZ W8, 0x1
+	0x0189B83C STRB W8, [X21 + 0x8F]
+	0x0189B840 LDR X0, [X22]
+	0x0189B844 LDR W8, [X0 + 0xE4]
+	0x0189B848 CBNZ W8, 0x189B850
+	0x0189B84C BL 0xD1D6E8
+	0x0189B850 MOV X0, X20
+	0x0189B854 MOV X1, X19
+	0x0189B858 MOV X2, X31
+	0x0189B85C LDP X20, X19, [X31 + 0x20]
+	0x0189B860 LDP X22, X21, [X31 + 0x10]
+	0x0189B864 LDR X30, [X31], #0x30
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X8, [X2+8]
+	006 Move X19, X0
+	007 Move [X0+32], X1
+	008 Move [X0+40], X2
+	009 Move W21, [X2+82]
+	010 Move [X0+64], X0
+	011 Move X20, X1
+	012 Move [X0+16], X8
+	013 Move X0, X2
+	014 Call 0xD21670
+	015 Move TEMP, X0
+	016 And TEMP, TEMP, 1
+	017 Compare TEMP, 1
+	018 JumpIfNotEqual {22}
+	019 NotImplemented "Instruction CMP not yet implemented."
+	020 Add X8, X8, 2216
+	021 Move [X19+24], X8
+	022 Compare X20, 0
+	023 Invalid "Jump target not found in method."
+	024 Move X8, [X19+16]
+	025 Move X9, [X19+32]
+	026 Move [X19+24], X8
+	027 Move [X19+64], X9
+	028 Add X8, X8, 2120
+	029 Move [X19+56], X8
+	030 Move X20, [X31+16]
+	031 Move X19, [X31+24]
+	032 Move X30, [X31+32]
+	033 Move X21, [X31+40]
+	034 Return 
+	035 Add X1, X1, 2348
+	036 Move X0, X31
+	037 Call 0xD21830
+	038 Move X1, X31
+	039 Call 0xD216D8
+
+Method: System.Void Invoke(System.IntPtr subjectPtr, System.IntPtr payloadPtr, System.Int32 entitlementStatus)
+
+Disassembly:
+	0x0189B868 B 0x12CE348
+	0x0189B86C LDR W0, [X0]
+	0x0189B870 RET
+	0x0189B874 LDR X0, [X0 + 0x8]
+	0x0189B878 RET
+
+ISIL:
+	001 Move X8, [X0+64]
+	002 Move X4, [X0+40]
+	003 Move X5, [X0+24]
+	004 Move X0, X8
+	005 CallNoReturn X5
+

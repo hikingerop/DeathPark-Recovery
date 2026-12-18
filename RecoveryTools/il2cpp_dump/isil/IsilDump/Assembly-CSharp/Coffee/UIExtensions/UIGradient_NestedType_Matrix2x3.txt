@@ -1,0 +1,91 @@
+Type: Coffee.UIExtensions.UIGradient+Matrix2x3
+
+Method: System.Void .ctor(UnityEngine.Rect rect, System.Single cos, System.Single sin)
+
+Disassembly:
+	0x00E9060C LDR X9, [X8 + 0x338]
+	0x00E90610 LDR X1, [X8 + 0x340]
+	0x00E90614 BLR X9
+	0x00E90618 CBZ X0, 0xE90688
+	0x00E9061C LDR S0, [X19 + 0x88]
+	0x00E90620 MOV X1, X19
+	0x00E90624 MOVZ W2, 0x6
+	0x00E90628 BL 0xE87FC4
+	0x00E9062C LDRB W8, [X19 + 0x90]
+	0x00E90630 CBZ W8, 0xE90678
+	0x00E90634 LDR X8, [X19]
+	0x00E90638 MOV X0, X19
+	0x00E9063C LDR X9, [X8 + 0x2E8]
+	0x00E90640 LDR X1, [X8 + 0x2F0]
+	0x00E90644 BLR X9
+	0x00E90648 LDR X0, [X19 + 0x38]
+	0x00E9064C CBZ X0, 0xE90688
+	0x00E90650 LDR S0, [X19 + 0x60]
+	0x00E90654 LDR X8, [X0]
+	0x00E90658 LDP X20, X19, [X31 + 0x20]
+	0x00E9065C FCMP S0, 0x0
+	0x00E90660 LDP X22, X21, [X31 + 0x10]
+	0x00E90664 LDR X2, [X8 + 0x2D0]
+
+ISIL:
+	001 NotImplemented "Instruction FDIV not yet implemented."
+	002 Move S16, -0.5
+	003 NotImplemented "Instruction FNEG not yet implemented."
+	004 NotImplemented "Instruction FDIV not yet implemented."
+	005 Subtract S0, S16, S0
+	006 NotImplemented "Instruction FDIV not yet implemented."
+	007 Subtract S1, S16, S1
+	008 Multiply S16, S0, S4
+	009 Multiply S0, S0, S5
+	010 Multiply S17, S1, S5
+	011 Multiply S1, S1, S4
+	012 NotImplemented "Instruction FDIV not yet implemented."
+	013 Add S0, S0, S1
+	014 NotImplemented "Instruction FDIV not yet implemented."
+	015 Move S5, 0.5
+	016 Add S0, S0, S5
+	017 Move [X0], S6
+	018 Move [X0+8], S7
+	019 NotImplemented "Instruction FDIV not yet implemented."
+	020 Subtract S4, S16, S17
+	021 Add S1, S4, S5
+	022 Move [X0+8], S1
+	023 Move [X0+16], S2
+	024 Move [X0+16], S3
+	025 Move [X0+24], S0
+	026 Return 
+
+Method: UnityEngine.Vector2 op_Multiply(Coffee.UIExtensions.UIGradient+Matrix2x3 m, UnityEngine.Vector2 v)
+
+Disassembly:
+	0x00E90668 LDR X3, [X8 + 0x2C8]
+	0x00E9066C CSET W1, GT
+	0x00E90670 LDP X30, X23, [X31], #0x30
+	0x00E90674 BR X3
+	0x00E90678 LDP X20, X19, [X31 + 0x20]
+	0x00E9067C LDP X22, X21, [X31 + 0x10]
+	0x00E90680 LDP X30, X23, [X31], #0x30
+	0x00E90684 RET
+	0x00E90688 BL 0xD1D814
+	0x00E9068C BL 0xD1D81C
+	0x00E90690 STP X30, X21, [X31 - 0x20]!
+	0x00E90694 STP X20, X19, [X31 + 0x10]
+	0x00E90698 ADRP X21, 0x11C6000
+
+ISIL:
+	001 Move S2, [X0]
+	002 Move S3, [X0+4]
+	003 Move S6, [X0+20]
+	004 Move S4, [X0+12]
+	005 Move S5, [X0+16]
+	006 Multiply S2, S0, S2
+	007 Multiply S3, S1, S3
+	008 Multiply S0, S0, S4
+	009 Multiply S1, S1, S5
+	010 Add S2, S2, S3
+	011 Add S1, S0, S1
+	012 Move S0, [X0+8]
+	013 Add S0, S0, S2
+	014 Add S1, S6, S1
+	015 Return X0
+

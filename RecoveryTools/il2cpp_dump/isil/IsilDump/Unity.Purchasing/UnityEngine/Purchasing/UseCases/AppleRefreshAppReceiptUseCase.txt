@@ -1,0 +1,35 @@
+Type: UnityEngine.Purchasing.UseCases.AppleRefreshAppReceiptUseCase
+
+Method: System.Void .ctor(UnityEngine.Purchasing.IAppleStoreCallbacks appleStoreCallbacks, UnityEngine.Purchasing.INativeAppleStore nativeStore)
+
+Disassembly:
+	0x018D9894 LDR X24, [X24 + 0x9A8]
+	0x018D9898 MOV W20, W31
+	0x018D989C MOV W22, W31
+	0x018D98A0 BL 0x18D8DEC
+	0x018D98A4 CMP W22, W0
+	0x018D98A8 B.GE 0x18D98F8
+	0x018D98AC LDR X0, [X26 + 0x10]
+	0x018D98B0 CBZ X0, 0x18D9AA4
+	0x018D98B4 MOV W1, W22
+	0x018D98B8 BL 0x18D9550
+	0x018D98BC CBZ X0, 0x18D9AA4
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X20, X1
+	006 Move X1, X31
+	007 Move X19, X2
+	008 Move X21, X0
+	009 Call Object..ctor, X0
+	010 Move [X21+16], X20
+	011 Move [X21+24], X19
+	012 Move X20, [X31+16]
+	013 Move X19, [X31+24]
+	014 Move X30, [X31+32]
+	015 Move X21, [X31+40]
+	016 Return 
+

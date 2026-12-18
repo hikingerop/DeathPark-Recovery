@@ -1,0 +1,206 @@
+Type: System.Runtime.Remoting.Proxies.ProxyAttribute
+
+Method: System.MarshalByRefObject CreateInstance(System.Type serverType)
+
+Disassembly:
+	0x011A1AF8 BL 0xD1DB94
+	0x011A1AFC MOV X1, X31
+	0x011A1B00 LDR X8, [X19 + 0x50]
+	0x011A1B04 CBZ X8, 0x11A1B6C
+	0x011A1B08 BL 0x11A1C5C
+	0x011A1B0C ADRP X21, 0xC7D000
+	0x011A1B10 MOV X20, X0
+	0x011A1B14 LDR X21, [X21 + 0x108]
+	0x011A1B18 LDR X0, [X21]
+	0x011A1B1C LDR W8, [X0 + 0xE4]
+	0x011A1B20 CBNZ W8, 0x11A1B2C
+	0x011A1B24 BL 0xD1D6E8
+	0x011A1B28 LDR X0, [X21]
+	0x011A1B2C LDR X8, [X0 + 0xB8]
+	0x011A1B30 LDR X1, [X8]
+	0x011A1B34 MOV X0, X20
+	0x011A1B38 MOV X2, X31
+	0x011A1B3C BL 0x12AF590
+	0x011A1B40 TBZ X0, 0x0, 0x11A1BBC
+	0x011A1B44 MOV X0, X19
+	0x011A1B48 MOV X1, X20
+	0x011A1B4C BL 0x11A13A8
+	0x011A1B50 MOVZ W8, 0x2
+	0x011A1B54 STR X31, [X19 + 0x48]
+	0x011A1B58 STR W8, [X19 + 0x20]
+	0x011A1B5C LDP X20, X19, [X31 + 0x20]
+	0x011A1B60 LDP X22, X21, [X31 + 0x10]
+	0x011A1B64 LDR X30, [X31], #0x30
+	0x011A1B68 RET
+	0x011A1B6C BL 0xD1D814
+	0x011A1B70 B 0x11A1B84
+	0x011A1B74 B 0x11A1B84
+	0x011A1B78 B 0x11A1B84
+	0x011A1B7C B 0x11A1B84
+	0x011A1B80 B 0x11A1B84
+	0x011A1B84 MOV X20, X0
+	0x011A1B88 CMP W1, 0x1
+	0x011A1B8C B.NE 0x11A1C50
+	0x011A1B90 MOV X0, X20
+	0x011A1B94 BL 0x1D18610
+	0x011A1B98 ADRP X8, 0xC7D000
+	0x011A1B9C MOV X20, X0
+	0x011A1BA0 LDR X8, [X8 + 0x370]
+	0x011A1BA4 LDR X9, [X0]
+	0x011A1BA8 LDR X0, [X8 + 0x10]
+	0x011A1BAC LDR X1, [X9]
+	0x011A1BB0 BL 0xD1DC1C
+	0x011A1BB4 TBZ X0, 0x0, 0x11A1C28
+	0x011A1BB8 BL 0x1D18620
+	0x011A1BBC LDR X0, [X19 + 0x48]
+	0x011A1BC0 CBZ X0, 0x11A1C24
+	0x011A1BC4 LDR X8, [X0]
+	0x011A1BC8 LDR X9, [X8 + 0x248]
+	0x011A1BCC LDR X1, [X8 + 0x250]
+	0x011A1BD0 BLR X9
+	0x011A1BD4 CBZ X0, 0x11A1C04
+	0x011A1BD8 ADRP X8, 0xC8C000
+	0x011A1BDC MOV X20, X0
+	0x011A1BE0 LDR X8, [X8 + 0x530]
+	0x011A1BE4 LDR X21, [X8]
+	0x011A1BE8 MOV X1, X21
+	0x011A1BEC BL 0xD1D6EC
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X19, X1
+	006 Move W8, [0xEBA752]
+	007 Move X20, [0xC8FCC0]
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {20}
+	012 Move X0, [0xC8FCC0]
+	013 Call 0xD215B4
+	014 Move X0, [0xC8FD30]
+	015 Call 0xD215B4
+	016 Move X0, [0xC90328]
+	017 Call 0xD215B4
+	018 Move W8, 1
+	019 Move [X21+1874], W8
+	020 Move X0, [X20]
+	021 Move W8, [X0+228]
+	022 Move X21, [0xC90328]
+	023 Compare W8, 0
+	024 JumpIfNotEqual {27}
+	025 Call 0xD216E8
+	026 Move X0, [X20]
+	027 Move X8, [X0+184]
+	028 Move X0, [X21]
+	029 Move X20, [X8+24]
+	030 Call 0xD21804
+	031 Move X1, X19
+	032 Move X2, X31
+	033 Move X21, X0
+	034 Call RealProxy..ctor, X0, X1, X2, X3
+	035 Move X0, X19
+	036 Move X1, X20
+	037 Move X2, X31
+	038 Move [X21+88], W31
+	039 Call ActivationServices.CreateConstructionCall, X0, X1, X2
+	040 Move X8, [X21]
+	041 Move [X21+96], X0
+	042 Move X0, X21
+	043 Move X9, [X8+424]
+	044 Move X1, [X8+432]
+	045 NotImplemented "Instruction BLR not yet implemented."
+	046 Compare X0, 0
+	047 JumpIfEqual {58}
+	048 Move X8, [0xC8FD30]
+	049 Move X1, [X8]
+	050 Move X8, [X0]
+	051 Move W10, [X8+304]
+	052 Move W9, [X1+304]
+	053 NotImplemented "Instruction CMP not yet implemented."
+	054 Move X8, [X8+200]
+	055 Add X8, X8, X9
+	056 NotImplemented "Instruction LDUR not yet implemented."
+	057 NotImplemented "Instruction CMP not yet implemented."
+	058 Move X20, [X31+16]
+	059 Move X19, [X31+24]
+	060 Move X30, [X31+32]
+	061 Move X21, [X31+40]
+	062 Return X0
+	063 Call 0xD21B94
+
+Method: System.Runtime.Remoting.Proxies.RealProxy CreateProxy(System.Runtime.Remoting.ObjRef objRef, System.Type serverType, System.Object serverObject, System.Runtime.Remoting.Contexts.Context serverContext)
+
+Disassembly:
+	0x011A1BF0 MOV X1, X0
+	0x011A1BF4 CBNZ X0, 0x11A1C08
+	0x011A1BF8 MOV X0, X20
+	0x011A1BFC MOV X1, X21
+	0x011A1C00 BL 0xD1DB94
+	0x011A1C04 MOV X1, X31
+	0x011A1C08 MOV X0, X19
+	0x011A1C0C BL 0x11A1434
+	0x011A1C10 MOV X0, X19
+	0x011A1C14 LDP X20, X19, [X31 + 0x20]
+	0x011A1C18 LDP X22, X21, [X31 + 0x10]
+	0x011A1C1C LDR X30, [X31], #0x30
+	0x011A1C20 B 0x11A1718
+	0x011A1C24 BL 0xD1D814
+	0x011A1C28 MOVZ W0, 0x8
+	0x011A1C2C BL 0x1D18640
+	0x011A1C30 LDR X8, [X20]
+	0x011A1C34 STR X8, [X0]
+	0x011A1C38 ADRP X1, 0xB7D000
+	0x011A1C3C ADD X1, X1, 0xA48
+	0x011A1C40 MOV X2, X31
+	0x011A1C44 BL 0x1D18650
+	0x011A1C48 MOV X20, X0
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move X19, X2
+	007 Move W8, [0xEBA753]
+	008 Move X22, [0xC8FE48]
+	009 Move X20, X1
+	010 Move TEMP, X8
+	011 And TEMP, TEMP, 1
+	012 Compare TEMP, 1
+	013 JumpIfEqual {18}
+	014 Move X0, [0xC8FE48]
+	015 Call 0xD215B4
+	016 Move W8, 1
+	017 Move [X21+1875], W8
+	018 Move X0, [X22]
+	019 Move W8, [X0+228]
+	020 Compare W8, 0
+	021 JumpIfNotEqual {23}
+	022 Call 0xD216E8
+	023 Move X0, X20
+	024 Move X1, X19
+	025 Call RemotingServices.GetProxyForRemoteObject, X0, X1
+	026 Call RemotingServices.GetRealProxy, X0
+
+Method: System.Void GetPropertiesForNewContext(System.Runtime.Remoting.Activation.IConstructionCallMessage msg)
+
+Disassembly:
+	0x011A1C4C BL 0x1D18620
+
+ISIL:
+	001 Return 
+
+Method: System.Boolean IsContextOK(System.Runtime.Remoting.Contexts.Context ctx, System.Runtime.Remoting.Activation.IConstructionCallMessage msg)
+
+Disassembly:
+	0x011A1C50 MOV X0, X20
+	0x011A1C54 BL 0xE09EDC
+
+ISIL:
+	001 Move W0, 1
+	002 Return X0
+

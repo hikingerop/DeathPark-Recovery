@@ -1,0 +1,55 @@
+Type: System.Text.UTF7Encoding+Decoder
+
+Method: System.Void .ctor(System.Text.UTF7Encoding encoding)
+
+Disassembly:
+	0x01159354 SUB W9, W8, W21
+	0x01159358 CMP W9, W19
+
+ISIL:
+	001 Move X2, X31
+	002 Call DecoderNLS..ctor, X0, X1
+	003 Return 
+
+Method: System.Void Reset()
+
+Disassembly:
+	0x0115955C STR X30, [X31 - 0x20]!
+	0x01159560 STP X20, X19, [X31 + 0x10]
+	0x01159564 CBZ X1, 0x1159590
+	0x01159568 CBZ X3, 0x1159590
+	0x0115956C ORR W8, W4, W2, 0x0
+	0x01159570 TBNZ X8, 0x1F, 0x11595E8
+	0x01159574 LDR X8, [X0]
+	0x01159578 LDP X20, X19, [X31 + 0x10]
+	0x0115957C MOV X5, X31
+	0x01159580 LDR X7, [X8 + 0x278]
+
+ISIL:
+	001 NotImplemented "Instruction MOVI not yet implemented."
+	002 Move X8, X0
+	003 Move X0, [X0+24]
+	004 Move [X8+56], W31
+	005 Move [X8+48], D0
+	006 Compare X0, 0
+	007 JumpIfEqual {12}
+	008 Move X8, [X0]
+	009 Move X2, [X8+424]
+	010 Move X1, [X8+432]
+	011 CallNoReturn X2
+	012 Return 
+
+Method: System.Boolean get_HasState()
+
+Disassembly:
+	0x01159584 LDR X6, [X8 + 0x280]
+	0x01159588 LDR X30, [X31], #0x20
+	0x0115958C BR X7
+	0x01159590 ADRP X8, 0xCD2000
+
+ISIL:
+	001 Move W8, [X0+52]
+	002 Add W31, W8, 1
+	003 NotImplemented "Instruction CSET not yet implemented."
+	004 Return X0
+

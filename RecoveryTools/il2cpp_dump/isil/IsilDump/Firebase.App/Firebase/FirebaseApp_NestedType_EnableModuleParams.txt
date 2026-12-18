@@ -1,0 +1,103 @@
+Type: Firebase.FirebaseApp+EnableModuleParams
+
+Method: System.String get_CppModuleName()
+
+Disassembly:
+	0x00EE3D94 BL 0xD1D6E8
+	0x00EE3D98 LDR X0, [X19]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Void set_CppModuleName(System.String value)
+
+Disassembly:
+	0x00EE3D9C LDR X8, [X0 + 0xB8]
+	0x00EE3DA0 LDP X20, X19, [X31 + 0x10]
+
+ISIL:
+	001 Move [X0+16], X1
+	002 Return 
+
+Method: System.String get_CSharpClassName()
+
+Disassembly:
+	0x00EE3DA4 LDR X0, [X8]
+	0x00EE3DA8 LDR X30, [X31], #0x20
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Void set_CSharpClassName(System.String value)
+
+Disassembly:
+	0x00EE3DAC RET
+	0x00EE3DB0 CBZ X1, 0xEE3DC8
+
+ISIL:
+	001 Move [X0+24], X1
+	002 Return 
+
+Method: System.Boolean get_AlwaysEnable()
+
+Disassembly:
+	0x00EE3DB4 LDR X8, [X1 + 0x28]
+	0x00EE3DB8 LDR X0, [X1 + 0x40]
+
+ISIL:
+	001 Move W0, [X0+32]
+	002 Return X0
+
+Method: System.Void set_AlwaysEnable(System.Boolean value)
+
+Disassembly:
+	0x00EE3DBC LDR X2, [X1 + 0x18]
+	0x00EE3DC0 MOV X1, X8
+
+ISIL:
+	001 Move [X0+32], W1
+	002 Return 
+
+Method: System.Void .ctor(System.String csharp, System.String cpp, System.Boolean always = False)
+
+Disassembly:
+	0x00EE2320 LDR X0, [X8]
+	0x00EE2324 BL 0xD1D804
+	0x00EE2328 ADRP X8, 0xF3E000
+	0x00EE232C MOV X20, X0
+	0x00EE2330 LDR X8, [X8 + 0x3E0]
+	0x00EE2334 LDR X1, [X8]
+	0x00EE2338 BL 0x1011C90
+	0x00EE233C MOV X0, X19
+	0x00EE2340 MOV X1, X31
+	0x00EE2344 BL 0x1225490
+	0x00EE2348 CBZ X0, 0xEE2540
+	0x00EE234C LDR X0, [X0 + 0x90]
+	0x00EE2350 CBZ X0, 0xEE2540
+	0x00EE2354 ADRP X8, 0xF42000
+	0x00EE2358 LDR X8, [X8 + 0x870]
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move X21, X1
+	007 Move X1, X31
+	008 Move W19, W3
+	009 Move X20, X2
+	010 Move X22, X0
+	011 Call Object..ctor, X0
+	012 Move [X22+16], X20
+	013 Move [X22+24], X21
+	014 Move [X22+32], W19
+	015 Move X20, [X31+32]
+	016 Move X19, [X31+40]
+	017 Move X22, [X31+16]
+	018 Move X21, [X31+24]
+	019 Move X30, [X31+48]
+	020 Return 
+

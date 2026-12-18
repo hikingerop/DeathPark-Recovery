@@ -1,0 +1,47 @@
+Type: UnityEngine.Timeline.TimelineCreateUtilities+<>c__DisplayClass0_1
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x019CCA4C LDR X0, [X0 + 0x8A0]
+	0x019CCA50 BL 0xD1D5C8
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <GenerateUniqueActorName>b__1(UnityEngine.ScriptableObject x)
+
+Disassembly:
+	0x019CCF50 BL 0xD1D578
+	0x019CCF54 MOV X3, X0
+	0x019CCF58 STR X0, [X22 + 0xD30]
+	0x019CCF5C MOV X0, X21
+	0x019CCF60 MOV X1, X20
+	0x019CCF64 MOV X2, X19
+	0x019CCF68 LDP X20, X19, [X31 + 0x20]
+	0x019CCF6C LDP X22, X21, [X31 + 0x10]
+	0x019CCF70 LDR X30, [X31], #0x30
+	0x019CCF74 BR X3
+	0x019CCF78 SUB X31, X31, 0x60
+	0x019CCF7C STP X30, X21, [X31 + 0x40]
+
+ISIL:
+	001 Compare X1, 0
+	002 JumpIfEqual {15}
+	003 Move [X31-16], X30
+	004 Move [X31-8], X19
+	005 Move X19, X0
+	006 Move X0, X1
+	007 Move X1, X31
+	008 Call Object.get_name, X0
+	009 Move X1, [X19+16]
+	010 Move X2, X31
+	011 Move X30, [X31+16]
+	012 Move X19, [X31+24]
+	013 Call String.op_Equality, X0, X1
+	014 Return X0
+	015 Move W0, W31
+	016 Return X0
+

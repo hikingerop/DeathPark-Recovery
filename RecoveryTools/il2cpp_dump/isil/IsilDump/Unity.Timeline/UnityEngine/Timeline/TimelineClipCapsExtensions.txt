@@ -1,0 +1,129 @@
+Type: UnityEngine.Timeline.TimelineClipCapsExtensions
+
+Method: System.Boolean SupportsLooping(UnityEngine.Timeline.TimelineClip clip)
+
+Disassembly:
+	0x019BC8CC ADRP X21, 0x4A3000
+	0x019BC8D0 LDRB W8, [X20 + 0xB67]
+	0x019BC8D4 LDR X21, [X21 + 0xA78]
+	0x019BC8D8 MOV X19, X0
+	0x019BC8DC TBNZ X8, 0x0, 0x19BC8F4
+	0x019BC8E0 ADRP X0, 0x4A3000
+
+ISIL:
+	001 Compare X0, 0
+	002 JumpIfEqual {7}
+	003 Move [X31-16], X30
+	004 Call TimelineClip.get_clipCaps, X0
+	005 And W0, W0, 1
+	006 Move X30, [X31+16]
+	007 Return X0
+
+Method: System.Boolean SupportsExtrapolation(UnityEngine.Timeline.TimelineClip clip)
+
+Disassembly:
+	0x019BC8E4 LDR X0, [X0 + 0xA78]
+	0x019BC8E8 BL 0xD1D5B4
+	0x019BC8EC MOVZ W8, 0x1
+	0x019BC8F0 STRB W8, [X20 + 0xB67]
+	0x019BC8F4 LDR X0, [X21]
+	0x019BC8F8 LDR W8, [X0 + 0xE4]
+
+ISIL:
+	001 Compare X0, 0
+	002 JumpIfEqual {9}
+	003 Move [X31-16], X30
+	004 Call TimelineClip.get_clipCaps, X0
+	005 Move W0, W0
+	006 ShiftRight W0, 1
+	007 And W0, W0, 1
+	008 Move X30, [X31+16]
+	009 Return X0
+
+Method: System.Boolean SupportsClipIn(UnityEngine.Timeline.TimelineClip clip)
+
+Disassembly:
+	0x019BC8FC CBNZ W8, 0x19BC904
+	0x019BC900 BL 0xD1D6E8
+	0x019BC904 FMOV D0, D8
+	0x019BC908 BL 0x19BC920
+	0x019BC90C STR X0, [X19]
+	0x019BC910 LDP X20, X19, [X31 + 0x20]
+
+ISIL:
+	001 Compare X0, 0
+	002 JumpIfEqual {9}
+	003 Move [X31-16], X30
+	004 Call TimelineClip.get_clipCaps, X0
+	005 Move W0, W0
+	006 ShiftRight W0, 2
+	007 And W0, W0, 3
+	008 Move X30, [X31+16]
+	009 Return X0
+
+Method: System.Boolean SupportsSpeedMultiplier(UnityEngine.Timeline.TimelineClip clip)
+
+Disassembly:
+	0x019BC914 LDP X30, X21, [X31 + 0x10]
+	0x019BC918 LDR V8, [X31], #0x30
+	0x019BC91C RET
+	0x019BC920 ADRP X8, 0xFFFFFFFFFEC6D000
+	0x019BC924 LDR D1, [X8 + 0x640]
+	0x019BC928 MOVZ X8, 0x43E00000
+
+ISIL:
+	001 Compare X0, 0
+	002 JumpIfEqual {9}
+	003 Move [X31-16], X30
+	004 Call TimelineClip.get_clipCaps, X0
+	005 Move W0, W0
+	006 ShiftRight W0, 3
+	007 And W0, W0, 7
+	008 Move X30, [X31+16]
+	009 Return X0
+
+Method: System.Boolean SupportsBlending(UnityEngine.Timeline.TimelineClip clip)
+
+Disassembly:
+	0x019B7DA4 CMP X10, X9
+	0x019B7DA8 CSEL X21, X8, X31, EQ
+	0x019B7DAC LDR X0, [X22]
+	0x019B7DB0 LDR W8, [X0 + 0xE4]
+	0x019B7DB4 CBNZ W8, 0x19B7DBC
+	0x019B7DB8 BL 0xD1D6E8
+
+ISIL:
+	001 Compare X0, 0
+	002 JumpIfEqual {9}
+	003 Move [X31-16], X30
+	004 Call TimelineClip.get_clipCaps, X0
+	005 Move W0, W0
+	006 ShiftRight W0, 4
+	007 And W0, W0, 15
+	008 Move X30, [X31+16]
+	009 Return X0
+
+Method: System.Boolean HasAll(UnityEngine.Timeline.ClipCaps caps, UnityEngine.Timeline.ClipCaps flags)
+
+Disassembly:
+	0x019BC92C FDIV D0, D0, D1
+	0x019BC930 FMOV D1, 0.5
+	0x019BC934 FADD D0, D0, D1
+
+ISIL:
+	001 NotImplemented "Instruction BICS not yet implemented."
+	002 NotImplemented "Instruction CSET not yet implemented."
+	003 Return X0
+
+Method: System.Boolean HasAny(UnityEngine.Timeline.ClipCaps caps, UnityEngine.Timeline.ClipCaps flags)
+
+Disassembly:
+	0x019AF384 ADRP X0, 0x4B0000
+	0x019AF388 LDR X0, [X0 + 0x7C0]
+	0x019AF38C BL 0xD1D5B4
+
+ISIL:
+	001 And W31, W1, W0
+	002 NotImplemented "Instruction CSET not yet implemented."
+	003 Return X0
+

@@ -1,0 +1,691 @@
+Type: UnityEngine.Rendering.CoreMatrixUtils
+
+Method: System.Void MatrixTimesTranslation(ref UnityEngine.Matrix4x4 inOutMatrix, UnityEngine.Vector3 translation)
+
+Disassembly:
+	0x0194E4C8 MOV X19, X0
+	0x0194E4CC BL 0x1A0DF58
+	0x0194E4D0 LDR X0, [X20]
+	0x0194E4D4 MOVZ W1, 0x8
+	0x0194E4D8 BL 0xD1D658
+	0x0194E4DC CBZ X0, 0x194E7E8
+	0x0194E4E0 LDR W8, [X0 + 0x18]
+	0x0194E4E4 MOV X1, X0
+	0x0194E4E8 CBZ W8, 0x194E7E4
+	0x0194E4EC CMP W8, 0x1
+	0x0194E4F0 STP S10, S12, [X1 + 0x20]
+	0x0194E4F4 STR S13, [X1 + 0x28]
+	0x0194E4F8 B.EQ 0x194E7E4
+	0x0194E4FC CMP W8, 0x2
+	0x0194E500 STP S11, S12, [X1 + 0x2C]
+	0x0194E504 STR S13, [X1 + 0x34]
+	0x0194E508 B.LS 0x194E7E4
+	0x0194E50C CMP W8, 0x3
+	0x0194E510 STP S11, S9, [X1 + 0x38]
+	0x0194E514 STR S13, [X1 + 0x40]
+	0x0194E518 B.EQ 0x194E7E4
+	0x0194E51C CMP W8, 0x4
+	0x0194E520 STP S10, S9, [X1 + 0x44]
+
+ISIL:
+	001 Move D3, [X0]
+	002 Move D4, [X0+16]
+	003 Move S5, [X0+8]
+	004 Move S6, [X0+24]
+	005 NotImplemented "Instruction INVALID not yet implemented."
+	006 NotImplemented "Instruction INVALID not yet implemented."
+	007 Multiply S0, S0, S5
+	008 Multiply S1, S1, S6
+	009 Move D5, [X0+32]
+	010 Move S6, [X0+40]
+	011 NotImplemented "Instruction INVALID not yet implemented."
+	012 Multiply S2, S2, S6
+	013 Add V3, V3, V4
+	014 Add S0, S0, S1
+	015 Add V1, V3, V5
+	016 Move S3, [X0+56]
+	017 Add S0, S0, S2
+	018 Move D2, [X0+48]
+	019 Add V1, V2, V1
+	020 Add S0, S3, S0
+	021 Move [X0+48], D1
+	022 Move [X0+56], S0
+	023 Return 
+
+Method: System.Void TranslationTimesMatrix(ref UnityEngine.Matrix4x4 inOutMatrix, UnityEngine.Vector3 translation)
+
+Disassembly:
+	0x0194E524 STR S13, [X1 + 0x4C]
+	0x0194E528 B.LS 0x194E7E4
+	0x0194E52C CMP W8, 0x5
+	0x0194E530 STP S10, S12, [X1 + 0x50]
+	0x0194E534 STR S8, [X1 + 0x58]
+	0x0194E538 B.EQ 0x194E7E4
+	0x0194E53C CMP W8, 0x6
+	0x0194E540 STP S11, S12, [X1 + 0x5C]
+	0x0194E544 STR S8, [X1 + 0x64]
+	0x0194E548 B.LS 0x194E7E4
+	0x0194E54C CMP W8, 0x7
+	0x0194E550 STP S11, S9, [X1 + 0x68]
+	0x0194E554 STR S8, [X1 + 0x70]
+	0x0194E558 B.EQ 0x194E7E4
+	0x0194E55C STP S10, S9, [X1 + 0x74]
+	0x0194E560 STR S8, [X1 + 0x7C]
+	0x0194E564 CBZ X19, 0x194E7E8
+	0x0194E568 ADRP X20, 0x4D3000
+	0x0194E56C MOV X0, X19
+	0x0194E570 MOV X2, X31
+	0x0194E574 LDR X20, [X20 + 0xDB8]
+	0x0194E578 BL 0x1A0F684
+	0x0194E57C LDR X0, [X20]
+	0x0194E580 MOVZ W1, 0x24
+	0x0194E584 BL 0xD1D658
+	0x0194E588 CBZ X0, 0x194E7E8
+	0x0194E58C LDR W8, [X0 + 0x18]
+	0x0194E590 MOV X1, X0
+	0x0194E594 CBZ W8, 0x194E7E4
+	0x0194E598 CMP W8, 0x1
+	0x0194E59C STR W31, [X1 + 0x20]
+	0x0194E5A0 B.EQ 0x194E7E4
+	0x0194E5A4 MOVZ W9, 0x2
+	0x0194E5A8 CMP W8, 0x2
+
+ISIL:
+	001 Move S17, [X0+40]
+	002 Move S4, [X0+44]
+	003 Move D19, [X0]
+	004 Move V0.S[1], V1.S[0]
+	005 Move S5, [X0+8]
+	006 Move S1, [X0+12]
+	007 Move S7, [X0+24]
+	008 Move S3, [X0+28]
+	009 Multiply S18, S2, S4
+	010 Multiply S6, S2, S1
+	011 Multiply S16, S2, S3
+	012 NotImplemented "Instruction INVALID not yet implemented."
+	013 NotImplemented "Instruction INVALID not yet implemented."
+	014 NotImplemented "Instruction INVALID not yet implemented."
+	015 Add S17, S18, S17
+	016 Add S5, S6, S5
+	017 Move S18, [X0+56]
+	018 Move S6, [X0+60]
+	019 Add S7, S16, S7
+	020 Move D16, [X0+16]
+	021 Add V1, V19, V1
+	022 NotImplemented "Instruction INVALID not yet implemented."
+	023 Multiply S2, S2, S6
+	024 Move D6, [X0+32]
+	025 Move [X0+8], S5
+	026 Move D5, [X0+48]
+	027 Add V3, V16, V3
+	028 Add V4, V6, V4
+	029 Move [X0+24], S7
+	030 Move [X0+40], S17
+	031 Add V0, V5, V0
+	032 Add S2, S2, S18
+	033 Move [X0], D1
+	034 Move [X0+16], D3
+	035 Move [X0+32], D4
+	036 Move [X0+48], D0
+	037 Move [X0+56], S2
+	038 Return 
+
+Method: UnityEngine.Matrix4x4 MultiplyPerspectiveMatrix(UnityEngine.Matrix4x4 perspective, UnityEngine.Matrix4x4 rhs)
+
+Disassembly:
+	0x0194E5AC STR W9, [X1 + 0x24]
+	0x0194E5B0 B.LS 0x194E7E4
+	0x0194E5B4 MOVZ W9, 0x1
+	0x0194E5B8 CMP W8, 0x3
+	0x0194E5BC STR W9, [X1 + 0x28]
+	0x0194E5C0 B.EQ 0x194E7E4
+	0x0194E5C4 CMP W8, 0x4
+	0x0194E5C8 STR W31, [X1 + 0x2C]
+	0x0194E5CC B.LS 0x194E7E4
+	0x0194E5D0 MOVZ W9, 0x3
+	0x0194E5D4 CMP W8, 0x5
+	0x0194E5D8 STR W9, [X1 + 0x30]
+	0x0194E5DC B.EQ 0x194E7E4
+	0x0194E5E0 MOVZ W9, 0x2
+	0x0194E5E4 CMP W8, 0x6
+	0x0194E5E8 STR W9, [X1 + 0x34]
+	0x0194E5EC B.LS 0x194E7E4
+	0x0194E5F0 MOVZ W9, 0x1
+	0x0194E5F4 CMP W8, 0x7
+	0x0194E5F8 STR W9, [X1 + 0x38]
+	0x0194E5FC B.EQ 0x194E7E4
+	0x0194E600 MOVZ W9, 0x6
+	0x0194E604 CMP W8, 0x8
+	0x0194E608 STR W9, [X1 + 0x3C]
+	0x0194E60C B.LS 0x194E7E4
+	0x0194E610 MOVZ W9, 0x5
+	0x0194E614 CMP W8, 0x9
+	0x0194E618 STR W9, [X1 + 0x40]
+	0x0194E61C B.EQ 0x194E7E4
+	0x0194E620 MOVZ W9, 0x1
+	0x0194E624 CMP W8, 0xA
+	0x0194E628 STR W9, [X1 + 0x44]
+	0x0194E62C B.LS 0x194E7E4
+	0x0194E630 MOVZ W9, 0x2
+	0x0194E634 CMP W8, 0xB
+	0x0194E638 STR W9, [X1 + 0x48]
+	0x0194E63C B.EQ 0x194E7E4
+	0x0194E640 MOVZ W9, 0x6
+	0x0194E644 CMP W8, 0xC
+	0x0194E648 STR W9, [X1 + 0x4C]
+	0x0194E64C B.LS 0x194E7E4
+	0x0194E650 MOVZ W9, 0x5
+
+ISIL:
+	001 Move S2, [X1+8]
+	002 Move S4, [X1+12]
+	003 Add X9, X0, 20
+	004 Move S0, [X0]
+	005 Move S1, [X0+40]
+	006 Move S3, [X0+56]
+	007 Move D16, [X1]
+	008 Move D20, [X1+16]
+	009 NotImplemented "Instruction UNIMPLEMENTED not yet implemented."
+	010 Multiply S5, S1, S2
+	011 Multiply S4, S3, S4
+	012 NotImplemented "Instruction FNEG not yet implemented."
+	013 Move S6, [X1+24]
+	014 Move S7, [X1+28]
+	015 Move S18, [X1+40]
+	016 Move S19, [X1+44]
+	017 NotImplemented "Instruction INVALID not yet implemented."
+	018 NotImplemented "Instruction INVALID not yet implemented."
+	019 Add S4, S5, S4
+	020 Move S5, [X1+56]
+	021 Move S21, [X1+60]
+	022 Multiply S17, S1, S6
+	023 Multiply S7, S3, S7
+	024 NotImplemented "Instruction FNEG not yet implemented."
+	025 Multiply S22, S1, S18
+	026 Multiply S19, S3, S19
+	027 Move [X8], D16
+	028 Move D16, [X1+32]
+	029 Multiply S3, S3, S21
+	030 Move [X8+8], S4
+	031 Move [X8+16], S2
+	032 Multiply S1, S1, S5
+	033 NotImplemented "Instruction INVALID not yet implemented."
+	034 Move D16, [X1+48]
+	035 Add S7, S17, S7
+	036 Add S4, S22, S19
+	037 NotImplemented "Instruction FNEG not yet implemented."
+	038 Move [X8+16], D20
+	039 NotImplemented "Instruction INVALID not yet implemented."
+	040 Add S1, S1, S3
+	041 Move [X8+32], D2
+	042 NotImplemented "Instruction FNEG not yet implemented."
+	043 Move [X8+24], S7
+	044 Move [X8+32], S6
+	045 Move [X8+40], S4
+	046 Move [X8+48], S17
+	047 Move [X8+48], D0
+	048 Move [X8+56], S1
+	049 Move [X8+64], S2
+	050 Return X0
+
+Method: UnityEngine.Matrix4x4 MultiplyOrthoMatrixCentered(UnityEngine.Matrix4x4 ortho, UnityEngine.Matrix4x4 rhs)
+
+Disassembly:
+	0x0194E654 CMP W8, 0xD
+	0x0194E658 STR W9, [X1 + 0x50]
+	0x0194E65C B.EQ 0x194E7E4
+	0x0194E660 MOVZ W9, 0x7
+	0x0194E664 CMP W8, 0xE
+	0x0194E668 STR W9, [X1 + 0x54]
+	0x0194E66C B.LS 0x194E7E4
+	0x0194E670 MOVZ W9, 0x4
+	0x0194E674 CMP W8, 0xF
+	0x0194E678 STR W9, [X1 + 0x58]
+	0x0194E67C B.EQ 0x194E7E4
+	0x0194E680 MOVZ W9, 0x5
+	0x0194E684 CMP W8, 0x10
+	0x0194E688 STR W9, [X1 + 0x5C]
+	0x0194E68C B.LS 0x194E7E4
+	0x0194E690 MOVZ W9, 0x6
+	0x0194E694 CMP W8, 0x11
+	0x0194E698 STR W9, [X1 + 0x60]
+	0x0194E69C B.EQ 0x194E7E4
+	0x0194E6A0 MOVZ W9, 0x7
+	0x0194E6A4 CMP W8, 0x12
+	0x0194E6A8 STR W9, [X1 + 0x64]
+	0x0194E6AC B.LS 0x194E7E4
+	0x0194E6B0 MOVZ W9, 0x4
+	0x0194E6B4 CMP W8, 0x13
+	0x0194E6B8 STR W9, [X1 + 0x68]
+	0x0194E6BC B.EQ 0x194E7E4
+	0x0194E6C0 MOVZ W9, 0x3
+	0x0194E6C4 CMP W8, 0x14
+	0x0194E6C8 STR W9, [X1 + 0x6C]
+	0x0194E6CC B.LS 0x194E7E4
+	0x0194E6D0 CMP W8, 0x15
+	0x0194E6D4 STR W31, [X1 + 0x70]
+	0x0194E6D8 B.EQ 0x194E7E4
+	0x0194E6DC MOVZ W9, 0x4
+	0x0194E6E0 CMP W8, 0x16
+	0x0194E6E4 STR W9, [X1 + 0x74]
+	0x0194E6E8 B.LS 0x194E7E4
+
+ISIL:
+	001 Move S2, [X1+8]
+	002 Move S4, [X1+12]
+	003 Add X9, X0, 20
+	004 Move S1, [X0+40]
+	005 Move S0, [X0]
+	006 Move S3, [X0+56]
+	007 Move D16, [X1]
+	008 Move D20, [X1+16]
+	009 Multiply S5, S1, S2
+	010 Multiply S4, S3, S4
+	011 NotImplemented "Instruction UNIMPLEMENTED not yet implemented."
+	012 Move S6, [X1+24]
+	013 Move S7, [X1+28]
+	014 Move S18, [X1+40]
+	015 Move S19, [X1+44]
+	016 NotImplemented "Instruction INVALID not yet implemented."
+	017 NotImplemented "Instruction INVALID not yet implemented."
+	018 Add S4, S5, S4
+	019 Move S5, [X1+56]
+	020 Move S21, [X1+60]
+	021 Multiply S17, S1, S6
+	022 Multiply S7, S3, S7
+	023 Multiply S22, S1, S18
+	024 Multiply S19, S3, S19
+	025 Move [X8], D16
+	026 Move D16, [X1+32]
+	027 Multiply S3, S3, S21
+	028 Multiply S1, S1, S5
+	029 Move [X8+8], S4
+	030 Move [X8+16], S2
+	031 NotImplemented "Instruction INVALID not yet implemented."
+	032 Move D16, [X1+48]
+	033 Add S7, S17, S7
+	034 Add S4, S22, S19
+	035 Move [X8+16], D20
+	036 NotImplemented "Instruction INVALID not yet implemented."
+	037 Add S1, S1, S3
+	038 Move [X8+24], S7
+	039 Move [X8+32], S6
+	040 Move [X8+32], D2
+	041 Move [X8+40], S4
+	042 Move [X8+48], S18
+	043 Move [X8+48], D0
+	044 Move [X8+56], S1
+	045 Move [X8+64], S5
+	046 Return X0
+
+Method: UnityEngine.Matrix4x4 MultiplyGenericOrthoMatrix(UnityEngine.Matrix4x4 ortho, UnityEngine.Matrix4x4 rhs)
+
+Disassembly:
+	0x0194E6EC MOVZ W9, 0x7
+	0x0194E6F0 CMP W8, 0x17
+	0x0194E6F4 STR W9, [X1 + 0x78]
+	0x0194E6F8 B.EQ 0x194E7E4
+	0x0194E6FC MOVZ W9, 0x3
+	0x0194E700 CMP W8, 0x18
+	0x0194E704 STR W9, [X1 + 0x7C]
+	0x0194E708 B.LS 0x194E7E4
+	0x0194E70C CMP W8, 0x19
+	0x0194E710 STR W9, [X1 + 0x80]
+	0x0194E714 B.EQ 0x194E7E4
+	0x0194E718 MOVZ W9, 0x6
+	0x0194E71C CMP W8, 0x1A
+	0x0194E720 STR W9, [X1 + 0x84]
+	0x0194E724 B.LS 0x194E7E4
+	0x0194E728 MOVZ W9, 0x2
+	0x0194E72C CMP W8, 0x1B
+	0x0194E730 STR W9, [X1 + 0x88]
+	0x0194E734 B.EQ 0x194E7E4
+	0x0194E738 MOVZ W9, 0x3
+	0x0194E73C CMP W8, 0x1C
+	0x0194E740 STR W9, [X1 + 0x8C]
+	0x0194E744 B.LS 0x194E7E4
+	0x0194E748 MOVZ W9, 0x7
+	0x0194E74C CMP W8, 0x1D
+	0x0194E750 STR W9, [X1 + 0x90]
+	0x0194E754 B.EQ 0x194E7E4
+	0x0194E758 MOVZ W9, 0x6
+	0x0194E75C CMP W8, 0x1E
+	0x0194E760 STR W9, [X1 + 0x94]
+	0x0194E764 B.LS 0x194E7E4
+	0x0194E768 MOVZ W9, 0x4
+	0x0194E76C CMP W8, 0x1F
+	0x0194E770 STR W9, [X1 + 0x98]
+	0x0194E774 B.EQ 0x194E7E4
+	0x0194E778 MOVZ W9, 0x1
+	0x0194E77C CMP W8, 0x20
+	0x0194E780 STR W9, [X1 + 0x9C]
+	0x0194E784 B.LS 0x194E7E4
+	0x0194E788 MOVZ W9, 0x5
+	0x0194E78C CMP W8, 0x21
+	0x0194E790 STR W9, [X1 + 0xA0]
+	0x0194E794 B.EQ 0x194E7E4
+	0x0194E798 MOVZ W9, 0x4
+	0x0194E79C CMP W8, 0x22
+	0x0194E7A0 STR W9, [X1 + 0xA4]
+	0x0194E7A4 B.LS 0x194E7E4
+
+ISIL:
+	001 Move S3, [X1+8]
+	002 Move S4, [X1+12]
+	003 Add X9, X0, 20
+	004 Move S1, [X0+40]
+	005 Move S2, [X0+56]
+	006 Move S0, [X0]
+	007 Move S18, [X1+24]
+	008 Move S17, [X1+28]
+	009 Move D5, [X0+48]
+	010 Multiply S7, S1, S3
+	011 Multiply S16, S4, S2
+	012 NotImplemented "Instruction UNIMPLEMENTED not yet implemented."
+	013 Move D6, [X1]
+	014 NotImplemented "Instruction INVALID not yet implemented."
+	015 Move D19, [X1+16]
+	016 NotImplemented "Instruction INVALID not yet implemented."
+	017 Move S21, [X1+40]
+	018 Move S20, [X1+44]
+	019 NotImplemented "Instruction INVALID not yet implemented."
+	020 NotImplemented "Instruction INVALID not yet implemented."
+	021 Move D22, [X1+32]
+	022 Add S7, S7, S16
+	023 Move S25, [X1+56]
+	024 Move S16, [X1+60]
+	025 Move D26, [X1+48]
+	026 Multiply S24, S1, S18
+	027 Multiply S17, S17, S2
+	028 NotImplemented "Instruction INVALID not yet implemented."
+	029 Add V4, V6, V4
+	030 NotImplemented "Instruction INVALID not yet implemented."
+	031 Add V19, V23, V19
+	032 Multiply S23, S1, S21
+	033 Multiply S20, S20, S2
+	034 NotImplemented "Instruction INVALID not yet implemented."
+	035 Move [X8+8], S7
+	036 Move [X8+16], S3
+	037 Multiply S1, S1, S25
+	038 NotImplemented "Instruction INVALID not yet implemented."
+	039 Multiply S2, S16, S2
+	040 Add S17, S17, S24
+	041 Add V5, V6, V22
+	042 Move [X8], D4
+	043 Add S4, S20, S23
+	044 Move [X8+16], D19
+	045 Add V0, V3, V0
+	046 Add S1, S2, S1
+	047 Move [X8+24], S17
+	048 Move [X8+32], S18
+	049 Move [X8+32], D5
+	050 Move [X8+40], S4
+	051 Move [X8+48], S21
+	052 Move [X8+48], D0
+	053 Move [X8+56], S1
+	054 Move [X8+64], S25
+	055 Return X0
+
+Method: UnityEngine.Matrix4x4 MultiplyOrthoMatrix(UnityEngine.Matrix4x4 ortho, UnityEngine.Matrix4x4 rhs, System.Boolean centered)
+
+Disassembly:
+	0x0194E7A8 CMP W8, 0x23
+	0x0194E7AC STR W31, [X1 + 0xA8]
+	0x0194E7B0 B.EQ 0x194E7E4
+	0x0194E7B4 MOVZ W8, 0x1
+	0x0194E7B8 MOV X0, X19
+	0x0194E7BC MOV X2, X31
+	0x0194E7C0 STR W8, [X1 + 0xAC]
+	0x0194E7C4 BL 0x1A1045C
+	0x0194E7C8 MOV X0, X19
+	0x0194E7CC LDP X20, X19, [X31 + 0x40]
+	0x0194E7D0 LDP X30, X21, [X31 + 0x30]
+	0x0194E7D4 LDP D9, D8, [X31 + 0x20]
+	0x0194E7D8 LDP D11, D10, [X31 + 0x10]
+	0x0194E7DC LDP D13, D12, [X31], #0x50
+	0x0194E7E0 RET
+	0x0194E7E4 BL 0xD1D81C
+	0x0194E7E8 BL 0xD1D814
+	0x0194E7EC MOVZ W0, 0x1
+	0x0194E7F0 RET
+	0x0194E7F4 MOVZ W0, 0x1
+	0x0194E7F8 RET
+	0x0194E7FC MOV W0, W31
+	0x0194E800 RET
+	0x0194E804 MOV W0, W31
+	0x0194E808 RET
+	0x0194E80C MOVZ W0, 0x1
+	0x0194E810 RET
+	0x0194E814 MOV W0, W31
+	0x0194E818 RET
+	0x0194E81C MOV W0, W31
+	0x0194E820 RET
+	0x0194E824 SUB X31, X31, 0x30
+	0x0194E828 STR X30, [X31 + 0x20]
+	0x0194E82C CBZ X1, 0x194E85C
+	0x0194E830 LDR V0, [X2]
+	0x0194E834 LDR X8, [X2 + 0x10]
+	0x0194E838 MOV X0, X1
+	0x0194E83C ADD X1, X31, 0x0
+	0x0194E840 MOV X2, X31
+	0x0194E844 STR V0, [X31]
+	0x0194E848 STR X8, [X31 + 0x10]
+	0x0194E84C BL 0x1A5E058
+	0x0194E850 LDR X30, [X31 + 0x20]
+	0x0194E854 ADD X31, X31, 0x30
+	0x0194E858 RET
+	0x0194E85C BL 0xD1D814
+	0x0194E860 SUB X31, X31, 0x40
+	0x0194E864 STP X30, X21, [X31 + 0x20]
+	0x0194E868 STP X20, X19, [X31 + 0x30]
+	0x0194E86C STP X31, X31, [X31 + 0x10]
+	0x0194E870 STR W31, [X31 + 0xC]
+	0x0194E874 CBZ X0, 0x194E9CC
+	0x0194E878 LDR X8, [X0]
+	0x0194E87C MOV X19, X0
+	0x0194E880 LDP X9, X1, [X8 + 0x158]
+	0x0194E884 BLR X9
+	0x0194E888 MOV W20, W0
+	0x0194E88C MOV X0, X19
+	0x0194E890 MOV X1, X31
+	0x0194E894 BL 0x1A36D8C
+	0x0194E898 STR W0, [X31 + 0x1C]
+
+ISIL:
+	001 Subtract X31, X31, 208
+	002 Move [X31+192], X30
+	003 Move [X31+200], X19
+	004 Move X19, X8
+	005 Move TEMP, X2
+	006 And TEMP, TEMP, 1
+	007 Compare TEMP, 1
+	008 JumpIfNotEqual {37}
+	009 Move V0, [X0]
+	010 Move V1, [X0+16]
+	011 Add X8, X31, 128
+	012 Move [X31+64], V0
+	013 Move [X31+72], V1
+	014 Move V0, [X0+32]
+	015 Move V2, [X0+48]
+	016 Add X0, X31, 64
+	017 Move [X31+96], V0
+	018 Move [X31+104], V2
+	019 Move V1, [X1]
+	020 Move V0, [X1+16]
+	021 Move [X31], V1
+	022 Move [X31+8], V0
+	023 Move V2, [X1+32]
+	024 Move V0, [X1+48]
+	025 Add X1, X31, 0
+	026 Move [X31+32], V2
+	027 Move [X31+40], V0
+	028 Call CoreMatrixUtils.MultiplyGenericOrthoMatrix, X0, X1
+	029 Move V0, [X31+128]
+	030 Move V1, [X31+144]
+	031 Move [X19], V0
+	032 Move [X19+8], V1
+	033 Move V0, [X31+160]
+	034 Move V2, [X31+176]
+	035 Move [X19+32], V0
+	036 Move [X19+40], V2
+	037 Move S2, [X1+8]
+	038 Move S4, [X1+12]
+	039 Add X8, X0, 20
+	040 Move S1, [X0+40]
+	041 Move S0, [X0]
+	042 Move S3, [X0+56]
+	043 Move D16, [X1]
+	044 Move D20, [X1+16]
+	045 Multiply S5, S1, S2
+	046 Multiply S4, S3, S4
+	047 NotImplemented "Instruction UNIMPLEMENTED not yet implemented."
+	048 Move S6, [X1+24]
+	049 Move S7, [X1+28]
+	050 Move S18, [X1+40]
+	051 Move S19, [X1+44]
+	052 NotImplemented "Instruction INVALID not yet implemented."
+	053 NotImplemented "Instruction INVALID not yet implemented."
+	054 Add S4, S5, S4
+	055 Move S5, [X1+56]
+	056 Move S21, [X1+60]
+	057 Multiply S17, S1, S6
+	058 Multiply S7, S3, S7
+	059 Multiply S22, S1, S18
+	060 Multiply S19, S3, S19
+	061 Move [X19], D16
+	062 Move D16, [X1+32]
+	063 Multiply S3, S3, S21
+	064 Multiply S1, S1, S5
+	065 Move [X19+8], S4
+	066 Move [X19+16], S2
+	067 NotImplemented "Instruction INVALID not yet implemented."
+	068 Move D16, [X1+48]
+	069 Add S7, S17, S7
+	070 Add S2, S22, S19
+	071 Move [X19+16], D20
+	072 NotImplemented "Instruction INVALID not yet implemented."
+	073 Add S1, S1, S3
+	074 Move [X19+24], S7
+	075 Move [X19+32], S6
+	076 Move [X19+32], D4
+	077 Move [X19+40], S2
+	078 Move [X19+48], S18
+	079 Move [X19+48], D0
+	080 Move [X19+56], S1
+	081 Move [X19+64], S5
+	082 Move X30, [X31+192]
+	083 Move X19, [X31+200]
+	084 Add X31, X31, 208
+	085 Return X0
+
+Method: UnityEngine.Matrix4x4 MultiplyProjectionMatrix(UnityEngine.Matrix4x4 projMatrix, UnityEngine.Matrix4x4 rhs, System.Boolean orthoCentered)
+
+Disassembly:
+	0x0194E89C ADD X0, X31, 0x1C
+	0x0194E8A0 MOV X1, X31
+	0x0194E8A4 BL 0x1294EE0
+	0x0194E8A8 LDR X8, [X19]
+	0x0194E8AC MOVZ W21, 0x17
+	0x0194E8B0 MADD W20, W20, W21, W0
+	0x0194E8B4 MOV X0, X19
+	0x0194E8B8 LDP X9, X1, [X8 + 0x178]
+	0x0194E8BC BLR X9
+	0x0194E8C0 STR W0, [X31 + 0x18]
+	0x0194E8C4 ADD X0, X31, 0x18
+	0x0194E8C8 MOV X1, X31
+	0x0194E8CC BL 0x1294EE0
+	0x0194E8D0 MADD W20, W20, W21, W0
+	0x0194E8D4 MOV X0, X19
+	0x0194E8D8 MOV X1, X31
+	0x0194E8DC BL 0x1A117BC
+	0x0194E8E0 STR W0, [X31 + 0x14]
+	0x0194E8E4 ADD X0, X31, 0x14
+	0x0194E8E8 MOV X1, X31
+	0x0194E8EC BL 0x1294EE0
+	0x0194E8F0 LDR X8, [X19]
+	0x0194E8F4 MADD W20, W20, W21, W0
+	0x0194E8F8 MOV X0, X19
+	0x0194E8FC LDP X9, X1, [X8 + 0x188]
+	0x0194E900 BLR X9
+	0x0194E904 STR W0, [X31 + 0x1C]
+	0x0194E908 ADD X0, X31, 0x1C
+	0x0194E90C MOV X1, X31
+	0x0194E910 BL 0x1294EE0
+	0x0194E914 LDR X8, [X19]
+	0x0194E918 MADD W20, W20, W21, W0
+	0x0194E91C MOV X0, X19
+	0x0194E920 LDP X9, X1, [X8 + 0x1A8]
+	0x0194E924 BLR X9
+	0x0194E928 STR W0, [X31 + 0x1C]
+	0x0194E92C ADD X0, X31, 0x1C
+	0x0194E930 MOV X1, X31
+	0x0194E934 BL 0x1294EE0
+	0x0194E938 MADD W20, W20, W21, W0
+	0x0194E93C MOV X0, X19
+	0x0194E940 MOV X1, X31
+	0x0194E944 BL 0x1A11C54
+	0x0194E948 STR W0, [X31 + 0x10]
+	0x0194E94C ADD X0, X31, 0x10
+	0x0194E950 MOV X1, X31
+	0x0194E954 BL 0x1294EE0
+
+ISIL:
+	001 Move S21, [X1+8]
+	002 Move S22, [X1+12]
+	003 Move S0, [X0]
+	004 Move S24, [X1+24]
+	005 Move S25, [X1+28]
+	006 Move S18, [X0+20]
+	007 Move S2, [X0+40]
+	008 Move S1, [X0+56]
+	009 Move D4, [X1]
+	010 Move S6, S21
+	011 Move D3, [X1+16]
+	012 Move D16, [X1+32]
+	013 Move S19, S24
+	014 Move D5, [X1+48]
+	015 Move S20, [X1+56]
+	016 Move S23, [X1+60]
+	017 Move S26, [X1+40]
+	018 Move S27, [X1+44]
+	019 Move S7, S20
+	020 Move S17, S26
+	021 Move TEMP, X2
+	022 And TEMP, TEMP, 1
+	023 Compare TEMP, 1
+	024 JumpIfEqual {29}
+	025 NotImplemented "Instruction FNEG not yet implemented."
+	026 NotImplemented "Instruction FNEG not yet implemented."
+	027 NotImplemented "Instruction FNEG not yet implemented."
+	028 NotImplemented "Instruction FNEG not yet implemented."
+	029 Move V0.S[1], V18.S[0]
+	030 Multiply S18, S2, S21
+	031 Multiply S21, S1, S22
+	032 Multiply S22, S2, S24
+	033 Multiply S24, S1, S25
+	034 Multiply S25, S1, S27
+	035 Multiply S1, S1, S23
+	036 NotImplemented "Instruction INVALID not yet implemented."
+	037 Add S18, S18, S21
+	038 Multiply S21, S2, S26
+	039 Multiply S2, S2, S20
+	040 NotImplemented "Instruction INVALID not yet implemented."
+	041 Add S22, S22, S24
+	042 Move [X8], D4
+	043 NotImplemented "Instruction INVALID not yet implemented."
+	044 NotImplemented "Instruction INVALID not yet implemented."
+	045 Move [X8+8], S18
+	046 Move [X8+16], S6
+	047 Add S6, S21, S25
+	048 Add S1, S2, S1
+	049 Move [X8+16], D3
+	050 Move [X8+24], S22
+	051 Move [X8+32], S19
+	052 Move [X8+32], D4
+	053 Move [X8+40], S6
+	054 Move [X8+48], S17
+	055 Move [X8+48], D0
+	056 Move [X8+56], S1
+	057 Move [X8+64], S7
+	058 Return X0
+

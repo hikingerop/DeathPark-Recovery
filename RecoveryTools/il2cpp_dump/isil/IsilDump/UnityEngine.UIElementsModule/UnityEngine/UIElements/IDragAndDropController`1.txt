@@ -1,0 +1,136 @@
+Type: UnityEngine.UIElements.IDragAndDropController`1
+
+Method: System.Boolean CanStartDrag(System.Collections.Generic.IEnumerable`1<System.Int32> itemIds)
+
+Disassembly:
+	
+
+ISIL:
+No ISIL was generated
+Method: UnityEngine.UIElements.StartDragArgs SetupDragAndDrop(System.Collections.Generic.IEnumerable`1<System.Int32> itemIds, System.Boolean skipText = False)
+
+Disassembly:
+	
+
+ISIL:
+No ISIL was generated
+Method: UnityEngine.UIElements.DragVisualMode HandleDragAndDrop(TArgs args)
+
+Disassembly:
+	
+
+ISIL:
+No ISIL was generated
+Method: System.Void OnDrop(TArgs args)
+
+Disassembly:
+	
+
+ISIL:
+No ISIL was generated
+Method: System.Void DragCleanup()
+
+Disassembly:
+	0x00FFF4D4 ADD X10, X8, 0x135
+
+ISIL:
+	001 Return 
+
+Method: System.Void HandleAutoExpand(UnityEngine.UIElements.ReusableCollectionItem item, UnityEngine.Vector2 pointerPosition)
+
+Disassembly:
+	0x00FFF4D8 LDRH W10, [X10]
+
+ISIL:
+	001 Return 
+
+Method: System.Collections.Generic.IEnumerable`1<System.Int32> GetSortedSelectedIds()
+
+Disassembly:
+	0x00FFF4DC TBNZ X10, 0x0, 0xFFF4F8
+	0x00FFF4E0 MOV X0, X8
+	0x00FFF4E4 BL 0xD54BD8
+	0x00FFF4E8 LDR X8, [X19 + 0x20]
+	0x00FFF4EC LDR X9, [X8 + 0xC0]
+	0x00FFF4F0 LDR X8, [X9 + 0x8]
+	0x00FFF4F4 B 0xFFF4FC
+	0x00FFF4F8 MOV X0, X8
+	0x00FFF4FC LDR W8, [X8 + 0x28]
+	0x00FFF500 LDUR X10, [X29 - 0x18]
+	0x00FFF504 SUB X27, X29, 0x18
+	0x00FFF508 LDR X1, [X9 + 0x28]
+	0x00FFF50C SUB X5, X29, 0x10
+	0x00FFF510 MOV X2, X28
+	0x00FFF514 CMP W8, 0x0
+	0x00FFF518 MOV X4, X31
+	0x00FFF51C CSEL X3, X10, X27, LT
+	0x00FFF520 BL 0xD1E1E8
+	0x00FFF524 LDR X8, [X19 + 0x20]
+	0x00FFF528 LDUR X20, [X29 - 0x10]
+	0x00FFF52C MOVZ W1, 0x8
+	0x00FFF530 LDR X8, [X8 + 0xC0]
+	0x00FFF534 LDR X8, [X8 + 0x18]
+	0x00FFF538 LDR X26, [X8 + 0x80]
+	0x00FFF53C ADD X0, X26, 0x20
+	0x00FFF540 BL 0xD1D5D4
+	0x00FFF544 ADD X1, X26, 0x20
+	0x00FFF548 MOV X0, X25
+	0x00FFF54C BL 0xD1D5D8
+	0x00FFF550 STR X20, [X0]
+	0x00FFF554 MOV X0, X24
+	0x00FFF558 MOV X2, X22
+	0x00FFF55C LDR X20, [X19 + 0x20]
+	0x00FFF560 LDUR X9, [X29 - 0x18]
+	0x00FFF564 LDR X8, [X20 + 0xC0]
+	0x00FFF568 LDR X8, [X8 + 0x8]
+	0x00FFF56C LDR W8, [X8 + 0x28]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W8, [0x105BE92]
+	005 Move X20, [0xE2BC60]
+	006 Move TEMP, X8
+	007 And TEMP, TEMP, 1
+	008 Compare TEMP, 1
+	009 JumpIfEqual {14}
+	010 Move X0, [0xE2BC60]
+	011 Call 0xD215B4
+	012 Move W8, 1
+	013 Move [X19+3730], W8
+	014 Move X19, [X20]
+	015 Move X8, [X19+56]
+	016 Compare X8, 0
+	017 JumpIfNotEqual {21}
+	018 Move X0, X19
+	019 Call 0xD58C34
+	020 Move X8, [X19+56]
+	021 Move X0, [X8+16]
+	022 Add X8, X0, 309
+	023 NotImplemented "Instruction LDRH not yet implemented."
+	024 Move TEMP, X8
+	025 And TEMP, TEMP, 1
+	026 Compare TEMP, 1
+	027 JumpIfEqual {29}
+	028 Call 0xD58BD8
+	029 Move W8, [X0+228]
+	030 Compare W8, 0
+	031 JumpIfNotEqual {33}
+	032 Call 0xD216E8
+	033 Move X8, [X19+56]
+	034 Move X0, [X8+16]
+	035 Add X8, X0, 309
+	036 NotImplemented "Instruction LDRH not yet implemented."
+	037 Move TEMP, X8
+	038 And TEMP, TEMP, 1
+	039 Compare TEMP, 1
+	040 JumpIfEqual {42}
+	041 Call 0xD58BD8
+	042 Move X8, [X0+184]
+	043 Move X20, [X31+16]
+	044 Move X19, [X31+24]
+	045 Move X0, [X8]
+	046 Move X30, [X31+32]
+	047 Return X0
+

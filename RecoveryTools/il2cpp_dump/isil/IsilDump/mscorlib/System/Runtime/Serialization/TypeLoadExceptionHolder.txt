@@ -1,0 +1,40 @@
+Type: System.Runtime.Serialization.TypeLoadExceptionHolder
+
+Method: System.Void .ctor(System.String typeName)
+
+Disassembly:
+	0x011C3A54 MOV X21, X0
+	0x011C3A58 LDR X8, [X8 + 0xCA8]
+	0x011C3A5C LDR X8, [X8]
+	0x011C3A60 LDR W9, [X8 + 0xE4]
+	0x011C3A64 CBNZ W9, 0x11C3A70
+	0x011C3A68 MOV X0, X8
+	0x011C3A6C BL 0xD1D6E8
+	0x011C3A70 MOV X0, X20
+	0x011C3A74 MOV X1, X21
+	0x011C3A78 MOV X2, X31
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Object..ctor, X0
+	008 Move [X20+16], X19
+	009 Move X20, [X31+16]
+	010 Move X19, [X31+24]
+	011 Move X30, [X31+32]
+	012 Return 
+
+Method: System.String get_TypeName()
+
+Disassembly:
+	0x011C3A7C BL 0x122E818
+	0x011C3A80 LDR X8, [X19 + 0x30]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+

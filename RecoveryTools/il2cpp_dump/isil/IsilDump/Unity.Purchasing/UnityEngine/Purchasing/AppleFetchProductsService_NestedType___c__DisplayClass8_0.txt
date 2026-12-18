@@ -1,0 +1,35 @@
+Type: UnityEngine.Purchasing.AppleFetchProductsService+<>c__DisplayClass8_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0189A96C LDR X1, [X26 + 0x90]
+	0x0189A970 LDR X8, [X25]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Threading.Tasks.Task`1<System.Collections.Generic.List`1<UnityEngine.Purchasing.Extension.ProductDescription>> <FetchProducts>b__0()
+
+Disassembly:
+	0x0189AE50 ADRP X21, 0x5BD000
+	0x0189AE54 LDR X10, [X10 + 0xA90]
+	0x0189AE58 MOV X20, X0
+	0x0189AE5C LDRH W9, [X8 + 0x12E]
+	0x0189AE60 LDR X21, [X21 + 0xA78]
+	0x0189AE64 LDR X1, [X10]
+	0x0189AE68 CBZ X9, 0x189AE8C
+
+ISIL:
+	001 Move X8, [X0+16]
+	002 Compare X8, 0
+	003 JumpIfEqual {8}
+	004 Move X1, [X0+24]
+	005 Move X0, X8
+	006 Call AppleFetchProductsService.ExecuteFetchProductsRequest, X0, X1
+	007 Return X0
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+

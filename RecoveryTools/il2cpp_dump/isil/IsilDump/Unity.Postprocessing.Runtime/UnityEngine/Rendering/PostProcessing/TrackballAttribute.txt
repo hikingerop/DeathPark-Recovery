@@ -1,0 +1,30 @@
+Type: UnityEngine.Rendering.PostProcessing.TrackballAttribute
+
+Method: System.Void .ctor(UnityEngine.Rendering.PostProcessing.TrackballAttribute+Mode mode)
+
+Disassembly:
+	0x017B0884 MOV X0, X31
+	0x017B0888 BL 0x1A3BA54
+	0x017B088C TBZ X0, 0x0, 0x17B08F0
+	0x017B0890 MOV X0, X31
+	0x017B0894 BL 0x1A3BAF4
+	0x017B0898 TBZ X0, 0x0, 0x17B08F0
+	0x017B089C CBZ X19, 0x17B0970
+	0x017B08A0 LDR X8, [X19 + 0x78]
+	0x017B08A4 CBZ X8, 0x17B0970
+	0x017B08A8 LDR X8, [X8 + 0x38]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W19, W1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Attribute..ctor, X0
+	008 Move [X20+16], W19
+	009 Move X20, [X31+16]
+	010 Move X19, [X31+24]
+	011 Move X30, [X31+32]
+	012 Return 
+

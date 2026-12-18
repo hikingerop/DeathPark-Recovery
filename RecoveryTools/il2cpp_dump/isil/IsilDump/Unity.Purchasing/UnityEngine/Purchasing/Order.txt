@@ -1,0 +1,65 @@
+Type: UnityEngine.Purchasing.Order
+
+Method: UnityEngine.Purchasing.ICart get_CartOrdered()
+
+Disassembly:
+	0x01888C70 TBNZ X8, 0x0, 0x1888C88
+	0x01888C74 ADRP X0, 0x59B000
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Void set_CartOrdered(UnityEngine.Purchasing.ICart value)
+
+Disassembly:
+	0x01888C78 LDR X0, [X0 + 0x658]
+	0x01888C7C BL 0xD1D5B4
+
+ISIL:
+	001 Move [X0+16], X1
+	002 Return 
+
+Method: UnityEngine.Purchasing.IOrderInfo get_Info()
+
+Disassembly:
+	0x01888C80 MOVZ W8, 0x1
+	0x01888C84 STRB W8, [X21 + 0xF8C]
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Void .ctor(UnityEngine.Purchasing.ICart cart, UnityEngine.Purchasing.IOrderInfo info)
+
+Disassembly:
+	0x01888354 LDR X8, [X8 + 0xCA8]
+	0x01888358 LDR X0, [X8]
+	0x0188835C LDR W8, [X0 + 0xE4]
+	0x01888360 CBNZ W8, 0x1888368
+	0x01888364 BL 0xD1D6E8
+	0x01888368 MOV X0, X22
+	0x0188836C MOV X1, X31
+	0x01888370 BL 0x1232858
+	0x01888374 MOV X1, X0
+	0x01888378 CBZ X23, 0x1888498
+	0x0188837C MOV X0, X23
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X20, X1
+	006 Move X1, X31
+	007 Move X19, X2
+	008 Move X21, X0
+	009 Call Object..ctor, X0
+	010 Move [X21+16], X20
+	011 Move [X21+24], X19
+	012 Move X20, [X31+16]
+	013 Move X19, [X31+24]
+	014 Move X30, [X31+32]
+	015 Move X21, [X31+40]
+	016 Return 
+

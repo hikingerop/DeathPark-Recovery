@@ -1,0 +1,793 @@
+Type: UnityEngine.UI.MultipleDisplayUtilities
+
+Method: System.Boolean GetRelativeMousePositionForDrag(UnityEngine.EventSystems.PointerEventData eventData, ref UnityEngine.Vector2 position)
+
+Disassembly:
+	0x01CF10B4 STP X22, X21, [X31 + 0x10]
+	0x01CF10B8 STP X20, X19, [X31 + 0x20]
+	0x01CF10BC ADRP X21, 0x370000
+	0x01CF10C0 MOV X20, X1
+	0x01CF10C4 MOV X19, X0
+	0x01CF10C8 LDRB W8, [X21 + 0xE3E]
+	0x01CF10CC TBNZ X8, 0x0, 0x1CF10F0
+	0x01CF10D0 ADRP X0, 0x139000
+	0x01CF10D4 LDR X0, [X0 + 0x650]
+	0x01CF10D8 BL 0xD1D5B4
+	0x01CF10DC ADRP X0, 0x12C000
+	0x01CF10E0 LDR X0, [X0 + 0xA10]
+	0x01CF10E4 BL 0xD1D5B4
+	0x01CF10E8 MOVZ W8, 0x1
+	0x01CF10EC STRB W8, [X21 + 0xE3E]
+	0x01CF10F0 CBZ X20, 0x1CF11DC
+	0x01CF10F4 LDR W8, [X20 + 0x148]
+	0x01CF10F8 CBZ W8, 0x1CF110C
+	0x01CF10FC LDP X20, X19, [X31 + 0x20]
+	0x01CF1100 LDP X22, X21, [X31 + 0x10]
+	0x01CF1104 LDR X30, [X31], #0x30
+	0x01CF1108 RET
+	0x01CF110C LDR X8, [X19]
+	0x01CF1110 MOV X0, X19
+	0x01CF1114 LDR X9, [X8 + 0x2B8]
+	0x01CF1118 LDR X1, [X8 + 0x2C0]
+	0x01CF111C BLR X9
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Compare X0, 0
+	006 JumpIfEqual {33}
+	007 Move S0, [X0+260]
+	008 Move S1, [X0+264]
+	009 Move X20, X0
+	010 Move W21, [X0+236]
+	011 Move X19, X1
+	012 Call MultipleDisplayUtilities.RelativeMouseAtScaled, X0, X1
+	013 Move W8, 0x7F800000
+	014 NotImplemented "Instruction FCVTZS not yet implemented."
+	015 Move S3, W8
+	016 Move W8, 0x80000000
+	017 NotImplemented "Instruction FCMP not yet implemented."
+	018 NotImplemented "Instruction CSEL not yet implemented."
+	019 NotImplemented "Instruction CMP not yet implemented."
+	020 Compare W21, 0
+	021 JumpIfNotEqual {24}
+	022 Move S0, [X20+260]
+	023 Move S1, [X20+264]
+	024 Move [X19], S0
+	025 Move [X19+8], S1
+	026 Move X20, [X31+16]
+	027 Move X19, [X31+24]
+	028 NotImplemented "Instruction CMP not yet implemented."
+	029 NotImplemented "Instruction CSET not yet implemented."
+	030 Move X30, [X31+32]
+	031 Move X21, [X31+40]
+	032 Return X0
+	033 Call 0xD21814
+
+Method: UnityEngine.Vector3 GetRelativeMousePositionForRaycast(UnityEngine.EventSystems.PointerEventData eventData)
+
+Disassembly:
+	0x01CF159C LDP X30, X19, [X31], #0x10
+	0x01CF15A0 RET
+	0x01CF15A4 LDR X9, [X0]
+	0x01CF15A8 ADD X8, X9, 0x2E8
+	0x01CF15AC ADD X9, X9, 0x2F0
+	0x01CF15B0 B 0x1CF15C0
+	0x01CF15B4 LDR X9, [X0]
+	0x01CF15B8 ADD X8, X9, 0x318
+	0x01CF15BC ADD X9, X9, 0x320
+	0x01CF15C0 LDR X8, [X8]
+	0x01CF15C4 LDR X1, [X9]
+	0x01CF15C8 BLR X8
+	0x01CF15CC MOV X1, X19
+	0x01CF15D0 MOV X2, X0
+	0x01CF15D4 LDP X30, X19, [X31], #0x10
+	0x01CF15D8 B 0x1CF6C40
+	0x01CF15DC BL 0xD1D814
+	0x01CF15E0 LDR W8, [X0 + 0x28]
+	0x01CF15E4 CMP W8, 0x3
+	0x01CF15E8 B.NE 0x1CF1600
+	0x01CF15EC LDR W8, [X0 + 0x108]
+	0x01CF15F0 CMP W8, 0x2
+	0x01CF15F4 B.CS 0x1CF1600
+	0x01CF15F8 MOV X0, X31
+	0x01CF15FC RET
+	0x01CF1600 B 0x1CF1604
+	0x01CF1604 STP D11, D10, [X31 - 0x40]!
+	0x01CF1608 STP D9, D8, [X31 + 0x10]
+	0x01CF160C STR X30, [X31 + 0x20]
+	0x01CF1610 STP X20, X19, [X31 + 0x30]
+	0x01CF1614 LDR W8, [X0 + 0x28]
+	0x01CF1618 MOV X19, X0
+	0x01CF161C CMP W8, 0x4
+	0x01CF1620 B.NE 0x1CF162C
+	0x01CF1624 LDR X0, [X19 + 0x40]
+	0x01CF1628 B 0x1CF1634
+	0x01CF162C TBNZ X8, 0x0, 0x1CF1648
+	0x01CF1630 MOV X0, X31
+	0x01CF1634 LDP X20, X19, [X31 + 0x30]
+	0x01CF1638 LDR X30, [X31 + 0x20]
+	0x01CF163C LDP D9, D8, [X31 + 0x10]
+	0x01CF1640 LDP D11, D10, [X31], #0x40
+	0x01CF1644 RET
+	0x01CF1648 MOV X0, X19
+	0x01CF164C MOV X1, X31
+	0x01CF1650 BL 0x1A2EDD4
+	0x01CF1654 CBZ X0, 0x1CF16D8
+	0x01CF1658 MOV X1, X31
+	0x01CF165C BL 0x1A3F874
+	0x01CF1660 FMOV S8, S0
+
+ISIL:
+	001 Move [X31-48], D10
+	002 Move [X31+8], D9
+	003 Move [X31+16], D8
+	004 Move [X31+24], X30
+	005 Move [X31+32], X20
+	006 Move [X31+40], X19
+	007 Compare X0, 0
+	008 JumpIfEqual {52}
+	009 Move S0, [X0+260]
+	010 Move S1, [X0+264]
+	011 Move X19, X0
+	012 Call MultipleDisplayUtilities.RelativeMouseAtScaled, X0, X1
+	013 Move S8, S0
+	014 Move S9, S1
+	015 Move S10, S2
+	016 Move W8, [0x3691E6]
+	017 Compare W8, 0
+	018 Invalid "Jump target not found in method."
+	019 Move X0, [0x130A18]
+	020 Call 0xD215B4
+	021 Move W8, 1
+	022 Move [X20+486], W8
+	023 Move X8, [0x130A18]
+	024 Move X8, [X8]
+	025 Move X8, [X8+184]
+	026 Move S0, [X8]
+	027 Move S1, [X8+4]
+	028 Move S2, [X8+8]
+	029 Subtract S2, S10, S2
+	030 Subtract S0, S8, S0
+	031 Subtract S1, S9, S1
+	032 Multiply S0, S0, S0
+	033 Multiply S1, S1, S1
+	034 Add S0, S0, S1
+	035 Multiply S1, S2, S2
+	036 Add S0, S1, S0
+	037 Move S1, [23875524]
+	038 NotImplemented "Instruction FCMP not yet implemented."
+	039 NotImplemented "Instruction MOVI not yet implemented."
+	040 Move S8, [X19+260]
+	041 Move S9, [X19+264]
+	042 Move S0, S8
+	043 Move S1, S9
+	044 Move X30, [X31+24]
+	045 Move X20, [X31+32]
+	046 Move X19, [X31+40]
+	047 Move S2, S10
+	048 Move D9, [X31+8]
+	049 Move D8, [X31+16]
+	050 Move V10, [X31+48]
+	051 Return X0
+	052 Call 0xD21814
+
+Method: UnityEngine.Vector3 RelativeMouseAtScaled(UnityEngine.Vector2 position, System.Int32 displayIndex)
+
+Disassembly:
+	0x01CF1120 TBZ X0, 0x0, 0x1CF11C0
+	0x01CF1124 LDR W8, [X19 + 0x28]
+	0x01CF1128 CBZ W8, 0x1CF11C0
+	0x01CF112C ADRP X22, 0x139000
+	0x01CF1130 LDR X22, [X22 + 0x650]
+	0x01CF1134 LDR X0, [X22]
+	0x01CF1138 LDR W8, [X0 + 0xE4]
+	0x01CF113C CBNZ W8, 0x1CF1144
+	0x01CF1140 BL 0xD1D6E8
+	0x01CF1144 MOV X0, X31
+	0x01CF1148 BL 0x1D04140
+	0x01CF114C ADRP X8, 0x12C000
+	0x01CF1150 MOV X21, X0
+	0x01CF1154 LDR X8, [X8 + 0xA10]
+	0x01CF1158 LDR X8, [X8]
+	0x01CF115C LDR W9, [X8 + 0xE4]
+	0x01CF1160 CBNZ W9, 0x1CF116C
+	0x01CF1164 MOV X0, X8
+	0x01CF1168 BL 0xD1D6E8
+	0x01CF116C MOV X0, X21
+	0x01CF1170 MOV X1, X31
+	0x01CF1174 MOV X2, X31
+	0x01CF1178 BL 0x1A31904
+	0x01CF117C TBZ X0, 0x0, 0x1CF11C0
+	0x01CF1180 LDR X0, [X22]
+	0x01CF1184 LDR W8, [X0 + 0xE4]
+	0x01CF1188 CBNZ W8, 0x1CF1190
+	0x01CF118C BL 0xD1D6E8
+	0x01CF1190 MOV X0, X31
+	0x01CF1194 BL 0x1D04140
+	0x01CF1198 MOV X21, X0
+	0x01CF119C MOV X0, X19
+	0x01CF11A0 MOV X1, X31
+	0x01CF11A4 BL 0x1A2EEA4
+	0x01CF11A8 CBZ X21, 0x1CF11DC
+	0x01CF11AC MOV X1, X0
+	0x01CF11B0 MOV X0, X21
+	0x01CF11B4 MOV X2, X20
+	0x01CF11B8 MOV X3, X31
+	0x01CF11BC BL 0x1D02E3C
+	0x01CF11C0 MOVZ W8, 0x1
+	0x01CF11C4 MOV X0, X19
+	0x01CF11C8 STRB W8, [X19 + 0xF1]
+	0x01CF11CC LDP X20, X19, [X31 + 0x20]
+	0x01CF11D0 LDP X22, X21, [X31 + 0x10]
+	0x01CF11D4 LDR X30, [X31], #0x30
+	0x01CF11D8 B 0x1CF6D54
+	0x01CF11DC BL 0xD1D814
+	0x01CF11E0 STP D9, D8, [X31 - 0x40]!
+	0x01CF11E4 STR X30, [X31 + 0x10]
+	0x01CF11E8 STP X22, X21, [X31 + 0x20]
+	0x01CF11EC STP X20, X19, [X31 + 0x30]
+	0x01CF11F0 FMOV S8, S1
+	0x01CF11F4 FMOV S9, S0
+	0x01CF11F8 ADRP X21, 0x370000
+	0x01CF11FC ADRP X22, 0x184000
+	0x01CF1200 LDRB W8, [X21 + 0xE07]
+	0x01CF1204 MOV X19, X1
+	0x01CF1208 LDR X22, [X22 + 0x360]
+	0x01CF120C MOV X20, X0
+	0x01CF1210 TBNZ X8, 0x0, 0x1CF1228
+	0x01CF1214 ADRP X0, 0x184000
+	0x01CF1218 LDR X0, [X0 + 0x360]
+	0x01CF121C BL 0xD1D5B4
+	0x01CF1220 MOVZ W8, 0x1
+	0x01CF1224 STRB W8, [X21 + 0xE07]
+	0x01CF1228 LDR X0, [X22]
+	0x01CF122C BL 0xD1D804
+	0x01CF1230 MOV X1, X31
+	0x01CF1234 MOV X21, X0
+	0x01CF1238 BL 0x12D8828
+	0x01CF123C STR W31, [X21 + 0x10]
+	0x01CF1240 MOV X0, X21
+	0x01CF1244 LDR X30, [X31 + 0x10]
+	0x01CF1248 STR X20, [X21 + 0x20]
+	0x01CF124C STP S9, S8, [X21 + 0x28]
+	0x01CF1250 STR X19, [X21 + 0x30]
+	0x01CF1254 LDP X20, X19, [X31 + 0x30]
+	0x01CF1258 LDP X22, X21, [X31 + 0x20]
+	0x01CF125C LDP D9, D8, [X31], #0x40
+	0x01CF1260 RET
+	0x01CF1264 STP D9, D8, [X31 - 0x20]!
+	0x01CF1268 STP X30, X19, [X31 + 0x10]
+	0x01CF126C CBZ X1, 0x1CF12A0
+	0x01CF1270 LDP S8, S9, [X1 + 0xE4]
+	0x01CF1274 MOV X19, X0
+	0x01CF1278 MOV X0, X1
+	0x01CF127C MOV X1, X31
+	0x01CF1280 BL 0x1D0343C
+	0x01CF1284 MOV X1, X0
+	0x01CF1288 MOV X0, X19
+	0x01CF128C FMOV S0, S8
+	0x01CF1290 LDP X30, X19, [X31 + 0x10]
+	0x01CF1294 FMOV S1, S9
+	0x01CF1298 LDP D9, D8, [X31], #0x20
+	0x01CF129C B 0x1CF11E0
+	0x01CF12A0 BL 0xD1D814
+	0x01CF12A4 STR X30, [X31 - 0x20]!
+	0x01CF12A8 STP X20, X19, [X31 + 0x10]
+	0x01CF12AC MOV W19, W1
+	0x01CF12B0 MOV X1, X31
+	0x01CF12B4 MOV X20, X0
+	0x01CF12B8 BL 0x12D8828
+	0x01CF12BC STR W19, [X20 + 0x10]
+	0x01CF12C0 LDP X20, X19, [X31 + 0x10]
+	0x01CF12C4 LDR X30, [X31], #0x20
+	0x01CF12C8 RET
+	0x01CF12CC STP X30, X19, [X31 - 0x10]!
+	0x01CF12D0 MOV X19, X0
+	0x01CF12D4 BL 0x1CF12E4
+	0x01CF12D8 STRB W31, [X19 + 0x140]
+	0x01CF12DC LDP X30, X19, [X31], #0x10
+	0x01CF12E0 RET
+	0x01CF12E4 CBZ X1, 0x1CF12FC
+	0x01CF12E8 LDR W8, [X1 + 0x148]
+	0x01CF12EC CBZ W8, 0x1CF12F4
+	0x01CF12F0 RET
+	0x01CF12F4 STRB W31, [X0 + 0xF1]
+	0x01CF12F8 B 0x1CF6D54
+	0x01CF12FC STR X30, [X31 - 0x10]!
+	0x01CF1300 BL 0xD1D814
+	0x01CF1304 STP X30, X21, [X31 - 0x20]!
+	0x01CF1308 STP X20, X19, [X31 + 0x10]
+	0x01CF130C ADRP X21, 0x370000
+	0x01CF1310 MOV X20, X1
+	0x01CF1314 MOV X19, X0
+	0x01CF1318 LDRB W8, [X21 + 0xE08]
+	0x01CF131C TBNZ X8, 0x0, 0x1CF1334
+	0x01CF1320 ADRP X0, 0x12C000
+	0x01CF1324 LDR X0, [X0 + 0xA10]
+	0x01CF1328 BL 0xD1D5B4
+	0x01CF132C MOVZ W8, 0x1
+	0x01CF1330 STRB W8, [X21 + 0xE08]
+	0x01CF1334 LDR X8, [X19]
+	0x01CF1338 MOV X0, X19
+	0x01CF133C LDP X9, X1, [X8 + 0x1C8]
+	0x01CF1340 BLR X9
+	0x01CF1344 TBZ X0, 0x0, 0x1CF14E8
+	0x01CF1348 LDR X8, [X19]
+	0x01CF134C MOV X0, X19
+	0x01CF1350 LDR X9, [X8 + 0x2B8]
+	0x01CF1354 LDR X1, [X8 + 0x2C0]
+	0x01CF1358 BLR X9
+	0x01CF135C TBZ X0, 0x0, 0x1CF14E8
+	0x01CF1360 CBZ X20, 0x1CF1544
+	0x01CF1364 LDR W8, [X20 + 0x28]
+	0x01CF1368 CMP W8, 0x1
+	0x01CF136C B.GT 0x1CF1398
+	0x01CF1370 CBZ W8, 0x1CF13D0
+	0x01CF1374 CMP W8, 0x1
+	0x01CF1378 B.NE 0x1CF13C4
+	0x01CF137C LDR W8, [X19 + 0x108]
+	0x01CF1380 CMP W8, 0x2
+	0x01CF1384 B.CC 0x1CF14E8
+	0x01CF1388 LDR X8, [X19]
+	0x01CF138C LDR X9, [X8 + 0x308]
+	0x01CF1390 LDR X1, [X8 + 0x310]
+	0x01CF1394 B 0x1CF1474
+	0x01CF1398 CMP W8, 0x2
+	0x01CF139C B.EQ 0x1CF145C
+	0x01CF13A0 CMP W8, 0x3
+	0x01CF13A4 B.NE 0x1CF13C4
+	0x01CF13A8 LDR W8, [X19 + 0x108]
+	0x01CF13AC CMP W8, 0x2
+	0x01CF13B0 B.CC 0x1CF14E8
+	0x01CF13B4 LDR X8, [X19]
+	0x01CF13B8 LDR X9, [X8 + 0x318]
+	0x01CF13BC LDR X1, [X8 + 0x320]
+	0x01CF13C0 B 0x1CF13E8
+	0x01CF13C4 LDP X20, X19, [X31 + 0x10]
+	0x01CF13C8 LDP X30, X21, [X31], #0x20
+	0x01CF13CC RET
+	0x01CF13D0 LDR W8, [X19 + 0x108]
+	0x01CF13D4 CMP W8, 0x1
+	0x01CF13D8 B.HI 0x1CF14E8
+	0x01CF13DC LDR X8, [X19]
+	0x01CF13E0 LDR X9, [X8 + 0x2E8]
+	0x01CF13E4 LDR X1, [X8 + 0x2F0]
+	0x01CF13E8 MOV X0, X19
+	0x01CF13EC BLR X9
+	0x01CF13F0 ADRP X8, 0x12C000
+	0x01CF13F4 MOV X21, X0
+	0x01CF13F8 LDR X8, [X8 + 0xA10]
+	0x01CF13FC LDR X8, [X8]
+	0x01CF1400 LDR W9, [X8 + 0xE4]
+	0x01CF1404 CBNZ W9, 0x1CF1410
+	0x01CF1408 MOV X0, X8
+	0x01CF140C BL 0xD1D6E8
+	0x01CF1410 MOV X0, X21
+	0x01CF1414 MOV X1, X31
+	0x01CF1418 MOV X2, X31
+	0x01CF141C BL 0x1A33320
+	0x01CF1420 TBZ X0, 0x0, 0x1CF14E8
+	0x01CF1424 LDR W8, [X19 + 0x108]
+	0x01CF1428 MOV X0, X19
+	0x01CF142C AND W20, W8, 0xFFFFFFFD
+	0x01CF1430 BL 0x1CF0308
+	0x01CF1434 LDR W8, [X19 + 0x114]
+	0x01CF1438 CMP W20, 0x1
+	0x01CF143C B.EQ 0x1CF14CC
+	0x01CF1440 CMP W8, 0x2
+	0x01CF1444 B.LT 0x1CF14FC
+	0x01CF1448 SUB W8, W8, 0x1
+	0x01CF144C FMOV S2, 1
+	0x01CF1450 SCVTF S1, W8
+	0x01CF1454 FDIV S1, S2, S1
+	0x01CF1458 B 0x1CF1504
+	0x01CF145C LDR W8, [X19 + 0x108]
+	0x01CF1460 CMP W8, 0x1
+	0x01CF1464 B.HI 0x1CF14E8
+	0x01CF1468 LDR X8, [X19]
+	0x01CF146C LDR X9, [X8 + 0x2F8]
+	0x01CF1470 LDR X1, [X8 + 0x300]
+	0x01CF1474 MOV X0, X19
+	0x01CF1478 BLR X9
+	0x01CF147C ADRP X8, 0x12C000
+	0x01CF1480 MOV X21, X0
+	0x01CF1484 LDR X8, [X8 + 0xA10]
+	0x01CF1488 LDR X8, [X8]
+	0x01CF148C LDR W9, [X8 + 0xE4]
+	0x01CF1490 CBNZ W9, 0x1CF149C
+	0x01CF1494 MOV X0, X8
+	0x01CF1498 BL 0xD1D6E8
+	0x01CF149C MOV X0, X21
+	0x01CF14A0 MOV X1, X31
+	0x01CF14A4 MOV X2, X31
+	0x01CF14A8 BL 0x1A33320
+	0x01CF14AC TBZ X0, 0x0, 0x1CF14E8
+	0x01CF14B0 LDR W8, [X19 + 0x108]
+	0x01CF14B4 MOV X0, X19
+	0x01CF14B8 AND W20, W8, 0xFFFFFFFD
+	0x01CF14BC BL 0x1CF0308
+	0x01CF14C0 LDR W8, [X19 + 0x114]
+	0x01CF14C4 CMP W20, 0x1
+	0x01CF14C8 B.EQ 0x1CF1440
+	0x01CF14CC CMP W8, 0x2
+	0x01CF14D0 B.LT 0x1CF150C
+	0x01CF14D4 SUB W8, W8, 0x1
+	0x01CF14D8 FMOV S2, 1
+	0x01CF14DC SCVTF S1, W8
+	0x01CF14E0 FDIV S1, S2, S1
+	0x01CF14E4 B 0x1CF1514
+	0x01CF14E8 MOV X0, X19
+	0x01CF14EC MOV X1, X20
+	0x01CF14F0 LDP X20, X19, [X31 + 0x10]
+	0x01CF14F4 LDP X30, X21, [X31], #0x20
+	0x01CF14F8 B 0x1CF1548
+	0x01CF14FC ADRP X8, 0xFFFFFFFFFE937000
+	0x01CF1500 LDR S1, [X8 + 0x248]
+	0x01CF1504 FSUB S0, S0, S1
+	0x01CF1508 B 0x1CF1518
+	0x01CF150C ADRP X8, 0xFFFFFFFFFE937000
+	0x01CF1510 LDR S1, [X8 + 0x248]
+	0x01CF1514 FADD S0, S0, S1
+	0x01CF1518 FMOV S1, 1
+	0x01CF151C MOVI D2, 0x0
+	0x01CF1520 MOV X0, X19
+	0x01CF1524 LDP X20, X19, [X31 + 0x10]
+	0x01CF1528 MOVZ W1, 0x1
+	0x01CF152C FCMP S0, S1
+	0x01CF1530 FCSEL S1, S1, S0, GT
+	0x01CF1534 FCMP S0, 0x0
+	0x01CF1538 FCSEL S0, S2, S1, MI
+	0x01CF153C LDP X30, X21, [X31], #0x20
+	0x01CF1540 B 0x1CF03B8
+	0x01CF1544 BL 0xD1D814
+	0x01CF1548 STP X30, X19, [X31 - 0x10]!
+	0x01CF154C CBZ X1, 0x1CF15DC
+	0x01CF1550 LDR W8, [X1 + 0x28]
+	0x01CF1554 MOV X19, X1
+	0x01CF1558 CMP W8, 0x1
+	0x01CF155C B.GT 0x1CF157C
+	0x01CF1560 CBZ W8, 0x1CF15A4
+	0x01CF1564 CMP W8, 0x1
+	0x01CF1568 B.NE 0x1CF159C
+	0x01CF156C LDR X9, [X0]
+	0x01CF1570 ADD X8, X9, 0x308
+	0x01CF1574 ADD X9, X9, 0x310
+	0x01CF1578 B 0x1CF15C0
+	0x01CF157C CMP W8, 0x3
+	0x01CF1580 B.EQ 0x1CF15B4
+	0x01CF1584 CMP W8, 0x2
+	0x01CF1588 B.NE 0x1CF159C
+	0x01CF158C LDR X9, [X0]
+	0x01CF1590 ADD X8, X9, 0x2F8
+	0x01CF1594 ADD X9, X9, 0x300
+	0x01CF1598 B 0x1CF15C0
+
+ISIL:
+	001 Move [X31-128], D15
+	002 Move [X31-120], D14
+	003 Move [X31+16], D13
+	004 Move [X31+24], D12
+	005 Move [X31+32], D11
+	006 Move [X31+40], D10
+	007 Move [X31+48], D9
+	008 Move [X31+56], D8
+	009 Move [X31+64], X30
+	010 Move [X31+80], X24
+	011 Move [X31+88], X23
+	012 Move [X31+96], X22
+	013 Move [X31+104], X21
+	014 Move [X31+112], X20
+	015 Move [X31+120], X19
+	016 Move S8, S1
+	017 Move S9, S0
+	018 Move W8, [0x374DEA]
+	019 Move X24, [0x163B58]
+	020 Move TEMP, X8
+	021 And TEMP, TEMP, 1
+	022 Compare TEMP, 1
+	023 JumpIfEqual {28}
+	024 Move X0, [0x163B58]
+	025 Call 0xD215B4
+	026 Move W8, 1
+	027 Move [X19+3562], W8
+	028 Move X0, [X24]
+	029 Move W8, [X0+228]
+	030 Compare W8, 0
+	031 JumpIfNotEqual {33}
+	032 Call 0xD216E8
+	033 Move X0, X31
+	034 Call Display.get_main
+	035 Compare X0, 0
+	036 JumpIfEqual {324}
+	037 Move X1, X31
+	038 Call Display.get_renderingWidth, X0
+	039 Move W19, W0
+	040 Move X0, X31
+	041 Call Display.get_main
+	042 Compare X0, 0
+	043 JumpIfEqual {324}
+	044 Move X1, X31
+	045 Call Display.get_systemWidth, X0
+	046 NotImplemented "Instruction CMP not yet implemented."
+	047 Move X0, [X24]
+	048 Move W8, [X0+228]
+	049 Compare W8, 0
+	050 JumpIfNotEqual {52}
+	051 Call 0xD216E8
+	052 Move X0, X31
+	053 Call Display.get_main
+	054 Compare X0, 0
+	055 JumpIfEqual {324}
+	056 Move X1, X31
+	057 Call Display.get_renderingHeight, X0
+	058 Move W19, W0
+	059 Move X0, X31
+	060 Call Display.get_main
+	061 Compare X0, 0
+	062 JumpIfEqual {324}
+	063 Move X1, X31
+	064 Call Display.get_systemHeight, X0
+	065 NotImplemented "Instruction CMP not yet implemented."
+	066 Move X0, [X24]
+	067 Move W8, [X0+228]
+	068 Compare W8, 0
+	069 JumpIfNotEqual {71}
+	070 Call 0xD216E8
+	071 NotImplemented "Instruction MOVI not yet implemented."
+	072 Move S0, S9
+	073 Move X0, X31
+	074 Move S1, S8
+	075 Call Display.RelativeMouseAt, X0
+	076 Move X0, [X24]
+	077 Move W8, [X0+228]
+	078 Compare W8, 0
+	079 JumpIfNotEqual {81}
+	080 Call 0xD216E8
+	081 Move X0, X31
+	082 Call Display.get_main
+	083 Compare X0, 0
+	084 JumpIfEqual {324}
+	085 Move X1, X31
+	086 Call Display.get_systemWidth, X0
+	087 Move W19, W0
+	088 Move X0, X31
+	089 Call Display.get_main
+	090 Compare X0, 0
+	091 JumpIfEqual {324}
+	092 Move X1, X31
+	093 Call Display.get_systemHeight, X0
+	094 Move W20, W0
+	095 Move X0, X31
+	096 Call Display.get_main
+	097 Compare X0, 0
+	098 JumpIfEqual {324}
+	099 Move X1, X31
+	100 Call Display.get_renderingWidth, X0
+	101 Move W21, W0
+	102 Move X0, X31
+	103 Call Display.get_main
+	104 Compare X0, 0
+	105 JumpIfEqual {324}
+	106 Move X1, X31
+	107 Call Display.get_renderingHeight, X0
+	108 Move W22, W0
+	109 Move W8, [0x3693D5]
+	110 Compare W8, 0
+	111 Invalid "Jump target not found in method."
+	112 Move X0, [0x132DE8]
+	113 Call 0xD215B4
+	114 Move W8, 1
+	115 Move [X23+981], W8
+	116 Move X0, X31
+	117 NotImplemented "Instruction SCVTF not yet implemented."
+	118 Move X8, [0x132DE8]
+	119 NotImplemented "Instruction SCVTF not yet implemented."
+	120 Move X8, [X8]
+	121 Move X8, [X8+184]
+	122 Move S13, [X8]
+	123 Move S12, [X8+4]
+	124 Call Screen.get_fullScreen
+	125 Move TEMP, X0
+	126 And TEMP, TEMP, 1
+	127 Compare TEMP, 1
+	128 JumpIfNotEqual {210}
+	129 Move X0, X31
+	130 Call Screen.get_width
+	131 Move W21, W0
+	132 Move X0, X31
+	133 Call Screen.get_height
+	134 Move X8, [X24]
+	135 Move W22, W0
+	136 Move W9, [X8+228]
+	137 Compare W9, 0
+	138 JumpIfNotEqual {141}
+	139 Move X0, X8
+	140 Call 0xD216E8
+	141 Move X0, X31
+	142 Call Display.get_main
+	143 Compare X0, 0
+	144 JumpIfEqual {324}
+	145 Move X1, X31
+	146 Call Display.get_systemHeight, X0
+	147 Move W23, W0
+	148 Move X0, X31
+	149 Call Display.get_main
+	150 Compare X0, 0
+	151 JumpIfEqual {324}
+	152 NotImplemented "Instruction SCVTF not yet implemented."
+	153 NotImplemented "Instruction SCVTF not yet implemented."
+	154 Move X1, X31
+	155 NotImplemented "Instruction FDIV not yet implemented."
+	156 NotImplemented "Instruction SCVTF not yet implemented."
+	157 NotImplemented "Instruction SCVTF not yet implemented."
+	158 NotImplemented "Instruction FDIV not yet implemented."
+	159 Call Display.get_systemWidth, X0
+	160 NotImplemented "Instruction SCVTF not yet implemented."
+	161 NotImplemented "Instruction SCVTF not yet implemented."
+	162 Move X0, [X24]
+	163 Move W8, [X0+228]
+	164 Multiply S0, S15, S0
+	165 NotImplemented "Instruction FCMP not yet implemented."
+	166 Compare W8, 0
+	167 JumpIfNotEqual {169}
+	168 Call 0xD216E8
+	169 Move X0, X31
+	170 Call Display.get_main
+	171 Compare X0, 0
+	172 JumpIfEqual {324}
+	173 Move X1, X31
+	174 Call Display.get_renderingHeight, X0
+	175 Move W19, W0
+	176 Move X0, X31
+	177 Call Display.get_main
+	178 Compare X0, 0
+	179 JumpIfEqual {324}
+	180 NotImplemented "Instruction SCVTF not yet implemented."
+	181 Move X1, X31
+	182 Multiply S10, S14, S0
+	183 Call Display.get_renderingWidth, X0
+	184 NotImplemented "Instruction SCVTF not yet implemented."
+	185 Move S1, 0.5
+	186 Subtract S0, S10, S0
+	187 Multiply S13, S0, S1
+	188 Compare W8, 0
+	189 JumpIfNotEqual {191}
+	190 Call 0xD216E8
+	191 Move X0, X31
+	192 Call Display.get_main
+	193 Compare X0, 0
+	194 JumpIfEqual {324}
+	195 Move X1, X31
+	196 Call Display.get_renderingWidth, X0
+	197 Move W19, W0
+	198 Move X0, X31
+	199 Call Display.get_main
+	200 Compare X0, 0
+	201 JumpIfEqual {324}
+	202 NotImplemented "Instruction SCVTF not yet implemented."
+	203 Move X1, X31
+	204 NotImplemented "Instruction FDIV not yet implemented."
+	205 Call Display.get_renderingHeight, X0
+	206 NotImplemented "Instruction SCVTF not yet implemented."
+	207 Move S1, 0.5
+	208 Subtract S0, S11, S0
+	209 Multiply S12, S0, S1
+	210 NotImplemented "Instruction FNEG not yet implemented."
+	211 NotImplemented "Instruction FCMP not yet implemented."
+	212 Subtract S0, S11, S12
+	213 NotImplemented "Instruction FCMP not yet implemented."
+	214 NotImplemented "Instruction FNEG not yet implemented."
+	215 NotImplemented "Instruction FCMP not yet implemented."
+	216 Subtract S0, S10, S13
+	217 NotImplemented "Instruction FCMP not yet implemented."
+	218 Move X0, X31
+	219 Call Screen.get_fullScreen
+	220 Move TEMP, X0
+	221 And TEMP, TEMP, 1
+	222 Compare TEMP, 1
+	223 JumpIfNotEqual {250}
+	224 Move X0, [X24]
+	225 Move W8, [X0+228]
+	226 Compare W8, 0
+	227 JumpIfNotEqual {229}
+	228 Call 0xD216E8
+	229 Move X0, X31
+	230 Call Display.get_main
+	231 Compare X0, 0
+	232 JumpIfEqual {324}
+	233 Move X1, X31
+	234 Call Display.get_systemWidth, X0
+	235 Move W19, W0
+	236 Move X0, X31
+	237 Call Display.get_main
+	238 Compare X0, 0
+	239 JumpIfEqual {324}
+	240 NotImplemented "Instruction SCVTF not yet implemented."
+	241 Add S1, S9, S13
+	242 Move X1, X31
+	243 Add S12, S8, S12
+	244 NotImplemented "Instruction FDIV not yet implemented."
+	245 Multiply S10, S1, S0
+	246 Call Display.get_systemHeight, X0
+	247 NotImplemented "Instruction SCVTF not yet implemented."
+	248 NotImplemented "Instruction FDIV not yet implemented."
+	249 Multiply S11, S12, S0
+	250 Move X0, [X24]
+	251 Move W8, [X0+228]
+	252 Compare W8, 0
+	253 JumpIfNotEqual {255}
+	254 Call 0xD216E8
+	255 Move X0, X31
+	256 Call Display.get_main
+	257 Compare X0, 0
+	258 JumpIfEqual {324}
+	259 Move X1, X31
+	260 Call Display.get_renderingWidth, X0
+	261 Move W19, W0
+	262 Move X0, X31
+	263 Call Display.get_main
+	264 Compare X0, 0
+	265 JumpIfEqual {324}
+	266 Move X1, X31
+	267 Call Display.get_systemWidth, X0
+	268 Move W20, W0
+	269 Move X0, X31
+	270 Call Display.get_main
+	271 Compare X0, 0
+	272 JumpIfEqual {324}
+	273 Move X1, X31
+	274 Call Display.get_renderingHeight, X0
+	275 Move W21, W0
+	276 Move X0, X31
+	277 Call Display.get_main
+	278 Compare X0, 0
+	279 JumpIfEqual {324}
+	280 Subtract W8, W19, W20
+	281 Move S1, -0.5
+	282 Move X1, X31
+	283 NotImplemented "Instruction SCVTF not yet implemented."
+	284 Multiply S0, S0, S1
+	285 Add S10, S9, S0
+	286 Call Display.get_systemHeight, X0
+	287 Subtract W8, W21, W0
+	288 Move S1, -0.5
+	289 NotImplemented "Instruction SCVTF not yet implemented."
+	290 Multiply S0, S0, S1
+	291 Add S11, S8, S0
+	292 Move X0, [X24]
+	293 Move W8, [X0+228]
+	294 Compare W8, 0
+	295 JumpIfNotEqual {297}
+	296 Call 0xD216E8
+	297 NotImplemented "Instruction MOVI not yet implemented."
+	298 Move S0, S10
+	299 Move X0, X31
+	300 Move S1, S11
+	301 Call Display.RelativeMouseAt, X0
+	302 NotImplemented "Instruction FCMP not yet implemented."
+	303 NotImplemented "Instruction MOVI not yet implemented."
+	304 Move S9, S0
+	305 Move S8, S1
+	306 Move S0, S9
+	307 Move S1, S8
+	308 Move X30, [X31+64]
+	309 Move X20, [X31+112]
+	310 Move X19, [X31+120]
+	311 Move X22, [X31+96]
+	312 Move X21, [X31+104]
+	313 Move X24, [X31+80]
+	314 Move X23, [X31+88]
+	315 Move D9, [X31+48]
+	316 Move D8, [X31+56]
+	317 Move D11, [X31+32]
+	318 Move D10, [X31+40]
+	319 Move D13, [X31+16]
+	320 Move D12, [X31+24]
+	321 Move D15, [X31+128]
+	322 Move D14, [X31+136]
+	323 Return X0
+	324 Call 0xD21814
+

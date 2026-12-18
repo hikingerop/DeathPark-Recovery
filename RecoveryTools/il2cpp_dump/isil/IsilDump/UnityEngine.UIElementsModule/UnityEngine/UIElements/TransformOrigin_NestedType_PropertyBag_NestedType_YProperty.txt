@@ -1,0 +1,107 @@
+Type: UnityEngine.UIElements.TransformOrigin+PropertyBag+YProperty
+
+Method: System.String get_Name()
+
+Disassembly:
+	0x01B89114 FADD S0, S9, S0
+	0x01B89118 BL 0x1CC90F4
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Boolean get_IsReadOnly()
+
+Disassembly:
+	0x01B8911C MOV X1, X0
+	0x01B89120 MOV X0, X20
+
+ISIL:
+	001 Move W0, [X0+32]
+	002 Return X0
+
+Method: UnityEngine.UIElements.Length GetValue(ref UnityEngine.UIElements.TransformOrigin container)
+
+Disassembly:
+	0x01B89124 MOV X2, X31
+	0x01B89128 STP X31, X31, [X20 + 0x8]
+
+ISIL:
+	001 Move X0, [X1+8]
+	002 Return X0
+
+Method: System.Void SetValue(ref UnityEngine.UIElements.TransformOrigin container, UnityEngine.UIElements.Length value)
+
+Disassembly:
+	0x01B8912C STR X31, [X20]
+	0x01B89130 BL 0x1B80CBC
+
+ISIL:
+	001 Move [X1+8], X2
+	002 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x01B89014 LDR W9, [X8 + 0x18]
+	0x01B89018 MOV W19, W1
+	0x01B8901C CMP W9, W1
+	0x01B89020 B.LS 0x1B890C4
+	0x01B89024 SXTW X21, W19
+	0x01B89028 MOV X20, X0
+	0x01B8902C ADD X8, X8, X21, 0x3, LSL
+	0x01B89030 LDR X0, [X8 + 0x20]
+	0x01B89034 CBZ X0, 0x1B890C0
+	0x01B89038 MOV X1, X31
+	0x01B8903C BL 0x1B5C208
+	0x01B89040 LDR X8, [X20 + 0x28]
+	0x01B89044 CBZ X8, 0x1B890C0
+	0x01B89048 LDR W9, [X8 + 0x18]
+	0x01B8904C CMP W9, W19
+	0x01B89050 B.LS 0x1B890C4
+	0x01B89054 LDR X9, [X20 + 0x30]
+	0x01B89058 CBZ X9, 0x1B890C0
+	0x01B8905C LDR W10, [X9 + 0x18]
+	0x01B89060 CMP W10, W19
+	0x01B89064 B.LS 0x1B890C4
+	0x01B89068 LDR X10, [X20 + 0x40]
+	0x01B8906C CBZ X10, 0x1B890C0
+	0x01B89070 LDR W11, [X10 + 0x18]
+	0x01B89074 CMP W11, W19
+	0x01B89078 B.LS 0x1B890C4
+	0x01B8907C MOVZ W11, 0x60
+	0x01B89080 ADD X8, X8, X21, 0x3, LSL
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move W8, [0x4DBC3B]
+	007 Move X22, [0x29FF68]
+	008 Move X20, [0x2E6208]
+	009 Move X19, X0
+	010 Move TEMP, X8
+	011 And TEMP, TEMP, 1
+	012 Compare TEMP, 1
+	013 JumpIfEqual {20}
+	014 Move X0, [0x2E6208]
+	015 Call 0xD215B4
+	016 Move X0, [0x29FF68]
+	017 Call 0xD215B4
+	018 Move W8, 1
+	019 Move [X21+3131], W8
+	020 Move X8, [X22]
+	021 Move X1, [X20]
+	022 Move X0, X19
+	023 Move [X19+32], W31
+	024 Move X22, [X31+16]
+	025 Move X21, [X31+24]
+	026 Move [X19+24], X8
+	027 Move X20, [X31+32]
+	028 Move X19, [X31+40]
+	029 Move X30, [X31+48]
+	030 Call 0x1039D70, X0
+	031 Return 
+

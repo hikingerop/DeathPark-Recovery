@@ -1,0 +1,30 @@
+Type: System.CLSCompliantAttribute
+
+Method: System.Void .ctor(System.Boolean isCompliant)
+
+Disassembly:
+	0x0122E04C STRB W8, [X20 + 0xC8F]
+	0x0122E050 CMP X19, 0x80
+	0x0122E054 B.CS 0x122E068
+	0x0122E058 MOV W0, W19
+	0x0122E05C LDP X20, X19, [X31 + 0x10]
+	0x0122E060 LDR X30, [X31], #0x20
+	0x0122E064 RET
+	0x0122E068 ADRP X8, 0xBF2000
+	0x0122E06C LDR X8, [X8 + 0xCA8]
+	0x0122E070 LDR X0, [X8]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W19, W1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Attribute..ctor, X0
+	008 Move [X20+16], W19
+	009 Move X20, [X31+16]
+	010 Move X19, [X31+24]
+	011 Move X30, [X31+32]
+	012 Return 
+

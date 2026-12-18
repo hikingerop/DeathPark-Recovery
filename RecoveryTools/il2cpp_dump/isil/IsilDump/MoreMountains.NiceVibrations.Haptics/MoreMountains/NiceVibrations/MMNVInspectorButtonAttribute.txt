@@ -1,0 +1,30 @@
+Type: MoreMountains.NiceVibrations.MMNVInspectorButtonAttribute
+
+Method: System.Void .ctor(System.String MethodName)
+
+Disassembly:
+	0x011291CC BL 0xD1D814
+	0x011291D0 LDR X0, [X19 + 0x38]
+	0x011291D4 CBZ X0, 0x11291CC
+	0x011291D8 LDR X8, [X0]
+	0x011291DC LDP X9, X1, [X8 + 0x168]
+	0x011291E0 BLR X9
+	0x011291E4 LDR X8, [X19 + 0x38]
+	0x011291E8 CBZ X8, 0x11291CC
+	0x011291EC MOV X19, X0
+	0x011291F0 MOV X0, X8
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call PropertyAttribute..ctor, X0
+	008 Move [X20+24], X19
+	009 Move X20, [X31+16]
+	010 Move X19, [X31+24]
+	011 Move X30, [X31+32]
+	012 Return 
+

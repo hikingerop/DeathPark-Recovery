@@ -1,0 +1,18 @@
+Type: UnityEngine.Rendering.DynamicArray`1+RangeEnumerable
+
+Method: UnityEngine.Rendering.DynamicArray`1+RangeEnumerable+RangeIterator<T> GetEnumerator()
+
+Disassembly:
+	0x010415A0 ADD X8, X31, 0x0
+	0x010415A4 ADD X9, X2, 0xF
+	0x010415A8 AND X9, X9, 0x1FFFFFFFF
+	0x010415AC SUB X20, X8, X9
+	0x010415B0 ADD X31, X20, 0x0
+
+ISIL:
+	001 Move V0, [X0]
+	002 Move X9, [X0+16]
+	003 Move [X8], V0
+	004 Move [X8+16], X9
+	005 Return X0
+

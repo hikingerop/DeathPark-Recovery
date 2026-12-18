@@ -1,0 +1,164 @@
+Type: UnityEngine.InputForUI.TextInputEvent
+
+Method: System.Void set_timestamp(Unity.IntegerTime.DiscreteTime value)
+
+Disassembly:
+	0x01A9FC08 CBZ X9, 0x1A9FC2C
+	0x01A9FC0C LDR X10, [X8 + 0xB0]
+
+ISIL:
+	001 Move [X0+8], X1
+	002 Return 
+
+Method: UnityEngine.InputForUI.EventSource get_eventSource()
+
+Disassembly:
+	0x01A9FC10 ADD X10, X10, 0x8
+	0x01A9FC14 LDUR X11, [X10 - 0x8]
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+
+Method: System.Void set_eventSource(UnityEngine.InputForUI.EventSource value)
+
+Disassembly:
+	0x01A9FC18 CMP X11, X1
+	0x01A9FC1C B.EQ 0x1A9FC3C
+
+ISIL:
+	001 Move [X0+16], W1
+	002 Return 
+
+Method: System.Void set_playerId(System.UInt32 value)
+
+Disassembly:
+	0x01A9FC20 SUBS X9, X9, 0x1
+	0x01A9FC24 ADD X10, X10, 0x10
+
+ISIL:
+	001 Move [X0+20], W1
+	002 Return 
+
+Method: UnityEngine.InputForUI.EventModifiers get_eventModifiers()
+
+Disassembly:
+	0x01A9FC28 B.NE 0x1A9FC14
+	0x01A9FC2C MOV X0, X26
+
+ISIL:
+	001 Move W0, [X0+24]
+	002 Return X0
+
+Method: System.Void set_eventModifiers(UnityEngine.InputForUI.EventModifiers value)
+
+Disassembly:
+	0x01A9FC30 MOVZ W2, 0xB
+	0x01A9FC34 BL 0xD54F0C
+
+ISIL:
+	001 Move [X0+24], W1
+	002 Return 
+
+Method: System.String ToString()
+
+Disassembly:
+	0x01A9FC38 B 0x1A9FC4C
+	0x01A9FC3C LDR W9, [X10]
+	0x01A9FC40 ADD W9, W9, 0xB
+	0x01A9FC44 ADD X8, X8, W9, 0x4, SXTW
+	0x01A9FC48 ADD X0, X8, 0x138
+	0x01A9FC4C LDP X8, X2, [X0]
+	0x01A9FC50 MOV X0, X26
+	0x01A9FC54 MOV W1, W21
+	0x01A9FC58 BLR X8
+	0x01A9FC5C LDR X26, [X20 + 0x58]
+	0x01A9FC60 CBZ X26, 0x1A9FEB4
+	0x01A9FC64 LDR X8, [X26]
+	0x01A9FC68 LDR X1, [X19]
+	0x01A9FC6C LDRH W9, [X8 + 0x12E]
+	0x01A9FC70 CBZ X9, 0x1A9FC94
+	0x01A9FC74 LDR X10, [X8 + 0xB0]
+	0x01A9FC78 ADD X10, X10, 0x8
+	0x01A9FC7C LDUR X11, [X10 - 0x8]
+	0x01A9FC80 CMP X11, X1
+	0x01A9FC84 B.EQ 0x1A9FCA4
+	0x01A9FC88 SUBS X9, X9, 0x1
+	0x01A9FC8C ADD X10, X10, 0x10
+	0x01A9FC90 B.NE 0x1A9FC7C
+	0x01A9FC94 MOV X0, X26
+	0x01A9FC98 MOVZ W2, 0x9
+	0x01A9FC9C BL 0xD54F0C
+	0x01A9FCA0 B 0x1A9FCB4
+	0x01A9FCA4 LDR W9, [X10]
+	0x01A9FCA8 ADD W9, W9, 0x9
+	0x01A9FCAC ADD X8, X8, W9, 0x4, SXTW
+	0x01A9FCB0 ADD X0, X8, 0x138
+	0x01A9FCB4 LDP X8, X2, [X0]
+	0x01A9FCB8 MOV X0, X26
+	0x01A9FCBC MOV W1, W21
+	0x01A9FCC0 STR W21, [X31 + 0x1C]
+	0x01A9FCC4 BLR X8
+	0x01A9FCC8 ANDS W8, W0, 0x1
+	0x01A9FCCC MOVZ W9, 0x2
+	0x01A9FCD0 MOVN W26, 0x0
+	0x01A9FCD4 CSEL W9, W31, W9, NE
+	0x01A9FCD8 CMP W23, 0x0
+	0x01A9FCDC CSET W10, EQ
+	0x01A9FCE0 AND W8, W8, W10, 0x0
+	0x01A9FCE4 CSEL W23, W9, W8, NE
+	0x01A9FCE8 MOV W28, W25
+	0x01A9FCEC ADD W26, W26, 0x1
+
+ISIL:
+	001 Subtract X31, X31, 48
+	002 Move [X31+16], X30
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move X19, X0
+	007 Move W8, [0x5C4B3C]
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 Invalid "Jump target not found in method."
+	012 Move X0, [0x3C9210]
+	013 Call 0xD215B4
+	014 Move W8, 1
+	015 Move [X20+2876], W8
+	016 Move X20, [0x3C9210]
+	017 NotImplemented "Instruction LDRH not yet implemented."
+	018 Move X21, [0x383370]
+	019 Compare W8, 0
+	020 JumpIfEqual {31}
+	021 Move X0, [X21+136]
+	022 Move W8, [X0+228]
+	023 Compare W8, 0
+	024 JumpIfNotEqual {26}
+	025 Call 0xD216E8
+	026 Move X0, X19
+	027 Move X1, X31
+	028 Call Char.ToString, X0
+	029 NotImplemented "Instruction LDRH not yet implemented."
+	030 Move X19, X0
+	031 Move X8, [X21+144]
+	032 Move X8, [X8+184]
+	033 Move X19, [X8]
+	034 Move W8, W31
+	035 Move X0, [X21+72]
+	036 Add X1, X31, 12
+	037 Move [X31+12], W8
+	038 Call 0xD216F0
+	039 Move X8, [X20]
+	040 Move X1, X0
+	041 Move X2, X19
+	042 Move X3, X31
+	043 Move X0, X8
+	044 Call String.Format, X0, X1, X2
+	045 Move X20, [X31+32]
+	046 Move X19, [X31+40]
+	047 Move X30, [X31+16]
+	048 Move X21, [X31+24]
+	049 Add X31, X31, 48
+	050 Return X0
+

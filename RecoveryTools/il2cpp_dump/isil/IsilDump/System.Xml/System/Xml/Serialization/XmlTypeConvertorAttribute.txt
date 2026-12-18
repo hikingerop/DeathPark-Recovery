@@ -1,0 +1,50 @@
+Type: System.Xml.Serialization.XmlTypeConvertorAttribute
+
+Method: System.String get_Method()
+
+Disassembly:
+	0x01665B6C LDR X8, [X25]
+	0x01665B70 LDR X0, [X22]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Void set_Method(System.String value)
+
+Disassembly:
+	0x01665B74 MOV X1, X31
+	0x01665B78 LDR X8, [X8 + 0xB8]
+
+ISIL:
+	001 Move [X0+16], X1
+	002 Return 
+
+Method: System.Void .ctor(System.String method)
+
+Disassembly:
+	0x01665B7C LDR X19, [X8 + 0x8]
+	0x01665B80 BL 0x12A6C78
+	0x01665B84 LDR X8, [X27]
+	0x01665B88 MOV X21, X0
+	0x01665B8C MOV X0, X8
+	0x01665B90 BL 0xD1D804
+	0x01665B94 ADRP X22, 0x7DC000
+	0x01665B98 MOV X1, X21
+	0x01665B9C MOVZ W3, 0x1
+	0x01665BA0 LDR X22, [X22 + 0x520]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Attribute..ctor, X0
+	008 Move [X20+16], X19
+	009 Move X20, [X31+16]
+	010 Move X19, [X31+24]
+	011 Move X30, [X31+32]
+	012 Return 
+

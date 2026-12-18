@@ -1,0 +1,18 @@
+Type: Unity.Collections.NativeStreamDispose
+
+Method: System.Void Dispose()
+
+Disassembly:
+	0x017ADAF0 CBZ X20, 0x17ADB14
+	0x017ADAF4 MOVZ W8, 0x3F800000
+	0x017ADAF8 MOV X0, X19
+	0x017ADAFC STR X20, [X19 + 0x60]
+
+ISIL:
+	001 Move X8, [X0]
+	002 Compare X8, 0
+	003 JumpIfEqual {6}
+	004 Call UnsafeStream.Deallocate, X0
+	005 Return 
+	006 Return 
+

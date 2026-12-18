@@ -1,0 +1,76 @@
+Type: UnityEngine.Rendering.ShaderDebugPrintInputProducer
+
+Method: UnityEngine.Rendering.ShaderDebugPrintInput Get()
+
+Disassembly:
+	0x018FEFD4 MOV X1, X31
+	0x018FEFD8 MOV X2, X31
+	0x018FEFDC MOV X21, X0
+	0x018FEFE0 BL 0x1A2C8F4
+	0x018FEFE4 STP X20, X19, [X21 + 0x28]
+	0x018FEFE8 LDP X20, X19, [X31 + 0x10]
+	0x018FEFEC LDP X30, X21, [X31], #0x20
+	0x018FEFF0 RET
+	0x018FEFF4 ADRP X8, 0x520000
+	0x018FEFF8 LDR X8, [X8 + 0x370]
+	0x018FEFFC LDR X8, [X8 + 0x90]
+	0x018FF000 LDR X8, [X8 + 0xB8]
+	0x018FF004 LDR X0, [X8]
+	0x018FF008 RET
+	0x018FF00C STR X30, [X31 - 0x20]!
+	0x018FF010 STP X20, X19, [X31 + 0x10]
+	0x018FF014 ADRP X19, 0x75C000
+	0x018FF018 ADRP X20, 0x55B000
+	0x018FF01C LDRB W8, [X19 + 0x444]
+	0x018FF020 LDR X20, [X20 + 0xFE8]
+	0x018FF024 TBNZ X8, 0x0, 0x18FF03C
+	0x018FF028 ADRP X0, 0x55B000
+	0x018FF02C LDR X0, [X0 + 0xFE8]
+	0x018FF030 BL 0xD1D5B4
+	0x018FF034 MOVZ W8, 0x1
+	0x018FF038 STRB W8, [X19 + 0x444]
+	0x018FF03C LDR X0, [X20]
+	0x018FF040 LDP X20, X19, [X31 + 0x10]
+	0x018FF044 LDR X30, [X31], #0x20
+	0x018FF048 RET
+	0x018FF04C STP X30, X23, [X31 - 0x30]!
+	0x018FF050 STP X22, X21, [X31 + 0x10]
+
+ISIL:
+	001 Move [X31-48], D9
+	002 Move [X31-40], D8
+	003 Move [X31+16], X30
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move X0, X31
+	007 Call Input.get_mousePosition
+	008 Move W0, W31
+	009 Move X1, X31
+	010 Move S8, S0
+	011 Move S9, S1
+	012 Call Input.GetMouseButton, X0
+	013 Move W19, W0
+	014 Move W0, 1
+	015 Move X1, X31
+	016 Call Input.GetMouseButton, X0
+	017 Move W8, 256
+	018 And W31, W0, 1
+	019 Move W0, 2
+	020 NotImplemented "Instruction CSEL not yet implemented."
+	021 Move X1, X31
+	022 NotImplemented "Instruction BFM not yet implemented."
+	023 Call Input.GetMouseButton, X0
+	024 Move W8, S8
+	025 Move W9, S9
+	026 And W31, W0, 1
+	027 Move W10, 0x10000
+	028 Move X30, [X31+16]
+	029 Or X0, X8, X9
+	030 NotImplemented "Instruction CSEL not yet implemented."
+	031 Or X1, X20, X8
+	032 Move X20, [X31+32]
+	033 Move X19, [X31+40]
+	034 Move D9, [X31+48]
+	035 Move D8, [X31+56]
+	036 Return X0
+

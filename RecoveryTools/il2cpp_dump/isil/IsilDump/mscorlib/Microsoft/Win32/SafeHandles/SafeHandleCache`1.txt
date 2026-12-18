@@ -1,0 +1,64 @@
+Type: Microsoft.Win32.SafeHandles.SafeHandleCache`1
+
+Method: System.Boolean IsCachedInvalidHandle(System.Runtime.InteropServices.SafeHandle handle)
+
+Disassembly:
+	0x0104C7C0 B.NE 0x104C7F4
+	0x0104C7C4 ADD X31, X29, 0x0
+	0x0104C7C8 LDP X20, X19, [X31 + 0x40]
+	0x0104C7CC LDP X22, X21, [X31 + 0x30]
+	0x0104C7D0 LDP X24, X23, [X31 + 0x20]
+	0x0104C7D4 LDP X26, X25, [X31 + 0x10]
+	0x0104C7D8 LDP X29, X30, [X31], #0x50
+	0x0104C7DC RET
+	0x0104C7E0 LDR X8, [X25 + 0x28]
+	0x0104C7E4 LDUR X9, [X29 - 0x8]
+	0x0104C7E8 CMP X8, X9
+	0x0104C7EC B.NE 0x104C7F4
+	0x0104C7F0 BL 0xD1D814
+	0x0104C7F4 BL 0x1D18670
+	0x0104C7F8 SUB X31, X31, 0x50
+	0x0104C7FC STP X30, X25, [X31 + 0x10]
+	0x0104C800 STP X24, X23, [X31 + 0x20]
+	0x0104C804 STP X22, X21, [X31 + 0x30]
+	0x0104C808 STP X20, X19, [X31 + 0x40]
+	0x0104C80C ADRP X25, 0x100A000
+	0x0104C810 ADRP X24, 0xDDB000
+	0x0104C814 MOV W20, W4
+	0x0104C818 LDRB W8, [X25 + 0xF48]
+	0x0104C81C LDR X24, [X24 + 0xD8]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X8, [X1+32]
+	005 Move X19, X0
+	006 Add X9, X8, 309
+	007 NotImplemented "Instruction LDRH not yet implemented."
+	008 Move TEMP, X9
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {15}
+	012 Move X0, X8
+	013 Call 0xD58BD8
+	014 Move X8, X0
+	015 Move X8, [X8+192]
+	016 Move X0, [X8+16]
+	017 Add X8, X0, 309
+	018 NotImplemented "Instruction LDRH not yet implemented."
+	019 Move TEMP, X8
+	020 And TEMP, TEMP, 1
+	021 Compare TEMP, 1
+	022 JumpIfEqual {24}
+	023 Call 0xD58BD8
+	024 Move X8, [X0+184]
+	025 Move X20, [X8]
+	026 Call 0xD21630
+	027 NotImplemented "Instruction CMP not yet implemented."
+	028 Move X20, [X31+16]
+	029 Move X19, [X31+24]
+	030 NotImplemented "Instruction CSET not yet implemented."
+	031 Move X30, [X31+32]
+	032 Return X0
+

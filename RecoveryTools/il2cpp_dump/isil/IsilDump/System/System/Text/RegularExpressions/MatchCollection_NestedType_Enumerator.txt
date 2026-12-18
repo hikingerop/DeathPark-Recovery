@@ -1,0 +1,178 @@
+Type: System.Text.RegularExpressions.MatchCollection+Enumerator
+
+Method: System.Void .ctor(System.Text.RegularExpressions.MatchCollection collection)
+
+Disassembly:
+	0x016EBB54 LDR W8, [X0 + 0xE4]
+	0x016EBB58 CBNZ W8, 0x16EBB64
+	0x016EBB5C BL 0xD1D6E8
+	0x016EBB60 LDR X0, [X24]
+	0x016EBB64 LDR X8, [X0 + 0xB8]
+	0x016EBB68 LDR X0, [X8 + 0x58]
+	0x016EBB6C CBZ X0, 0x16EBBE0
+	0x016EBB70 ADRP X9, 0x73C000
+	0x016EBB74 ADD X2, X31, 0x8
+	0x016EBB78 LDR X9, [X9 + 0xD20]
+	0x016EBB7C LDR X1, [X8]
+	0x016EBB80 LDR X3, [X9]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Object..ctor, X0
+	008 Move TEMP, 0
+	009 Not TEMP
+	010 Move W8, TEMP
+	011 Move [X20+16], X19
+	012 Move [X20+24], W8
+	013 Move X20, [X31+16]
+	014 Move X19, [X31+24]
+	015 Move X30, [X31+32]
+	016 Return 
+
+Method: System.Boolean MoveNext()
+
+Disassembly:
+	0x016EC3EC LDR X1, [X8 + 0x10]
+	0x016EC3F0 B 0x16EC420
+	0x016EC3F4 ADRP X20, 0x75E000
+	0x016EC3F8 LDR X20, [X20 + 0x6C8]
+	0x016EC3FC LDR X0, [X20]
+	0x016EC400 LDR W8, [X0 + 0xE4]
+	0x016EC404 CBNZ W8, 0x16EC40C
+	0x016EC408 BL 0xD1D6E8
+	0x016EC40C LDR X0, [X19 + 0x18]
+	0x016EC410 CBZ X0, 0x16EC434
+	0x016EC414 LDR X8, [X20]
+	0x016EC418 LDR X8, [X8 + 0xB8]
+	0x016EC41C LDR X1, [X8 + 0x8]
+	0x016EC420 LDP X20, X19, [X31 + 0x20]
+	0x016EC424 MOV X2, X31
+	0x016EC428 LDP X22, X21, [X31 + 0x10]
+	0x016EC42C LDR X30, [X31], #0x30
+	0x016EC430 B 0x114EA4C
+	0x016EC434 BL 0xD1D814
+	0x016EC438 STP X30, X23, [X31 - 0x30]!
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move W8, [X0+24]
+	004 Add W31, W8, 2
+	005 Move W0, W31
+	006 Move X19, X0
+	007 Move X0, [X0+16]
+	008 Add W1, W8, 1
+	009 Move [X19+24], W1
+	010 Compare X0, 0
+	011 JumpIfEqual {23}
+	012 Call MatchCollection.GetMatch, X0, X1
+	013 Compare X0, 0
+	014 JumpIfEqual {16}
+	015 Move W0, 1
+	016 Move TEMP, 1
+	017 Not TEMP
+	018 Move W8, TEMP
+	019 Move [X19+24], W8
+	020 Move X30, [X31+16]
+	021 Move X19, [X31+24]
+	022 Return X0
+	023 Call 0xD21814
+
+Method: System.Text.RegularExpressions.Match get_Current()
+
+Disassembly:
+	0x016EC43C STP X22, X21, [X31 + 0x10]
+	0x016EC440 STP X20, X19, [X31 + 0x20]
+	0x016EC444 ADRP X23, 0x96E000
+	0x016EC448 MOV X20, X3
+	0x016EC44C MOV W21, W2
+	0x016EC450 LDRB W8, [X23 + 0x486]
+	0x016EC454 MOV W22, W1
+	0x016EC458 MOV X19, X0
+	0x016EC45C TBNZ X8, 0x0, 0x16EC48C
+	0x016EC460 ADRP X0, 0x75E000
+	0x016EC464 LDR X0, [X0 + 0x730]
+	0x016EC468 BL 0xD1D5B4
+	0x016EC46C ADRP X0, 0x75E000
+	0x016EC470 LDR X0, [X0 + 0x738]
+	0x016EC474 BL 0xD1D5B4
+	0x016EC478 ADRP X0, 0x75E000
+	0x016EC47C LDR X0, [X0 + 0x740]
+	0x016EC480 BL 0xD1D5B4
+	0x016EC484 MOVZ W8, 0x1
+	0x016EC488 STRB W8, [X23 + 0x486]
+	0x016EC48C TBZ X22, 0x0, 0x16EC4A0
+	0x016EC490 TBZ X21, 0x0, 0x16EC4CC
+	0x016EC494 ADRP X8, 0x75E000
+	0x016EC498 LDR X8, [X8 + 0x730]
+	0x016EC49C B 0x16EC4D4
+	0x016EC4A0 ADRP X8, 0x75E000
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move W1, [X0+24]
+	004 Move TEMP, X1
+	005 And TEMP, TEMP, -2147483648
+	006 Compare TEMP, -2147483648
+	007 Invalid "Jump target not found in method."
+	008 Move X0, [X0+16]
+	009 Compare X0, 0
+	010 JumpIfEqual {30}
+	011 Move X30, [X31+16]
+	012 Move X19, [X31+24]
+	013 Call MatchCollection.GetMatch, X0, X1
+	014 Return X0
+	015 Move X0, [0x73C0E0]
+	016 Call 0xD215C8
+	017 Call 0xD21804
+	018 Move X19, X0
+	019 Move X0, [0x73EA10]
+	020 Call 0xD215C8
+	021 Move X1, X0
+	022 Move X0, X19
+	023 Move X2, X31
+	024 Call InvalidOperationException..ctor, X0, X1
+	025 Move X0, [0x762578]
+	026 Call 0xD215C8
+	027 Move X1, X0
+	028 Move X0, X19
+	029 Call 0xD216D8
+	030 Call 0xD21814
+
+Method: System.Object System.Collections.IEnumerator.get_Current()
+
+Disassembly:
+	0x016EC4A4 AND W2, W21, 0x1
+
+ISIL:
+	001 Call Enumerator.get_Current, X0
+	002 Return X0
+
+Method: System.Void System.Collections.IEnumerator.Reset()
+
+Disassembly:
+	0x016EC4A8 MOV X0, X19
+	0x016EC4AC LDR X8, [X8 + 0x738]
+	0x016EC4B0 MOV X4, X20
+
+ISIL:
+	001 Move TEMP, 0
+	002 Not TEMP
+	003 Move W8, TEMP
+	004 Move [X0+24], W8
+	005 Return 
+
+Method: System.Void System.IDisposable.Dispose()
+
+Disassembly:
+	0x016EC4B4 MOV W3, W31
+
+ISIL:
+	001 Return 
+

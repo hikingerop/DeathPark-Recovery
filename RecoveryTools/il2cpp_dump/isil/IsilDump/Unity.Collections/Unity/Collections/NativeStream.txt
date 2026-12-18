@@ -1,0 +1,39 @@
+Type: Unity.Collections.NativeStream
+
+Method: System.Boolean get_IsCreated()
+
+Disassembly:
+	0x017AD9BC ADRP X20, 0x8AD000
+	0x017AD9C0 ADRP X21, 0x6A3000
+	0x017AD9C4 MOV X19, X0
+	0x017AD9C8 LDRB W8, [X20 + 0xAB2]
+
+ISIL:
+	001 Move X8, [X0]
+	002 NotImplemented "Instruction CMP not yet implemented."
+	003 NotImplemented "Instruction CSET not yet implemented."
+	004 Return X0
+
+Method: System.Void Dispose()
+
+Disassembly:
+	0x017AD9CC LDR X21, [X21 + 0x1B0]
+	0x017AD9D0 TBNZ X8, 0x0, 0x17ADA00
+	0x017AD9D4 ADRP X0, 0x6A3000
+	0x017AD9D8 LDR X0, [X0 + 0x1B8]
+
+ISIL:
+	001 Move X8, [X0]
+	002 Compare X8, 0
+	003 JumpIfEqual {6}
+	004 Call UnsafeStream.Deallocate, X0
+	005 Return 
+	006 Return 
+
+Method: System.Void AllocateForEach(System.Int32 forEachCount)
+
+Disassembly:
+	0x017AD9EC ADRP X0, 0x6A3000
+
+ISIL:
+No ISIL was generated

@@ -1,0 +1,58 @@
+Type: Newtonsoft.Json.Utilities.DynamicProxyMetaObject`1+GetBinderAdapter
+
+Method: System.Void .ctor(System.Dynamic.InvokeMemberBinder binder)
+
+Disassembly:
+	0x00FF71F4 TBNZ X8, 0x1F, 0xFF71FC
+	0x00FF71F8 LDR X1, [X24]
+	0x00FF71FC LDR X8, [X20 + 0x18]
+	0x00FF7200 LDR X0, [X20 + 0x40]
+	0x00FF7204 LDR X2, [X20 + 0x28]
+	0x00FF7208 BLR X8
+	0x00FF720C TBZ X0, 0x0, 0xFF7268
+	0x00FF7210 MOV X0, X23
+
+ISIL:
+	001 Compare X1, 0
+	002 JumpIfEqual {9}
+	003 Move X8, [X1+24]
+	004 Move W2, [X1+32]
+	005 Move X3, X31
+	006 Move X1, X8
+	007 Call GetMemberBinder..ctor, X0, X1, X2
+	008 Return 
+	009 Move [X31-16], X30
+	010 Call 0xD21814
+
+Method: System.Dynamic.DynamicMetaObject FallbackGetMember(System.Dynamic.DynamicMetaObject target, System.Dynamic.DynamicMetaObject errorSuggestion)
+
+Disassembly:
+	0x00FF7214 MOV X1, X25
+	0x00FF7218 MOV X2, X21
+	0x00FF721C BL 0x1D185E0
+	0x00FF7220 LDR X27, [X19 + 0x20]
+	0x00FF7224 LDR X8, [X27 + 0xC0]
+	0x00FF7228 LDR X9, [X8 + 0x98]
+	0x00FF722C LDR W9, [X9 + 0x28]
+	0x00FF7230 TBNZ X9, 0x1F, 0xFF723C
+	0x00FF7234 LDR X1, [X23]
+	0x00FF7238 B 0xFF7254
+	0x00FF723C MOV X0, X24
+	0x00FF7240 MOV X1, X25
+	0x00FF7244 MOV X2, X21
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X3
+	005 Move X0, [0xE2A9F0]
+	006 Call 0xD215C8
+	007 Call 0xD21804
+	008 Move X1, X31
+	009 Move X20, X0
+	010 Call NotSupportedException..ctor, X0
+	011 Move X0, X20
+	012 Move X1, X19
+	013 Call 0xD216D8
+

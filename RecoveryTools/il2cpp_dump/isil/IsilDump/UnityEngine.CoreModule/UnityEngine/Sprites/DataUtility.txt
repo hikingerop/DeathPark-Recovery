@@ -1,0 +1,115 @@
+Type: UnityEngine.Sprites.DataUtility
+
+Method: UnityEngine.Vector4 GetInnerUV(UnityEngine.Sprite sprite)
+
+Disassembly:
+	0x01A74A04 ADRP X21, 0x5EB000
+	0x01A74A08 ADRP X22, 0x3EF000
+	0x01A74A0C ADRP X19, 0x3EF000
+	0x01A74A10 ADRP X20, 0x3EF000
+	0x01A74A14 LDR X22, [X22 + 0x58]
+
+ISIL:
+	001 Compare X0, 0
+	002 JumpIfEqual {6}
+	003 Move X1, X31
+	004 Call Sprite.GetInnerUVs, X0
+	005 Return X0
+	006 Move [X31-16], X30
+	007 Call 0xD21814
+
+Method: UnityEngine.Vector4 GetOuterUV(UnityEngine.Sprite sprite)
+
+Disassembly:
+	0x01A74A18 LDRB W8, [X21 + 0x3F5]
+	0x01A74A1C LDR X19, [X19 + 0x60]
+	0x01A74A20 LDR X20, [X20 + 0x5E8]
+	0x01A74A24 TBNZ X8, 0x0, 0x1A74A54
+	0x01A74A28 ADRP X0, 0x3EF000
+
+ISIL:
+	001 Compare X0, 0
+	002 JumpIfEqual {6}
+	003 Move X1, X31
+	004 Call Sprite.GetOuterUVs, X0
+	005 Return X0
+	006 Move [X31-16], X30
+	007 Call 0xD21814
+
+Method: UnityEngine.Vector4 GetPadding(UnityEngine.Sprite sprite)
+
+Disassembly:
+	0x01A74A2C LDR X0, [X0 + 0x60]
+	0x01A74A30 BL 0xD1D5B4
+	0x01A74A34 ADRP X0, 0x3EF000
+	0x01A74A38 LDR X0, [X0 + 0x58]
+	0x01A74A3C BL 0xD1D5B4
+
+ISIL:
+	001 Compare X0, 0
+	002 JumpIfEqual {6}
+	003 Move X1, X31
+	004 Call Sprite.GetPadding, X0
+	005 Return X0
+	006 Move [X31-16], X30
+	007 Call 0xD21814
+
+Method: UnityEngine.Vector2 GetMinSize(UnityEngine.Sprite sprite)
+
+Disassembly:
+	0x01A74A40 ADRP X0, 0x3EF000
+	0x01A74A44 LDR X0, [X0 + 0x5E8]
+	0x01A74A48 BL 0xD1D5B4
+	0x01A74A4C MOVZ W8, 0x1
+	0x01A74A50 STRB W8, [X21 + 0x3F5]
+	0x01A74A54 LDR X0, [X22]
+	0x01A74A58 BL 0xD1D804
+	0x01A74A5C LDR X1, [X19]
+	0x01A74A60 MOV X19, X0
+	0x01A74A64 BL 0xFC3118
+	0x01A74A68 LDR X8, [X20]
+	0x01A74A6C LDP X22, X21, [X31 + 0x10]
+	0x01A74A70 LDR X8, [X8 + 0xB8]
+	0x01A74A74 STR X19, [X8]
+	0x01A74A78 LDP X20, X19, [X31 + 0x20]
+	0x01A74A7C LDR X30, [X31], #0x30
+	0x01A74A80 RET
+	0x01A74A84 CBZ X0, 0x1A74A90
+	0x01A74A88 LDR X0, [X0 + 0x10]
+	0x01A74A8C RET
+	0x01A74A90 STR X30, [X31 - 0x10]!
+	0x01A74A94 BL 0xD1D814
+	0x01A74A98 STP X30, X21, [X31 - 0x20]!
+	0x01A74A9C STP X20, X19, [X31 + 0x10]
+
+ISIL:
+	001 Move [X31-32], D9
+	002 Move [X31-24], D8
+	003 Move [X31+16], X30
+	004 Move [X31+24], X19
+	005 Compare X0, 0
+	006 JumpIfEqual {29}
+	007 Move X1, X31
+	008 Move X19, X0
+	009 Call Sprite.get_border, X0
+	010 Move X0, X19
+	011 Move X1, X31
+	012 Move S8, S0
+	013 Call Sprite.get_border, X0
+	014 Move X0, X19
+	015 Move X1, X31
+	016 Add S8, S8, S2
+	017 Call Sprite.get_border, X0
+	018 Move X0, X19
+	019 Move X1, X31
+	020 Move S9, S1
+	021 Call Sprite.get_border, X0
+	022 Move X30, [X31+16]
+	023 Move X19, [X31+24]
+	024 Add S1, S9, S3
+	025 Move S0, S8
+	026 Move D9, [X31+32]
+	027 Move D8, [X31+40]
+	028 Return X0
+	029 Call 0xD21814
+

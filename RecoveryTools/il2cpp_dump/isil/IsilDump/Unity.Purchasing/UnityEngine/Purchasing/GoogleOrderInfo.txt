@@ -1,0 +1,53 @@
+Type: UnityEngine.Purchasing.GoogleOrderInfo
+
+Method: System.Void set_ObfuscatedAccountId(System.String value)
+
+Disassembly:
+	0x01888C38 LDP X24, X23, [X31 + 0x10]
+	0x01888C3C LDR X30, [X31], #0x40
+
+ISIL:
+	001 Move [X0+40], X1
+	002 Return 
+
+Method: System.Void set_ObfuscatedProfileId(System.String value)
+
+Disassembly:
+	0x01888C40 RET
+	0x01888C44 MOV X0, X22
+
+ISIL:
+	001 Move [X0+48], X1
+	002 Return 
+
+Method: System.Void .ctor(System.String receipt, System.String transactionID, System.String storeName, System.String obfuscatedAccountId, System.String obfuscatedProfileId)
+
+Disassembly:
+	0x01888C48 MOV X1, X23
+	0x01888C4C BL 0xD1DB94
+	0x01888C50 STR X30, [X31 - 0x40]!
+	0x01888C54 STP X24, X23, [X31 + 0x10]
+	0x01888C58 STP X22, X21, [X31 + 0x20]
+	0x01888C5C STP X20, X19, [X31 + 0x30]
+	0x01888C60 ADRP X21, 0x7D2000
+	0x01888C64 MOV X19, X1
+	0x01888C68 MOV X20, X0
+	0x01888C6C LDRB W8, [X21 + 0xF8C]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X19, X5
+	006 Move X20, X4
+	007 Move X21, X0
+	008 Call OrderInfo..ctor, X0, X1, X2, X3
+	009 Move [X21+40], X20
+	010 Move [X21+48], X19
+	011 Move X20, [X31+16]
+	012 Move X19, [X31+24]
+	013 Move X30, [X31+32]
+	014 Move X21, [X31+40]
+	015 Return 
+

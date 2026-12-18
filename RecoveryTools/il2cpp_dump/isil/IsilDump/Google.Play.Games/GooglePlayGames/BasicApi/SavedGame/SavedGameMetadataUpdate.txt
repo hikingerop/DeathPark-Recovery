@@ -1,0 +1,160 @@
+Type: GooglePlayGames.BasicApi.SavedGame.SavedGameMetadataUpdate
+
+Method: System.Void .ctor(GooglePlayGames.BasicApi.SavedGame.SavedGameMetadataUpdate+Builder builder)
+
+Disassembly:
+	0x010F6B0C BL 0x10F47E0
+	0x010F6B10 CBZ X0, 0x10F6C58
+	0x010F6B14 MOVZ W1, 0x3
+	0x010F6B18 BL 0x10F47E0
+	0x010F6B1C CBZ X0, 0x10F6C58
+	0x010F6B20 LDRB W8, [X0 + 0x10]
+	0x010F6B24 MOV X21, X0
+	0x010F6B28 CMP W8, 0xA0
+	0x010F6B2C B.NE 0x10F6B88
+	0x010F6B30 MOV W22, W31
+	0x010F6B34 LDR X0, [X21 + 0x20]
+	0x010F6B38 CBZ X0, 0x10F6B4C
+	0x010F6B3C LDR X8, [X0]
+	0x010F6B40 LDR X9, [X8 + 0x298]
+	0x010F6B44 LDR X1, [X8 + 0x2A0]
+
+ISIL:
+	001 Subtract X31, X31, 48
+	002 Move W8, [X1]
+	003 And W8, W8, 1
+	004 Move [X0], W8
+	005 Move X8, [X1+8]
+	006 Move [X0+8], X8
+	007 Move W8, [X1+16]
+	008 And W8, W8, 1
+	009 Move [X0+16], W8
+	010 Move X8, [X1+24]
+	011 Move [X0+24], X8
+	012 Move V0, [X1+2]
+	013 Move [X0+2], V0
+	014 Add X31, X31, 48
+	015 Return 
+
+Method: System.Boolean get_IsDescriptionUpdated()
+
+Disassembly:
+	0x010F6B48 BLR X9
+	0x010F6B4C CMP W22, W0
+
+ISIL:
+	001 Move W0, [X0]
+	002 Return X0
+
+Method: System.String get_UpdatedDescription()
+
+Disassembly:
+	0x010F6B50 B.GE 0x10F6B90
+	0x010F6B54 LDR X23, [X19 + 0x20]
+
+ISIL:
+	001 Move X0, [X0+8]
+	002 Return X0
+
+Method: System.Boolean get_IsCoverImageUpdated()
+
+Disassembly:
+	0x010F6B58 MOV X0, X21
+	0x010F6B5C MOV W1, W22
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+
+Method: System.Byte[] get_UpdatedPngCoverImage()
+
+Disassembly:
+	0x010F6B60 BL 0x10F47E0
+	0x010F6B64 CBZ X23, 0x10F6C58
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Boolean get_IsPlayedTimeUpdated()
+
+Disassembly:
+	0x010F6B68 LDR X8, [X23]
+	0x010F6B6C MOV X1, X0
+	0x010F6B70 MOV X0, X23
+	0x010F6B74 LDR X9, [X8 + 0x308]
+	0x010F6B78 LDR X2, [X8 + 0x310]
+	0x010F6B7C BLR X9
+	0x010F6B80 ADD W22, W22, 0x1
+	0x010F6B84 B 0x10F6B34
+	0x010F6B88 MOVZ W21, 0x4
+	0x010F6B8C B 0x10F6B94
+	0x010F6B90 MOVZ W21, 0x5
+	0x010F6B94 MOV X0, X20
+	0x010F6B98 MOV W1, W31
+	0x010F6B9C BL 0x10F47E0
+	0x010F6BA0 CBZ X0, 0x10F6C58
+	0x010F6BA4 MOV W1, W21
+	0x010F6BA8 BL 0x10F47E0
+	0x010F6BAC CBZ X0, 0x10F6C58
+	0x010F6BB0 LDRB W8, [X0 + 0x10]
+	0x010F6BB4 CMP W8, 0x4
+	0x010F6BB8 B.NE 0x10F6BC4
+	0x010F6BBC BL 0x10F3E2C
+	0x010F6BC0 STR X0, [X19 + 0x30]
+	0x010F6BC4 MOV X0, X20
+	0x010F6BC8 MOV W1, W31
+	0x010F6BCC BL 0x10F47E0
+	0x010F6BD0 CBZ X0, 0x10F6C58
+	0x010F6BD4 ADD W1, W21, 0x1
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X19, X0
+	006 Move W8, [0xF651D6]
+	007 Move X21, [0xD367F0]
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0xD367F0]
+	013 Call 0xD215B4
+	014 Move W8, 1
+	015 Move [X20+470], W8
+	016 Move X8, [X21]
+	017 Move X0, [X8+32]
+	018 Add X8, X0, 309
+	019 NotImplemented "Instruction LDRH not yet implemented."
+	020 Move TEMP, X8
+	021 And TEMP, TEMP, 1
+	022 Compare TEMP, 1
+	023 JumpIfEqual {25}
+	024 Call 0xD58BD8
+	025 Move X8, [X0+192]
+	026 Add X0, X19, 32
+	027 Move X8, [X8+8]
+	028 Move X1, [X8+128]
+	029 Call 0xD215D8
+	030 Move X20, [X31+16]
+	031 Move X19, [X31+24]
+	032 Move W0, [X0]
+	033 Move X30, [X31+32]
+	034 Move X21, [X31+40]
+	035 Return X0
+
+Method: System.Nullable`1<System.TimeSpan> get_UpdatedPlayedTime()
+
+Disassembly:
+	0x010F6BD8 BL 0x10F47E0
+	0x010F6BDC CBZ X0, 0x10F6C48
+	0x010F6BE0 LDRB W8, [X0 + 0x10]
+
+ISIL:
+	001 Move X8, [X0+32]
+	002 Move X1, [X0+40]
+	003 Move X0, X8
+	004 Return X0
+

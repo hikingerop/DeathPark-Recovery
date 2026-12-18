@@ -1,0 +1,98 @@
+Type: UnityEngine.Rendering.PostProcessing.PostProcessAttribute
+
+Method: System.Void .ctor(System.Type renderer, UnityEngine.Rendering.PostProcessing.PostProcessEvent eventType, System.String menuItem, System.Boolean allowInSceneView = True)
+
+Disassembly:
+	0x017B07F0 BL 0x17D4024
+	0x017B07F4 CBZ X20, 0x17B0828
+	0x017B07F8 MOV X0, X19
+	0x017B07FC MOV X1, X31
+	0x017B0800 STR X21, [X20 + 0x18]
+	0x017B0804 STR X20, [X19 + 0x160]
+	0x017B0808 BL 0x17C3300
+	0x017B080C LDP X20, X19, [X31 + 0x150]
+	0x017B0810 LDP X22, X21, [X31 + 0x140]
+	0x017B0814 LDP X24, X23, [X31 + 0x130]
+	0x017B0818 LDP X26, X25, [X31 + 0x120]
+	0x017B081C LDP X29, X30, [X31 + 0x110]
+	0x017B0820 ADD X31, X31, 0x160
+	0x017B0824 RET
+	0x017B0828 BL 0xD1D814
+	0x017B082C BL 0xD1D81C
+	0x017B0830 STR X30, [X31 - 0x30]!
+	0x017B0834 STP X22, X21, [X31 + 0x10]
+	0x017B0838 STP X20, X19, [X31 + 0x20]
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31-40], X23
+	003 Move [X31+16], X22
+	004 Move [X31+24], X21
+	005 Move [X31+32], X20
+	006 Move [X31+40], X19
+	007 Move X22, X1
+	008 Move X1, X31
+	009 Move W19, W4
+	010 Move X20, X3
+	011 Move W21, W2
+	012 Move X23, X0
+	013 Call Attribute..ctor, X0
+	014 Move [X23+16], X22
+	015 Move [X23+24], W21
+	016 Move X22, [X31+16]
+	017 Move X21, [X31+24]
+	018 Move [X23+32], X20
+	019 Move [X23+40], W19
+	020 Move X20, [X31+32]
+	021 Move X19, [X31+40]
+	022 Move [X23+41], W31
+	023 Move X30, [X31+48]
+	024 Move X23, [X31+56]
+	025 Return 
+
+Method: System.Void .ctor(System.Type renderer, System.String menuItem, System.Boolean allowInSceneView = True)
+
+Disassembly:
+	0x017B083C ADRP X21, 0x8AA000
+	0x017B0840 MOV X19, X1
+	0x017B0844 MOV X20, X0
+	0x017B0848 LDRB W8, [X21 + 0xAC2]
+	0x017B084C TBNZ X8, 0x0, 0x17B0870
+	0x017B0850 ADRP X0, 0x66D000
+	0x017B0854 LDR X0, [X0 + 0xA10]
+	0x017B0858 BL 0xD1D5B4
+	0x017B085C ADRP X0, 0x6A0000
+	0x017B0860 LDR X0, [X0 + 0x2F0]
+	0x017B0864 BL 0xD1D5B4
+	0x017B0868 MOVZ W8, 0x1
+	0x017B086C STRB W8, [X21 + 0xAC2]
+	0x017B0870 LDR X8, [X20 + 0x18]
+	0x017B0874 CBZ X8, 0x17B0970
+	0x017B0878 LDR X8, [X8 + 0x30]
+	0x017B087C CBZ X8, 0x17B0970
+	0x017B0880 LDR W22, [X8 + 0x14]
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move X21, X1
+	007 Move X1, X31
+	008 Move W19, W3
+	009 Move X20, X2
+	010 Move X22, X0
+	011 Call Attribute..ctor, X0
+	012 Move W8, 1
+	013 Move [X22+16], X21
+	014 Move [X22+32], X20
+	015 Move [X22+40], W19
+	016 Move X20, [X31+32]
+	017 Move X19, [X31+40]
+	018 Move [X22+41], W8
+	019 Move X22, [X31+16]
+	020 Move X21, [X31+24]
+	021 Move X30, [X31+48]
+	022 Return 
+

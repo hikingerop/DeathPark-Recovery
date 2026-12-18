@@ -1,0 +1,151 @@
+Type: Newtonsoft.Json.Converters.XmlDocumentTypeWrapper
+
+Method: System.Void .ctor(System.Xml.XmlDocumentType documentType)
+
+Disassembly:
+	0x01395458 MOV X20, X0
+	0x0139545C ADD X0, X31, 0x18
+	0x01395460 BL 0xCDD2F4
+	0x01395464 B 0x1395490
+	0x01395468 B 0x1395488
+	0x0139546C B 0x1395488
+	0x01395470 B 0x1395488
+	0x01395474 B 0x1395488
+	0x01395478 B 0x1395488
+	0x0139547C B 0x1395488
+	0x01395480 B 0x1395488
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Object..ctor, X0
+	008 Move [X20+16], X19
+	009 Move [X20+40], X19
+	010 Move X20, [X31+16]
+	011 Move X19, [X31+24]
+	012 Move X30, [X31+32]
+	013 Return 
+
+Method: System.String get_Name()
+
+Disassembly:
+	0x013959CC ADD X0, X8, 0x138
+	0x013959D0 LDP X8, X1, [X0]
+	0x013959D4 MOV X0, X20
+	0x013959D8 BLR X8
+	0x013959DC ADRP X8, 0xAA5000
+	0x013959E0 MOV X2, X31
+	0x013959E4 LDR X8, [X8 + 0x4B8]
+
+ISIL:
+	001 Move X0, [X0+40]
+	002 Compare X0, 0
+	003 JumpIfEqual {8}
+	004 Move X8, [X0]
+	005 Move X2, [X8+408]
+	006 Move X1, [X8+416]
+	007 CallNoReturn X2
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+
+Method: System.String get_System()
+
+Disassembly:
+	0x013959E8 LDR X1, [X8]
+	0x013959EC BL 0x1142EA4
+	0x013959F0 TBNZ X0, 0x0, 0x1396A18
+	0x013959F4 LDR X8, [X20]
+	0x013959F8 LDR X1, [X26]
+	0x013959FC LDRH W9, [X8 + 0x12E]
+
+ISIL:
+	001 Move X8, [X0+40]
+	002 Compare X8, 0
+	003 JumpIfEqual {6}
+	004 Move X0, [X8+48]
+	005 Return X0
+	006 Move [X31-16], X30
+	007 Call 0xD21814
+
+Method: System.String get_Public()
+
+Disassembly:
+	0x01395A00 CBZ X9, 0x1395A24
+	0x01395A04 LDR X10, [X8 + 0xB0]
+	0x01395A08 ADD X10, X10, 0x8
+	0x01395A0C LDUR X11, [X10 - 0x8]
+	0x01395A10 CMP X11, X1
+	0x01395A14 B.EQ 0x1395A34
+
+ISIL:
+	001 Move X8, [X0+40]
+	002 Compare X8, 0
+	003 JumpIfEqual {6}
+	004 Move X0, [X8+40]
+	005 Return X0
+	006 Move [X31-16], X30
+	007 Call 0xD21814
+
+Method: System.String get_InternalSubset()
+
+Disassembly:
+	0x01395A18 SUBS X9, X9, 0x1
+	0x01395A1C ADD X10, X10, 0x10
+	0x01395A20 B.NE 0x1395A0C
+	0x01395A24 MOV X0, X20
+	0x01395A28 MOVZ W2, 0x7
+	0x01395A2C BL 0xD54F0C
+
+ISIL:
+	001 Move X8, [X0+40]
+	002 Compare X8, 0
+	003 JumpIfEqual {6}
+	004 Move X0, [X8+56]
+	005 Return X0
+	006 Move [X31-16], X30
+	007 Call 0xD21814
+
+Method: System.String get_LocalName()
+
+Disassembly:
+	0x01395A30 B 0x1395A44
+	0x01395A34 LDR W9, [X10]
+	0x01395A38 ADD W9, W9, 0x7
+	0x01395A3C ADD X8, X8, W9, 0x4, SXTW
+	0x01395A40 ADD X0, X8, 0x138
+	0x01395A44 LDP X8, X1, [X0]
+	0x01395A48 MOV X0, X20
+	0x01395A4C BLR X8
+	0x01395A50 ADRP X8, 0xAA5000
+	0x01395A54 MOV X2, X31
+	0x01395A58 LDR X8, [X8 + 0x4B8]
+	0x01395A5C LDR X1, [X8]
+	0x01395A60 BL 0x1142EA4
+	0x01395A64 TBZ X0, 0x0, 0x1395ADC
+	0x01395A68 LDR X8, [X20]
+	0x01395A6C LDR X1, [X26]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W8, [0xCC7973]
+	005 Move X20, [0xA99A78]
+	006 Move TEMP, X8
+	007 And TEMP, TEMP, 1
+	008 Compare TEMP, 1
+	009 JumpIfEqual {14}
+	010 Move X0, [0xA99A78]
+	011 Call 0xD215B4
+	012 Move W8, 1
+	013 Move [X19+2419], W8
+	014 Move X0, [X20]
+	015 Move X20, [X31+16]
+	016 Move X19, [X31+24]
+	017 Move X30, [X31+32]
+	018 Return X0
+

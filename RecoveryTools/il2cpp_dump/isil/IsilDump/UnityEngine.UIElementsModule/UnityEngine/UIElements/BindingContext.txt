@@ -1,0 +1,96 @@
+Type: UnityEngine.UIElements.BindingContext
+
+Method: UnityEngine.UIElements.VisualElement get_targetElement()
+
+Disassembly:
+	0x01B26980 ADRP X8, 0x342000
+	0x01B26984 MOV X1, X22
+
+ISIL:
+	001 Move X0, [X0]
+	002 Return X0
+
+Method: UnityEngine.UIElements.BindingId get_bindingId()
+
+Disassembly:
+	0x01B26988 MOV X3, X31
+	0x01B2698C LDR X8, [X8 + 0x310]
+	0x01B26990 MOV X21, X0
+	0x01B26994 LDR X2, [X8]
+
+ISIL:
+	001 Add X1, X0, 8
+	002 Move X0, X8
+	003 Move W2, 152
+	004 Call 0x1D1C5E0
+	005 Return X0
+
+Method: Unity.Properties.PropertyPath get_dataSourcePath()
+
+Disassembly:
+	0x01B26998 BL 0x107AE40
+	0x01B2699C LDR X8, [X24]
+	0x01B269A0 LDR X8, [X8 + 0xB8]
+	0x01B269A4 STR X21, [X8 + 0xB8]
+
+ISIL:
+	001 Add X1, X0, 160
+	002 Move X0, X8
+	003 Move W2, 144
+	004 Call 0x1D1C5E0
+	005 Return X0
+
+Method: System.Object get_dataSource()
+
+Disassembly:
+	0x01B269A8 LDR X0, [X25]
+	0x01B269AC LDR W8, [X0 + 0xE4]
+
+ISIL:
+	001 Move X0, [X0+304]
+	002 Return X0
+
+Method: System.Void .ctor(UnityEngine.UIElements.VisualElement targetElement, in UnityEngine.UIElements.BindingId bindingId, in Unity.Properties.PropertyPath resolvedDataSourcePath, System.Object resolvedDataSource)
+
+Disassembly:
+	0x01B269B0 CBNZ W8, 0x1B269B8
+	0x01B269B4 BL 0xD1D6E8
+	0x01B269B8 ADD X0, X31, 0x8
+	0x01B269BC MOV X1, X19
+	0x01B269C0 MOV X2, X20
+	0x01B269C4 MOV X3, X21
+	0x01B269C8 BL 0x1B24700
+	0x01B269CC LDR X0, [X23]
+	0x01B269D0 LDR W8, [X0 + 0xE4]
+	0x01B269D4 CBNZ W8, 0x1B269E0
+	0x01B269D8 BL 0xD1D6E8
+	0x01B269DC LDR X0, [X23]
+	0x01B269E0 LDR X8, [X0 + 0xB8]
+	0x01B269E4 LDR X8, [X8 + 0x8]
+	0x01B269E8 CBZ X8, 0x1B26AE0
+	0x01B269EC LDR X0, [X26 + 0xE0]
+	0x01B269F0 LDR X8, [X8 + 0x28]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X21, X0
+	006 Move [X0+8], X1
+	007 Move X1, X2
+	008 Move W2, 152
+	009 Move X19, X4
+	010 Move X20, X3
+	011 Call 0x1D1C660
+	012 Add X0, X21, 160
+	013 Move X1, X20
+	014 Move W2, 144
+	015 Call 0x1D1C660
+	016 Move [X21+304], X19
+	017 Move X20, [X31+16]
+	018 Move X19, [X31+24]
+	019 Move X30, [X31+32]
+	020 Move X21, [X31+40]
+	021 Return 
+

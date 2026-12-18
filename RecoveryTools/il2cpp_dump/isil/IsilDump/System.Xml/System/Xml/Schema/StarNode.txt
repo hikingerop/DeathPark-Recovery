@@ -1,0 +1,115 @@
+Type: System.Xml.Schema.StarNode
+
+Method: System.Void ConstructPos(System.Xml.Schema.BitSet firstpos, System.Xml.Schema.BitSet lastpos, System.Xml.Schema.BitSet[] followpos)
+
+Disassembly:
+	0x01698060 MOV W21, W3
+	0x01698064 MOV X24, X1
+	0x01698068 LDR X9, [X8 + 0x2F8]
+	0x0169806C LDR X2, [X8 + 0x300]
+	0x01698070 BLR X9
+	0x01698074 MOV X20, X0
+	0x01698078 CBNZ X0, 0x169812C
+	0x0169807C LDR X0, [X19 + 0x18]
+	0x01698080 CBZ X0, 0x169814C
+	0x01698084 LDR X8, [X0]
+	0x01698088 LDR X9, [X8 + 0x3A8]
+	0x0169808C LDR X1, [X8 + 0x3B0]
+	0x01698090 BLR X9
+	0x01698094 ADRP X8, 0x786000
+	0x01698098 MOV W23, W0
+	0x0169809C ADD X1, X31, 0xC
+	0x016980A0 LDR X8, [X8 + 0x370]
+	0x016980A4 LDR X25, [X19 + 0x18]
+	0x016980A8 STR W23, [X31 + 0xC]
+	0x016980AC LDR X0, [X8 + 0x48]
+	0x016980B0 BL 0xD1D6F0
+	0x016980B4 CBZ X25, 0x169814C
+	0x016980B8 LDR X8, [X25]
+	0x016980BC MOV X2, X0
+	0x016980C0 MOV X0, X25
+	0x016980C4 MOV X1, X24
+	0x016980C8 LDR X9, [X8 + 0x298]
+	0x016980CC LDR X3, [X8 + 0x2A0]
+	0x016980D0 BLR X9
+	0x016980D4 LDR X24, [X19 + 0x20]
+	0x016980D8 CBZ X24, 0x169814C
+	0x016980DC CBZ X22, 0x16980F4
+	0x016980E0 LDR X8, [X24]
+	0x016980E4 MOV X0, X22
+	0x016980E8 LDR X1, [X8 + 0x40]
+	0x016980EC BL 0xD1D6EC
+	0x016980F0 CBZ X0, 0x1698154
+	0x016980F4 LDR W8, [X24 + 0x18]
+	0x016980F8 CMP W23, W8
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move X0, [X0+16]
+	007 Compare X0, 0
+	008 JumpIfEqual {46}
+	009 Move X8, [X0]
+	010 Move X19, X3
+	011 Move X20, X2
+	012 Move X21, X1
+	013 Move X9, [X8+392]
+	014 Move X4, [X8+400]
+	015 NotImplemented "Instruction BLR not yet implemented."
+	016 Compare X20, 0
+	017 JumpIfEqual {46}
+	018 Move X0, X20
+	019 Move TEMP, 0
+	020 Not TEMP
+	021 Move W1, TEMP
+	022 Call BitSet.NextSet, X0, X1
+	023 Add W31, W0, 1
+	024 Compare X19, 0
+	025 JumpIfEqual {46}
+	026 Move W22, W0
+	027 Move W8, [X19+24]
+	028 NotImplemented "Instruction CMP not yet implemented."
+	029 Add X8, X19, W22
+	030 Move X0, [X8+32]
+	031 Compare X0, 0
+	032 JumpIfEqual {46}
+	033 Move X1, X21
+	034 Call BitSet.Or, X0, X1
+	035 Move X0, X20
+	036 Move W1, W22
+	037 Call BitSet.NextSet, X0, X1
+	038 Move W22, W0
+	039 Add W31, W0, 1
+	040 Move X20, [X31+32]
+	041 Move X19, [X31+40]
+	042 Move X22, [X31+16]
+	043 Move X21, [X31+24]
+	044 Move X30, [X31+48]
+	045 Return 
+	046 Call 0xD21814
+	047 Call 0xD2181C
+
+Method: System.Boolean get_IsNullable()
+
+Disassembly:
+	0x016980FC B.CS 0x1698150
+	0x01698100 ADD X8, X24, W23, 0x3, SXTW
+
+ISIL:
+	001 Move W0, 1
+	002 Return X0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x01698104 STR X22, [X8 + 0x20]
+	0x01698108 TBNZ X21, 0x0, 0x169812C
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

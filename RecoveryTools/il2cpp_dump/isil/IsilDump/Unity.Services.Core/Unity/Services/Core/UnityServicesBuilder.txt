@@ -1,0 +1,50 @@
+Type: Unity.Services.Core.UnityServicesBuilder
+
+Method: System.Void set_InstanceCreationDelegate(Unity.Services.Core.UnityServicesBuilder+CreationDelegate value)
+
+Disassembly:
+	0x0199DFA0 BL 0x13786BC
+	0x0199DFA4 LDR X0, [X22 + 0x20]
+	0x0199DFA8 CBZ X0, 0x199E3FC
+	0x0199DFAC ADRP X8, 0x4C2000
+	0x0199DFB0 ADD X1, X31, 0x20
+	0x0199DFB4 ADD X2, X31, 0x58
+	0x0199DFB8 LDR X8, [X8 + 0x240]
+	0x0199DFBC STR W24, [X31 + 0x20]
+	0x0199DFC0 LDR X3, [X8]
+	0x0199DFC4 BL 0xFC860C
+	0x0199DFC8 TBZ X0, 0x0, 0x199E2D0
+	0x0199DFCC LDR X0, [X31 + 0x58]
+	0x0199DFD0 CBZ X0, 0x199E3FC
+	0x0199DFD4 ADRP X8, 0x488000
+	0x0199DFD8 ADD X1, X31, 0x20
+	0x0199DFDC LDR X8, [X8 + 0x868]
+	0x0199DFE0 LDR X2, [X8]
+	0x0199DFE4 BL 0x1013A40
+	0x0199DFE8 LDR X8, [X31 + 0x30]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X19, X0
+	006 Move W8, [0x6C29EC]
+	007 Move X21, [0x4C5FD0]
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x4C5FD0]
+	013 Call 0xD215B4
+	014 Move W8, 1
+	015 Move [X20+2540], W8
+	016 Move X8, [X21]
+	017 Move X8, [X8+184]
+	018 Move [X8], X19
+	019 Move X20, [X31+16]
+	020 Move X19, [X31+24]
+	021 Move X30, [X31+32]
+	022 Move X21, [X31+40]
+	023 Return 
+

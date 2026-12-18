@@ -1,0 +1,161 @@
+Type: Unity.Services.Core.Configuration.ConfigurationEntry
+
+Method: System.String get_Value()
+
+Disassembly:
+	0x0199D12C B.GE 0x199D1D8
+	0x0199D130 LDR X0, [X23]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Boolean get_IsReadOnly()
+
+Disassembly:
+	0x0199D134 ADRP X21, 0x4C2000
+	0x0199D138 MOVN W8, 0x1
+
+ISIL:
+	001 Move W0, [X0+24]
+	002 Return X0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0199D13C LDR X21, [X21 + 0x168]
+	0x0199D140 LDR X20, [X20 + 0x18]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Void .ctor(System.String value, System.Boolean isReadOnly = False)
+
+Disassembly:
+	0x0199D144 STR W8, [X19]
+	0x0199D148 LDR W9, [X0 + 0xE4]
+	0x0199D14C STR X31, [X19 + 0x28]
+	0x0199D150 CBNZ W9, 0x199D158
+	0x0199D154 BL 0xD1D6E8
+	0x0199D158 LDR X2, [X21]
+	0x0199D15C ADD X0, X19, 0x8
+	0x0199D160 MOV X1, X20
+	0x0199D164 BL 0xF8C5DC
+	0x0199D168 B 0x199D1A4
+	0x0199D16C LDR X8, [X31 + 0x18]
+	0x0199D170 LDR X0, [X23]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X20, X1
+	006 Move X1, X31
+	007 Move W19, W2
+	008 Move X21, X0
+	009 Call Object..ctor, X0
+	010 Move [X21+16], X20
+	011 Move [X21+24], W19
+	012 Move X20, [X31+16]
+	013 Move X19, [X31+24]
+	014 Move X30, [X31+32]
+	015 Move X21, [X31+40]
+	016 Return 
+
+Method: System.Boolean TrySetValue(System.String value)
+
+Disassembly:
+	0x0199D114 B.LT 0x199D0A8
+	0x0199D118 CBZ X20, 0x199D1D0
+	0x0199D11C LDR X8, [X20 + 0x20]
+	0x0199D120 CBZ X8, 0x199D1D4
+	0x0199D124 LDR W8, [X8 + 0x18]
+	0x0199D128 CMP W8, 0x1
+
+ISIL:
+	001 Move W8, [X0+24]
+	002 Compare W8, 0
+	003 JumpIfNotEqual {5}
+	004 Move [X0+16], X1
+	005 NotImplemented "Instruction CMP not yet implemented."
+	006 NotImplemented "Instruction CSET not yet implemented."
+	007 Return X0
+
+Method: System.String op_Implicit(Unity.Services.Core.Configuration.ConfigurationEntry entry)
+
+Disassembly:
+	0x0199D100 LDR X8, [X24 + 0x18]
+	0x0199D104 CBZ X8, 0x199D1C0
+	0x0199D108 LDR W8, [X8 + 0x18]
+	0x0199D10C LDR X20, [X19 + 0x28]
+	0x0199D110 CMP W1, W8
+
+ISIL:
+	001 Compare X0, 0
+	002 JumpIfEqual {5}
+	003 Move X0, [X0+16]
+	004 Return X0
+	005 Move [X31-16], X30
+	006 Call 0xD21814
+
+Method: Unity.Services.Core.Configuration.ConfigurationEntry op_Implicit(System.String value)
+
+Disassembly:
+	0x0199D0A0 B 0x199D210
+	0x0199D0A4 B 0x199D210
+	0x0199D0A8 CBZ X20, 0x199D1C4
+	0x0199D0AC MOV X0, X20
+	0x0199D0B0 BL 0x199C1D4
+	0x0199D0B4 MOV X1, X0
+	0x0199D0B8 LDR X0, [X19 + 0x28]
+	0x0199D0BC CBZ X0, 0x199D1CC
+	0x0199D0C0 BL 0x199C104
+	0x0199D0C4 CBZ X0, 0x199D1C8
+	0x0199D0C8 MOV X1, X31
+	0x0199D0CC BL 0x130802C
+	0x0199D0D0 STR X0, [X31 + 0x18]
+	0x0199D0D4 ADD X0, X31, 0x18
+	0x0199D0D8 MOV X1, X31
+	0x0199D0DC BL 0x11DAFD8
+	0x0199D0E0 TBZ X0, 0x0, 0x199D16C
+	0x0199D0E4 ADD X0, X31, 0x18
+	0x0199D0E8 MOV X1, X31
+	0x0199D0EC BL 0x11DB0A0
+	0x0199D0F0 LDR W8, [X19 + 0x30]
+	0x0199D0F4 ADD W1, W8, 0x1
+	0x0199D0F8 STR W1, [X19 + 0x30]
+	0x0199D0FC CBZ X24, 0x199D1BC
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X19, X0
+	006 Move W8, [0x6C29D5]
+	007 Move X21, [0x4C5EF8]
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x4C5EF8]
+	013 Call 0xD215B4
+	014 Move W8, 1
+	015 Move [X20+2517], W8
+	016 Move X0, [X21]
+	017 Call 0xD21804
+	018 Move X1, X31
+	019 Move X20, X0
+	020 Call Object..ctor, X0
+	021 Move [X20+16], X19
+	022 Move X0, X20
+	023 Move [X20+24], W31
+	024 Move X20, [X31+16]
+	025 Move X19, [X31+24]
+	026 Move X30, [X31+32]
+	027 Move X21, [X31+40]
+	028 Return X0
+

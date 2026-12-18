@@ -1,0 +1,100 @@
+Type: System.Reflection.Missing
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x011EA048 CBZ X0, 0x11EA05C
+	0x011EA04C LDR X8, [X0]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Void System.Runtime.Serialization.ISerializable.GetObjectData(System.Runtime.Serialization.SerializationInfo info, System.Runtime.Serialization.StreamingContext context)
+
+Disassembly:
+	0x011EA050 LDR X1, [X8 + 0x3B0]
+	0x011EA054 LDR X2, [X8 + 0x3A8]
+	0x011EA058 BR X2
+	0x011EA05C STR X30, [X31 - 0x10]!
+	0x011EA060 BL 0xD1D814
+	0x011EA064 LDR X0, [X0 + 0x18]
+	0x011EA068 CBZ X0, 0x11EA07C
+	0x011EA06C LDR X8, [X0]
+	0x011EA070 LDR X1, [X8 + 0x5A0]
+	0x011EA074 LDR X2, [X8 + 0x598]
+	0x011EA078 BR X2
+	0x011EA07C STR X30, [X31 - 0x10]!
+	0x011EA080 BL 0xD1D814
+	0x011EA084 LDR X0, [X0 + 0x18]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X0, [0xC40A20]
+	004 Call 0xD215C8
+	005 Call 0xD21804
+	006 Move X1, X31
+	007 Move X19, X0
+	008 Call PlatformNotSupportedException..ctor, X0
+	009 Move X0, [0xC48EF0]
+	010 Call 0xD215C8
+	011 Move X1, X0
+	012 Move X0, X19
+	013 Call 0xD216D8
+
+Method: System.Void .cctor()
+
+Disassembly:
+	0x011EA088 CBZ X0, 0x11EA09C
+	0x011EA08C LDR X8, [X0]
+	0x011EA090 LDR X1, [X8 + 0x440]
+	0x011EA094 LDR X2, [X8 + 0x438]
+	0x011EA098 BR X2
+	0x011EA09C STR X30, [X31 - 0x10]!
+	0x011EA0A0 BL 0xD1D814
+	0x011EA0A4 LDR X0, [X0 + 0x18]
+	0x011EA0A8 CBZ X0, 0x11EA0B4
+	0x011EA0AC MOV X1, X31
+	0x011EA0B0 B 0x12B07A8
+	0x011EA0B4 STR X30, [X31 - 0x10]!
+	0x011EA0B8 BL 0xD1D814
+	0x011EA0BC LDR X0, [X0 + 0x18]
+	0x011EA0C0 CBZ X0, 0x11EA0D4
+	0x011EA0C4 LDR X8, [X0]
+	0x011EA0C8 LDR X1, [X8 + 0x340]
+	0x011EA0CC LDR X2, [X8 + 0x338]
+	0x011EA0D0 BR X2
+	0x011EA0D4 STR X30, [X31 - 0x10]!
+	0x011EA0D8 BL 0xD1D814
+	0x011EA0DC LDR X0, [X0 + 0x18]
+	0x011EA0E0 CBZ X0, 0x11EA0F8
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W8, [0xE719EC]
+	005 Move X20, [0xC48EF8]
+	006 Move TEMP, X8
+	007 And TEMP, TEMP, 1
+	008 Compare TEMP, 1
+	009 JumpIfEqual {14}
+	010 Move X0, [0xC48EF8]
+	011 Call 0xD215B4
+	012 Move W8, 1
+	013 Move [X19+2540], W8
+	014 Move X0, [X20]
+	015 Call 0xD21804
+	016 Move X1, X31
+	017 Move X19, X0
+	018 Call Object..ctor, X0
+	019 Move X8, [X20]
+	020 Move X8, [X8+184]
+	021 Move [X8], X19
+	022 Move X20, [X31+16]
+	023 Move X19, [X31+24]
+	024 Move X30, [X31+32]
+	025 Return 
+

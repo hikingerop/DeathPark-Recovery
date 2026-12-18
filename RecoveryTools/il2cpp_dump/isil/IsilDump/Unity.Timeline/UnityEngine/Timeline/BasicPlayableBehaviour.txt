@@ -1,0 +1,275 @@
+Type: UnityEngine.Timeline.BasicPlayableBehaviour
+
+Method: System.Double get_duration()
+
+Disassembly:
+	0x019C45A8 LDR X8, [X23]
+	0x019C45AC MOV X0, X23
+	0x019C45B0 LDP X9, X1, [X8 + 0x1B8]
+	0x019C45B4 BLR X9
+	0x019C45B8 CBZ X0, 0x19C4A2C
+	0x019C45BC ADRP X10, 0x49B000
+	0x019C45C0 LDR X8, [X0]
+	0x019C45C4 MOV X27, X0
+	0x019C45C8 LDR X10, [X10 + 0xC10]
+	0x019C45CC LDRH W9, [X8 + 0x12E]
+	0x019C45D0 LDR X1, [X10]
+	0x019C45D4 CBZ X9, 0x19C45F8
+	0x019C45D8 LDR X10, [X8 + 0xB0]
+	0x019C45DC ADD X10, X10, 0x8
+	0x019C45E0 LDUR X11, [X10 - 0x8]
+	0x019C45E4 CMP X11, X1
+	0x019C45E8 B.EQ 0x19C4608
+	0x019C45EC SUBS X9, X9, 0x1
+	0x019C45F0 ADD X10, X10, 0x10
+	0x019C45F4 B.NE 0x19C45E0
+	0x019C45F8 MOV X0, X27
+	0x019C45FC MOV W2, W31
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W8, [0x69BBC7]
+	005 Move X19, [0x49F8A0]
+	006 Move TEMP, X8
+	007 And TEMP, TEMP, 1
+	008 Compare TEMP, 1
+	009 JumpIfEqual {14}
+	010 Move X0, [0x49F8A0]
+	011 Call 0xD215B4
+	012 Move W8, 1
+	013 Move [X20+3015], W8
+	014 Move X0, [X19]
+	015 Move W8, [X0+228]
+	016 Compare W8, 0
+	017 JumpIfNotEqual {20}
+	018 Call 0xD216E8
+	019 Move X0, [X19]
+	020 Move X8, [X0+184]
+	021 Move X20, [X31+16]
+	022 Move X19, [X31+24]
+	023 Move D0, [X8+8]
+	024 Move X30, [X31+32]
+	025 Return V0
+
+Method: System.Collections.Generic.IEnumerable`1<UnityEngine.Playables.PlayableBinding> get_outputs()
+
+Disassembly:
+	0x019C4600 BL 0xD54F0C
+	0x019C4604 B 0x19C4614
+	0x019C4608 LDRSW X9, [X10]
+	0x019C460C ADD X8, X8, X9, 0x4, LSL
+	0x019C4610 ADD X0, X8, 0x138
+	0x019C4614 LDP X8, X1, [X0]
+	0x019C4618 MOV X0, X27
+	0x019C461C BLR X8
+	0x019C4620 ADD X8, X31, 0x88
+	0x019C4624 STR X0, [X31 + 0x88]
+	0x019C4628 STP X31, X8, [X31 + 0x30]
+	0x019C462C CBZ X0, 0x19C4980
+	0x019C4630 ADRP X26, 0x49C000
+	0x019C4634 MOV X27, X0
+	0x019C4638 LDR X26, [X26 + 0x490]
+	0x019C463C LDR X8, [X27]
+	0x019C4640 ADRP X10, 0x45B000
+	0x019C4644 LDRH W9, [X8 + 0x12E]
+	0x019C4648 LDR X10, [X10 + 0xF58]
+	0x019C464C LDR X1, [X10]
+	0x019C4650 CBZ X9, 0x19C4674
+	0x019C4654 LDR X10, [X8 + 0xB0]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W8, [0x69BBC8]
+	005 Move X19, [0x49F8A0]
+	006 Move TEMP, X8
+	007 And TEMP, TEMP, 1
+	008 Compare TEMP, 1
+	009 JumpIfEqual {14}
+	010 Move X0, [0x49F8A0]
+	011 Call 0xD215B4
+	012 Move W8, 1
+	013 Move [X20+3016], W8
+	014 Move X0, [X19]
+	015 Move W8, [X0+228]
+	016 Compare W8, 0
+	017 JumpIfNotEqual {20}
+	018 Call 0xD216E8
+	019 Move X0, [X19]
+	020 Move X8, [X0+184]
+	021 Move X20, [X31+16]
+	022 Move X19, [X31+24]
+	023 Move X0, [X8]
+	024 Move X30, [X31+32]
+	025 Return X0
+
+Method: System.Void OnGraphStart(UnityEngine.Playables.Playable playable)
+
+Disassembly:
+	0x019C4658 ADD X10, X10, 0x8
+
+ISIL:
+	001 Return 
+
+Method: System.Void OnGraphStop(UnityEngine.Playables.Playable playable)
+
+Disassembly:
+	0x019C465C LDUR X11, [X10 - 0x8]
+
+ISIL:
+	001 Return 
+
+Method: System.Void OnPlayableCreate(UnityEngine.Playables.Playable playable)
+
+Disassembly:
+	0x019C4660 CMP X11, X1
+
+ISIL:
+	001 Return 
+
+Method: System.Void OnPlayableDestroy(UnityEngine.Playables.Playable playable)
+
+Disassembly:
+	0x019C4664 B.EQ 0x19C4684
+
+ISIL:
+	001 Return 
+
+Method: System.Void OnBehaviourPlay(UnityEngine.Playables.Playable playable, UnityEngine.Playables.FrameData info)
+
+Disassembly:
+	0x019C4668 SUBS X9, X9, 0x1
+
+ISIL:
+	001 Return 
+
+Method: System.Void OnBehaviourPause(UnityEngine.Playables.Playable playable, UnityEngine.Playables.FrameData info)
+
+Disassembly:
+	0x019C466C ADD X10, X10, 0x10
+
+ISIL:
+	001 Return 
+
+Method: System.Void PrepareFrame(UnityEngine.Playables.Playable playable, UnityEngine.Playables.FrameData info)
+
+Disassembly:
+	0x019C4670 B.NE 0x19C465C
+
+ISIL:
+	001 Return 
+
+Method: System.Void ProcessFrame(UnityEngine.Playables.Playable playable, UnityEngine.Playables.FrameData info, System.Object playerData)
+
+Disassembly:
+	0x019C4674 MOV X0, X27
+
+ISIL:
+	001 Return 
+
+Method: UnityEngine.Playables.Playable CreatePlayable(UnityEngine.Playables.PlayableGraph graph, UnityEngine.GameObject owner)
+
+Disassembly:
+	0x019C4678 MOV W2, W31
+	0x019C467C BL 0xD54F0C
+	0x019C4680 B 0x19C4690
+	0x019C4684 LDRSW X9, [X10]
+	0x019C4688 ADD X8, X8, X9, 0x4, LSL
+	0x019C468C ADD X0, X8, 0x138
+	0x019C4690 LDP X8, X1, [X0]
+	0x019C4694 MOV X0, X27
+	0x019C4698 BLR X8
+	0x019C469C TBZ X0, 0x0, 0x19C4984
+	0x019C46A0 LDR X27, [X31 + 0x88]
+	0x019C46A4 CBZ X27, 0x19C4A1C
+	0x019C46A8 LDR X8, [X27]
+	0x019C46AC ADRP X10, 0x49B000
+	0x019C46B0 LDRH W9, [X8 + 0x12E]
+	0x019C46B4 LDR X10, [X10 + 0xC18]
+	0x019C46B8 LDR X1, [X10]
+	0x019C46BC CBZ X9, 0x19C46E0
+	0x019C46C0 LDR X10, [X8 + 0xB0]
+	0x019C46C4 ADD X10, X10, 0x8
+	0x019C46C8 LDUR X11, [X10 - 0x8]
+	0x019C46CC CMP X11, X1
+	0x019C46D0 B.EQ 0x19C46F0
+	0x019C46D4 SUBS X9, X9, 0x1
+	0x019C46D8 ADD X10, X10, 0x10
+	0x019C46DC B.NE 0x19C46C8
+	0x019C46E0 MOV X0, X27
+	0x019C46E4 MOV W2, W31
+	0x019C46E8 BL 0xD54F0C
+	0x019C46EC B 0x19C46FC
+	0x019C46F0 LDRSW X9, [X10]
+	0x019C46F4 ADD X8, X8, X9, 0x4, LSL
+	0x019C46F8 ADD X0, X8, 0x138
+	0x019C46FC LDP X9, X1, [X0]
+	0x019C4700 ADD X8, X31, 0x10
+	0x019C4704 MOV X0, X27
+	0x019C4708 BLR X9
+	0x019C470C ADRP X8, 0x49B000
+	0x019C4710 LDR X8, [X8 + 0x8A0]
+	0x019C4714 LDP V0, V1, [X31 + 0x10]
+	0x019C4718 LDR X0, [X8]
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31-40], X23
+	003 Move [X31+16], X22
+	004 Move [X31+24], X21
+	005 Move [X31+32], X20
+	006 Move [X31+40], X19
+	007 Move X19, X2
+	008 Move W8, [0x69BBC9]
+	009 Move X22, [0x4A02B8]
+	010 Move X20, X1
+	011 Move X21, X0
+	012 Move TEMP, X8
+	013 And TEMP, TEMP, 1
+	014 Compare TEMP, 1
+	015 JumpIfEqual {24}
+	016 Move X0, [0x4A02C0]
+	017 Call 0xD215B4
+	018 Move X0, [0x4A02C8]
+	019 Call 0xD215B4
+	020 Move X0, [0x4A02B8]
+	021 Call 0xD215B4
+	022 Move W8, 1
+	023 Move [X23+3017], W8
+	024 Move X0, [X22]
+	025 Move X23, [0x4A02C0]
+	026 Move W8, [X0+228]
+	027 Move X22, [0x4A02C8]
+	028 Compare W8, 0
+	029 JumpIfNotEqual {31}
+	030 Call 0xD216E8
+	031 Move X4, [X23]
+	032 Move X0, X20
+	033 Move X1, X19
+	034 Move X2, X21
+	035 Move W3, W31
+	036 Call 0x104C978, X0, X1, X2
+	037 Move X2, [X22]
+	038 Move X20, [X31+32]
+	039 Move X19, [X31+40]
+	040 Move X22, [X31+16]
+	041 Move X21, [X31+24]
+	042 Move X30, [X31+48]
+	043 Move X23, [X31+56]
+	044 Call 0x104D32C, X0
+	045 Return X0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x019C471C STP V0, V1, [X31 + 0x60]
+	0x019C4720 LDR W8, [X0 + 0xE4]
+
+ISIL:
+	001 Move X1, X31
+	002 Call ScriptableObject..ctor, X0
+	003 Return 
+

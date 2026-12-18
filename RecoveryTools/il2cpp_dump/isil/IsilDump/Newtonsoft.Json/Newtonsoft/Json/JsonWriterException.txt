@@ -1,0 +1,189 @@
+Type: Newtonsoft.Json.JsonWriterException
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x01337430 ADRP X22, 0xD21000
+	0x01337434 MOV X19, X2
+
+ISIL:
+	001 Move X1, X31
+	002 Call JsonException..ctor, X0
+	003 Return 
+
+Method: System.Void .ctor(System.Runtime.Serialization.SerializationInfo info, System.Runtime.Serialization.StreamingContext context)
+
+Disassembly:
+	0x01337438 MOV X20, X1
+	0x0133743C LDRB W8, [X22 + 0x6A2]
+
+ISIL:
+	001 Move X4, X31
+	002 Call JsonException..ctor, X0, X1, X2
+	003 Return 
+
+Method: System.Void .ctor(System.String message, System.String path, System.Exception innerException)
+
+Disassembly:
+	0x01337440 MOV X21, X0
+	0x01337444 TBNZ X8, 0x0, 0x1337480
+	0x01337448 ADRP X0, 0xB00000
+	0x0133744C LDR X0, [X0 + 0x528]
+	0x01337450 BL 0xD1D5B4
+	0x01337454 ADRP X0, 0xAEE000
+	0x01337458 LDR X0, [X0 + 0x590]
+	0x0133745C BL 0xD1D5B4
+	0x01337460 ADRP X0, 0xB00000
+	0x01337464 LDR X0, [X0 + 0xF60]
+	0x01337468 BL 0xD1D5B4
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X2
+	005 Move X2, X3
+	006 Move X3, X31
+	007 Move X20, X0
+	008 Call JsonException..ctor, X0, X1, X2
+	009 Move [X20+144], X19
+	010 Move X20, [X31+16]
+	011 Move X19, [X31+24]
+	012 Move X30, [X31+32]
+	013 Return 
+
+Method: Newtonsoft.Json.JsonWriterException Create(Newtonsoft.Json.JsonWriter writer, System.String message, System.Exception ex)
+
+Disassembly:
+	0x0133746C ADRP X0, 0xB00000
+	0x01337470 LDR X0, [X0 + 0xF68]
+	0x01337474 BL 0xD1D5B4
+	0x01337478 MOVZ W8, 0x1
+	0x0133747C STRB W8, [X22 + 0x6A2]
+	0x01337480 CBZ X21, 0x1337548
+	0x01337484 MOV X0, X21
+	0x01337488 MOV X1, X31
+	0x0133748C BL 0x12D8F7C
+	0x01337490 CBZ X19, 0x1337588
+	0x01337494 LDR X8, [X19]
+	0x01337498 MOV X22, X0
+	0x0133749C MOV X0, X19
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Compare X0, 0
+	005 JumpIfEqual {15}
+	006 Move X20, X1
+	007 Move X1, X31
+	008 Move X19, X2
+	009 Call JsonWriter.get_ContainerPath, X0
+	010 Move X1, X20
+	011 Move X2, X19
+	012 Move X20, [X31+16]
+	013 Move X19, [X31+24]
+	014 Move X30, [X31+32]
+	015 Call 0xD21814
+
+Method: Newtonsoft.Json.JsonWriterException Create(System.String path, System.String message, System.Exception ex)
+
+Disassembly:
+	0x013374A0 MOV X1, X22
+	0x013374A4 LDR X9, [X8 + 0x2B8]
+	0x013374A8 LDR X2, [X8 + 0x2C0]
+	0x013374AC BLR X9
+	0x013374B0 TBNZ X0, 0x0, 0x1337570
+	0x013374B4 ADRP X23, 0xB00000
+	0x013374B8 LDR X23, [X23 + 0x528]
+	0x013374BC LDR X0, [X23]
+	0x013374C0 LDR W8, [X0 + 0xE4]
+	0x013374C4 CBNZ W8, 0x13374D0
+	0x013374C8 BL 0xD1D6E8
+	0x013374CC LDR X0, [X23]
+	0x013374D0 ADRP X9, 0xB00000
+	0x013374D4 LDR X8, [X0 + 0xB8]
+	0x013374D8 ADD X0, X31, 0x0
+	0x013374DC LDR X9, [X9 + 0xF60]
+	0x013374E0 MOV X1, X22
+	0x013374E4 MOV X2, X19
+	0x013374E8 LDR X23, [X8 + 0x10]
+	0x013374EC STP X31, X31, [X31]
+	0x013374F0 LDR X3, [X9]
+	0x013374F4 BL 0x105D794
+	0x013374F8 CBZ X23, 0x1337588
+	0x013374FC ADRP X8, 0xB00000
+	0x01337500 ADD X1, X31, 0x20
+	0x01337504 ADD X2, X31, 0x18
+	0x01337508 LDR X8, [X8 + 0xF68]
+	0x0133750C LDR V0, [X31]
+	0x01337510 MOV X0, X23
+	0x01337514 LDR X3, [X8]
+	0x01337518 STR V0, [X31 + 0x2]
+	0x0133751C BL 0x107300C
+	0x01337520 LDR X8, [X31 + 0x18]
+	0x01337524 CBZ X8, 0x133758C
+	0x01337528 LDR X9, [X8 + 0x18]
+	0x0133752C LDR X0, [X8 + 0x40]
+	0x01337530 ADD X2, X31, 0x20
+	0x01337534 LDR X3, [X8 + 0x28]
+	0x01337538 MOV X1, X21
+	0x0133753C BLR X9
+	0x01337540 LDR X21, [X31 + 0x20]
+	0x01337544 B 0x1337570
+	0x01337548 ADRP X8, 0xAEE000
+	0x0133754C LDR X8, [X8 + 0x590]
+	0x01337550 LDR X0, [X8]
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31-40], X23
+	003 Move [X31+16], X22
+	004 Move [X31+24], X21
+	005 Move [X31+32], X20
+	006 Move [X31+40], X19
+	007 Move X20, X2
+	008 Move W8, [0xD25684]
+	009 Move X22, [0xB043F8]
+	010 Move X21, X1
+	011 Move X19, X0
+	012 Move TEMP, X8
+	013 And TEMP, TEMP, 1
+	014 Compare TEMP, 1
+	015 JumpIfEqual {22}
+	016 Move X0, [0xB043F8]
+	017 Call 0xD215B4
+	018 Move X0, [0xB04E50]
+	019 Call 0xD215B4
+	020 Move W8, 1
+	021 Move [X23+1668], W8
+	022 Move X0, [X22]
+	023 Move W8, [X0+228]
+	024 Move X22, [0xB04E50]
+	025 Compare W8, 0
+	026 JumpIfNotEqual {28}
+	027 Call 0xD216E8
+	028 Move X0, X31
+	029 Move X1, X19
+	030 Move X2, X21
+	031 Move X3, X31
+	032 Call JsonPosition.FormatMessage, X0, X1, X2
+	033 Move X8, [X22]
+	034 Move X21, X0
+	035 Move X0, X8
+	036 Call 0xD21804
+	037 Move X1, X21
+	038 Move X2, X20
+	039 Move X3, X31
+	040 Move X22, X0
+	041 Call JsonException..ctor, X0, X1, X2
+	042 Move X0, X22
+	043 Move [X22+144], X19
+	044 Move X20, [X31+32]
+	045 Move X19, [X31+40]
+	046 Move X22, [X31+16]
+	047 Move X21, [X31+24]
+	048 Move X30, [X31+48]
+	049 Move X23, [X31+56]
+	050 Return X0
+

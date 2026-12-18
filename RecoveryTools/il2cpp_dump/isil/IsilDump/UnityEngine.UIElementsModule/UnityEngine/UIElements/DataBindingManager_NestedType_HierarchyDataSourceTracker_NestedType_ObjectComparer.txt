@@ -1,0 +1,101 @@
+Type: UnityEngine.UIElements.DataBindingManager+HierarchyDataSourceTracker+ObjectComparer
+
+Method: System.Boolean System.Collections.Generic.IEqualityComparer<System.Object>.Equals(System.Object x, System.Object y)
+
+Disassembly:
+	0x01B3A80C BL 0x1D186C0
+	0x01B3A810 ADD X0, X31, 0x480
+	0x01B3A814 MOV W1, W31
+	0x01B3A818 MOVZ W2, 0x138
+	0x01B3A81C BL 0x1D186C0
+	0x01B3A820 ADD X0, X31, 0x338
+	0x01B3A824 MOV W1, W31
+	0x01B3A828 MOVZ W2, 0x138
+	0x01B3A82C STR X31, [X31 + 0x478]
+	0x01B3A830 STR X31, [X31 + 0x470]
+	0x01B3A834 BL 0x1D186C0
+	0x01B3A838 ADD X0, X31, 0x288
+	0x01B3A83C MOV W1, W31
+	0x01B3A840 MOVZ W2, 0xB0
+	0x01B3A844 BL 0x1D186C0
+	0x01B3A848 MOV X0, X20
+	0x01B3A84C BL 0x1B38AA8
+	0x01B3A850 CBZ X0, 0x1B3ABD4
+	0x01B3A854 MOV X1, X31
+	0x01B3A858 BL 0x1B31E3C
+	0x01B3A85C CBZ X0, 0x1B3ABD4
+	0x01B3A860 LDR W8, [X0 + 0x18]
+	0x01B3A864 MOV X21, X0
+	0x01B3A868 CMP W8, 0x1
+	0x01B3A86C B.LT 0x1B3AB60
+	0x01B3A870 ADRP X28, 0x32E000
+	0x01B3A874 MOV W22, W31
+	0x01B3A878 ADD X29, X31, 0x150
+	0x01B3A87C LDR X28, [X28 + 0xF30]
+	0x01B3A880 LDR X3, [X28]
+	0x01B3A884 ADD X2, X31, 0x150
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X19, X2
+	006 Move X20, X1
+	007 Move W8, [0x52A73F]
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x2F1460]
+	013 Call 0xD215B4
+	014 Move W8, 1
+	015 Move [X21+1855], W8
+	016 NotImplemented "Instruction CMP not yet implemented."
+	017 Move X8, [0x2F1460]
+	018 Move X0, [X8]
+	019 Call 0xF15394
+	020 Compare X0, 0
+	021 JumpIfEqual {38}
+	022 Move X8, [X0]
+	023 Move X1, X20
+	024 Move X2, X19
+	025 Move X20, [X31+16]
+	026 Move X19, [X31+24]
+	027 Move X4, [X8+440]
+	028 Move X3, [X8+448]
+	029 Move X30, [X31+32]
+	030 Move X21, [X31+40]
+	031 CallNoReturn X4
+	032 Move X20, [X31+16]
+	033 Move X19, [X31+24]
+	034 Move W0, 1
+	035 Move X30, [X31+32]
+	036 Move X21, [X31+40]
+	037 Return X0
+	038 Call 0xD21814
+
+Method: System.Int32 System.Collections.Generic.IEqualityComparer<System.Object>.GetHashCode(System.Object obj)
+
+Disassembly:
+	0x01B3A888 MOV X0, X21
+	0x01B3A88C MOV W1, W22
+	0x01B3A890 BL 0x10121CC
+
+ISIL:
+	001 Move X0, X1
+	002 Move X1, X31
+	003 Call RuntimeHelpers.GetHashCode, X0
+	004 Return X0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x01B39E94 LDR X8, [X8 + 0x10]
+	0x01B39E98 LDR W20, [X8 + 0xFC]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

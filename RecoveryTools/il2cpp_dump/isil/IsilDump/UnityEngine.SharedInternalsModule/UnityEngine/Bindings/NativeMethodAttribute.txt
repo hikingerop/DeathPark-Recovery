@@ -1,0 +1,254 @@
+Type: UnityEngine.Bindings.NativeMethodAttribute
+
+Method: System.Void set_Name(System.String value)
+
+Disassembly:
+	0x01AC7E0C STP X30, X23, [X31 + 0x80]
+	0x01AC7E10 STP X22, X21, [X31 + 0x90]
+
+ISIL:
+	001 Move [X0+16], X1
+	002 Return 
+
+Method: System.Void set_IsThreadSafe(System.Boolean value)
+
+Disassembly:
+	0x01AC7E14 STP X20, X19, [X31 + 0xA0]
+	0x01AC7E18 ADRP X23, 0x599000
+
+ISIL:
+	001 Move [X0+24], W1
+	002 Return 
+
+Method: System.Void set_IsFreeFunction(System.Boolean value)
+
+Disassembly:
+	0x01AC7E1C ADRP X22, 0x39E000
+	0x01AC7E20 MOV X19, X2
+
+ISIL:
+	001 Move [X0+25], W1
+	002 Return 
+
+Method: System.Void set_ThrowsException(System.Boolean value)
+
+Disassembly:
+	0x01AC7E24 LDRB W8, [X23 + 0x168]
+	0x01AC7E28 LDR X22, [X22 + 0xB58]
+
+ISIL:
+	001 Move [X0+26], W1
+	002 Return 
+
+Method: System.Void set_HasExplicitThis(System.Boolean value)
+
+Disassembly:
+	0x01AC7E2C MOV W20, W1
+	0x01AC7E30 MOV W21, W0
+
+ISIL:
+	001 Move [X0+27], W1
+	002 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x01AC7E34 TBNZ X8, 0x0, 0x1AC7E58
+	0x01AC7E38 ADRP X0, 0x39E000
+
+ISIL:
+	001 Move X1, X31
+	002 Call Attribute..ctor, X0
+	003 Return 
+
+Method: System.Void .ctor(System.String name)
+
+Disassembly:
+	0x01AC7E3C LDR X0, [X0 + 0xB58]
+	0x01AC7E40 BL 0xD1D5B4
+	0x01AC7E44 ADRP X0, 0x39E000
+	0x01AC7E48 LDR X0, [X0 + 0xB60]
+	0x01AC7E4C BL 0xD1D5B4
+	0x01AC7E50 MOVZ W8, 0x1
+	0x01AC7E54 STRB W8, [X23 + 0x168]
+	0x01AC7E58 MOVI V0.2D, 0x0
+	0x01AC7E5C LDR X0, [X22]
+	0x01AC7E60 STR W31, [X31 + 0x60]
+	0x01AC7E64 LDR W8, [X0 + 0xE4]
+	0x01AC7E68 STP V0, V0, [X31 + 0x40]
+	0x01AC7E6C STR V0, [X31 + 0x3]
+	0x01AC7E70 CBNZ W8, 0x1AC7E78
+	0x01AC7E74 BL 0xD1D6E8
+	0x01AC7E78 ADRP X22, 0x599000
+	0x01AC7E7C LDR X8, [X22 + 0x170]
+	0x01AC7E80 CBNZ X8, 0x1AC7E98
+	0x01AC7E84 ADRP X0, 0xFFFFFFFFFEB89000
+	0x01AC7E88 ADD X0, X0, 0x492
+	0x01AC7E8C BL 0xD1D578
+	0x01AC7E90 MOV X8, X0
+	0x01AC7E94 STR X0, [X22 + 0x170]
+	0x01AC7E98 ADD X2, X31, 0x30
+	0x01AC7E9C MOV W0, W21
+	0x01AC7EA0 MOV W1, W20
+	0x01AC7EA4 BLR X8
+	0x01AC7EA8 MOV W20, W0
+	0x01AC7EAC TBZ X0, 0x0, 0x1AC7F14
+	0x01AC7EB0 ADRP X8, 0x39E000
+	0x01AC7EB4 LDUR V0, [X31 + 0x34]
+	0x01AC7EB8 LDUR V1, [X31 + 0x44]
+	0x01AC7EBC LDR X8, [X8 + 0xB60]
+	0x01AC7EC0 LDR W9, [X31 + 0x54]
+	0x01AC7EC4 LDR W22, [X31 + 0x30]
+	0x01AC7EC8 LDR S8, [X31 + 0x58]
+	0x01AC7ECC LDR W23, [X31 + 0x5C]
+	0x01AC7ED0 STP V0, V1, [X31]
+	0x01AC7ED4 LDR X0, [X8]
+	0x01AC7ED8 STR W9, [X31 + 0x20]
+	0x01AC7EDC BL 0xD1D804
+	0x01AC7EE0 MOV X1, X31
+	0x01AC7EE4 MOV X21, X0
+	0x01AC7EE8 BL 0x12D8828
+	0x01AC7EEC LDR V0, [X31]
+	0x01AC7EF0 LDR W8, [X31 + 0x10]
+	0x01AC7EF4 LDUR V1, [X31 + 0x14]
+	0x01AC7EF8 STR W22, [X21 + 0x10]
+	0x01AC7EFC STUR V0, [X21 + 0x14]
+	0x01AC7F00 STR W8, [X21 + 0x24]
+	0x01AC7F04 STUR V1, [X21 + 0x28]
+	0x01AC7F08 STR S8, [X21 + 0x38]
+	0x01AC7F0C STR W23, [X21 + 0x3C]
+	0x01AC7F10 B 0x1AC7F18
+	0x01AC7F14 MOV X21, X31
+	0x01AC7F18 AND W0, W20, 0x1
+	0x01AC7F1C STR X21, [X19]
+	0x01AC7F20 LDR D8, [X31 + 0x70]
+	0x01AC7F24 LDP X20, X19, [X31 + 0xA0]
+	0x01AC7F28 LDP X22, X21, [X31 + 0x90]
+	0x01AC7F2C LDP X30, X23, [X31 + 0x80]
+	0x01AC7F30 ADD X31, X31, 0xB0
+	0x01AC7F34 RET
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X19, X1
+	006 Move X20, X0
+	007 Move W8, [0x59D0C4]
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x35C6E8]
+	013 Call 0xD215B4
+	014 Move W8, 1
+	015 Move [X21+196], W8
+	016 Move X0, X20
+	017 Move X1, X31
+	018 Call Attribute..ctor, X0
+	019 Compare X19, 0
+	020 Invalid "Jump target not found in method."
+	021 Move X0, X19
+	022 Move X2, X31
+	023 Move X8, [0x35C6E8]
+	024 Move X1, [X8]
+	025 Call String.op_Equality, X0, X1
+	026 Move TEMP, X0
+	027 And TEMP, TEMP, 1
+	028 Compare TEMP, 1
+	029 Invalid "Jump target not found in method."
+	030 Move [X20+16], X19
+	031 Move X20, [X31+16]
+	032 Move X19, [X31+24]
+	033 Move X30, [X31+32]
+	034 Move X21, [X31+40]
+	035 Return 
+	036 Move X0, [0x360B50]
+	037 Call 0xD215C8
+	038 Call 0xD21804
+	039 Move X19, X0
+	040 Move X0, [0x35B958]
+	041 Call 0xD215C8
+	042 Move X1, X0
+	043 Move X0, X19
+	044 Move X2, X31
+	045 Call ArgumentNullException..ctor, X0, X1
+	046 Move X0, [0x360178]
+	047 Call 0xD215C8
+	048 Call 0xD21804
+	049 Move X19, X0
+	050 Move X0, [0x3A2A00]
+	051 Call 0xD215C8
+	052 Move X20, X0
+	053 Move X0, [0x35B958]
+	054 Call 0xD215C8
+	055 Move X2, X0
+	056 Move X0, X19
+	057 Move X1, X20
+	058 Move X3, X31
+	059 Call ArgumentException..ctor, X0, X1, X2
+	060 Move X0, [0x3A2A10]
+	061 Call 0xD215C8
+	062 Move X1, X0
+	063 Move X0, X19
+	064 Call 0xD216D8
+
+Method: System.Void .ctor(System.String name, System.Boolean isFreeFunction)
+
+Disassembly:
+	0x01AC7F38 STR X30, [X31 - 0x30]!
+	0x01AC7F3C STP X22, X21, [X31 + 0x10]
+	0x01AC7F40 STP X20, X19, [X31 + 0x20]
+	0x01AC7F44 ADRP X22, 0x599000
+	0x01AC7F48 MOV X19, X2
+	0x01AC7F4C MOV W20, W1
+	0x01AC7F50 LDR X3, [X22 + 0x170]
+	0x01AC7F54 MOV W21, W0
+	0x01AC7F58 CBNZ X3, 0x1AC7F70
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W19, W2
+	005 Move X20, X0
+	006 Call NativeMethodAttribute..ctor, X0, X1
+	007 Move [X20+25], W19
+	008 Move X20, [X31+16]
+	009 Move X19, [X31+24]
+	010 Move X30, [X31+32]
+	011 Return 
+
+Method: System.Void .ctor(System.String name, System.Boolean isFreeFunction, System.Boolean isThreadSafe)
+
+Disassembly:
+	0x01AC7F5C ADRP X0, 0xFFFFFFFFFEB89000
+	0x01AC7F60 ADD X0, X0, 0x492
+	0x01AC7F64 BL 0xD1D578
+	0x01AC7F68 MOV X3, X0
+	0x01AC7F6C STR X0, [X22 + 0x170]
+	0x01AC7F70 MOV W0, W21
+	0x01AC7F74 MOV W1, W20
+	0x01AC7F78 MOV X2, X19
+	0x01AC7F7C LDP X20, X19, [X31 + 0x20]
+	0x01AC7F80 LDP X22, X21, [X31 + 0x10]
+	0x01AC7F84 LDR X30, [X31], #0x30
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W19, W3
+	006 Move W20, W2
+	007 Move X21, X0
+	008 Call NativeMethodAttribute..ctor, X0, X1
+	009 Move [X21+25], W20
+	010 Move [X21+24], W19
+	011 Move X20, [X31+16]
+	012 Move X19, [X31+24]
+	013 Move X30, [X31+32]
+	014 Move X21, [X31+40]
+	015 Return 
+

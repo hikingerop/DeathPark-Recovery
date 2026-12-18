@@ -1,0 +1,64 @@
+Type: UnityEngine.UIElements.SafeHandleAccess
+
+Method: System.Void .ctor(System.IntPtr ptr)
+
+Disassembly:
+	0x01CC4888 ADRP X0, 0x160000
+	0x01CC488C LDR X0, [X0 + 0xE0]
+
+ISIL:
+	001 Move [X0], X1
+	002 Return 
+
+Method: System.Boolean IsNull()
+
+Disassembly:
+	0x01CC4890 BL 0xD1D5C8
+	0x01CC4894 BL 0xD1D804
+	0x01CC4898 MOV X19, X0
+	0x01CC489C ADRP X0, 0x1B0000
+
+ISIL:
+	001 Move X8, [X0]
+	002 NotImplemented "Instruction CMP not yet implemented."
+	003 NotImplemented "Instruction CSET not yet implemented."
+	004 Return X0
+
+Method: System.IntPtr op_Implicit(UnityEngine.UIElements.SafeHandleAccess a)
+
+Disassembly:
+	0x01CC48A0 LDR X0, [X0 + 0x738]
+	0x01CC48A4 BL 0xD1D5C8
+	0x01CC48A8 MOV X1, X0
+	0x01CC48AC MOV X0, X19
+	0x01CC48B0 MOV X2, X31
+	0x01CC48B4 BL 0x12977C8
+	0x01CC48B8 B 0x1CC492C
+	0x01CC48BC ADRP X0, 0x15F000
+	0x01CC48C0 LDR X0, [X0 + 0x178]
+	0x01CC48C4 BL 0xD1D5C8
+	0x01CC48C8 BL 0xD1D804
+	0x01CC48CC MOV X19, X0
+	0x01CC48D0 ADRP X0, 0x1B0000
+	0x01CC48D4 LDR X0, [X0 + 0x740]
+	0x01CC48D8 B 0x1CC4918
+	0x01CC48DC ADRP X0, 0x15F000
+
+ISIL:
+	001 Compare X0, 0
+	002 JumpIfEqual {4}
+	003 Return X0
+	004 Move [X31-16], X30
+	005 Move [X31-8], X19
+	006 Move X0, [0x163B50]
+	007 Call 0xD215C8
+	008 Call 0xD21804
+	009 Move X1, X31
+	010 Move X19, X0
+	011 Call ArgumentNullException..ctor, X0
+	012 Move X0, [0x1B45B0]
+	013 Call 0xD215C8
+	014 Move X1, X0
+	015 Move X0, X19
+	016 Call 0xD216D8
+

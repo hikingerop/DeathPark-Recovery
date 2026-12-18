@@ -1,0 +1,81 @@
+Type: System.Security.Util.Tokenizer+StreamTokenReader
+
+Method: System.Void .ctor(System.IO.StreamReader input)
+
+Disassembly:
+	0x0116CD5C MOV W2, W31
+	0x0116CD60 MOV W3, W21
+	0x0116CD64 BLR X9
+	0x0116CD68 B 0x116CE10
+	0x0116CD6C MOV X2, X31
+	0x0116CD70 CBZ W21, 0x116CD80
+	0x0116CD74 MOV X0, X31
+	0x0116CD78 BL 0x12B7CCC
+	0x0116CD7C MOV X2, X31
+	0x0116CD80 CBZ X19, 0x116D02C
+	0x0116CD84 LDR X8, [X31 + 0x58]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Object..ctor, X0
+	008 Move [X20+16], X19
+	009 Move [X20+24], W31
+	010 Move X20, [X31+16]
+	011 Move X19, [X31+24]
+	012 Move X30, [X31+32]
+	013 Return 
+
+Method: System.Int32 Read()
+
+Disassembly:
+	0x0116D140 BL 0x1D18620
+	0x0116D144 LDR X20, [X31 + 0x58]
+	0x0116D148 MOVN W8, 0x1
+	0x0116D14C ADRP X0, 0xCB3000
+	0x0116D150 STR W8, [X20], #0x8
+	0x0116D154 LDR X0, [X0 + 0x6C8]
+	0x0116D158 BL 0xD1D5C8
+	0x0116D15C LDR W8, [X0 + 0xE4]
+	0x0116D160 CBNZ W8, 0x116D168
+	0x0116D164 BL 0xD1D6E8
+	0x0116D168 MOV X0, X20
+	0x0116D16C MOV X1, X19
+	0x0116D170 MOV X2, X31
+	0x0116D174 BL 0x11DBE28
+	0x0116D178 STR W21, [X31 + 0x28]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X0
+	004 Move X0, [X0+16]
+	005 Compare X0, 0
+	006 JumpIfEqual {18}
+	007 Move X8, [X0]
+	008 Move X9, [X8+472]
+	009 Move X1, [X8+480]
+	010 NotImplemented "Instruction BLR not yet implemented."
+	011 Add W31, W0, 1
+	012 Move W8, [X19+24]
+	013 Add W8, W8, 1
+	014 Move [X19+24], W8
+	015 Move X30, [X31+16]
+	016 Move X19, [X31+24]
+	017 Return X0
+	018 Call 0xD21814
+
+Method: System.Int32 get_NumCharEncountered()
+
+Disassembly:
+	0x0116D17C B 0x116CA98
+	0x0116D180 MOVZ W0, 0x8
+
+ISIL:
+	001 Move W0, [X0+24]
+	002 Return X0
+

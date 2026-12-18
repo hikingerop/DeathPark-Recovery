@@ -1,0 +1,88 @@
+Type: UnityEngine.Rendering.GPUPrefixSum+ShaderDefs
+
+Method: System.Int32 DivUpGroup(System.Int32 value)
+
+Disassembly:
+	0x01953F58 LDR V0, [X31 + 0x1]
+	0x01953F5C STR V0, [X19 + 0x3]
+	0x01953F60 LDR X8, [X20]
+	0x01953F64 LDR X8, [X8 + 0xB8]
+	0x01953F68 LDR X8, [X8]
+	0x01953F6C CBZ X8, 0x1953FC8
+
+ISIL:
+	001 Add W8, W0, 127
+	002 Add W9, W0, 254
+	003 NotImplemented "Instruction CMP not yet implemented."
+	004 NotImplemented "Instruction CSEL not yet implemented."
+	005 NotImplemented "Instruction SBFM not yet implemented."
+	006 Return X0
+
+Method: System.Int32 AlignUpGroup(System.Int32 value)
+
+Disassembly:
+	0x01953F70 LDR W9, [X8 + 0x18]
+	0x01953F74 CMP W9, 0x2
+	0x01953F78 B.LS 0x1953FC4
+	0x01953F7C LDR X1, [X8 + 0x30]
+	0x01953F80 ADD X0, X31, 0x0
+	0x01953F84 MOV X2, X31
+
+ISIL:
+	001 Add W8, W0, 127
+	002 Add W9, W0, 254
+	003 NotImplemented "Instruction CMP not yet implemented."
+	004 NotImplemented "Instruction CSEL not yet implemented."
+	005 And W0, W8, 0xFFFFFF80
+	006 Return X0
+
+Method: System.Void CalculateTotalBufferSize(System.Int32 maxElementCount, out System.Int32 totalSize, out System.Int32 levelCounts)
+
+Disassembly:
+	0x01953F88 STP X31, X31, [X31]
+	0x01953F8C BL 0x1A6D104
+	0x01953F90 LDR W8, [X19 + 0x18]
+	0x01953F94 CMP W8, 0x2
+	0x01953F98 B.LS 0x1953FC4
+	0x01953F9C LDR V0, [X31]
+	0x01953FA0 LDP X22, X21, [X31 + 0x40]
+	0x01953FA4 LDR X30, [X31 + 0x30]
+	0x01953FA8 STR V0, [X19 + 0x4]
+	0x01953FAC LDR X8, [X20]
+	0x01953FB0 LDR X8, [X8 + 0xB8]
+	0x01953FB4 STR X19, [X8 + 0x10]
+	0x01953FB8 LDP X20, X19, [X31 + 0x50]
+	0x01953FBC ADD X31, X31, 0x60
+	0x01953FC0 RET
+	0x01953FC4 BL 0xD1D81C
+	0x01953FC8 BL 0xD1D814
+	0x01953FCC STR X30, [X31 - 0x60]!
+	0x01953FD0 STP X28, X27, [X31 + 0x10]
+	0x01953FD4 STP X26, X25, [X31 + 0x20]
+	0x01953FD8 STP X24, X23, [X31 + 0x30]
+	0x01953FDC STP X22, X21, [X31 + 0x40]
+
+ISIL:
+	001 Add W9, W0, 127
+	002 Add W8, W0, 254
+	003 Move W10, 1
+	004 NotImplemented "Instruction CMP not yet implemented."
+	005 NotImplemented "Instruction CSEL not yet implemented."
+	006 NotImplemented "Instruction CMP not yet implemented."
+	007 And W8, W8, 0xFFFFFF80
+	008 Move [X1], W8
+	009 Move [X2], W10
+	010 Move W8, W8
+	011 ShiftRight W8, 7
+	012 And W8, W8, 0x7FFFFFFF
+	013 Move W9, [X1]
+	014 Add W8, W8, 127
+	015 And W8, W8, 0x1FFFF80
+	016 Add W9, W9, W8
+	017 NotImplemented "Instruction CMP not yet implemented."
+	018 Move [X1], W9
+	019 Move W9, [X2]
+	020 Add W9, W9, 1
+	021 Move [X2], W9
+	022 Return 
+

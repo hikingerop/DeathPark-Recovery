@@ -1,0 +1,36 @@
+Type: UnityEngine.Rendering.LensFlareCommonSRP+LensFlareCompInfo
+
+Method: System.Void .ctor(System.Int32 idx, UnityEngine.Rendering.LensFlareComponentSRP cmp)
+
+Disassembly:
+	0x0193177C LDRB W8, [X21 + 0x5A2]
+	0x01931780 STP X1, X2, [X31]
+	0x01931784 TBNZ X8, 0x0, 0x193179C
+	0x01931788 ADRP X0, 0x52B000
+	0x0193178C LDR X0, [X0 + 0x780]
+	0x01931790 BL 0xD1D5B4
+	0x01931794 MOVZ W8, 0x1
+	0x01931798 STRB W8, [X21 + 0x5A2]
+	0x0193179C CBZ X20, 0x193181C
+	0x019317A0 ADRP X10, 0x52B000
+	0x019317A4 LDR X8, [X20]
+	0x019317A8 LDR X10, [X10 + 0x780]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W20, W1
+	006 Move X1, X31
+	007 Move X19, X2
+	008 Move X21, X0
+	009 Call Object..ctor, X0
+	010 Move [X21+16], W20
+	011 Move [X21+24], X19
+	012 Move X20, [X31+16]
+	013 Move X19, [X31+24]
+	014 Move X30, [X31+32]
+	015 Move X21, [X31+40]
+	016 Return 
+

@@ -1,0 +1,112 @@
+Type: Unity.Profiling.ProfilerCategory
+
+Method: System.Void .ctor(System.UInt16 category)
+
+Disassembly:
+	0x019F2004 BL 0xD1D5B4
+	0x019F2008 MOVZ W8, 0x1
+
+ISIL:
+	001 NotImplemented "Instruction STRH not yet implemented."
+	002 Return 
+
+Method: System.String get_Name()
+
+Disassembly:
+	0x019F200C STRB W8, [X19 + 0xA5A]
+	0x019F2010 CBZ X20, 0x19F2058
+	0x019F2014 LDR X19, [X20 + 0x10]
+	0x019F2018 CBNZ X19, 0x19F2028
+	0x019F201C MOV X0, X20
+	0x019F2020 MOV X1, X31
+	0x019F2024 BL 0x1A3A2E4
+	0x019F2028 ADRP X20, 0x66A000
+	0x019F202C LDR X1, [X20 + 0xAD8]
+	0x019F2030 CBNZ X1, 0x19F2048
+	0x019F2034 ADRP X0, 0xFFFFFFFFFEC6A000
+	0x019F2038 ADD X0, X0, 0x85
+	0x019F203C BL 0xD1D578
+	0x019F2040 MOV X1, X0
+	0x019F2044 STR X0, [X20 + 0xAD8]
+	0x019F2048 MOV X0, X19
+	0x019F204C LDP X20, X19, [X31 + 0x10]
+	0x019F2050 LDR X30, [X31], #0x20
+	0x019F2054 BR X1
+	0x019F2058 BL 0xD1D814
+	0x019F205C STR X30, [X31 - 0x20]!
+	0x019F2060 STP X20, X19, [X31 + 0x10]
+	0x019F2064 ADRP X20, 0x66A000
+	0x019F2068 MOV X19, X0
+	0x019F206C LDR X1, [X20 + 0xAD8]
+	0x019F2070 CBNZ X1, 0x19F2088
+	0x019F2074 ADRP X0, 0xFFFFFFFFFEC6A000
+	0x019F2078 ADD X0, X0, 0x85
+	0x019F207C BL 0xD1D578
+	0x019F2080 MOV X1, X0
+	0x019F2084 STR X0, [X20 + 0xAD8]
+	0x019F2088 MOV X0, X19
+
+ISIL:
+	001 Subtract X31, X31, 64
+	002 Move [X31+32], X30
+	003 Move [X31+40], X21
+	004 Move [X31+48], X20
+	005 Move [X31+56], X19
+	006 NotImplemented "Instruction MRS not yet implemented."
+	007 Move X8, [X20+40]
+	008 Move [X31+24], X8
+	009 Move X8, [0x66E930]
+	010 NotImplemented "Instruction LDRH not yet implemented."
+	011 Move [X31], X31
+	012 Move [X31+8], X31
+	013 Move [X31+16], X31
+	014 Compare X8, 0
+	015 JumpIfNotEqual {20}
+	016 Add X0, X0, 1581
+	017 Call 0xD21578
+	018 Move X8, X0
+	019 Move [X21+2352], X0
+	020 Add X1, X31, 0
+	021 Move W0, W19
+	022 NotImplemented "Instruction BLR not yet implemented."
+	023 Move W1, [X31+12]
+	024 Move X0, [X31+16]
+	025 Call ProfilerUnsafeUtility.Utf8ToString, X0, X1
+	026 Move X8, [X20+40]
+	027 Move X9, [X31+24]
+	028 NotImplemented "Instruction CMP not yet implemented."
+	029 Move X20, [X31+48]
+	030 Move X19, [X31+56]
+	031 Move X30, [X31+32]
+	032 Move X21, [X31+40]
+	033 Add X31, X31, 64
+	034 Return X0
+	035 Call 0x1D1C670
+
+Method: System.String ToString()
+
+Disassembly:
+	0x019F2208 B.CS 0x19F2308
+
+ISIL:
+	001 Call ProfilerCategory.get_Name, X0
+	002 Return X0
+
+Method: Unity.Profiling.ProfilerCategory get_Scripts()
+
+Disassembly:
+	0x019F220C LDR X0, [X26]
+	0x019F2210 LDP X24, X25, [X28 - 0x8]
+
+ISIL:
+	001 Move W0, 1
+	002 Return X0
+
+Method: System.UInt16 op_Implicit(Unity.Profiling.ProfilerCategory category)
+
+Disassembly:
+	0x019F2214 LDR W8, [X0 + 0xE4]
+
+ISIL:
+	001 Return X0
+

@@ -1,0 +1,73 @@
+Type: RuStore.PayClient.MainPeriod
+
+Method: System.String get_duration()
+
+Disassembly:
+	0x013A4A40 ADD X3, X31, 0x18
+	0x013A4A44 MOV X0, X20
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.String get_currency()
+
+Disassembly:
+	0x013A4A48 BL 0xEF1D2C
+	0x013A4A4C LDR X8, [X31 + 0x18]
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Int32 get_price()
+
+Disassembly:
+	0x013A4A50 MOV X20, X31
+	0x013A4A54 STR X8, [X19 + 0x18]
+
+ISIL:
+	001 Move W0, [X0+32]
+	002 Return X0
+
+Method: System.Void .ctor(System.String duration, System.String currency, System.Int32 price)
+
+Disassembly:
+	0x013A4A58 ADD X8, X31, 0x10
+	0x013A4A5C LDR X21, [X8]
+	0x013A4A60 CBZ X21, 0x13A4AC4
+	0x013A4A64 ADRP X10, 0xA7B000
+	0x013A4A68 LDR X8, [X21]
+	0x013A4A6C LDR X10, [X10 + 0x6D8]
+	0x013A4A70 LDRH W9, [X8 + 0x12E]
+	0x013A4A74 LDR X1, [X10]
+	0x013A4A78 CBZ X9, 0x13A4A9C
+	0x013A4A7C LDR X10, [X8 + 0xB0]
+	0x013A4A80 ADD X10, X10, 0x8
+	0x013A4A84 LDUR X11, [X10 - 0x8]
+	0x013A4A88 CMP X11, X1
+	0x013A4A8C B.EQ 0x13A4AAC
+	0x013A4A90 SUBS X9, X9, 0x1
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move X21, X1
+	007 Move X1, X31
+	008 Move W19, W3
+	009 Move X20, X2
+	010 Move X22, X0
+	011 Call Object..ctor, X0
+	012 Move [X22+16], X21
+	013 Move [X22+24], X20
+	014 Move [X22+32], W19
+	015 Move X20, [X31+32]
+	016 Move X19, [X31+40]
+	017 Move X22, [X31+16]
+	018 Move X21, [X31+24]
+	019 Move X30, [X31+48]
+	020 Return 
+

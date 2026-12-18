@@ -1,0 +1,51 @@
+Type: System.Text.UTF8Encoding+UTF8Decoder
+
+Method: System.Void .ctor(System.Text.UTF8Encoding encoding)
+
+Disassembly:
+	0x0115C39C TBNZ X8, 0x0, 0x115C3B4
+	0x0115C3A0 ADRP X0, 0xCCF000
+
+ISIL:
+	001 Move X2, X31
+	002 Call DecoderNLS..ctor, X0, X1
+	003 Return 
+
+Method: System.Void Reset()
+
+Disassembly:
+	0x0115CBDC LDR X8, [X0 + 0xC0]
+	0x0115CBE0 MOV X0, X20
+	0x0115CBE4 MOV W1, W21
+	0x0115CBE8 LDR X2, [X8 + 0x38]
+	0x0115CBEC BL 0xF5D0B0
+	0x0115CBF0 LDR X8, [X22 + 0x20]
+	0x0115CBF4 MOV X20, X0
+	0x0115CBF8 ADD X9, X8, 0x135
+
+ISIL:
+	001 Move X8, X0
+	002 Move X0, [X0+24]
+	003 Move [X8+48], W31
+	004 Compare X0, 0
+	005 JumpIfEqual {10}
+	006 Move X8, [X0]
+	007 Move X2, [X8+424]
+	008 Move X1, [X8+432]
+	009 CallNoReturn X2
+	010 Return 
+
+Method: System.Boolean get_HasState()
+
+Disassembly:
+	0x0115CBFC LDRH W9, [X9]
+	0x0115CC00 TBNZ X9, 0x0, 0x115CC0C
+	0x0115CC04 MOV X0, X8
+	0x0115CC08 BL 0xD54BD8
+
+ISIL:
+	001 Move W8, [X0+48]
+	002 NotImplemented "Instruction CMP not yet implemented."
+	003 NotImplemented "Instruction CSET not yet implemented."
+	004 Return X0
+

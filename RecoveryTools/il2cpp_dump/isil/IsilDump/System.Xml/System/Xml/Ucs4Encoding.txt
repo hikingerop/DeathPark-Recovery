@@ -1,0 +1,401 @@
+Type: System.Xml.Ucs4Encoding
+
+Method: System.String get_WebName()
+
+Disassembly:
+	0x0165CBF4 B 0x165C690
+	0x0165CBF8 SUB X31, X31, 0xA0
+	0x0165CBFC STP X30, X23, [X31 + 0x70]
+
+ISIL:
+	001 Move X8, [X0]
+	002 Move X2, [X8+440]
+	003 Move X1, [X8+448]
+	004 CallNoReturn X2
+
+Method: System.Text.Decoder GetDecoder()
+
+Disassembly:
+	0x0165CC00 STP X22, X21, [X31 + 0x80]
+	0x0165CC04 STP X20, X19, [X31 + 0x90]
+
+ISIL:
+	001 Move X0, [X0+56]
+	002 Return X0
+
+Method: System.Int32 GetByteCount(System.Char[] chars, System.Int32 index, System.Int32 count)
+
+Disassembly:
+	0x0165CC08 ADRP X23, 0x9FE000
+	0x0165CC0C ADRP X22, 0x7EB000
+	0x0165CC10 MOV X19, X3
+	0x0165CC14 LDRB W8, [X23]
+	0x0165CC18 LDR X22, [X22 + 0x3B8]
+	0x0165CC1C MOV X20, X1
+	0x0165CC20 MOV X21, X0
+	0x0165CC24 TBNZ X8, 0x0, 0x165CC60
+	0x0165CC28 ADRP X0, 0x7EB000
+	0x0165CC2C LDR X0, [X0 + 0x3C0]
+	0x0165CC30 BL 0xD1D5B4
+	0x0165CC34 ADRP X0, 0x7EB000
+	0x0165CC38 LDR X0, [X0 + 0x3C8]
+	0x0165CC3C BL 0xD1D5B4
+	0x0165CC40 ADRP X0, 0x7EB000
+	0x0165CC44 LDR X0, [X0 + 0x3D0]
+	0x0165CC48 BL 0xD1D5B4
+	0x0165CC4C ADRP X0, 0x7EB000
+	0x0165CC50 LDR X0, [X0 + 0x3B8]
+	0x0165CC54 BL 0xD1D5B4
+	0x0165CC58 MOVZ W8, 0x1
+	0x0165CC5C STRB W8, [X23]
+	0x0165CC60 MOVI V0.2D, 0x0
+	0x0165CC64 ADRP X23, 0x7EB000
+	0x0165CC68 STP V0, V0, [X31 + 0x40]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W19, W3
+	005 Move W8, [0xA01FCE]
+	006 Move TEMP, X8
+	007 And TEMP, TEMP, 1
+	008 Compare TEMP, 1
+	009 JumpIfEqual {14}
+	010 Move X0, [0x7EF2A8]
+	011 Call 0xD215B4
+	012 Move W8, 1
+	013 Move [X20+4046], W8
+	014 Move W8, 0xE0000000
+	015 Add W8, W19, W8
+	016 Move W8, W8
+	017 ShiftRight W8, 30
+	018 And W8, W8, 0x7FFFFFFF
+	019 NotImplemented "Instruction CMP not yet implemented."
+	020 Move W0, W19
+	021 ShiftRight W0, 30
+	022 And W0, W0, 0x1FFFFFFF
+	023 Move X20, [X31+16]
+	024 Move X19, [X31+24]
+	025 Move X30, [X31+32]
+	026 Return X0
+	027 Call 0xD21824
+	028 Move X8, [0x7EF2A8]
+	029 Move X1, [X8]
+	030 Call 0xD216D8
+
+Method: System.Byte[] GetBytes(System.String s)
+
+Disassembly:
+	0x0165CC6C LDR X23, [X23 + 0x3C0]
+	0x0165CC70 STP V0, V0, [X31 + 0x20]
+
+ISIL:
+	001 Move X0, X31
+	002 Return X0
+
+Method: System.Int32 GetBytes(System.Char[] chars, System.Int32 charIndex, System.Int32 charCount, System.Byte[] bytes, System.Int32 byteIndex)
+
+Disassembly:
+	0x0165CC74 LDR X0, [X22]
+	0x0165CC78 ADRP X22, 0x7EB000
+
+ISIL:
+	001 Move W0, W31
+	002 Return X0
+
+Method: System.Int32 GetMaxByteCount(System.Int32 charCount)
+
+Disassembly:
+	0x0165CC7C LDR X22, [X22 + 0x3C8]
+	0x0165CC80 STR X31, [X31 + 0x60]
+
+ISIL:
+	001 Move W0, W31
+	002 Return X0
+
+Method: System.Int32 GetCharCount(System.Byte[] bytes, System.Int32 index, System.Int32 count)
+
+Disassembly:
+	0x0165CC84 LDR W8, [X0 + 0xE4]
+	0x0165CC88 STR X21, [X31 + 0x50]
+	0x0165CC8C ADRP X21, 0x7EB000
+	0x0165CC90 LDR X21, [X21 + 0x3D0]
+	0x0165CC94 STP X19, X20, [X31 + 0x40]
+	0x0165CC98 CBNZ W8, 0x165CCA0
+	0x0165CC9C BL 0xD1D6E8
+
+ISIL:
+	001 Move X0, [X0+56]
+	002 Compare X0, 0
+	003 JumpIfEqual {8}
+	004 Move X8, [X0]
+	005 Move X5, [X8+392]
+	006 Move X4, [X8+400]
+	007 CallNoReturn X5
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+
+Method: System.Int32 GetChars(System.Byte[] bytes, System.Int32 byteIndex, System.Int32 byteCount, System.Char[] chars, System.Int32 charIndex)
+
+Disassembly:
+	0x0165CCA0 LDR X0, [X23]
+	0x0165CCA4 ADD X8, X31, 0x8
+	0x0165CCA8 BL 0xF8C53C
+	0x0165CCAC LDUR V0, [X31 + 0x8]
+	0x0165CCB0 LDR X8, [X31 + 0x18]
+	0x0165CCB4 ADD X19, X31, 0x20
+	0x0165CCB8 LDR X2, [X22]
+
+ISIL:
+	001 Move X0, [X0+56]
+	002 Compare X0, 0
+	003 JumpIfEqual {8}
+	004 Move X8, [X0]
+	005 Move X7, [X8+440]
+	006 Move X6, [X8+448]
+	007 CallNoReturn X7
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+
+Method: System.Int32 GetMaxCharCount(System.Int32 byteCount)
+
+Disassembly:
+	0x0165CCBC MOVN W9, 0x0
+	0x0165CCC0 ORR X0, X19, 0xF
+	0x0165CCC4 ADD X1, X31, 0x20
+	0x0165CCC8 STUR V0, [X31 + 0x28]
+	0x0165CCCC STR X8, [X31 + 0x38]
+	0x0165CCD0 STR W9, [X31 + 0x20]
+
+ISIL:
+	001 Add W8, W1, 3
+	002 Add W9, W1, 6
+	003 NotImplemented "Instruction CMP not yet implemented."
+	004 NotImplemented "Instruction CSEL not yet implemented."
+	005 NotImplemented "Instruction SBFM not yet implemented."
+	006 Return X0
+
+Method: System.Int32 get_CodePage()
+
+Disassembly:
+	0x0165CCD4 BL 0xEEC1F0
+	0x0165CCD8 LDR X1, [X21]
+
+ISIL:
+	001 Move W0, W31
+	002 Return X0
+
+Method: System.Text.Encoder GetEncoder()
+
+Disassembly:
+	0x0165CCDC ORR X0, X19, 0xF
+	0x0165CCE0 BL 0xF8C550
+
+ISIL:
+	001 Move X0, X31
+	002 Return X0
+
+Method: System.Text.Encoding get_UCS4_Littleendian()
+
+Disassembly:
+	0x0165CCE4 LDP X20, X19, [X31 + 0x90]
+	0x0165CCE8 LDP X22, X21, [X31 + 0x80]
+	0x0165CCEC LDP X30, X23, [X31 + 0x70]
+	0x0165CCF0 ADD X31, X31, 0xA0
+	0x0165CCF4 RET
+	0x0165CCF8 SUB X31, X31, 0x60
+	0x0165CCFC STR X30, [X31 + 0x20]
+	0x0165CD00 STP X24, X23, [X31 + 0x30]
+	0x0165CD04 STP X22, X21, [X31 + 0x40]
+	0x0165CD08 STP X20, X19, [X31 + 0x50]
+	0x0165CD0C ADRP X20, 0x9FE000
+	0x0165CD10 MOV X19, X0
+	0x0165CD14 LDRB W8, [X20 + 0x1]
+	0x0165CD18 TBNZ X8, 0x0, 0x165CD84
+	0x0165CD1C ADRP X0, 0x7EB000
+	0x0165CD20 LDR X0, [X0 + 0x3D8]
+	0x0165CD24 BL 0xD1D5B4
+	0x0165CD28 ADRP X0, 0x7EB000
+	0x0165CD2C LDR X0, [X0 + 0x3E0]
+	0x0165CD30 BL 0xD1D5B4
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W8, [0xA01FCF]
+	005 Move X20, [0x7EF2B0]
+	006 Move TEMP, X8
+	007 And TEMP, TEMP, 1
+	008 Compare TEMP, 1
+	009 JumpIfEqual {14}
+	010 Move X0, [0x7EF2B0]
+	011 Call 0xD215B4
+	012 Move W8, 1
+	013 Move [X19+4047], W8
+	014 Move X0, [X20]
+	015 Call 0xD21804
+	016 Move X19, X0
+	017 Call Ucs4Encoding4321..ctor, X0
+	018 Move X0, X19
+	019 Move X20, [X31+16]
+	020 Move X19, [X31+24]
+	021 Move X30, [X31+32]
+	022 Return X0
+
+Method: System.Text.Encoding get_UCS4_Bigendian()
+
+Disassembly:
+	0x0165CD94 STR X31, [X31 + 0x10]
+	0x0165CD98 STR W31, [X31 + 0x8]
+	0x0165CD9C CBZ W8, 0x165CEDC
+	0x0165CDA0 ADRP X24, 0x7C2000
+	0x0165CDA4 LDR X24, [X24 + 0x370]
+	0x0165CDA8 LDR X23, [X19 + 0x30]
+	0x0165CDAC LDR X20, [X19 + 0x20]
+	0x0165CDB0 LDR X0, [X24 + 0xE0]
+	0x0165CDB4 LDR W8, [X0 + 0xE4]
+	0x0165CDB8 CBNZ W8, 0x165CDC0
+	0x0165CDBC BL 0xD1D6E8
+	0x0165CDC0 MOV X0, X20
+	0x0165CDC4 MOV X1, X31
+	0x0165CDC8 MOV X2, X31
+	0x0165CDCC BL 0x12AFA48
+	0x0165CDD0 TBNZ X0, 0x0, 0x165CE4C
+	0x0165CDD4 ADRP X8, 0x7E7000
+	0x0165CDD8 LDR X0, [X24 + 0xE0]
+	0x0165CDDC LDR X8, [X8 + 0x778]
+	0x0165CDE0 LDR X20, [X19 + 0x20]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W8, [0xA01FD0]
+	005 Move X20, [0x7EF2C0]
+	006 Move TEMP, X8
+	007 And TEMP, TEMP, 1
+	008 Compare TEMP, 1
+	009 JumpIfEqual {14}
+	010 Move X0, [0x7EF2C0]
+	011 Call 0xD215B4
+	012 Move W8, 1
+	013 Move [X19+4048], W8
+	014 Move X0, [X20]
+	015 Call 0xD21804
+	016 Move X19, X0
+	017 Call Ucs4Encoding1234..ctor, X0
+	018 Move X0, X19
+	019 Move X20, [X31+16]
+	020 Move X19, [X31+24]
+	021 Move X30, [X31+32]
+	022 Return X0
+
+Method: System.Text.Encoding get_UCS4_2143()
+
+Disassembly:
+	0x0165CE44 BL 0x12AFA48
+	0x0165CE48 TBZ X0, 0x0, 0x165CF60
+	0x0165CE4C BL 0x165C9D0
+	0x0165CE50 CBZ X23, 0x165CF54
+	0x0165CE54 CBZ X0, 0x165CF58
+	0x0165CE58 LDR X1, [X19 + 0x28]
+	0x0165CE5C LDP X3, X4, [X23 + 0x18]
+	0x0165CE60 LDR X2, [X23 + 0x10]
+	0x0165CE64 BL 0x165778C
+	0x0165CE68 CBZ X0, 0x165CF5C
+	0x0165CE6C ADRP X8, 0x7EB000
+	0x0165CE70 LDR X8, [X8 + 0x400]
+	0x0165CE74 LDR X2, [X8]
+	0x0165CE78 MOV W1, W31
+	0x0165CE7C BL 0x1062D50
+	0x0165CE80 ADRP X8, 0x7EB000
+	0x0165CE84 LDR X8, [X8 + 0x3F8]
+	0x0165CE88 STP X0, X1, [X31 + 0x10]
+	0x0165CE8C LDR X8, [X8]
+	0x0165CE90 ADD X0, X31, 0x10
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W8, [0xA01FD1]
+	005 Move X20, [0x7EF2D0]
+	006 Move TEMP, X8
+	007 And TEMP, TEMP, 1
+	008 Compare TEMP, 1
+	009 JumpIfEqual {14}
+	010 Move X0, [0x7EF2D0]
+	011 Call 0xD215B4
+	012 Move W8, 1
+	013 Move [X19+4049], W8
+	014 Move X0, [X20]
+	015 Call 0xD21804
+	016 Move X19, X0
+	017 Call Ucs4Encoding2143..ctor, X0
+	018 Move X0, X19
+	019 Move X20, [X31+16]
+	020 Move X19, [X31+24]
+	021 Move X30, [X31+32]
+	022 Return X0
+
+Method: System.Text.Encoding get_UCS4_3412()
+
+Disassembly:
+	0x0165CEF4 LDR X8, [X8 + 0x3F0]
+	0x0165CEF8 LDR X2, [X8]
+	0x0165CEFC ADD X0, X31, 0x10
+	0x0165CF00 ADD X1, X31, 0x28
+	0x0165CF04 BL 0xFB61C0
+	0x0165CF08 LDR X0, [X22]
+	0x0165CF0C ADRP X21, 0x7EB000
+	0x0165CF10 MOVN W9, 0x1
+	0x0165CF14 LDR X21, [X21 + 0x3E0]
+	0x0165CF18 LDR X20, [X31 + 0x28]
+	0x0165CF1C LDR W8, [X0 + 0xE4]
+	0x0165CF20 STR W9, [X19], #0x8
+	0x0165CF24 CBNZ W8, 0x165CF2C
+	0x0165CF28 BL 0xD1D6E8
+	0x0165CF2C LDR X2, [X21]
+	0x0165CF30 MOV X0, X19
+	0x0165CF34 MOV X1, X20
+	0x0165CF38 BL 0xF8C5DC
+	0x0165CF3C LDP X20, X19, [X31 + 0x50]
+	0x0165CF40 LDR X30, [X31 + 0x20]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W8, [0xA01FD2]
+	005 Move X20, [0x7EF2E0]
+	006 Move TEMP, X8
+	007 And TEMP, TEMP, 1
+	008 Compare TEMP, 1
+	009 JumpIfEqual {14}
+	010 Move X0, [0x7EF2E0]
+	011 Call 0xD215B4
+	012 Move W8, 1
+	013 Move [X19+4050], W8
+	014 Move X0, [X20]
+	015 Call 0xD21804
+	016 Move X19, X0
+	017 Call Ucs4Encoding3412..ctor, X0
+	018 Move X0, X19
+	019 Move X20, [X31+16]
+	020 Move X19, [X31+24]
+	021 Move X30, [X31+32]
+	022 Return X0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0165CFA4 BL 0xD1D5C8
+	0x0165CFA8 MOV X1, X0
+
+ISIL:
+	001 Move X1, X31
+	002 Call Encoding..ctor, X0
+	003 Return 
+

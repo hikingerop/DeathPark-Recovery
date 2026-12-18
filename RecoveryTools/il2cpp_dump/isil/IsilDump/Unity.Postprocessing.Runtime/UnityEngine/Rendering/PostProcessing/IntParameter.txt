@@ -1,0 +1,81 @@
+Type: UnityEngine.Rendering.PostProcessing.IntParameter
+
+Method: System.Void Interp(System.Int32 from, System.Int32 to, System.Single t)
+
+Disassembly:
+	0x017C3B10 MOVZ W23, 0x2
+	0x017C3B14 BL 0x17C41D8
+	0x017C3B18 ADRP X8, 0x68D000
+	0x017C3B1C ADD X1, X31, 0x38
+	0x017C3B20 LDR X8, [X8 + 0x9C0]
+	0x017C3B24 STRB W31, [X31 + 0x38]
+	0x017C3B28 LDR X0, [X8]
+	0x017C3B2C BL 0xD1D6F0
+	0x017C3B30 ADRP X8, 0x68D000
+	0x017C3B34 MOV X21, X0
+	0x017C3B38 LDR X8, [X8 + 0x988]
+	0x017C3B3C LDR X8, [X8]
+	0x017C3B40 MOV X0, X8
+
+ISIL:
+	001 Subtract W8, W2, W1
+	002 NotImplemented "Instruction SCVTF not yet implemented."
+	003 NotImplemented "Instruction SCVTF not yet implemented."
+	004 Move W8, 0x7F800000
+	005 Multiply S0, S1, S0
+	006 Move S1, W8
+	007 Move W8, 0x80000000
+	008 Add S0, S0, S2
+	009 NotImplemented "Instruction FCVTZS not yet implemented."
+	010 NotImplemented "Instruction FCMP not yet implemented."
+	011 NotImplemented "Instruction CSEL not yet implemented."
+	012 Move [X0+20], W8
+	013 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x017C3B44 BL 0xD1D804
+	0x017C3B48 ADRP X8, 0x68D000
+	0x017C3B4C MOV X1, X21
+	0x017C3B50 MOV X20, X0
+	0x017C3B54 LDR X8, [X8 + 0x968]
+	0x017C3B58 LDR X2, [X8]
+	0x017C3B5C BL 0xFC3144
+	0x017C3B60 CBZ X20, 0x17C3BE4
+	0x017C3B64 ADRP X21, 0x68D000
+	0x017C3B68 ADD X1, X31, 0x8
+	0x017C3B6C MOV X0, X20
+	0x017C3B70 LDR X21, [X21 + 0x960]
+	0x017C3B74 LDR X2, [X19 + 0x80]
+	0x017C3B78 STR W31, [X31 + 0x8]
+	0x017C3B7C LDR X3, [X21]
+	0x017C3B80 BL 0xFC4078
+	0x017C3B84 LDR X2, [X19 + 0x88]
+	0x017C3B88 LDR X3, [X21]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X19, X0
+	006 Move W8, [0x89BB1B]
+	007 Move X21, [0x6917A0]
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x6917A0]
+	013 Call 0xD215B4
+	014 Move W8, 1
+	015 Move [X20+2843], W8
+	016 Move X0, X19
+	017 Move X20, [X31+16]
+	018 Move X19, [X31+24]
+	019 Move X1, [X21]
+	020 Move X30, [X31+32]
+	021 Move X21, [X31+40]
+	022 Call 0x10302DC, X0
+	023 Return 
+

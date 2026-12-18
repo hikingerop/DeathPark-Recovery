@@ -1,0 +1,87 @@
+Type: System.Threading.ThreadAbortException
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x013056F0 STP X30, X21, [X31 + 0x50]
+	0x013056F4 STP X20, X19, [X31 + 0x60]
+	0x013056F8 ADD X8, X31, 0x44
+	0x013056FC MOV W19, W1
+	0x01305700 STRB W31, [X31 + 0x44]
+	0x01305704 STP X31, X8, [X31 + 0x18]
+	0x01305708 ADD X8, X31, 0x48
+	0x0130570C STR X8, [X31 + 0x28]
+	0x01305710 ADD X8, X31, 0x34
+	0x01305714 STP X31, X8, [X31]
+	0x01305718 ADD X8, X31, 0x38
+	0x0130571C STR X0, [X31 + 0x48]
+	0x01305720 STR X31, [X31 + 0x38]
+	0x01305724 STRB W31, [X31 + 0x34]
+	0x01305728 STR X0, [X31 + 0x38]
+	0x0130572C STR X8, [X31 + 0x10]
+	0x01305730 ADD X1, X31, 0x34
+	0x01305734 MOV X2, X31
+	0x01305738 BL 0x12F851C
+	0x0130573C LDR X8, [X31 + 0x48]
+	0x01305740 LDR W9, [X8 + 0x18]
+	0x01305744 LDR X0, [X8 + 0x10]
+	0x01305748 ADD W9, W9, 0x1
+	0x0130574C STR W9, [X8 + 0x18]
+	0x01305750 MOV X1, X31
+	0x01305754 BL 0x12FB104
+	0x01305758 LDR X0, [X31 + 0x48]
+	0x0130575C MOVZ W8, 0x1
+	0x01305760 STRB W8, [X31 + 0x44]
+	0x01305764 MOV W1, W19
+	0x01305768 MOV X2, X31
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X19, X0
+	006 Move W8, [0xD574B8]
+	007 Move X21, [0xB1D578]
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0xB1D578]
+	013 Call 0xD215B4
+	014 Move W8, 1
+	015 Move [X20+1208], W8
+	016 Move X0, [X21]
+	017 Move W8, [X0+228]
+	018 Compare W8, 0
+	019 JumpIfNotEqual {21}
+	020 Call 0xD216E8
+	021 Move W0, 1
+	022 Move X1, X31
+	023 Call Exception.GetMessageFromNativeResources, X0
+	024 Move X1, X0
+	025 Move X0, X19
+	026 Move X2, X31
+	027 Call SystemException..ctor, X0, X1
+	028 Move X0, X19
+	029 Move X20, [X31+16]
+	030 Move X19, [X31+24]
+	031 Move W1, 0x1530
+	032 Move X2, X31
+	033 NotImplemented "Instruction MOVK not yet implemented."
+	034 Move X30, [X31+32]
+	035 Move X21, [X31+40]
+	036 Call Exception.SetErrorCode, X0, X1
+	037 Return 
+
+Method: System.Void .ctor(System.Runtime.Serialization.SerializationInfo info, System.Runtime.Serialization.StreamingContext context)
+
+Disassembly:
+	0x0130576C BL 0x12F8DF4
+	0x01305770 MOV W19, W0
+
+ISIL:
+	001 Move X4, X31
+	002 Call SystemException..ctor, X0, X1, X2
+	003 Return 
+

@@ -1,0 +1,181 @@
+Type: TargetPanel+<FadeTarget>d__23
+
+Method: System.Void .ctor(System.Int32 <>1__state)
+
+Disassembly:
+	0x00E5A358 MOV X3, X31
+	0x00E5A35C MOV X22, X0
+	0x00E5A360 BL 0xF8389C
+	0x00E5A364 CBZ X20, 0xE5A398
+	0x00E5A368 ADRP X8, 0xFC5000
+	0x00E5A36C MOV X0, X20
+	0x00E5A370 MOV X1, X21
+	0x00E5A374 LDR X8, [X8 + 0xD70]
+	0x00E5A378 MOV X2, X22
+	0x00E5A37C LDP X20, X19, [X31 + 0x40]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W19, W1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Object..ctor, X0
+	008 Move [X20+16], W19
+	009 Move X20, [X31+16]
+	010 Move X19, [X31+24]
+	011 Move X30, [X31+32]
+	012 Return 
+
+Method: System.Void System.IDisposable.Dispose()
+
+Disassembly:
+	0x00E5A908 LDRB W8, [X24 + 0xCB]
+
+ISIL:
+	001 Return 
+
+Method: System.Boolean MoveNext()
+
+Disassembly:
+	0x00E5A90C CBNZ W8, 0xE5A924
+	0x00E5A910 ADRP X0, 0xFC3000
+	0x00E5A914 LDR X0, [X0 + 0xA68]
+	0x00E5A918 BL 0xD1D5B4
+	0x00E5A91C MOVZ W8, 0x1
+	0x00E5A920 STRB W8, [X24 + 0xCB]
+	0x00E5A924 LDR X0, [X23]
+	0x00E5A928 LDR W8, [X0 + 0xE4]
+	0x00E5A92C CBNZ W8, 0xE5A938
+	0x00E5A930 BL 0xD1D6E8
+	0x00E5A934 LDR X0, [X23]
+	0x00E5A938 LDR X8, [X25]
+	0x00E5A93C LDR X8, [X8 + 0xB8]
+	0x00E5A940 LDR X8, [X8]
+	0x00E5A944 CBZ X8, 0xE5AC00
+	0x00E5A948 ADRP X10, 0xFC3000
+	0x00E5A94C LDR X9, [X0 + 0xB8]
+	0x00E5A950 LDR X10, [X10 + 0xF38]
+	0x00E5A954 LDR X21, [X8 + 0x70]
+	0x00E5A958 LDR X20, [X9]
+	0x00E5A95C LDR X0, [X10]
+	0x00E5A960 BL 0xD1D804
+	0x00E5A964 ADRP X8, 0xFC6000
+	0x00E5A968 MOV X1, X19
+	0x00E5A96C MOV X3, X31
+	0x00E5A970 LDR X8, [X8 + 0x108]
+	0x00E5A974 MOV X22, X0
+	0x00E5A978 LDR X2, [X8]
+	0x00E5A97C BL 0xF8389C
+	0x00E5A980 CBZ X20, 0xE5AC00
+	0x00E5A984 ADRP X8, 0xFC3000
+	0x00E5A988 MOV X0, X20
+	0x00E5A98C MOV X1, X21
+	0x00E5A990 LDR X8, [X8 + 0xF58]
+	0x00E5A994 MOV X2, X22
+	0x00E5A998 LDR X3, [X8]
+	0x00E5A99C BL 0xF21FDC
+	0x00E5A9A0 LDRB W8, [X24 + 0xCB]
+	0x00E5A9A4 CBNZ W8, 0xE5A9BC
+	0x00E5A9A8 ADRP X0, 0xFC3000
+
+ISIL:
+	001 Move [X31-32], D8
+	002 Move [X31+16], X30
+	003 Move [X31+24], X19
+	004 Move W8, [X0+16]
+	005 Move X19, X0
+	006 Move X0, [X0+32]
+	007 NotImplemented "Instruction CMP not yet implemented."
+	008 Compare W8, 0
+	009 JumpIfNotEqual {39}
+	010 NotImplemented "Instruction MOVI not yet implemented."
+	011 Move S1, 0.5
+	012 Move D2, [8572384]
+	013 Move TEMP, 0
+	014 Not TEMP
+	015 Move W9, TEMP
+	016 Move [X19+16], W9
+	017 Move [X19+40], D2
+	018 Move S0, [X19+40]
+	019 Move S1, [X19+44]
+	020 Move TEMP, 0
+	021 Not TEMP
+	022 Move W8, TEMP
+	023 Move [X19+16], W8
+	024 NotImplemented "Instruction FCMP not yet implemented."
+	025 Compare X0, 0
+	026 JumpIfEqual {44}
+	027 NotImplemented "Instruction FDIV not yet implemented."
+	028 Move S1, 1
+	029 Subtract S0, S1, S0
+	030 Call TargetPanel.SetVisibleTarget, X0, V0
+	031 Move S8, [X19+40]
+	032 Move X0, X31
+	033 Call Time.get_deltaTime
+	034 Add S0, S8, S0
+	035 Move W0, 1
+	036 Move [X19+24], X31
+	037 Move [X19+16], W0
+	038 Move [X19+40], S0
+	039 Move W0, W31
+	040 Move X30, [X31+16]
+	041 Move X19, [X31+24]
+	042 Move V8, [X31+32]
+	043 Return X0
+	044 Call 0xD21814
+
+Method: System.Object System.Collections.Generic.IEnumerator<System.Object>.get_Current()
+
+Disassembly:
+	0x00E5A9AC LDR X0, [X0 + 0xA68]
+	0x00E5A9B0 BL 0xD1D5B4
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Void System.Collections.IEnumerator.Reset()
+
+Disassembly:
+	0x00E5A9B4 MOVZ W8, 0x1
+	0x00E5A9B8 STRB W8, [X24 + 0xCB]
+	0x00E5A9BC LDR X0, [X23]
+	0x00E5A9C0 LDR W8, [X0 + 0xE4]
+	0x00E5A9C4 CBNZ W8, 0xE5A9D0
+	0x00E5A9C8 BL 0xD1D6E8
+	0x00E5A9CC LDR X0, [X23]
+	0x00E5A9D0 LDR X8, [X25]
+	0x00E5A9D4 LDR X8, [X8 + 0xB8]
+	0x00E5A9D8 LDR X8, [X8]
+	0x00E5A9DC CBZ X8, 0xE5AC00
+	0x00E5A9E0 ADRP X10, 0xFC5000
+	0x00E5A9E4 LDR X9, [X0 + 0xB8]
+	0x00E5A9E8 LDR X10, [X10 + 0xA10]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X0, [0xFC79F0]
+	004 Call 0xD215C8
+	005 Call 0xD21804
+	006 Move X1, X31
+	007 Move X19, X0
+	008 Call NotSupportedException..ctor, X0
+	009 Move X0, [0xFC9EC0]
+	010 Call 0xD215C8
+	011 Move X1, X0
+	012 Move X0, X19
+	013 Call 0xD216D8
+
+Method: System.Object System.Collections.IEnumerator.get_Current()
+
+Disassembly:
+	0x00E5A9EC LDR X21, [X8 + 0x78]
+	0x00E5A9F0 LDR X20, [X9]
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+

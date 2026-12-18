@@ -1,0 +1,116 @@
+Type: HardPlayerSettings
+
+Method: System.Void .ctor(PlayerSettings settings)
+
+Disassembly:
+	0x00E87E98 BL 0xD1D5B4
+	0x00E87E9C MOVZ W8, 0x1
+	0x00E87EA0 STRB W8, [X23 + 0x52A]
+	0x00E87EA4 CBZ X22, 0xE87FBC
+	0x00E87EA8 ADRP X23, 0xF9A000
+	0x00E87EAC LDR X8, [X22]
+	0x00E87EB0 LDR X23, [X23 + 0x980]
+	0x00E87EB4 LDRH W9, [X8 + 0x12E]
+	0x00E87EB8 LDR X1, [X23]
+	0x00E87EBC CBZ X9, 0xE87EE0
+	0x00E87EC0 LDR X10, [X8 + 0xB0]
+	0x00E87EC4 ADD X10, X10, 0x8
+	0x00E87EC8 LDUR X11, [X10 - 0x8]
+	0x00E87ECC CMP X11, X1
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Compare X1, 0
+	006 JumpIfEqual {19}
+	007 Move X19, X1
+	008 Move W21, [X1+16]
+	009 Move X1, X31
+	010 Move X20, X0
+	011 Call Object..ctor, X0
+	012 Move [X20+16], W21
+	013 Move [X20+24], X19
+	014 Move X20, [X31+16]
+	015 Move X19, [X31+24]
+	016 Move X30, [X31+32]
+	017 Move X21, [X31+40]
+	018 Return 
+	019 Call 0xD21814
+
+Method: System.Single get_LookDistance()
+
+Disassembly:
+	0x00E885F8 LDRB W9, [X21 + 0x5B2]
+	0x00E885FC STR D0, [X19 + 0x20]
+	0x00E88600 CBNZ W9, 0xE8861C
+	0x00E88604 ADRP X0, 0xF97000
+	0x00E88608 LDR X0, [X0 + 0xDE8]
+	0x00E8860C BL 0xD1D5B4
+	0x00E88610 LDR X8, [X19 + 0x18]
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Compare X0, 0
+	003 JumpIfEqual {8}
+	004 Move X8, [X0]
+	005 Move X2, [X8+376]
+	006 Move X1, [X8+384]
+	007 CallNoReturn X2
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+
+Method: System.Single get_StepsDistance()
+
+Disassembly:
+	0x00E88614 MOVZ W9, 0x1
+	0x00E88618 STRB W9, [X21 + 0x5B2]
+	0x00E8861C ANDS X31, X8, 0xFFFFFFFF
+	0x00E88620 B.EQ 0xE886FC
+	0x00E88624 LDR X9, [X20]
+	0x00E88628 ADRP X21, 0x11CE000
+	0x00E8862C LDR X9, [X9 + 0xB8]
+	0x00E88630 LDR D0, [X9 + 0x8]
+	0x00E88634 LDRB W9, [X21 + 0x5B3]
+	0x00E88638 STR D0, [X19 + 0x28]
+	0x00E8863C CBNZ W9, 0xE88658
+	0x00E88640 ADRP X0, 0xF97000
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+24]
+	003 Compare X0, 0
+	004 JumpIfEqual {13}
+	005 Move X8, [X0]
+	006 Move X9, [X8+392]
+	007 Move X1, [X8+400]
+	008 NotImplemented "Instruction BLR not yet implemented."
+	009 Move S1, [8765192]
+	010 Multiply S0, S0, S1
+	011 Move X30, [X31+16]
+	012 Return V0
+	013 Call 0xD21814
+
+Method: System.Single get_HearbeatDistance()
+
+Disassembly:
+	0x00E88644 LDR X0, [X0 + 0xDE8]
+	0x00E88648 BL 0xD1D5B4
+	0x00E8864C LDR X8, [X19 + 0x18]
+	0x00E88650 MOVZ W9, 0x1
+	0x00E88654 STRB W9, [X21 + 0x5B3]
+	0x00E88658 CMP W8, 0x2
+	0x00E8865C B.LS 0xE886FC
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Compare X0, 0
+	003 JumpIfEqual {8}
+	004 Move X8, [X0]
+	005 Move X2, [X8+408]
+	006 Move X1, [X8+416]
+	007 CallNoReturn X2
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+

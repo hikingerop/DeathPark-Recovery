@@ -1,0 +1,85 @@
+Type: WalkKeyboard
+
+Method: UnityEngine.Vector2 GetDeltaMovement()
+
+Disassembly:
+	0x00E56D28 CBZ X0, 0xE57118
+	0x00E56D2C MOV X1, X31
+	0x00E56D30 BL 0xE715D8
+	0x00E56D34 ADRP X24, 0xFC8000
+	0x00E56D38 MOV X22, X0
+	0x00E56D3C LDR X24, [X24 + 0xB8]
+	0x00E56D40 LDR X21, [X20 + 0x40]
+	0x00E56D44 LDR X8, [X24]
+	0x00E56D48 LDR W9, [X8 + 0xE4]
+	0x00E56D4C CBNZ W9, 0xE56D58
+	0x00E56D50 MOV X0, X8
+	0x00E56D54 BL 0xD1D6E8
+	0x00E56D58 ADRP X25, 0x1200000
+	0x00E56D5C LDRB W8, [X25 + 0xCF]
+	0x00E56D60 CBNZ W8, 0xE56D78
+	0x00E56D64 ADRP X0, 0xFC8000
+	0x00E56D68 LDR X0, [X0 + 0xB8]
+	0x00E56D6C BL 0xD1D5B4
+	0x00E56D70 MOVZ W8, 0x1
+	0x00E56D74 STRB W8, [X25 + 0xCF]
+	0x00E56D78 LDR X0, [X24]
+	0x00E56D7C LDR W8, [X0 + 0xE4]
+	0x00E56D80 CBNZ W8, 0xE56D8C
+	0x00E56D84 BL 0xD1D6E8
+	0x00E56D88 LDR X0, [X24]
+	0x00E56D8C LDR X8, [X0 + 0xB8]
+	0x00E56D90 LDR X8, [X8]
+	0x00E56D94 CBZ X8, 0xE57118
+	0x00E56D98 MOV X1, X22
+	0x00E56D9C BL 0xE4F4A0
+	0x00E56DA0 CBZ X21, 0xE57118
+
+ISIL:
+	001 Move [X31-48], D11
+	002 Move [X31-40], D10
+	003 Move [X31+16], D9
+	004 Move [X31+24], D8
+	005 Move [X31+32], X30
+	006 Move W0, 119
+	007 Move X1, X31
+	008 Call Input.GetKey, X0
+	009 NotImplemented "Instruction MOVI not yet implemented."
+	010 Move S10, 1
+	011 And W31, W0, 1
+	012 Move W0, 115
+	013 Move X1, X31
+	014 NotImplemented "Instruction FCSEL not yet implemented."
+	015 Call Input.GetKey, X0
+	016 Move S11, -1
+	017 And W31, W0, 1
+	018 Move W0, 97
+	019 Move X1, X31
+	020 NotImplemented "Instruction FCSEL not yet implemented."
+	021 Call Input.GetKey, X0
+	022 And W31, W0, 1
+	023 Move W0, 100
+	024 Move X1, X31
+	025 NotImplemented "Instruction FCSEL not yet implemented."
+	026 Call Input.GetKey, X0
+	027 And W31, W0, 1
+	028 Move S1, S8
+	029 Move X30, [X31+32]
+	030 NotImplemented "Instruction FCSEL not yet implemented."
+	031 Move D9, [X31+16]
+	032 Move D8, [X31+24]
+	033 Move D11, [X31+48]
+	034 Move D10, [X31+56]
+	035 Return X0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x00E56DA4 LDR X8, [X21]
+	0x00E56DA8 MOV X1, X0
+
+ISIL:
+	001 Move X1, X31
+	002 Call MonoBehaviour..ctor, X0
+	003 Return 
+

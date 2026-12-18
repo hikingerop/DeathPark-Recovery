@@ -1,0 +1,69 @@
+Type: System.Xml.Serialization.XmlSerializationReaderInterpreter+FixupCallbackInfo
+
+Method: System.Void .ctor(System.Xml.Serialization.XmlSerializationReaderInterpreter sri, System.Xml.Serialization.ClassMap map, System.Boolean isValueList)
+
+Disassembly:
+	0x0167EDEC LDR X9, [X8 + 0x2F8]
+	0x0167EDF0 LDR X1, [X8 + 0x300]
+	0x0167EDF4 BLR X9
+	0x0167EDF8 MOV X19, X0
+	0x0167EDFC ADRP X0, 0x7C9000
+	0x0167EE00 LDR X0, [X0 + 0xDF8]
+	0x0167EE04 BL 0xD1D5C8
+	0x0167EE08 MOV X1, X19
+	0x0167EE0C MOV X2, X31
+	0x0167EE10 BL 0x113B1E0
+	0x0167EE14 MOV X19, X0
+	0x0167EE18 ADRP X0, 0x7A6000
+	0x0167EE1C LDR X0, [X0 + 0xE0]
+	0x0167EE20 BL 0xD1D5C8
+	0x0167EE24 BL 0xD1D804
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move X21, X1
+	007 Move X1, X31
+	008 Move W19, W3
+	009 Move X20, X2
+	010 Move X22, X0
+	011 Call Object..ctor, X0
+	012 Move [X22+16], X21
+	013 Move [X22+24], X20
+	014 Move [X22+32], W19
+	015 Move X20, [X31+32]
+	016 Move X19, [X31+40]
+	017 Move X22, [X31+16]
+	018 Move X21, [X31+24]
+	019 Move X30, [X31+48]
+	020 Return 
+
+Method: System.Void FixupMembers(System.Object fixup)
+
+Disassembly:
+	0x0167FEA8 MOV X2, X31
+	0x0167FEAC BL 0x12B069C
+	0x0167FEB0 TBZ X0, 0x0, 0x1680014
+	0x0167FEB4 LDR X0, [X24]
+	0x0167FEB8 MOVZ W1, 0x1
+	0x0167FEBC BL 0xD1D658
+	0x0167FEC0 CBZ X0, 0x1680094
+	0x0167FEC4 MOV X22, X0
+	0x0167FEC8 CBZ X21, 0x16800A4
+
+ISIL:
+	001 Move X8, [X0+16]
+	002 Compare X8, 0
+	003 JumpIfEqual {10}
+	004 Move X2, X1
+	005 Move W3, [X0+32]
+	006 Move X1, [X0+24]
+	007 Move X0, X8
+	008 Call XmlSerializationReaderInterpreter.FixupMembers, X0, X1, X2, X3
+	009 Return 
+	010 Move [X31-16], X30
+	011 Call 0xD21814
+

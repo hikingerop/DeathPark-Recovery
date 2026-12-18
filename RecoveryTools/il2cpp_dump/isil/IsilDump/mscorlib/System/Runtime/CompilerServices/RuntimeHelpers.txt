@@ -1,0 +1,292 @@
+Type: System.Runtime.CompilerServices.RuntimeHelpers
+
+Method: System.Void InitializeArray(System.Array array, System.IntPtr fldHandle)
+
+Disassembly:
+	0x011E10B4 LDR W8, [X24 + 0x18]
+
+ISIL:
+	001 Call 0xD2CD08
+	002 Return 
+
+Method: System.Void InitializeArray(System.Array array, System.RuntimeFieldHandle fldHandle)
+
+Disassembly:
+	0x011E10B8 CMP W8, W19
+	0x011E10BC B.LS 0x11E11D0
+	0x011E10C0 ADD X8, X24, X22, 0x3, LSL
+	0x011E10C4 MOV X21, X31
+	0x011E10C8 STR X20, [X8 + 0x20]
+	0x011E10CC MOVZ W20, 0x6
+	0x011E10D0 ADD X8, X31, 0x28
+	0x011E10D4 LDR X8, [X8]
+	0x011E10D8 LDR X0, [X8 + 0x10]
+	0x011E10DC CBZ X0, 0x11E1150
+	0x011E10E0 LDR X8, [X0]
+	0x011E10E4 LDP X9, X1, [X8 + 0x188]
+	0x011E10E8 BLR X9
+	0x011E10EC CBZ X0, 0x11E1150
+	0x011E10F0 LDR X8, [X31 + 0x10]
+	0x011E10F4 LDR X9, [X0]
+	0x011E10F8 LDR X1, [X8]
+
+ISIL:
+	001 Compare X0, 0
+	002 JumpIfEqual {7}
+	003 Compare X1, 0
+	004 JumpIfEqual {7}
+	005 Call 0xD2CD08
+	006 Return 
+	007 Move [X31-16], X30
+	008 Move [X31-8], X19
+	009 Move X0, [0xC46B50]
+	010 Call 0xD215C8
+	011 Call 0xD21804
+	012 Move X1, X31
+	013 Move X19, X0
+	014 Call ArgumentNullException..ctor, X0
+	015 Move X0, [0xC51A90]
+	016 Call 0xD215C8
+	017 Move X1, X0
+	018 Move X0, X19
+	019 Call 0xD216D8
+
+Method: System.Int32 get_OffsetToStringData()
+
+Disassembly:
+	0x011DCE54 B.NE 0x11DCE74
+
+ISIL:
+	001 Call 0xD2CD00
+	002 Return X0
+
+Method: System.Int32 GetHashCode(System.Object o)
+
+Disassembly:
+	0x011E10FC LDR X8, [X9 + 0x208]
+	0x011E1100 LDR X2, [X9 + 0x210]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object.InternalGetHashCode, X0
+	003 Return X0
+
+Method: System.Object GetObjectValue(System.Object obj)
+
+Disassembly:
+	0x011E1104 BLR X8
+
+ISIL:
+	001 Call 0xD2CDDC
+	002 Return X0
+
+Method: System.Boolean SufficientExecutionStack()
+
+Disassembly:
+	0x011E1108 CBNZ X21, 0x11E11B8
+
+ISIL:
+	001 Call 0xD2CDF4
+	002 Return X0
+
+Method: System.Void EnsureSufficientExecutionStack()
+
+Disassembly:
+	0x011E110C CMP W20, 0x6
+	0x011E1110 B.EQ 0x11E1118
+	0x011E1114 CBNZ W20, 0x11E1138
+	0x011E1118 LDR X8, [X31 + 0x28]
+	0x011E111C LDR X8, [X8 + 0x50]
+	0x011E1120 CBZ X8, 0x11E1150
+	0x011E1124 LDR W9, [X8 + 0x18]
+	0x011E1128 CMP W9, W19
+	0x011E112C B.LS 0x11E11AC
+	0x011E1130 ADD X8, X8, X22, 0x3, LSL
+	0x011E1134 LDR X0, [X8 + 0x20]
+	0x011E1138 LDP X20, X19, [X31 + 0x50]
+	0x011E113C LDR X30, [X31 + 0x20]
+	0x011E1140 LDP X22, X21, [X31 + 0x40]
+	0x011E1144 LDP X24, X23, [X31 + 0x30]
+	0x011E1148 ADD X31, X31, 0x60
+	0x011E114C RET
+	0x011E1150 BL 0xD1D814
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Call 0xD2CDF4
+	004 Move TEMP, X0
+	005 And TEMP, TEMP, 1
+	006 Compare TEMP, 1
+	007 Invalid "Jump target not found in method."
+	008 Move X30, [X31+16]
+	009 Move X19, [X31+24]
+	010 Return 
+	011 Move X0, [0xC51A98]
+	012 Call 0xD215C8
+	013 Call 0xD21804
+	014 Move X1, X31
+	015 Move X19, X0
+	016 Call InsufficientExecutionStackException..ctor, X0
+	017 Move X0, [0xC51AA0]
+	018 Call 0xD215C8
+	019 Move X1, X0
+	020 Move X0, X19
+	021 Call 0xD216D8
+
+Method: System.Boolean TryEnsureSufficientExecutionStack()
+
+Disassembly:
+	0x011E1154 ADRP X0, 0xC4D000
+
+ISIL:
+	001 Call 0xD2CDF4
+	002 Return X0
+
+Method: System.Void PrepareConstrainedRegions()
+
+Disassembly:
+	0x011E1158 LDR X0, [X0 + 0xC78]
+
+ISIL:
+	001 Return 
+
+Method: System.Boolean IsReferenceOrContainsReferences()
+
+Disassembly:
+	0x00F5355C LDR W8, [X0 + 0xE4]
+	0x00F53560 CBNZ W8, 0xF53568
+	0x00F53564 BL 0xD1D6E8
+	0x00F53568 MOV X0, X31
+	0x00F5356C BL 0x123ADC8
+	0x00F53570 LDR X9, [X21 + 0x38]
+	0x00F53574 MOV X23, X0
+	0x00F53578 LDR X8, [X9]
+	0x00F5357C ADD X10, X8, 0x135
+	0x00F53580 LDRH W10, [X10]
+	0x00F53584 TBNZ X10, 0x0, 0xF5359C
+	0x00F53588 MOV X0, X8
+	0x00F5358C BL 0xD54BD8
+	0x00F53590 LDR X9, [X21 + 0x38]
+	0x00F53594 LDR X8, [X9]
+	0x00F53598 B 0xF535A0
+	0x00F5359C MOV X0, X8
+	0x00F535A0 LDR W8, [X8 + 0x28]
+	0x00F535A4 LDR X1, [X9 + 0x8]
+	0x00F535A8 SUB X4, X29, 0x20
+	0x00F535AC SUB X5, X29, 0x10
+	0x00F535B0 MOV X2, X22
+	0x00F535B4 STP X31, X23, [X29 - 0x20]
+	0x00F535B8 CMP W8, 0x0
+	0x00F535BC SUB X8, X29, 0x28
+	0x00F535C0 CSEL X3, X20, X8, LT
+	0x00F535C4 BL 0xD1E1E8
+	0x00F535C8 LDUR X1, [X29 - 0x10]
+	0x00F535CC MOV X0, X19
+	0x00F535D0 MOV X2, X31
+	0x00F535D4 BL 0x114EA4C
+	0x00F535D8 LDR X8, [X24 + 0x28]
+	0x00F535DC LDUR X9, [X29 - 0x8]
+	0x00F535E0 CMP X8, X9
+	0x00F535E4 B.NE 0xF53600
+	0x00F535E8 ADD X31, X29, 0x0
+	0x00F535EC LDP X20, X19, [X31 + 0x30]
+	0x00F535F0 LDP X22, X21, [X31 + 0x20]
+	0x00F535F4 LDP X24, X23, [X31 + 0x10]
+	0x00F535F8 LDP X29, X30, [X31], #0x40
+	0x00F535FC RET
+	0x00F53600 BL 0x1D18670
+	0x00F53604 STP X29, X30, [X31 - 0x60]!
+	0x00F53608 STR X27, [X31 + 0x10]
+	0x00F5360C STP X26, X25, [X31 + 0x20]
+	0x00F53610 STP X24, X23, [X31 + 0x30]
+	0x00F53614 STP X22, X21, [X31 + 0x40]
+	0x00F53618 STP X20, X19, [X31 + 0x50]
+	0x00F5361C ADD X29, X31, 0x0
+	0x00F53620 SUB X31, X31, 0x10
+	0x00F53624 MRS X27, 0xC000
+	0x00F53628 MOV X19, X4
+	0x00F5362C MOV X20, X3
+	0x00F53630 LDR X8, [X27 + 0x28]
+	0x00F53634 MOV X26, X2
+	0x00F53638 MOV X25, X1
+	0x00F5363C MOV X23, X0
+	0x00F53640 STUR X8, [X29 - 0x8]
+	0x00F53644 LDR X8, [X4 + 0x38]
+	0x00F53648 CBNZ X8, 0xF53658
+	0x00F5364C MOV X0, X19
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X8, [X0+56]
+	006 Move X19, X0
+	007 Compare X8, 0
+	008 Invalid "Jump target not found in method."
+	009 Move X0, [0xED5E28]
+	010 Call 0xD215B4
+	011 Move X8, [X19+56]
+	012 Compare X8, 0
+	013 Invalid "Jump target not found in method."
+	014 Move X0, X19
+	015 Call 0xD58C34
+	016 Move X8, [X19+56]
+	017 Move X21, [0xECF370]
+	018 Move X20, [X8]
+	019 Move X0, [X21+224]
+	020 Move W9, [X0+228]
+	021 Compare W9, 0
+	022 JumpIfNotEqual {24}
+	023 Call 0xD216E8
+	024 Move X0, X20
+	025 Move X1, X31
+	026 Call Type.GetTypeFromHandle, X0
+	027 Compare X0, 0
+	028 JumpIfEqual {72}
+	029 Move X1, X31
+	030 Call Type.get_IsValueType, X0
+	031 Move TEMP, X0
+	032 And TEMP, TEMP, 1
+	033 Compare TEMP, 1
+	034 JumpIfNotEqual {54}
+	035 Move X0, [X21+224]
+	036 Move X8, [X19+56]
+	037 Move W9, [X0+228]
+	038 Move X19, [X8]
+	039 Compare W9, 0
+	040 JumpIfNotEqual {42}
+	041 Call 0xD216E8
+	042 Move X0, X19
+	043 Move X1, X31
+	044 Call Type.GetTypeFromHandle, X0
+	045 Compare X0, 0
+	046 JumpIfEqual {65}
+	047 Move X8, [0xED5E28]
+	048 Move X9, [X0]
+	049 Move X8, [X8]
+	050 Move W11, [X9+304]
+	051 Move W10, [X8+304]
+	052 NotImplemented "Instruction CMP not yet implemented."
+	053 Move X0, X31
+	054 Move X20, [X31+16]
+	055 Move X19, [X31+24]
+	056 Move W0, 1
+	057 Move X30, [X31+32]
+	058 Move X21, [X31+40]
+	059 Return X0
+	060 Move X9, [X9+200]
+	061 Add X9, X9, X10
+	062 NotImplemented "Instruction LDUR not yet implemented."
+	063 NotImplemented "Instruction CMP not yet implemented."
+	064 NotImplemented "Instruction CSEL not yet implemented."
+	065 Move X20, [X31+16]
+	066 Move X19, [X31+24]
+	067 Move X1, X31
+	068 Move X30, [X31+32]
+	069 Move X21, [X31+40]
+	070 Call RuntimeTypeHandle.HasReferences, X0
+	071 Return X0
+	072 Call 0xD21814
+

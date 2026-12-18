@@ -1,0 +1,38 @@
+Type: LookJoystick
+
+Method: UnityEngine.Vector2 GetDeltaRotation()
+
+Disassembly:
+	0x00E57040 LDR X8, [X8 + 0xBA0]
+	0x00E57044 LDR X0, [X8]
+	0x00E57048 BL 0xD1D804
+	0x00E5704C FMOV S0, 1
+	0x00E57050 MOV X1, X31
+	0x00E57054 MOV X20, X0
+
+ISIL:
+	001 Move X8, [X0+64]
+	002 Compare X8, 0
+	003 JumpIfEqual {7}
+	004 Move S0, [X8+32]
+	005 Move S1, [X8+36]
+	006 Return X0
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x00E57058 BL 0x1A39AE0
+	0x00E5705C STR X20, [X19 + 0x18]
+	0x00E57060 MOVZ W8, 0x6
+	0x00E57064 B 0xE570F4
+	0x00E57068 MOVN W8, 0x0
+
+ISIL:
+	001 Move X1, X31
+	002 Move D0, [8558104]
+	003 Move [X0+52], D0
+	004 Call MonoBehaviour..ctor, X0
+	005 Return 
+

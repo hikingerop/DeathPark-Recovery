@@ -1,0 +1,197 @@
+Type: UnityEngine.Rendering.RenderGraphModule.RendererListHandle
+
+Method: System.Int32 get_handle()
+
+Disassembly:
+	0x0197C374 ADRP X8, 0xFFFFFFFFFECAC000
+	0x0197C378 STP X25, X24, [X20]
+
+ISIL:
+	001 Move W0, [X0+8]
+	002 Return X0
+
+Method: System.Void set_handle(System.Int32 value)
+
+Disassembly:
+	0x0197C37C LDR V0, [X8 + 0xFA]
+	0x0197C380 ADRP X8, 0xFFFFFFFFFECAD000
+
+ISIL:
+	001 Move [X0+8], W1
+	002 Return 
+
+Method: System.Void .ctor(System.Int32 handle, UnityEngine.Rendering.RenderGraphModule.RendererListHandleType type = 0)
+
+Disassembly:
+	0x01979E6C MOV W0, W31
+	0x01979E70 B 0x1979E84
+	0x01979E74 MOV X0, X31
+	0x01979E78 BL 0x1A3B800
+	0x01979E7C CMP W0, 0x1B
+
+ISIL:
+	001 Move W8, 1
+	002 Move [X0+8], W1
+	003 Move [X0+4], W8
+	004 Move [X0], W2
+	005 Return 
+
+Method: System.Int32 op_Implicit(UnityEngine.Rendering.RenderGraphModule.RendererListHandle handle)
+
+Disassembly:
+	0x01976B8C BL 0xD1D5B4
+	0x01976B90 MOVZ W8, 0x1
+
+ISIL:
+	001 Move X0, X1
+	002 Return X0
+
+Method: UnityEngine.Rendering.RendererList op_Implicit(UnityEngine.Rendering.RenderGraphModule.RendererListHandle rendererList)
+
+Disassembly:
+	0x0197C384 LDR X0, [X26]
+	0x0197C388 LDR D1, [X8 + 0x8A0]
+	0x0197C38C STP X23, X22, [X20 + 0x10]
+	0x0197C390 STP S11, S10, [X20 + 0x20]
+	0x0197C394 STP S9, S8, [X20 + 0x28]
+	0x0197C398 STR V0, [X20 + 0x3]
+	0x0197C39C STR D1, [X20 + 0x40]
+	0x0197C3A0 LDR W8, [X0 + 0xE4]
+	0x0197C3A4 STR X21, [X20 + 0x48]
+	0x0197C3A8 STR W19, [X20 + 0x50]
+	0x0197C3AC STR X31, [X20 + 0x58]
+	0x0197C3B0 CBNZ W8, 0x197C3BC
+	0x0197C3B4 BL 0xD1D6E8
+	0x0197C3B8 LDR X0, [X26]
+	0x0197C3BC LDR X8, [X0 + 0xB8]
+	0x0197C3C0 LDP X22, X21, [X31 + 0x50]
+	0x0197C3C4 LDP X24, X23, [X31 + 0x40]
+	0x0197C3C8 LDR V0, [X8]
+	0x0197C3CC MOVZ W8, 0x1
+	0x0197C3D0 STR W8, [X20 + 0x70]
+	0x0197C3D4 LDP X26, X25, [X31 + 0x30]
+	0x0197C3D8 STR V0, [X20 + 0x6]
+	0x0197C3DC LDP X20, X19, [X31 + 0x60]
+	0x0197C3E0 LDP X30, X27, [X31 + 0x20]
+	0x0197C3E4 LDP D9, D8, [X31 + 0x10]
+	0x0197C3E8 LDP D11, D10, [X31], #0x70
+	0x0197C3EC RET
+	0x0197C3F0 SUB X31, X31, 0x120
+	0x0197C3F4 STP D11, D10, [X31 + 0xA0]
+	0x0197C3F8 STP D9, D8, [X31 + 0xB0]
+	0x0197C3FC STP X29, X30, [X31 + 0xC0]
+	0x0197C400 STP X28, X27, [X31 + 0xD0]
+	0x0197C404 STP X26, X25, [X31 + 0xE0]
+	0x0197C408 STP X24, X23, [X31 + 0xF0]
+	0x0197C40C STP X22, X21, [X31 + 0x100]
+	0x0197C410 STP X20, X19, [X31 + 0x110]
+	0x0197C414 ADRP X19, 0x6DF000
+	0x0197C418 MOV X26, X0
+	0x0197C41C STR X7, [X31 + 0x98]
+	0x0197C420 LDRB W8, [X19 + 0x8C1]
+	0x0197C424 STR W6, [X31 + 0x94]
+	0x0197C428 STP X4, X5, [X31 + 0x80]
+	0x0197C42C STP X2, X3, [X31 + 0x70]
+	0x0197C430 STR X1, [X31 + 0x68]
+	0x0197C434 TBNZ X8, 0x0, 0x197C44C
+	0x0197C438 ADRP X0, 0x4E2000
+	0x0197C43C LDR X0, [X0 + 0x190]
+	0x0197C440 BL 0xD1D5B4
+	0x0197C444 MOVZ W8, 0x1
+	0x0197C448 STRB W8, [X19 + 0x8C1]
+	0x0197C44C ADRP X19, 0x6DA000
+	0x0197C450 LDRB W8, [X19 + 0x5B2]
+	0x0197C454 CBNZ W8, 0x197C46C
+	0x0197C458 ADRP X0, 0x4A3000
+	0x0197C45C LDR X0, [X0 + 0xDE8]
+	0x0197C460 BL 0xD1D5B4
+	0x0197C464 MOVZ W8, 0x1
+	0x0197C468 STRB W8, [X19 + 0x5B2]
+	0x0197C46C ADRP X27, 0x4A3000
+	0x0197C470 ADRP X28, 0x4E2000
+	0x0197C474 ADRP X19, 0x6DA000
+	0x0197C478 LDR X27, [X27 + 0xDE8]
+	0x0197C47C LDR X8, [X27]
+	0x0197C480 LDR X8, [X8 + 0xB8]
+	0x0197C484 LDR X28, [X28 + 0x190]
+
+ISIL:
+	001 Subtract X31, X31, 80
+	002 Move [X31+48], X30
+	003 Move [X31+56], X21
+	004 Move [X31+64], X20
+	005 Move [X31+72], X19
+	006 Move X19, X8
+	007 Move X20, X0
+	008 Move W8, [0x6E388F]
+	009 Move [X31+32], X0
+	010 Move [X31+40], W1
+	011 Move TEMP, X8
+	012 And TEMP, TEMP, 1
+	013 Compare TEMP, 1
+	014 JumpIfEqual {21}
+	015 Move X0, [0x4E56B8]
+	016 Call 0xD215B4
+	017 Move X0, [0x4E5E68]
+	018 Call 0xD215B4
+	019 Move W8, 1
+	020 Move [X21+2191], W8
+	021 And X31, X20, 0xFFFFFFFFFF
+	022 Move X20, [0x4E56B8]
+	023 Move X0, [X20]
+	024 Move W8, [X0+228]
+	025 Compare W8, 0
+	026 Invalid "Jump target not found in method."
+	027 Call 0xD216E8
+	028 Move W8, [0x6E3901]
+	029 Compare W8, 0
+	030 JumpIfNotEqual {35}
+	031 Move X0, [0x4E56B8]
+	032 Call 0xD215B4
+	033 Move W8, 1
+	034 Move [X21+2305], W8
+	035 Move X0, [X20]
+	036 Move W8, [X0+228]
+	037 Compare W8, 0
+	038 JumpIfNotEqual {41}
+	039 Call 0xD216E8
+	040 Move X0, [X20]
+	041 Move X8, [X0+184]
+	042 Move X0, [X8]
+	043 Compare X0, 0
+	044 JumpIfEqual {68}
+	045 Add X8, X31, 8
+	046 Add X1, X31, 32
+	047 Call RenderGraphResourceRegistry.GetRendererList, X0, X1
+	048 NotImplemented "Instruction LDUR not yet implemented."
+	049 Move X8, [X31+24]
+	050 Move X20, [0x4E5E68]
+	051 Move X0, [X20]
+	052 Move W8, [X0+228]
+	053 Compare W8, 0
+	054 JumpIfNotEqual {57}
+	055 Call 0xD216E8
+	056 Move X0, [X20]
+	057 Move X8, [X0+184]
+	058 Move V0, [X8]
+	059 Move X8, [X8+16]
+	060 Move [X19], V0
+	061 Move X30, [X31+48]
+	062 Move X21, [X31+56]
+	063 Move [X19+16], X8
+	064 Move X20, [X31+64]
+	065 Move X19, [X31+72]
+	066 Add X31, X31, 80
+	067 Return X0
+	068 Call 0xD21814
+
+Method: System.Boolean IsValid()
+
+Disassembly:
+	0x0197C488 LDRB W9, [X19 + 0x3D5]
+	0x0197C48C LDP S8, S9, [X8 + 0x8]
+
+ISIL:
+	001 Move W0, [X0+4]
+	002 Return X0
+

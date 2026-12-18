@@ -1,0 +1,150 @@
+Type: PlayerSettings
+
+Method: LocationType get_SettingsType()
+
+Disassembly:
+	0x00E88B88 MOV X0, X21
+	0x00E88B8C MOV X1, X20
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+
+Method: System.Single get_LookDistance()
+
+Disassembly:
+	
+
+ISIL:
+No ISIL was generated
+Method: System.Single get_StepsDistance()
+
+Disassembly:
+	
+
+ISIL:
+No ISIL was generated
+Method: System.Single get_HearbeatDistance()
+
+Disassembly:
+	
+
+ISIL:
+No ISIL was generated
+Method: System.Void .ctor(LocationType settingsType)
+
+Disassembly:
+	0x00E88500 STP X20, X19, [X31 + 0x10]
+	0x00E88504 ADRP X20, 0x11CE000
+	0x00E88508 ADRP X21, 0xF99000
+	0x00E8850C MOV X19, X0
+	0x00E88510 LDRB W8, [X20 + 0x531]
+	0x00E88514 LDR X21, [X21 + 0x878]
+	0x00E88518 TBNZ X8, 0x0, 0xE88530
+	0x00E8851C ADRP X0, 0xF99000
+	0x00E88520 LDR X0, [X0 + 0x878]
+	0x00E88524 BL 0xD1D5B4
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W19, W1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Object..ctor, X0
+	008 Move [X20+16], W19
+	009 Move X20, [X31+16]
+	010 Move X19, [X31+24]
+	011 Move X30, [X31+32]
+	012 Return 
+
+Method: PlayerSettings GetSettings(LocationType settingsType)
+
+Disassembly:
+	0x00E88B90 MOV X2, X31
+	0x00E88B94 BL 0x1A31904
+	0x00E88B98 TBZ X0, 0x0, 0xE88BF8
+	0x00E88B9C LDR X8, [X19]
+	0x00E88BA0 MOV X0, X19
+	0x00E88BA4 STR X20, [X19 + 0x80]
+	0x00E88BA8 LDR X9, [X8 + 0x2E8]
+	0x00E88BAC LDR X1, [X8 + 0x2F0]
+	0x00E88BB0 BLR X9
+	0x00E88BB4 LDR X0, [X22]
+	0x00E88BB8 LDR X20, [X19 + 0x38]
+	0x00E88BBC LDR W8, [X0 + 0xE4]
+	0x00E88BC0 CBNZ W8, 0xE88BC8
+	0x00E88BC4 BL 0xD1D6E8
+	0x00E88BC8 MOV X0, X20
+	0x00E88BCC MOV X1, X31
+	0x00E88BD0 BL 0x1A36FB0
+	0x00E88BD4 TBZ X0, 0x0, 0xE88BF8
+	0x00E88BD8 LDR X8, [X19]
+	0x00E88BDC MOV X0, X19
+	0x00E88BE0 LDP X20, X19, [X31 + 0x20]
+	0x00E88BE4 LDP X22, X21, [X31 + 0x10]
+	0x00E88BE8 LDR X1, [X8 + 0x350]
+	0x00E88BEC LDR X2, [X8 + 0x348]
+	0x00E88BF0 LDR X30, [X31], #0x30
+	0x00E88BF4 BR X2
+	0x00E88BF8 LDP X20, X19, [X31 + 0x20]
+	0x00E88BFC LDP X22, X21, [X31 + 0x10]
+	0x00E88C00 LDR X30, [X31], #0x30
+	0x00E88C04 RET
+	0x00E88C08 LDR W0, [X0 + 0x88]
+	0x00E88C0C RET
+	0x00E88C10 LDR W9, [X0 + 0x88]
+	0x00E88C14 CMP W9, W1
+	0x00E88C18 B.NE 0xE88C20
+	0x00E88C1C RET
+	0x00E88C20 LDR X9, [X0]
+	0x00E88C24 MOV W8, W1
+	0x00E88C28 STR W8, [X0 + 0x88]
+	0x00E88C2C LDR X1, [X9 + 0x2D0]
+	0x00E88C30 LDR X2, [X9 + 0x2C8]
+	0x00E88C34 BR X2
+	0x00E88C38 LDRB W0, [X0 + 0x8C]
+	0x00E88C3C RET
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W19, W0
+	005 Move W8, [0x11D2504]
+	006 Move TEMP, X8
+	007 And TEMP, TEMP, 1
+	008 Compare TEMP, 1
+	009 JumpIfEqual {24}
+	010 Move X0, [0xF9D7F0]
+	011 Call 0xD215B4
+	012 Move X0, [0xF9D7F8]
+	013 Call 0xD215B4
+	014 Move X0, [0xF9D800]
+	015 Call 0xD215B4
+	016 Move X0, [0xF9D808]
+	017 Call 0xD215B4
+	018 Move X0, [0xF9D810]
+	019 Call 0xD215B4
+	020 Move X0, [0xF9D818]
+	021 Call 0xD215B4
+	022 Move W8, 1
+	023 Move [X20+1284], W8
+	024 NotImplemented "Instruction CMP not yet implemented."
+	025 Add X8, X8, 2752
+	026 Move X8, [X8]
+	027 Move X8, [0xF9D800]
+	028 Move X0, [X8]
+	029 Call 0xD21804
+	030 Move X1, X31
+	031 Move X20, X0
+	032 Call Object..ctor, X0
+	033 Move X0, X20
+	034 Move [X20+16], W19
+	035 Move X20, [X31+16]
+	036 Move X19, [X31+24]
+	037 Move X30, [X31+32]
+	038 Call DifficultySettings.GetSettings, X0
+	039 Return X0
+

@@ -1,0 +1,82 @@
+Type: UnityEngine.Rendering.BatchCullingContext
+
+Method: System.Void .ctor(Unity.Collections.NativeArray`1<UnityEngine.Plane> inCullingPlanes, Unity.Collections.NativeArray`1<UnityEngine.Rendering.CullingSplit> inCullingSplits, UnityEngine.Rendering.LODParameters inLodParameters, UnityEngine.Matrix4x4 inLocalToWorldMatrix, UnityEngine.Rendering.BatchCullingViewType inViewType, UnityEngine.Rendering.BatchCullingProjectionType inProjectionType, UnityEngine.Rendering.BatchCullingFlags inBatchCullingFlags, System.UInt64 inViewID, System.UInt32 inCullingLayerMask, System.UInt64 inSceneCullingMask, System.Byte inExclusionSplitMask, System.Int32 inReceiverPlaneOffset, System.Int32 inReceiverPlaneCount, System.IntPtr inOcclusionBuffer)
+
+Disassembly:
+	0x01A6EADC FMOV S1, S9
+	0x01A6EAE0 STP S2, S3, [X31 + 0x28]
+	0x01A6EAE4 FMOV S2, S10
+	0x01A6EAE8 FMOV S3, S11
+	0x01A6EAEC ADD X0, X31, 0x30
+	0x01A6EAF0 BL 0x1A6E624
+	0x01A6EAF4 FMOV S0, S8
+	0x01A6EAF8 FMOV S1, S9
+	0x01A6EAFC ADD X0, X31, 0x20
+	0x01A6EB00 FMOV S2, S10
+	0x01A6EB04 FMOV S3, S11
+	0x01A6EB08 BL 0x1A6E624
+	0x01A6EB0C LDP V1, V0, [X31 + 0x20]
+	0x01A6EB10 MOV X0, X20
+	0x01A6EB14 MOV X1, X31
+	0x01A6EB18 STUR V0, [X19 + 0x24]
+	0x01A6EB1C STUR V1, [X19 + 0x34]
+	0x01A6EB20 BL 0x1A0D470
+	0x01A6EB24 MOV X0, X20
+	0x01A6EB28 MOV X1, X31
+	0x01A6EB2C STR W31, [X19 + 0x48]
+	0x01A6EB30 STR S0, [X19 + 0x44]
+	0x01A6EB34 BL 0x1A0CD04
+	0x01A6EB38 ADRP X8, 0xFFFFFFFFFEBBA000
+	0x01A6EB3C MOV X0, X20
+	0x01A6EB40 LDR S1, [X8 + 0x2F4]
+	0x01A6EB44 FMUL S0, S0, S1
+	0x01A6EB48 STR S0, [X19 + 0x4C]
+	0x01A6EB4C BL 0x1A6E518
+	0x01A6EB50 MOVZ W8, 0x3
+	0x01A6EB54 STR S0, [X19 + 0x50]
+	0x01A6EB58 LDR X30, [X31 + 0x80]
+	0x01A6EB5C STRH W8, [X19 + 0x54]
+	0x01A6EB60 LDP X20, X19, [X31 + 0x90]
+	0x01A6EB64 LDP D9, D8, [X31 + 0x70]
+
+ISIL:
+	001 Move [X0], X1
+	002 Move [X0+8], X2
+	003 Move W8, [X31]
+	004 Move [X0+16], X3
+	005 Move [X0+24], X4
+	006 Move W9, [X5+24]
+	007 Move X10, [X5+16]
+	008 Move V0, [X5]
+	009 Move [X0+56], W9
+	010 Move W9, [X31+8]
+	011 Move [X0+48], X10
+	012 Move X10, [X31+16]
+	013 Move [X0+2], V0
+	014 Move V1, [X6+32]
+	015 Move V0, [X6+48]
+	016 Move V2, [X6]
+	017 Move V3, [X6+16]
+	018 Move [X0+128], W8
+	019 Move W8, [X31+24]
+	020 Move [X0+132], W9
+	021 Move X9, [X31+32]
+	022 Move [X0+136], X10
+	023 Move W10, [X31+40]
+	024 Move [X0+144], W8
+	025 Move W8, [X31+48]
+	026 Move [X0+152], X9
+	027 Move W9, [X31+56]
+	028 Move [X0+164], W8
+	029 Move X8, [X31+64]
+	030 Move [X0+108], V0
+	031 Move [X0+92], V1
+	032 Move [X0+76], V3
+	033 Move [X0+60], V2
+	034 Move [X0+124], W7
+	035 NotImplemented "Instruction STRH not yet implemented."
+	036 Move [X0+168], W9
+	037 Move [X0+162], W31
+	038 Move [X0+176], X8
+	039 Return 
+

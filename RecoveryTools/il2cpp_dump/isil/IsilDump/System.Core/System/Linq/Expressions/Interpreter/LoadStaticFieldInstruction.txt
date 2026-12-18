@@ -1,0 +1,124 @@
+Type: System.Linq.Expressions.Interpreter.LoadStaticFieldInstruction
+
+Method: System.Void .ctor(System.Reflection.FieldInfo field)
+
+Disassembly:
+	0x013E9F3C LDR W9, [X0 + 0x18]
+	0x013E9F40 LDR X20, [X31 + 0x8]
+	0x013E9F44 LDR X2, [X8]
+	0x013E9F48 SUB W1, W9, 0x1
+	0x013E9F4C BL 0x1014DE0
+	0x013E9F50 CBZ X20, 0x13E9FCC
+	0x013E9F54 LDR X8, [X20]
+	0x013E9F58 LDR W21, [X19 + 0x28]
+	0x013E9F5C MOV X0, X20
+	0x013E9F60 LDP X9, X1, [X8 + 0x1A8]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Object..ctor, X0
+	008 Move [X20+16], X19
+	009 Move X20, [X31+16]
+	010 Move X19, [X31+24]
+	011 Move X30, [X31+32]
+	012 Return 
+
+Method: System.String get_InstructionName()
+
+Disassembly:
+	0x013E9F64 BLR X9
+	0x013E9F68 SUB W21, W21, W0
+	0x013E9F6C MOV X0, X20
+	0x013E9F70 STR W21, [X19 + 0x28]
+	0x013E9F74 LDR X8, [X20]
+	0x013E9F78 LDP X9, X1, [X8 + 0x198]
+	0x013E9F7C BLR X9
+	0x013E9F80 ADD W8, W0, W21
+	0x013E9F84 LDR W22, [X19 + 0x20]
+	0x013E9F88 MOV X0, X20
+	0x013E9F8C STR W8, [X19 + 0x28]
+	0x013E9F90 LDR X8, [X20]
+	0x013E9F94 LDP X9, X1, [X8 + 0x188]
+	0x013E9F98 BLR X9
+	0x013E9F9C SUB W21, W22, W0
+	0x013E9FA0 MOV X0, X20
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W8, [0xC73D19]
+	005 Move X20, [0xA575C0]
+	006 Move TEMP, X8
+	007 And TEMP, TEMP, 1
+	008 Compare TEMP, 1
+	009 JumpIfEqual {14}
+	010 Move X0, [0xA575C0]
+	011 Call 0xD215B4
+	012 Move W8, 1
+	013 Move [X19+3353], W8
+	014 Move X0, [X20]
+	015 Move X20, [X31+16]
+	016 Move X19, [X31+24]
+	017 Move X30, [X31+32]
+	018 Return X0
+
+Method: System.Int32 get_ProducedStack()
+
+Disassembly:
+	0x013E9FA4 STR W21, [X19 + 0x20]
+	0x013E9FA8 LDR X8, [X20]
+
+ISIL:
+	001 Move W0, 1
+	002 Return X0
+
+Method: System.Int32 Run(System.Linq.Expressions.Interpreter.InterpretedFrame frame)
+
+Disassembly:
+	0x013E9FAC LDP X9, X1, [X8 + 0x178]
+	0x013E9FB0 BLR X9
+	0x013E9FB4 ADD W8, W0, W21
+	0x013E9FB8 LDP X22, X21, [X31 + 0x10]
+	0x013E9FBC STR W8, [X19 + 0x20]
+	0x013E9FC0 LDP X20, X19, [X31 + 0x20]
+	0x013E9FC4 LDR X30, [X31], #0x30
+	0x013E9FC8 RET
+	0x013E9FCC BL 0xD1D814
+	0x013E9FD0 STR X30, [X31 - 0x20]!
+	0x013E9FD4 STP X20, X19, [X31 + 0x10]
+	0x013E9FD8 ADRP X20, 0xC6F000
+	0x013E9FDC MOV X19, X0
+	0x013E9FE0 LDRB W8, [X20 + 0xD2A]
+	0x013E9FE4 TBNZ X8, 0x0, 0x13E9FFC
+	0x013E9FE8 ADRP X0, 0xA53000
+	0x013E9FEC LDR X0, [X0 + 0x7A8]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X0, [X0+16]
+	004 Compare X0, 0
+	005 JumpIfEqual {21}
+	006 Move X8, [X0]
+	007 Move X19, X1
+	008 Move X1, X31
+	009 Move X9, [X8+744]
+	010 Move X2, [X8+752]
+	011 NotImplemented "Instruction BLR not yet implemented."
+	012 Compare X19, 0
+	013 JumpIfEqual {21}
+	014 Move X1, X0
+	015 Move X0, X19
+	016 Call InterpretedFrame.Push, X0, X1
+	017 Move W0, 1
+	018 Move X30, [X31+16]
+	019 Move X19, [X31+24]
+	020 Return X0
+	021 Call 0xD21814
+

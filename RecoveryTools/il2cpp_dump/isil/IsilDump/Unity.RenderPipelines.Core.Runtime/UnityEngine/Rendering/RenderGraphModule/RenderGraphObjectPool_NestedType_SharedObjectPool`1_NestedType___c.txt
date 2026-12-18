@@ -1,0 +1,176 @@
+Type: UnityEngine.Rendering.RenderGraphModule.RenderGraphObjectPool+SharedObjectPool`1+<>c
+
+Method: System.Void .cctor()
+
+Disassembly:
+	0x00F6AE38 TBNZ X8, 0x0, 0xF6AE48
+	0x00F6AE3C MOV X0, X1
+	0x00F6AE40 BL 0xD54BD8
+	0x00F6AE44 MOV X1, X0
+	0x00F6AE48 CBZ X22, 0xF6AFBC
+	0x00F6AE4C LDR X8, [X22]
+	0x00F6AE50 LDRB W9, [X1 + 0x130]
+	0x00F6AE54 LDRB W10, [X8 + 0x130]
+	0x00F6AE58 CMP W10, W9
+	0x00F6AE5C B.CC 0xF6AFA4
+	0x00F6AE60 LDR X8, [X8 + 0xC8]
+	0x00F6AE64 ADD X8, X8, X9, 0x3, LSL
+	0x00F6AE68 LDUR X8, [X8 - 0x8]
+	0x00F6AE6C CMP X8, X1
+	0x00F6AE70 B.NE 0xF6AFA4
+	0x00F6AE74 LDR X8, [X21 + 0x20]
+	0x00F6AE78 MOV X0, X22
+	0x00F6AE7C LDR X8, [X8 + 0xC0]
+	0x00F6AE80 LDR X8, [X8 + 0x20]
+	0x00F6AE84 LDR X8, [X8 + 0x20]
+	0x00F6AE88 LDR X8, [X8 + 0xC0]
+	0x00F6AE8C LDP X8, X9, [X8]
+	0x00F6AE90 LDR X1, [X8 + 0x80]
+	0x00F6AE94 LDR W23, [X9 + 0xFC]
+	0x00F6AE98 BL 0xD1D5D8
+	0x00F6AE9C MOV X1, X0
+	0x00F6AEA0 SUB X0, X29, 0x10
+	0x00F6AEA4 MOV X2, X23
+	0x00F6AEA8 BL 0x1D185E0
+	0x00F6AEAC LDR X8, [X21 + 0x20]
+	0x00F6AEB0 LDUR X25, [X29 - 0x10]
+	0x00F6AEB4 MOV X0, X22
+	0x00F6AEB8 LDR X8, [X8 + 0xC0]
+	0x00F6AEBC LDR X8, [X8 + 0x30]
+	0x00F6AEC0 LDR X8, [X8 + 0x20]
+	0x00F6AEC4 LDR X8, [X8 + 0xC0]
+	0x00F6AEC8 LDR X9, [X8 + 0x10]
+	0x00F6AECC LDR X8, [X8]
+	0x00F6AED0 LDR X8, [X8 + 0x80]
+	0x00F6AED4 LDR W23, [X9 + 0xFC]
+	0x00F6AED8 ADD X1, X8, 0x20
+	0x00F6AEDC BL 0xD1D5D8
+	0x00F6AEE0 MOV X1, X0
+	0x00F6AEE4 MOV X0, X19
+	0x00F6AEE8 MOV X2, X23
+	0x00F6AEEC BL 0x1D18660
+	0x00F6AEF0 LDR X8, [X21 + 0x20]
+	0x00F6AEF4 MOV X0, X22
+	0x00F6AEF8 LDR X8, [X8 + 0xC0]
+	0x00F6AEFC LDR X8, [X8 + 0x40]
+	0x00F6AF00 LDR X8, [X8 + 0x20]
+	0x00F6AF04 LDR X8, [X8 + 0xC0]
+	0x00F6AF08 LDR X9, [X8 + 0x18]
+	0x00F6AF0C LDR X8, [X8]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X0
+	005 Move X0, [X0+32]
+	006 Add X8, X0, 309
+	007 NotImplemented "Instruction LDRH not yet implemented."
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {13}
+	012 Call 0xD58BD8
+	013 Move X8, [X0+192]
+	014 Move X0, [X8]
+	015 Add X8, X0, 309
+	016 NotImplemented "Instruction LDRH not yet implemented."
+	017 Move TEMP, X8
+	018 And TEMP, TEMP, 1
+	019 Compare TEMP, 1
+	020 JumpIfEqual {22}
+	021 Call 0xD58BD8
+	022 Call 0xD21804
+	023 Move X8, [X19+32]
+	024 Move X20, X0
+	025 Add X9, X8, 309
+	026 NotImplemented "Instruction LDRH not yet implemented."
+	027 Move TEMP, X9
+	028 And TEMP, TEMP, 1
+	029 Compare TEMP, 1
+	030 JumpIfEqual {33}
+	031 Move X0, X8
+	032 Call 0xD58BD8
+	033 Move X0, X20
+	034 Move X1, X31
+	035 Call Object..ctor, X0
+	036 Move X0, [X19+32]
+	037 Add X8, X0, 309
+	038 NotImplemented "Instruction LDRH not yet implemented."
+	039 Move TEMP, X8
+	040 And TEMP, TEMP, 1
+	041 Compare TEMP, 1
+	042 JumpIfEqual {44}
+	043 Call 0xD58BD8
+	044 Move X8, [X0+192]
+	045 Move X0, [X8+16]
+	046 Add X8, X0, 309
+	047 NotImplemented "Instruction LDRH not yet implemented."
+	048 Move TEMP, X8
+	049 And TEMP, TEMP, 1
+	050 Compare TEMP, 1
+	051 JumpIfEqual {53}
+	052 Call 0xD58BD8
+	053 Move X8, [X0+184]
+	054 Move X0, [X19+32]
+	055 Move [X8], X20
+	056 Add X8, X0, 309
+	057 NotImplemented "Instruction LDRH not yet implemented."
+	058 Move TEMP, X8
+	059 And TEMP, TEMP, 1
+	060 Compare TEMP, 1
+	061 JumpIfEqual {63}
+	062 Call 0xD58BD8
+	063 Move X8, [X0+192]
+	064 Move X0, [X8+16]
+	065 Add X8, X0, 309
+	066 NotImplemented "Instruction LDRH not yet implemented."
+	067 Move TEMP, X8
+	068 And TEMP, TEMP, 1
+	069 Compare TEMP, 1
+	070 JumpIfEqual {76}
+	071 Move X20, [X31+16]
+	072 Move X19, [X31+24]
+	073 Move X30, [X31+32]
+	074 Call 0xD58BD8
+	075 Return 
+	076 Move X20, [X31+16]
+	077 Move X19, [X31+24]
+	078 Move X30, [X31+32]
+	079 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x00F6AF10 LDR X8, [X8 + 0x80]
+	0x00F6AF14 LDR W23, [X9 + 0xFC]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: T <AllocatePool>b__1_0()
+
+Disassembly:
+	0x00F6AF18 ADD X1, X8, 0x40
+	0x00F6AF1C BL 0xD1D5D8
+	0x00F6AF20 MOV X1, X0
+	0x00F6AF24 MOV X0, X20
+	0x00F6AF28 MOV X2, X23
+	0x00F6AF2C BL 0x1D18660
+	0x00F6AF30 CBZ X25, 0xF6AFBC
+	0x00F6AF34 LDR X8, [X21 + 0x20]
+	0x00F6AF38 LDR X8, [X8 + 0xC0]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X8, [X1+32]
+	003 Add X0, X31, 8
+	004 Move X8, [X8+192]
+	005 Move X1, [X8+24]
+	006 Call 0xEF4A24
+	007 Move X0, [X31+8]
+	008 Move X30, [X31+16]
+	009 Return X0
+

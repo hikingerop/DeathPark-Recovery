@@ -1,0 +1,65 @@
+Type: UnityEngine.Rendering.PostProcessing.FloatParameter
+
+Method: System.Void Interp(System.Single from, System.Single to, System.Single t)
+
+Disassembly:
+	0x017C3AB4 CBZ X0, 0x17C3BE0
+	0x017C3AB8 LDR X3, [X27]
+	0x017C3ABC MOV X1, X20
+	0x017C3AC0 MOV X2, X21
+	0x017C3AC4 BL 0xFC4078
+
+ISIL:
+	001 Subtract S1, S1, S0
+	002 Multiply S1, S1, S2
+	003 Add S0, S1, S0
+	004 Move [X0+20], S0
+	005 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x017C3AC8 B 0x17C39D8
+	0x017C3ACC ADRP X8, 0x68D000
+	0x017C3AD0 ADD X0, X31, 0x20
+	0x017C3AD4 LDR X8, [X8 + 0x990]
+	0x017C3AD8 LDR X1, [X8]
+	0x017C3ADC BL 0xFE2E0C
+	0x017C3AE0 LDR X1, [X19 + 0x80]
+	0x017C3AE4 MOV X0, X19
+	0x017C3AE8 MOV W2, W31
+	0x017C3AEC BL 0x17C41D8
+	0x017C3AF0 LDR X1, [X19 + 0x88]
+	0x017C3AF4 MOV X0, X19
+	0x017C3AF8 MOVZ W2, 0x1
+	0x017C3AFC MOVZ W22, 0x1
+	0x017C3B00 BL 0x17C41D8
+	0x017C3B04 LDR X1, [X19 + 0x90]
+	0x017C3B08 MOV X0, X19
+	0x017C3B0C MOVZ W2, 0x2
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X19, X0
+	006 Move W8, [0x89BB1A]
+	007 Move X21, [0x691798]
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x691798]
+	013 Call 0xD215B4
+	014 Move W8, 1
+	015 Move [X20+2842], W8
+	016 Move X0, X19
+	017 Move X20, [X31+16]
+	018 Move X19, [X31+24]
+	019 Move X1, [X21]
+	020 Move X30, [X31+32]
+	021 Move X21, [X31+40]
+	022 Call 0x10302DC, X0
+	023 Return 
+

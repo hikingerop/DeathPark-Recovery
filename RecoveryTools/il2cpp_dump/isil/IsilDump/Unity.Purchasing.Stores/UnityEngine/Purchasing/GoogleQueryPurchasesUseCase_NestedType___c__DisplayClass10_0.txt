@@ -1,0 +1,112 @@
+Type: UnityEngine.Purchasing.GoogleQueryPurchasesUseCase+<>c__DisplayClass10_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x018B03E4 B.EQ 0x18B0404
+	0x018B03E8 SUBS X9, X9, 0x1
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <GetPurchaseByToken>b__0(UnityEngine.Purchasing.Interfaces.IGooglePurchase purchase)
+
+Disassembly:
+	0x018B03EC ADD X10, X10, 0x10
+	0x018B03F0 B.NE 0x18B03DC
+	0x018B03F4 MOV X0, X19
+	0x018B03F8 MOV W2, W31
+	0x018B03FC BL 0xD54F0C
+	0x018B0400 B 0x18B0410
+	0x018B0404 LDRSW X9, [X10]
+	0x018B0408 ADD X8, X8, X9, 0x4, LSL
+	0x018B040C ADD X0, X8, 0x138
+	0x018B0410 LDP X8, X1, [X0]
+	0x018B0414 MOV X0, X19
+	0x018B0418 BLR X8
+	0x018B041C MOV X19, X1
+	0x018B0420 CBZ X1, 0x18B0358
+	0x018B0424 LDR X8, [X19]
+	0x018B0428 LDR X1, [X24]
+	0x018B042C LDRH W9, [X8 + 0x12E]
+	0x018B0430 CBZ X9, 0x18B0454
+	0x018B0434 LDR X10, [X8 + 0xB0]
+	0x018B0438 ADD X10, X10, 0x8
+	0x018B043C LDUR X11, [X10 - 0x8]
+	0x018B0440 CMP X11, X1
+	0x018B0444 B.EQ 0x18B0464
+	0x018B0448 SUBS X9, X9, 0x1
+	0x018B044C ADD X10, X10, 0x10
+	0x018B0450 B.NE 0x18B043C
+	0x018B0454 MOV X0, X19
+	0x018B0458 MOV W2, W31
+	0x018B045C BL 0xD54F0C
+	0x018B0460 B 0x18B0470
+	0x018B0464 LDRSW X9, [X10]
+	0x018B0468 ADD X8, X8, X9, 0x4, LSL
+	0x018B046C ADD X0, X8, 0x138
+	0x018B0470 LDP X8, X1, [X0]
+	0x018B0474 MOV X0, X19
+	0x018B0478 BLR X8
+	0x018B047C STR X0, [X31 + 0x30]
+	0x018B0480 STP X31, X26, [X31]
+	0x018B0484 LDR X19, [X31 + 0x30]
+	0x018B0488 CBZ X19, 0x18B05C8
+	0x018B048C LDR X8, [X19]
+	0x018B0490 LDR X1, [X22]
+	0x018B0494 LDRH W9, [X8 + 0x12E]
+	0x018B0498 CBZ X9, 0x18B04BC
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X20, X1
+	006 Move X19, X0
+	007 Move W8, [0x7AF11D]
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x5AC068]
+	013 Call 0xD215B4
+	014 Move W8, 1
+	015 Move [X21+285], W8
+	016 Compare X20, 0
+	017 JumpIfEqual {49}
+	018 Move X8, [X20]
+	019 Move X10, [0x5AC068]
+	020 NotImplemented "Instruction LDRH not yet implemented."
+	021 Move X1, [X10]
+	022 Compare X9, 0
+	023 JumpIfEqual {30}
+	024 Move X10, [X8+176]
+	025 Add X10, X10, 8
+	026 NotImplemented "Instruction LDUR not yet implemented."
+	027 NotImplemented "Instruction CMP not yet implemented."
+	028 Subtract X9, X9, 1
+	029 Add X10, X10, 16
+	030 Move X0, X20
+	031 Move W2, 5
+	032 Call 0xD58F0C
+	033 Move W9, [X10]
+	034 Add W9, W9, 5
+	035 Add X8, X8, W9
+	036 Add X0, X8, 312
+	037 Move X8, [X0]
+	038 Move X1, [X0+8]
+	039 Move X0, X20
+	040 NotImplemented "Instruction BLR not yet implemented."
+	041 Move X1, [X19+16]
+	042 Move X20, [X31+16]
+	043 Move X19, [X31+24]
+	044 Move X2, X31
+	045 Move X30, [X31+32]
+	046 Move X21, [X31+40]
+	047 Call String.op_Equality, X0, X1
+	048 Return X0
+	049 Call 0xD21814
+

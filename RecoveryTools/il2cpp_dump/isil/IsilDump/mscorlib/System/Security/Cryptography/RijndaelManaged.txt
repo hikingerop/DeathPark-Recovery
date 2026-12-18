@@ -1,0 +1,354 @@
+Type: System.Security.Cryptography.RijndaelManaged
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x01176AF8 MOVK W20, 0x6D700000
+	0x01176AFC EXTR W6, W6, W6, 0x15
+	0x01176B00 EXTR W26, W24, W24, 0x16
+	0x01176B04 ADD W10, W10, W20
+	0x01176B08 ADD W10, W10, W28
+	0x01176B0C ADD W28, W6, W8
+	0x01176B10 ADD W8, W19, W8
+	0x01176B14 EXTR W10, W10, W10, 0x17
+	0x01176B18 ADD W8, W8, W7
+	0x01176B1C ADD W24, W10, W26
+	0x01176B20 ORN W10, W28, W23, 0x0
+	0x01176B24 ADD W26, W16, W26
+	0x01176B28 ORN W6, W24, W27, 0x0
+	0x01176B2C EOR W10, W10, W22, 0x16
+	0x01176B30 ADD W26, W26, W20
+	0x01176B34 EOR W6, W6, W9, 0x16
+	0x01176B38 EXTR W22, W22, W22, 0x16
+	0x01176B3C EXTR W9, W9, W9, 0x16
+	0x01176B40 ADD W8, W8, W10
+	0x01176B44 MOV W16, W12
+	0x01176B48 ADD W10, W26, W6
+	0x01176B4C EXTR W8, W8, W8, 0x13
+	0x01176B50 EXTR W26, W25, W25, 0x16
+	0x01176B54 EXTR W10, W10, W10, 0x19
+	0x01176B58 STR W16, [X31 + 0x18]
+	0x01176B5C ADD W25, W8, W21
+	0x01176B60 ADD W8, W3, W21
+	0x01176B64 ADD W6, W10, W26
+	0x01176B68 ORN W10, W25, W28, 0x0
+	0x01176B6C ADD W26, W12, W26
+	0x01176B70 ORN W21, W6, W24, 0x0
+	0x01176B74 EOR W10, W10, W23, 0x16
+	0x01176B78 ADD W8, W8, W7
+	0x01176B7C EOR W21, W21, W27, 0x16
+	0x01176B80 ADD W26, W26, W20
+	0x01176B84 EXTR W23, W23, W23, 0x16
+	0x01176B88 ADD W8, W8, W10
+	0x01176B8C LDR W12, [X31 + 0x2C]
+	0x01176B90 EXTR W29, W25, W25, 0x16
+	0x01176B94 ADD W10, W26, W21
+	0x01176B98 EXTR W8, W8, W8, 0x1A
+	0x01176B9C EXTR W10, W10, W10, 0x11
+	0x01176BA0 ADD W26, W8, W22
+	0x01176BA4 ADD W8, W15, W22
+	0x01176BA8 MOV W15, W11
+	0x01176BAC ADD W21, W10, W9
+	0x01176BB0 ORN W10, W26, W25, 0x0
+	0x01176BB4 ADD W9, W0, W9
+	0x01176BB8 ORN W22, W21, W6, 0x0
+	0x01176BBC EOR W10, W10, W28, 0x16
+	0x01176BC0 ADD W8, W8, W7
+	0x01176BC4 EOR W22, W22, W24, 0x16
+	0x01176BC8 ADD W9, W9, W20
+	0x01176BCC EXTR W28, W28, W28, 0x16
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X19, X0
+	006 Move W8, [0xEE561D]
+	007 Move X20, [0xCBA270]
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {18}
+	012 Move X0, [0xCB6EC0]
+	013 Call 0xD215B4
+	014 Move X0, [0xCBA270]
+	015 Call 0xD215B4
+	016 Move W8, 1
+	017 Move [X21+1565], W8
+	018 Move X0, [X20]
+	019 Move W8, [X0+228]
+	020 Move X20, [0xCB6EC0]
+	021 Compare W8, 0
+	022 JumpIfNotEqual {24}
+	023 Call 0xD216E8
+	024 Move X0, X19
+	025 Call Rijndael..ctor, X0
+	026 Move X0, [X20]
+	027 Move W8, [X0+228]
+	028 Compare W8, 0
+	029 JumpIfNotEqual {31}
+	030 Call 0xD216E8
+	031 Move X0, X31
+	032 Call CryptoConfig.get_AllowOnlyFipsAlgorithms
+	033 Move TEMP, X0
+	034 And TEMP, TEMP, 1
+	035 Compare TEMP, 1
+	036 Invalid "Jump target not found in method."
+	037 Move X20, [X31+16]
+	038 Move X19, [X31+24]
+	039 Move X30, [X31+32]
+	040 Move X21, [X31+40]
+	041 Return 
+	042 Move X0, [0xCBA180]
+	043 Call 0xD215C8
+	044 Move X1, X31
+	045 Call Environment.GetResourceString, X0
+	046 Move X19, X0
+	047 Move X0, [0xCB20E0]
+	048 Call 0xD215C8
+	049 Call 0xD21804
+	050 Move X1, X19
+	051 Move X2, X31
+	052 Move X20, X0
+	053 Call InvalidOperationException..ctor, X0, X1
+	054 Move X0, [0xCBA278]
+	055 Call 0xD215C8
+	056 Move X1, X0
+	057 Move X0, X20
+	058 Call 0xD216D8
+
+Method: System.Security.Cryptography.ICryptoTransform CreateEncryptor(System.Byte[] rgbKey, System.Byte[] rgbIV)
+
+Disassembly:
+	0x01176BD0 ADD W8, W8, W10
+	0x01176BD4 EXTR W10, W27, W27, 0x16
+	0x01176BD8 MOV W0, W2
+	0x01176BDC ADD W9, W9, W22
+	0x01176BE0 EXTR W8, W8, W8, 0x19
+
+ISIL:
+	001 Move X3, X2
+	002 Move W2, [X0+60]
+	003 Move W4, [X0+20]
+	004 Move W5, W31
+
+Method: System.Security.Cryptography.ICryptoTransform CreateDecryptor(System.Byte[] rgbKey, System.Byte[] rgbIV)
+
+Disassembly:
+	0x01176CD8 LDR W11, [X31 + 0x3C]
+	0x01176CDC ADD W8, W8, W9
+	0x01176CE0 ADD W9, W10, W28
+	0x01176CE4 EXTR W8, W8, W8, 0x11
+	0x01176CE8 EXTR W10, W22, W22, 0x16
+
+ISIL:
+	001 Move X3, X2
+	002 Move W2, [X0+60]
+	003 Move W4, [X0+20]
+	004 Move W5, 1
+	005 Call RijndaelManaged.NewEncryptor, X0, X1, X2, X3, X4, X5
+	006 Return X0
+
+Method: System.Void GenerateKey()
+
+Disassembly:
+	0x01176CEC EXTR W9, W9, W9, 0x12
+	0x01176CF0 ADD W27, W8, W29
+	0x01176CF4 ADD W8, W13, W29
+	0x01176CF8 EXTR W29, W24, W24, 0x16
+	0x01176CFC ADD W22, W9, W10
+	0x01176D00 ORN W9, W27, W26, 0x0
+	0x01176D04 ADD W10, W2, W10
+	0x01176D08 ORN W28, W22, W21, 0x0
+	0x01176D0C EOR W9, W9, W25, 0x16
+	0x01176D10 ADD W8, W8, W7
+	0x01176D14 EOR W28, W28, W6, 0x16
+	0x01176D18 ADD W10, W10, W20
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move W8, [X0+56]
+	004 Move X19, X0
+	005 Move X1, X31
+	006 Add W9, W8, 7
+	007 NotImplemented "Instruction CMP not yet implemented."
+	008 NotImplemented "Instruction CSEL not yet implemented."
+	009 NotImplemented "Instruction SBFM not yet implemented."
+	010 Call Utils.GenerateRandom, X0
+	011 Move [X19+32], X0
+	012 Move X30, [X31+16]
+	013 Move X19, [X31+24]
+	014 Return 
+
+Method: System.Void GenerateIV()
+
+Disassembly:
+	0x01176D1C MOV W13, W30
+	0x01176D20 ADD W8, W8, W9
+	0x01176D24 LDR W2, [X31 + 0xC]
+	0x01176D28 ADD W9, W10, W28
+	0x01176D2C EXTR W8, W8, W8, 0x12
+	0x01176D30 EXTR W10, W23, W23, 0x16
+	0x01176D34 EXTR W9, W9, W9, 0x14
+	0x01176D38 ADD W24, W8, W29
+	0x01176D3C ADD W8, W12, W29
+	0x01176D40 EXTR W29, W25, W25, 0x16
+	0x01176D44 ADD W23, W9, W10
+	0x01176D48 ORN W9, W24, W27, 0x0
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move W8, [X0+16]
+	004 Move X19, X0
+	005 Move X1, X31
+	006 Add W9, W8, 7
+	007 NotImplemented "Instruction CMP not yet implemented."
+	008 NotImplemented "Instruction CSEL not yet implemented."
+	009 NotImplemented "Instruction SBFM not yet implemented."
+	010 Call Utils.GenerateRandom, X0
+	011 Move [X19+24], X0
+	012 Move X30, [X31+16]
+	013 Move X19, [X31+24]
+	014 Return 
+
+Method: System.Security.Cryptography.ICryptoTransform NewEncryptor(System.Byte[] rgbKey, System.Security.Cryptography.CipherMode mode, System.Byte[] rgbIV, System.Int32 feedbackSize, System.Security.Cryptography.RijndaelManagedTransformMode encryptMode)
+
+Disassembly:
+	0x01176BE4 STR W0, [X31 + 0x1C]
+	0x01176BE8 EXTR W9, W9, W9, 0x15
+	0x01176BEC ADD W27, W8, W23
+	0x01176BF0 ADD W8, W11, W23
+	0x01176BF4 ADD W22, W9, W10
+	0x01176BF8 ORN W9, W27, W26, 0x0
+	0x01176BFC ADD W10, W12, W10
+	0x01176C00 ORN W23, W22, W21, 0x0
+	0x01176C04 EOR W9, W9, W25, 0x16
+	0x01176C08 ADD W8, W8, W7
+	0x01176C0C EOR W23, W23, W6, 0x16
+	0x01176C10 ADD W10, W10, W20
+	0x01176C14 ADD W8, W8, W9
+	0x01176C18 ADD W9, W10, W23
+	0x01176C1C EXTR W8, W8, W8, 0x12
+	0x01176C20 EXTR W10, W24, W24, 0x16
+	0x01176C24 EXTR W9, W9, W9, 0x18
+	0x01176C28 ADD W24, W8, W28
+	0x01176C2C ADD W8, W1, W28
+	0x01176C30 LDR W1, [X31 + 0x2C]
+	0x01176C34 ADD W23, W9, W10
+	0x01176C38 ORN W9, W24, W27, 0x0
+	0x01176C3C ADD W10, W3, W10
+	0x01176C40 ORN W28, W23, W22, 0x0
+	0x01176C44 EOR W9, W9, W26, 0x16
+	0x01176C48 ADD W8, W8, W7
+	0x01176C4C EOR W28, W28, W21, 0x16
+	0x01176C50 ADD W10, W10, W20
+	0x01176C54 MOV W3, W13
+	0x01176C58 ADD W8, W8, W9
+	0x01176C5C ADD W9, W10, W28
+	0x01176C60 EXTR W8, W8, W8, 0x17
+	0x01176C64 EXTR W10, W6, W6, 0x16
+	0x01176C68 EXTR W9, W9, W9, 0x1A
+	0x01176C6C ADD W25, W8, W29
+	0x01176C70 ADD W8, W14, W29
+	0x01176C74 EXTR W29, W26, W26, 0x16
+	0x01176C78 ADD W6, W9, W10
+	0x01176C7C ORN W9, W25, W24, 0x0
+	0x01176C80 ADD W10, W30, W10
+	0x01176C84 ORN W28, W6, W23, 0x0
+	0x01176C88 EOR W9, W9, W27, 0x16
+	0x01176C8C ADD W8, W8, W7
+	0x01176C90 EOR W28, W28, W22, 0x16
+	0x01176C94 ADD W10, W10, W20
+	0x01176C98 ADD W8, W8, W9
+	0x01176C9C ADD W9, W10, W28
+	0x01176CA0 EXTR W8, W8, W8, 0x13
+	0x01176CA4 EXTR W10, W21, W21, 0x16
+	0x01176CA8 EXTR W9, W9, W9, 0x1A
+	0x01176CAC ADD W26, W8, W29
+	0x01176CB0 ADD W8, W16, W29
+	0x01176CB4 EXTR W29, W27, W27, 0x16
+	0x01176CB8 ADD W21, W9, W10
+	0x01176CBC ORN W9, W26, W25, 0x0
+	0x01176CC0 ADD W10, W11, W10
+	0x01176CC4 ORN W28, W21, W6, 0x0
+	0x01176CC8 EOR W9, W9, W24, 0x16
+	0x01176CCC ADD W8, W8, W7
+	0x01176CD0 EOR W28, W28, W23, 0x16
+	0x01176CD4 ADD W10, W10, W20
+
+ISIL:
+	001 Subtract X31, X31, 96
+	002 Move [X31+16], X30
+	003 Move [X31+32], X26
+	004 Move [X31+40], X25
+	005 Move [X31+48], X24
+	006 Move [X31+56], X23
+	007 Move [X31+64], X22
+	008 Move [X31+72], X21
+	009 Move [X31+80], X20
+	010 Move [X31+88], X19
+	011 Move W19, W5
+	012 Move W20, W4
+	013 Move W8, [0xEE561E]
+	014 Move X22, X3
+	015 Move W21, W2
+	016 Move X23, X1
+	017 Move X24, X0
+	018 Move TEMP, X8
+	019 And TEMP, TEMP, 1
+	020 Compare TEMP, 1
+	021 JumpIfEqual {26}
+	022 Move X0, [0xCBA280]
+	023 Call 0xD215B4
+	024 Move W8, 1
+	025 Move [X25+1566], W8
+	026 Compare X23, 0
+	027 Invalid "Jump target not found in method."
+	028 Move W8, [X24+56]
+	029 Move X1, X31
+	030 Add W9, W8, 7
+	031 NotImplemented "Instruction CMP not yet implemented."
+	032 NotImplemented "Instruction CSEL not yet implemented."
+	033 NotImplemented "Instruction SBFM not yet implemented."
+	034 Call Utils.GenerateRandom, X0
+	035 Move X23, X0
+	036 Move X26, [0xCBA280]
+	037 Compare X22, 0
+	038 JumpIfNotEqual {47}
+	039 Move W8, [X24+16]
+	040 Move X1, X31
+	041 Add W9, W8, 7
+	042 NotImplemented "Instruction CMP not yet implemented."
+	043 NotImplemented "Instruction CSEL not yet implemented."
+	044 NotImplemented "Instruction SBFM not yet implemented."
+	045 Call Utils.GenerateRandom, X0
+	046 Move X22, X0
+	047 Move X0, [X26]
+	048 Move W25, [X24+16]
+	049 Move W24, [X24+64]
+	050 Call 0xD21804
+	051 Move X1, X23
+	052 Move W2, W21
+	053 Move X3, X22
+	054 Move W4, W25
+	055 Move W5, W20
+	056 Move W6, W24
+	057 Move W7, W19
+	058 Move X26, X0
+	059 Call RijndaelManagedTransform..ctor, X0, X1, X2, X3, X4, X5, X6, X7
+	060 Move X0, X26
+	061 Move X20, [X31+80]
+	062 Move X19, [X31+88]
+	063 Move X22, [X31+64]
+	064 Move X21, [X31+72]
+	065 Move X30, [X31+16]
+	066 Move X24, [X31+48]
+	067 Move X23, [X31+56]
+	068 Move X26, [X31+32]
+	069 Move X25, [X31+40]
+	070 Add X31, X31, 96
+	071 Return X0
+

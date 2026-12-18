@@ -1,0 +1,73 @@
+Type: UnityEngine.Purchasing.Security.AppleReceipt
+
+Method: System.Void set_bundleID(System.String value)
+
+Disassembly:
+	0x018A832C STR W31, [X31 + 0x10]
+	0x018A8330 CBZ W8, 0x18A838C
+
+ISIL:
+	001 Move [X0+16], X1
+	002 Return 
+
+Method: System.Void set_appVersion(System.String value)
+
+Disassembly:
+	0x018A8334 CBZ X20, 0x18A8478
+	0x018A8338 LDR X21, [X20 + 0x20]
+
+ISIL:
+	001 Move [X0+24], X1
+	002 Return 
+
+Method: System.Void set_opaque(System.Byte[] value)
+
+Disassembly:
+	0x018A833C CBZ X21, 0x18A847C
+	0x018A8340 ADRP X10, 0x5B0000
+
+ISIL:
+	001 Move [X0+32], X1
+	002 Return 
+
+Method: System.Void set_hash(System.Byte[] value)
+
+Disassembly:
+	0x018A8344 LDR X8, [X21]
+	0x018A8348 LDR X10, [X10 + 0x108]
+
+ISIL:
+	001 Move [X0+40], X1
+	002 Return 
+
+Method: System.Void set_originalApplicationVersion(System.String value)
+
+Disassembly:
+	0x018A834C LDR X22, [X19 + 0x30]
+	0x018A8350 LDRH W9, [X8 + 0x12E]
+
+ISIL:
+	001 Move [X0+48], X1
+	002 Return 
+
+Method: System.Void set_receiptCreationDate(System.DateTime value)
+
+Disassembly:
+	0x018A8354 LDR X1, [X10]
+	0x018A8358 CBZ X9, 0x18A837C
+
+ISIL:
+	001 Move [X0+56], X1
+	002 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x018A835C LDR X10, [X8 + 0xB0]
+	0x018A8360 ADD X10, X10, 0x8
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

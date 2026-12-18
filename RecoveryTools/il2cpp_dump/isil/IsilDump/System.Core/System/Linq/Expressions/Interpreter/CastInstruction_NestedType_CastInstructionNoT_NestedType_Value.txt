@@ -1,0 +1,63 @@
+Type: System.Linq.Expressions.Interpreter.CastInstruction+CastInstructionNoT+Value
+
+Method: System.Void .ctor(System.Type t)
+
+Disassembly:
+	0x01418004 LDR X8, [X8]
+	0x01418008 LDR W9, [X8 + 0xE4]
+	0x0141800C CBNZ W9, 0x1418018
+	0x01418010 MOV X0, X8
+	0x01418014 BL 0xD1D6E8
+	0x01418018 MOV X0, X22
+	0x0141801C MOV X1, X26
+	0x01418020 MOV X2, X31
+	0x01418024 BL 0x141DFA0
+	0x01418028 TBZ X0, 0x0, 0x14181FC
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Instruction..ctor, X0
+	008 Move [X20+16], X19
+	009 Move X20, [X31+16]
+	010 Move X19, [X31+24]
+	011 Move X30, [X31+32]
+	012 Return 
+
+Method: System.Void ConvertNull(System.Linq.Expressions.Interpreter.InterpretedFrame frame)
+
+Disassembly:
+	0x014181C0 ADRP X0, 0xA08000
+	0x014181C4 LDR X0, [X0 + 0x750]
+	0x014181C8 BL 0xD1D5C8
+	0x014181CC BL 0xD1D804
+	0x014181D0 MOV X19, X0
+	0x014181D4 ADRP X0, 0xA0E000
+	0x014181D8 LDR X0, [X0 + 0x430]
+	0x014181DC BL 0xD1D5C8
+	0x014181E0 MOV X1, X0
+	0x014181E4 MOV X0, X19
+	0x014181E8 MOV X2, X31
+	0x014181EC BL 0x12260BC
+	0x014181F0 B 0x14182E4
+	0x014181F4 BL 0x13CC344
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X0, [0xA104C8]
+	004 Call 0xD215C8
+	005 Call 0xD21804
+	006 Move X1, X31
+	007 Move X19, X0
+	008 Call NullReferenceException..ctor, X0
+	009 Move X0, [0xA29B10]
+	010 Call 0xD215C8
+	011 Move X1, X0
+	012 Move X0, X19
+	013 Call 0xD216D8
+

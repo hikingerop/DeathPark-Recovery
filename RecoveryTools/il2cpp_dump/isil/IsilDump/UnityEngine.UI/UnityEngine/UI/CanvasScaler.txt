@@ -1,0 +1,1163 @@
+Type: UnityEngine.UI.CanvasScaler
+
+Method: UnityEngine.UI.CanvasScaler+ScaleMode get_uiScaleMode()
+
+Disassembly:
+	0x01CE80BC STRB W8, [X20 + 0xDAC]
+	0x01CE80C0 LDR W21, [X19 + 0x10]
+
+ISIL:
+	001 Move W0, [X0+32]
+	002 Return X0
+
+Method: System.Void set_uiScaleMode(UnityEngine.UI.CanvasScaler+ScaleMode value)
+
+Disassembly:
+	0x01CE80C4 CBZ W21, 0x1CE8100
+	0x01CE80C8 CMP W21, 0x1
+
+ISIL:
+	001 Move [X0+32], W1
+	002 Return 
+
+Method: System.Single get_referencePixelsPerUnit()
+
+Disassembly:
+	0x01CE80CC B.NE 0x1CE810C
+	0x01CE80D0 ADRP X8, 0x176000
+
+ISIL:
+	001 Move S0, [X0+36]
+	002 Return V0
+
+Method: System.Void set_referencePixelsPerUnit(System.Single value)
+
+Disassembly:
+	0x01CE80D4 MOVN W9, 0x0
+	0x01CE80D8 LDR X8, [X8 + 0xED8]
+
+ISIL:
+	001 Move [X0+36], S0
+	002 Return 
+
+Method: System.Single get_scaleFactor()
+
+Disassembly:
+	0x01CE80DC LDR X20, [X19 + 0x20]
+	0x01CE80E0 STR W9, [X19 + 0x10]
+
+ISIL:
+	001 Move S0, [X0+40]
+	002 Return V0
+
+Method: System.Void set_scaleFactor(System.Single value)
+
+Disassembly:
+	0x01CE80E4 LDR X0, [X8]
+	0x01CE80E8 LDR W8, [X0 + 0xE4]
+	0x01CE80EC CBNZ W8, 0x1CE80F4
+	0x01CE80F0 BL 0xD1D6E8
+	0x01CE80F4 MOV X0, X20
+	0x01CE80F8 BL 0x1CE37E8
+
+ISIL:
+	001 Move S1, [23838300]
+	002 NotImplemented "Instruction FCMP not yet implemented."
+	003 NotImplemented "Instruction FCSEL not yet implemented."
+	004 Move [X0+40], S0
+	005 Return 
+
+Method: UnityEngine.Vector2 get_referenceResolution()
+
+Disassembly:
+	0x01CE80FC B 0x1CE810C
+	0x01CE8100 MOVZ W8, 0x1
+
+ISIL:
+	001 Move S0, [X0+44]
+	002 Move S1, [X0+48]
+	003 Return X0
+
+Method: System.Void set_referenceResolution(UnityEngine.Vector2 value)
+
+Disassembly:
+	0x01CE8104 STR X31, [X19 + 0x18]
+	0x01CE8108 STR W8, [X19 + 0x10]
+	0x01CE810C LDP X20, X19, [X31 + 0x10]
+	0x01CE8110 CMP W21, 0x0
+	0x01CE8114 CSET W0, EQ
+	0x01CE8118 LDP X30, X21, [X31], #0x20
+	0x01CE811C RET
+	0x01CE8120 LDR X0, [X0 + 0x18]
+	0x01CE8124 RET
+	0x01CE8128 STP X30, X19, [X31 - 0x10]!
+	0x01CE812C ADRP X0, 0x135000
+	0x01CE8130 LDR X0, [X0 + 0x9F0]
+	0x01CE8134 BL 0xD1D5C8
+	0x01CE8138 BL 0xD1D804
+	0x01CE813C MOV X1, X31
+	0x01CE8140 MOV X19, X0
+	0x01CE8144 BL 0x1299E38
+	0x01CE8148 ADRP X0, 0x18D000
+	0x01CE814C LDR X0, [X0 + 0x88]
+	0x01CE8150 BL 0xD1D5C8
+	0x01CE8154 MOV X1, X0
+	0x01CE8158 MOV X0, X19
+	0x01CE815C BL 0xD1D6D8
+	0x01CE8160 LDR X0, [X0 + 0x18]
+	0x01CE8164 RET
+	0x01CE8168 STP X30, X19, [X31 - 0x10]!
+	0x01CE816C STR X1, [X0 + 0x10]
+
+ISIL:
+	001 Move [X0+44], S0
+	002 Move [X0+52], S1
+	003 Move S2, [23838176]
+	004 NotImplemented "Instruction FCMP not yet implemented."
+	005 Move S3, [23837980]
+	006 NotImplemented "Instruction FCMP not yet implemented."
+	007 NotImplemented "Instruction FCMP not yet implemented."
+	008 Add X10, X10, 3160
+	009 NotImplemented "Instruction CSET not yet implemented."
+	010 Move V0, [X10]
+	011 Move [X0+44], S0
+	012 NotImplemented "Instruction FCMP not yet implemented."
+	013 Move S0, [23837980]
+	014 NotImplemented "Instruction FCMP not yet implemented."
+	015 NotImplemented "Instruction FCMP not yet implemented."
+	016 Add X9, X9, 3160
+	017 NotImplemented "Instruction CSET not yet implemented."
+	018 Move V0, [X9]
+	019 Move [X0+48], S0
+	020 Return 
+
+Method: UnityEngine.UI.CanvasScaler+ScreenMatchMode get_screenMatchMode()
+
+Disassembly:
+	0x01CE8170 CBZ X1, 0x1CE8198
+	0x01CE8174 LDR X8, [X1]
+
+ISIL:
+	001 Move W0, [X0+52]
+	002 Return X0
+
+Method: System.Void set_screenMatchMode(UnityEngine.UI.CanvasScaler+ScreenMatchMode value)
+
+Disassembly:
+	0x01CE8178 MOV X19, X0
+	0x01CE817C MOV X0, X1
+
+ISIL:
+	001 Move [X0+52], W1
+	002 Return 
+
+Method: System.Single get_matchWidthOrHeight()
+
+Disassembly:
+	0x01CE8180 LDP X9, X8, [X8 + 0x158]
+	0x01CE8184 MOV X1, X8
+
+ISIL:
+	001 Move S0, [X0+56]
+	002 Return V0
+
+Method: System.Void set_matchWidthOrHeight(System.Single value)
+
+Disassembly:
+	0x01CE8188 BLR X9
+	0x01CE818C STR W0, [X19 + 0x18]
+
+ISIL:
+	001 Move [X0+56], S0
+	002 Return 
+
+Method: UnityEngine.UI.CanvasScaler+Unit get_physicalUnit()
+
+Disassembly:
+	0x01CE8190 LDP X30, X19, [X31], #0x10
+	0x01CE8194 RET
+
+ISIL:
+	001 Move W0, [X0+60]
+	002 Return X0
+
+Method: System.Void set_physicalUnit(UnityEngine.UI.CanvasScaler+Unit value)
+
+Disassembly:
+	0x01CE8198 BL 0xD1D814
+	0x01CE819C STR X31, [X0 + 0x10]
+
+ISIL:
+	001 Move [X0+60], W1
+	002 Return 
+
+Method: System.Single get_fallbackScreenDPI()
+
+Disassembly:
+	0x01CE81A0 STR W31, [X0 + 0x18]
+	0x01CE81A4 RET
+
+ISIL:
+	001 Move S0, [X0+64]
+	002 Return V0
+
+Method: System.Void set_fallbackScreenDPI(System.Single value)
+
+Disassembly:
+	0x01CE81A8 SUB X31, X31, 0x70
+	0x01CE81AC STP X29, X30, [X31 + 0x10]
+
+ISIL:
+	001 Move [X0+64], S0
+	002 Return 
+
+Method: System.Single get_defaultSpriteDPI()
+
+Disassembly:
+	0x01CE81B0 STP X28, X27, [X31 + 0x20]
+	0x01CE81B4 STP X26, X25, [X31 + 0x30]
+
+ISIL:
+	001 Move S0, [X0+68]
+	002 Return V0
+
+Method: System.Void set_defaultSpriteDPI(System.Single value)
+
+Disassembly:
+	0x01CE81B8 STP X24, X23, [X31 + 0x40]
+	0x01CE81BC STP X22, X21, [X31 + 0x50]
+	0x01CE81C0 STP X20, X19, [X31 + 0x60]
+	0x01CE81C4 ADRP X19, 0x379000
+	0x01CE81C8 ADRP X21, 0x18D000
+
+ISIL:
+	001 Move S1, 1
+	002 NotImplemented "Instruction FCMP not yet implemented."
+	003 NotImplemented "Instruction FCSEL not yet implemented."
+	004 Move [X0+68], S0
+	005 Return 
+
+Method: System.Single get_dynamicPixelsPerUnit()
+
+Disassembly:
+	0x01CE81CC LDRB W8, [X19 + 0xDAD]
+	0x01CE81D0 LDR X21, [X21 + 0x90]
+
+ISIL:
+	001 Move S0, [X0+72]
+	002 Return V0
+
+Method: System.Void set_dynamicPixelsPerUnit(System.Single value)
+
+Disassembly:
+	0x01CE81D4 TBNZ X8, 0x0, 0x1CE8258
+	0x01CE81D8 ADRP X0, 0x18D000
+
+ISIL:
+	001 Move [X0+72], S0
+	002 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x01CE81DC LDR X0, [X0 + 0x98]
+	0x01CE81E0 BL 0xD1D5B4
+	0x01CE81E4 ADRP X0, 0x18D000
+	0x01CE81E8 LDR X0, [X0 + 0xA0]
+	0x01CE81EC BL 0xD1D5B4
+	0x01CE81F0 ADRP X0, 0x18D000
+	0x01CE81F4 LDR X0, [X0 + 0xA8]
+	0x01CE81F8 BL 0xD1D5B4
+	0x01CE81FC ADRP X0, 0x176000
+	0x01CE8200 LDR X0, [X0 + 0xED8]
+	0x01CE8204 BL 0xD1D5B4
+	0x01CE8208 ADRP X0, 0x18D000
+	0x01CE820C LDR X0, [X0 + 0xB0]
+	0x01CE8210 BL 0xD1D5B4
+	0x01CE8214 ADRP X0, 0x18D000
+	0x01CE8218 LDR X0, [X0 + 0xB8]
+	0x01CE821C BL 0xD1D5B4
+	0x01CE8220 ADRP X0, 0x17A000
+
+ISIL:
+	001 Move X1, X31
+	002 Move D0, [23833568]
+	003 Move W8, 0x42C00000
+	004 Move D1, [23834032]
+	005 NotImplemented "Instruction UNIMPLEMENTED not yet implemented."
+	006 Move W8, 3
+	007 Move [X0+60], W8
+	008 Move [X0+36], D0
+	009 Move D0, [23831352]
+	010 Move W8, 0x3F800000
+	011 Move [X0+44], D1
+	012 Move [X0+64], D2
+	013 Move [X0+72], W8
+	014 Move [X0+88], D0
+	015 Call UIBehaviour..ctor, X0
+	016 Return 
+
+Method: System.Void OnEnable()
+
+Disassembly:
+	0x01CE8224 LDR X0, [X0 + 0x5B8]
+	0x01CE8228 BL 0xD1D5B4
+	0x01CE822C ADRP X0, 0x18D000
+	0x01CE8230 LDR X0, [X0 + 0xC0]
+	0x01CE8234 BL 0xD1D5B4
+	0x01CE8238 ADRP X0, 0x18D000
+	0x01CE823C LDR X0, [X0 + 0xC8]
+	0x01CE8240 BL 0xD1D5B4
+	0x01CE8244 ADRP X0, 0x18D000
+	0x01CE8248 LDR X0, [X0 + 0x90]
+	0x01CE824C BL 0xD1D5B4
+	0x01CE8250 MOVZ W8, 0x1
+	0x01CE8254 STRB W8, [X19 + 0xDAD]
+	0x01CE8258 ADRP X29, 0x18D000
+	0x01CE825C ADRP X20, 0x18D000
+	0x01CE8260 ADRP X28, 0x18D000
+	0x01CE8264 ADRP X27, 0x18D000
+	0x01CE8268 ADRP X26, 0x18D000
+	0x01CE826C ADRP X25, 0x18D000
+	0x01CE8270 LDR X29, [X29 + 0xA0]
+	0x01CE8274 LDR X20, [X20 + 0xC0]
+	0x01CE8278 LDR X28, [X28 + 0x98]
+	0x01CE827C LDR X27, [X27 + 0xC8]
+	0x01CE8280 LDR X26, [X26 + 0xB8]
+	0x01CE8284 LDR X25, [X25 + 0xB0]
+	0x01CE8288 LDR X0, [X21]
+	0x01CE828C ADRP X24, 0x176000
+	0x01CE8290 ADRP X23, 0x17A000
+	0x01CE8294 ADRP X22, 0x18D000
+	0x01CE8298 LDR X24, [X24 + 0xED8]
+	0x01CE829C LDR X23, [X23 + 0x5B8]
+	0x01CE82A0 LDR W8, [X0 + 0xE4]
+	0x01CE82A4 LDR X22, [X22 + 0xA8]
+	0x01CE82A8 CBNZ W8, 0x1CE82B4
+	0x01CE82AC BL 0xD1D6E8
+	0x01CE82B0 LDR X0, [X21]
+	0x01CE82B4 LDR X8, [X0 + 0xB8]
+	0x01CE82B8 LDR X0, [X29]
+	0x01CE82BC LDR X19, [X8]
+	0x01CE82C0 BL 0xD1D804
+	0x01CE82C4 LDR X2, [X20]
+	0x01CE82C8 MOV X1, X19
+	0x01CE82CC MOV X3, X31
+	0x01CE82D0 MOV X20, X0
+	0x01CE82D4 BL 0xFEF984
+	0x01CE82D8 LDR X8, [X21]
+	0x01CE82DC LDR X0, [X28]
+	0x01CE82E0 LDR X8, [X8 + 0xB8]
+	0x01CE82E4 LDR X19, [X8]
+	0x01CE82E8 BL 0xD1D804
+	0x01CE82EC LDR X2, [X27]
+	0x01CE82F0 MOV X1, X19
+	0x01CE82F4 MOV X3, X31
+	0x01CE82F8 MOV X21, X0
+
+ISIL:
+	001 Subtract X31, X31, 64
+	002 Move [X31+16], X30
+	003 Move [X31+24], X23
+	004 Move [X31+32], X22
+	005 Move [X31+40], X21
+	006 Move [X31+48], X20
+	007 Move [X31+56], X19
+	008 Move X22, [0x13B908]
+	009 Move W8, [0x37DD79]
+	010 Move X21, [0x13D8F0]
+	011 Move X20, [0x190FF8]
+	012 Move X19, X0
+	013 Move TEMP, X8
+	014 And TEMP, TEMP, 1
+	015 Compare TEMP, 1
+	016 JumpIfEqual {25}
+	017 Move X0, [0x190FF8]
+	018 Call 0xD215B4
+	019 Move X0, [0x13B908]
+	020 Call 0xD215B4
+	021 Move X0, [0x13D8F0]
+	022 Call 0xD215B4
+	023 Move W8, 1
+	024 Move [X23+3449], W8
+	025 Move X0, X19
+	026 Move X1, X31
+	027 Call UIBehaviour.OnEnable, X0
+	028 Move X2, [X22]
+	029 Add X1, X31, 8
+	030 Move X0, X19
+	031 Call 0xF0B840, X0
+	032 Move X8, [X19]
+	033 Move X9, [X31+8]
+	034 Move X0, X19
+	035 Move X10, [X8+584]
+	036 Move X1, [X8+592]
+	037 Move [X19+80], X9
+	038 NotImplemented "Instruction BLR not yet implemented."
+	039 Move X0, [X21]
+	040 Call 0xD21804
+	041 Move X2, [X20]
+	042 Move X1, X19
+	043 Move X3, X31
+	044 Move X20, X0
+	045 Call WillRenderCanvases..ctor, X0, X1, X2
+	046 Move X0, X20
+	047 Move X1, X31
+	048 Call Canvas.add_preWillRenderCanvases, X0
+	049 Move X20, [X31+48]
+	050 Move X19, [X31+56]
+	051 Move X22, [X31+32]
+	052 Move X21, [X31+40]
+	053 Move X30, [X31+16]
+	054 Move X23, [X31+24]
+	055 Add X31, X31, 64
+	056 Return 
+
+Method: System.Void Canvas_preWillRenderCanvases()
+
+Disassembly:
+	0x01CE82FC BL 0xF8389C
+	0x01CE8300 LDR X0, [X26]
+	0x01CE8304 BL 0xD1D804
+	0x01CE8308 LDR X8, [X25]
+
+ISIL:
+	001 Move X8, [X0]
+	002 Move X1, [X8+592]
+	003 Move X2, [X8+584]
+	004 CallNoReturn X2
+
+Method: System.Void OnDisable()
+
+Disassembly:
+	0x01CE830C MOV X1, X20
+	0x01CE8310 MOV X2, X31
+	0x01CE8314 MOV X3, X21
+	0x01CE8318 MOV X4, X31
+	0x01CE831C MOVZ W5, 0x1
+	0x01CE8320 MOVZ W6, 0xA
+	0x01CE8324 MOVZ W7, 0x2710
+	0x01CE8328 MOV X19, X0
+	0x01CE832C STR X8, [X31]
+	0x01CE8330 BL 0x1026B30
+	0x01CE8334 LDR X8, [X24]
+	0x01CE8338 LDR X8, [X8 + 0xB8]
+	0x01CE833C STR X19, [X8]
+	0x01CE8340 LDR X0, [X23]
+	0x01CE8344 BL 0xD1D804
+	0x01CE8348 LDR X2, [X22]
+	0x01CE834C MOV X1, X31
+	0x01CE8350 MOV X3, X31
+	0x01CE8354 MOV X19, X0
+	0x01CE8358 BL 0x1A3F564
+	0x01CE835C MOV X0, X19
+	0x01CE8360 LDP X20, X19, [X31 + 0x60]
+	0x01CE8364 LDP X22, X21, [X31 + 0x50]
+	0x01CE8368 MOV X1, X31
+	0x01CE836C LDP X24, X23, [X31 + 0x40]
+	0x01CE8370 LDP X26, X25, [X31 + 0x30]
+	0x01CE8374 LDP X28, X27, [X31 + 0x20]
+	0x01CE8378 LDP X29, X30, [X31 + 0x10]
+	0x01CE837C ADD X31, X31, 0x70
+	0x01CE8380 B 0x1A3E274
+	0x01CE8384 STP X30, X21, [X31 - 0x20]!
+	0x01CE8388 STP X20, X19, [X31 + 0x10]
+	0x01CE838C ADRP X20, 0x379000
+	0x01CE8390 ADRP X21, 0x176000
+	0x01CE8394 MOV X19, X0
+	0x01CE8398 LDRB W8, [X20 + 0xDAE]
+	0x01CE839C LDR X21, [X21 + 0xED8]
+	0x01CE83A0 TBNZ X8, 0x0, 0x1CE83B8
+	0x01CE83A4 ADRP X0, 0x176000
+	0x01CE83A8 LDR X0, [X0 + 0xED8]
+	0x01CE83AC BL 0xD1D5B4
+	0x01CE83B0 MOVZ W8, 0x1
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move W8, [0x37DD7A]
+	007 Move X21, [0x13D8F0]
+	008 Move X20, [0x190FF8]
+	009 Move X19, X0
+	010 Move TEMP, X8
+	011 And TEMP, TEMP, 1
+	012 Compare TEMP, 1
+	013 JumpIfEqual {20}
+	014 Move X0, [0x190FF8]
+	015 Call 0xD215B4
+	016 Move X0, [0x13D8F0]
+	017 Call 0xD215B4
+	018 Move W8, 1
+	019 Move [X22+3450], W8
+	020 Move S0, 1
+	021 Move X0, X19
+	022 Call CanvasScaler.SetScaleFactor, X0, V0
+	023 Move W8, 0x42C80000
+	024 Move X0, X19
+	025 Move S0, W8
+	026 Call CanvasScaler.SetReferencePixelsPerUnit, X0, V0
+	027 Move X0, [X21]
+	028 Call 0xD21804
+	029 Move X2, [X20]
+	030 Move X1, X19
+	031 Move X3, X31
+	032 Move X20, X0
+	033 Call WillRenderCanvases..ctor, X0, X1, X2
+	034 Move X0, X20
+	035 Move X1, X31
+	036 Call Canvas.remove_preWillRenderCanvases, X0
+	037 Move X0, X19
+	038 Move X20, [X31+32]
+	039 Move X19, [X31+40]
+	040 Move X22, [X31+16]
+	041 Move X21, [X31+24]
+	042 Move X1, X31
+	043 Move X30, [X31+48]
+	044 Call UIBehaviour.OnDisable, X0
+	045 Return 
+
+Method: System.Void Handle()
+
+Disassembly:
+	0x01CE8444 STP X22, X21, [X31 + 0x10]
+	0x01CE8448 STP X20, X19, [X31 + 0x20]
+	0x01CE844C ADRP X20, 0x379000
+	0x01CE8450 ADRP X22, 0x18D000
+	0x01CE8454 MOV X19, X0
+	0x01CE8458 LDRB W8, [X20 + 0xDB0]
+	0x01CE845C LDR X22, [X22 + 0x90]
+	0x01CE8460 TBNZ X8, 0x0, 0x1CE849C
+	0x01CE8464 ADRP X0, 0x18D000
+	0x01CE8468 LDR X0, [X0 + 0xD0]
+	0x01CE846C BL 0xD1D5B4
+	0x01CE8470 ADRP X0, 0x18D000
+	0x01CE8474 LDR X0, [X0 + 0xD8]
+	0x01CE8478 BL 0xD1D5B4
+	0x01CE847C ADRP X0, 0x18D000
+	0x01CE8480 LDR X0, [X0 + 0xE0]
+	0x01CE8484 BL 0xD1D5B4
+	0x01CE8488 ADRP X0, 0x18D000
+	0x01CE848C LDR X0, [X0 + 0x90]
+	0x01CE8490 BL 0xD1D5B4
+	0x01CE8494 MOVZ W8, 0x1
+	0x01CE8498 STRB W8, [X20 + 0xDB0]
+	0x01CE849C LDR X0, [X22]
+	0x01CE84A0 LDR W8, [X0 + 0xE4]
+	0x01CE84A4 CBNZ W8, 0x1CE84B0
+	0x01CE84A8 BL 0xD1D6E8
+	0x01CE84AC LDR X0, [X22]
+	0x01CE84B0 LDR X8, [X0 + 0xB8]
+	0x01CE84B4 LDR X20, [X8 + 0x8]
+	0x01CE84B8 CBNZ X20, 0x1CE850C
+	0x01CE84BC LDR W9, [X0 + 0xE4]
+	0x01CE84C0 CBNZ W9, 0x1CE84D0
+	0x01CE84C4 BL 0xD1D6E8
+	0x01CE84C8 LDR X8, [X22]
+	0x01CE84CC LDR X8, [X8 + 0xB8]
+	0x01CE84D0 ADRP X9, 0x18D000
+	0x01CE84D4 LDR X9, [X9 + 0xD8]
+	0x01CE84D8 LDR X21, [X8]
+	0x01CE84DC LDR X0, [X9]
+	0x01CE84E0 BL 0xD1D804
+	0x01CE84E4 ADRP X8, 0x18D000
+	0x01CE84E8 MOV X1, X21
+	0x01CE84EC MOV X3, X31
+	0x01CE84F0 LDR X8, [X8 + 0xE0]
+	0x01CE84F4 MOV X20, X0
+	0x01CE84F8 LDR X2, [X8]
+	0x01CE84FC BL 0x1033204
+	0x01CE8500 LDR X8, [X22]
+	0x01CE8504 LDR X8, [X8 + 0xB8]
+	0x01CE8508 STR X20, [X8 + 0x8]
+	0x01CE850C CBZ X19, 0x1CE8534
+	0x01CE8510 ADRP X8, 0x18D000
+	0x01CE8514 MOV X0, X19
+	0x01CE8518 MOV X1, X20
+	0x01CE851C LDR X8, [X8 + 0xD0]
+	0x01CE8520 LDP X20, X19, [X31 + 0x20]
+	0x01CE8524 LDP X22, X21, [X31 + 0x10]
+	0x01CE8528 LDR X2, [X8]
+	0x01CE852C LDR X30, [X31], #0x30
+	0x01CE8530 B 0x1014AF0
+	0x01CE8534 BL 0xD1D814
+	0x01CE8538 STP X30, X21, [X31 - 0x20]!
+	0x01CE853C STP X20, X19, [X31 + 0x10]
+	0x01CE8540 ADRP X19, 0x379000
+	0x01CE8544 ADRP X21, 0x176000
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X19, X0
+	006 Move W8, [0x37DD7B]
+	007 Move X20, [0x139A10]
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x139A10]
+	013 Call 0xD215B4
+	014 Move W8, 1
+	015 Move [X21+3451], W8
+	016 Move X0, [X20]
+	017 Move X20, [X19+80]
+	018 Move W8, [X0+228]
+	019 Compare W8, 0
+	020 JumpIfNotEqual {22}
+	021 Call 0xD216E8
+	022 Move X0, X20
+	023 Move X1, X31
+	024 Move X2, X31
+	025 Call Object.op_Equality, X0, X1
+	026 Move TEMP, X0
+	027 And TEMP, TEMP, 1
+	028 Compare TEMP, 1
+	029 JumpIfEqual {64}
+	030 Move X0, [X19+80]
+	031 Compare X0, 0
+	032 JumpIfEqual {75}
+	033 Move X1, X31
+	034 Call Canvas.get_isRootCanvas, X0
+	035 Move TEMP, X0
+	036 And TEMP, TEMP, 1
+	037 Compare TEMP, 1
+	038 JumpIfNotEqual {64}
+	039 Move X0, [X19+80]
+	040 Compare X0, 0
+	041 JumpIfEqual {75}
+	042 Move X1, X31
+	043 Call Canvas.get_renderMode, X0
+	044 NotImplemented "Instruction CMP not yet implemented."
+	045 Move X9, [X19]
+	046 Add X8, X9, 600
+	047 Add X9, X9, 608
+	048 Move X0, X19
+	049 Move X20, [X31+16]
+	050 Move X19, [X31+24]
+	051 Move X1, [X9]
+	052 Move X2, [X8]
+	053 Move X30, [X31+32]
+	054 Move X21, [X31+40]
+	055 CallNoReturn X2
+	056 Move W8, [X19+32]
+	057 NotImplemented "Instruction CMP not yet implemented."
+	058 NotImplemented "Instruction CMP not yet implemented."
+	059 Compare W8, 0
+	060 JumpIfNotEqual {64}
+	061 Move X9, [X19]
+	062 Add X8, X9, 616
+	063 Add X9, X9, 624
+	064 Move X20, [X31+16]
+	065 Move X19, [X31+24]
+	066 Move X30, [X31+32]
+	067 Move X21, [X31+40]
+	068 Return 
+	069 Move X9, [X19]
+	070 Add X8, X9, 632
+	071 Add X9, X9, 640
+	072 Move X9, [X19]
+	073 Add X8, X9, 648
+	074 Add X9, X9, 656
+	075 Call 0xD21814
+
+Method: System.Void HandleWorldCanvas()
+
+Disassembly:
+	0x01CE8548 MOV X20, X0
+	0x01CE854C LDRB W8, [X19 + 0xDB1]
+	0x01CE8550 LDR X21, [X21 + 0xED8]
+	0x01CE8554 TBNZ X8, 0x0, 0x1CE8584
+	0x01CE8558 ADRP X0, 0x176000
+	0x01CE855C LDR X0, [X0 + 0xED8]
+	0x01CE8560 BL 0xD1D5B4
+	0x01CE8564 ADRP X0, 0x18D000
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move S0, [X0+72]
+	004 Move X19, X0
+	005 Call CanvasScaler.SetScaleFactor, X0, V0
+	006 Move S0, [X19+36]
+	007 Move X0, X19
+	008 Move X30, [X31+16]
+	009 Move X19, [X31+24]
+	010 Call CanvasScaler.SetReferencePixelsPerUnit, X0, V0
+	011 Return 
+
+Method: System.Void HandleConstantPixelSize()
+
+Disassembly:
+	0x01CE8568 LDR X0, [X0 + 0xE8]
+	0x01CE856C BL 0xD1D5B4
+	0x01CE8570 ADRP X0, 0x18D000
+	0x01CE8574 LDR X0, [X0 + 0xF0]
+	0x01CE8578 BL 0xD1D5B4
+	0x01CE857C MOVZ W8, 0x1
+	0x01CE8580 STRB W8, [X19 + 0xDB1]
+	0x01CE8584 LDR X0, [X21]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move S0, [X0+40]
+	004 Move X19, X0
+	005 Call CanvasScaler.SetScaleFactor, X0, V0
+	006 Move S0, [X19+36]
+	007 Move X0, X19
+	008 Move X30, [X31+16]
+	009 Move X19, [X31+24]
+	010 Call CanvasScaler.SetReferencePixelsPerUnit, X0, V0
+	011 Return 
+
+Method: System.Void HandleScaleWithScreenSize()
+
+Disassembly:
+	0x01CE8588 LDR W8, [X0 + 0xE4]
+	0x01CE858C CBNZ W8, 0x1CE8598
+	0x01CE8590 BL 0xD1D6E8
+	0x01CE8594 LDR X0, [X21]
+	0x01CE8598 LDR X8, [X0 + 0xB8]
+	0x01CE859C LDR X0, [X8]
+	0x01CE85A0 CBZ X0, 0x1CE86AC
+	0x01CE85A4 ADRP X8, 0x18D000
+	0x01CE85A8 LDR X8, [X8 + 0xE8]
+	0x01CE85AC LDR X1, [X8]
+	0x01CE85B0 BL 0xF1162C
+	0x01CE85B4 CBZ X0, 0x1CE86AC
+	0x01CE85B8 MOV X19, X0
+	0x01CE85BC STR X20, [X0 + 0x10]
+	0x01CE85C0 CBZ X20, 0x1CE86AC
+	0x01CE85C4 LDR X8, [X20]
+	0x01CE85C8 MOV X0, X20
+	0x01CE85CC LDP X9, X1, [X8 + 0x158]
+	0x01CE85D0 BLR X9
+	0x01CE85D4 STR W0, [X19 + 0x18]
+	0x01CE85D8 MOV X0, X19
+	0x01CE85DC MOVZ W1, 0x1
+	0x01CE85E0 BL 0x1CE86B0
+	0x01CE85E4 LDR X8, [X21]
+	0x01CE85E8 LDR X8, [X8 + 0xB8]
+	0x01CE85EC LDR X20, [X8]
+	0x01CE85F0 CBZ X20, 0x1CE86AC
+	0x01CE85F4 ADRP X9, 0x18D000
+	0x01CE85F8 LDR X9, [X9 + 0xF0]
+	0x01CE85FC LDR X8, [X20 + 0x28]
+	0x01CE8600 LDR X21, [X9]
+	0x01CE8604 CBZ X8, 0x1CE861C
+	0x01CE8608 LDR X9, [X8 + 0x18]
+	0x01CE860C LDR X0, [X8 + 0x40]
+	0x01CE8610 MOV X1, X19
+	0x01CE8614 LDR X2, [X8 + 0x28]
+	0x01CE8618 BLR X9
+	0x01CE861C LDR X8, [X20 + 0x40]
+	0x01CE8620 CBZ X8, 0x1CE8668
+	0x01CE8624 LDR X8, [X21 + 0x20]
+	0x01CE8628 MOV X0, X20
+	0x01CE862C LDR X8, [X8 + 0xC0]
+	0x01CE8630 LDR X1, [X8 + 0x90]
+	0x01CE8634 BL 0x1026B0C
+	0x01CE8638 LDR W8, [X20 + 0x38]
+	0x01CE863C CMP W0, W8
+	0x01CE8640 B.GE 0x1CE8670
+	0x01CE8644 LDR X0, [X20 + 0x10]
+	0x01CE8648 CBZ X0, 0x1CE86AC
+	0x01CE864C LDR X8, [X21 + 0x20]
+	0x01CE8650 MOV X1, X19
+	0x01CE8654 LDP X20, X19, [X31 + 0x10]
+	0x01CE8658 LDR X8, [X8 + 0xC0]
+	0x01CE865C LDR X2, [X8 + 0x98]
+	0x01CE8660 LDP X30, X21, [X31], #0x20
+	0x01CE8664 B 0xE231F8
+	0x01CE8668 STR X19, [X20 + 0x40]
+	0x01CE866C B 0x1CE86A0
+	0x01CE8670 LDR W9, [X20 + 0x48]
+	0x01CE8674 LDR X8, [X20 + 0x30]
+	0x01CE8678 SUB W9, W9, 0x1
+	0x01CE867C STR W9, [X20 + 0x48]
+	0x01CE8680 CBZ X8, 0x1CE86A0
+	0x01CE8684 MOV X1, X19
+	0x01CE8688 LDP X20, X19, [X31 + 0x10]
+	0x01CE868C LDR X0, [X8 + 0x40]
+	0x01CE8690 LDR X2, [X8 + 0x28]
+	0x01CE8694 LDR X3, [X8 + 0x18]
+	0x01CE8698 LDP X30, X21, [X31], #0x20
+	0x01CE869C BR X3
+	0x01CE86A0 LDP X20, X19, [X31 + 0x10]
+	0x01CE86A4 LDP X30, X21, [X31], #0x20
+	0x01CE86A8 RET
+	0x01CE86AC BL 0xD1D814
+	0x01CE86B0 STP X30, X23, [X31 - 0x30]!
+	0x01CE86B4 STP X22, X21, [X31 + 0x10]
+	0x01CE86B8 STP X20, X19, [X31 + 0x20]
+	0x01CE86BC ADRP X21, 0x379000
+	0x01CE86C0 MOV W20, W1
+	0x01CE86C4 MOV X19, X0
+	0x01CE86C8 LDRB W8, [X21 + 0xDB2]
+	0x01CE86CC TBNZ X8, 0x0, 0x1CE8720
+	0x01CE86D0 ADRP X0, 0x18D000
+	0x01CE86D4 LDR X0, [X0 + 0xF8]
+	0x01CE86D8 BL 0xD1D5B4
+	0x01CE86DC ADRP X0, 0x18D000
+	0x01CE86E0 LDR X0, [X0 + 0x100]
+	0x01CE86E4 BL 0xD1D5B4
+	0x01CE86E8 ADRP X0, 0x18D000
+	0x01CE86EC LDR X0, [X0 + 0x108]
+	0x01CE86F0 BL 0xD1D5B4
+	0x01CE86F4 ADRP X0, 0x18D000
+	0x01CE86F8 LDR X0, [X0 + 0x110]
+	0x01CE86FC BL 0xD1D5B4
+	0x01CE8700 ADRP X0, 0x18D000
+	0x01CE8704 LDR X0, [X0 + 0x90]
+	0x01CE8708 BL 0xD1D5B4
+	0x01CE870C ADRP X0, 0x18D000
+	0x01CE8710 LDR X0, [X0 + 0x118]
+	0x01CE8714 BL 0xD1D5B4
+	0x01CE8718 MOVZ W8, 0x1
+	0x01CE871C STRB W8, [X21 + 0xDB2]
+	0x01CE8720 CMP W20, 0x1
+	0x01CE8724 B.NE 0x1CE894C
+	0x01CE8728 ADRP X23, 0x18D000
+	0x01CE872C LDR X23, [X23 + 0x90]
+	0x01CE8730 LDR X20, [X19 + 0x10]
+	0x01CE8734 LDR X0, [X23]
+	0x01CE8738 LDR W8, [X0 + 0xE4]
+	0x01CE873C CBNZ W8, 0x1CE8748
+	0x01CE8740 BL 0xD1D6E8
+	0x01CE8744 LDR X0, [X23]
+	0x01CE8748 LDR X8, [X0 + 0xB8]
+	0x01CE874C LDR X21, [X8 + 0x10]
+	0x01CE8750 CBNZ X21, 0x1CE87A4
+	0x01CE8754 LDR W9, [X0 + 0xE4]
+	0x01CE8758 CBNZ W9, 0x1CE8768
+	0x01CE875C BL 0xD1D6E8
+	0x01CE8760 LDR X8, [X23]
+	0x01CE8764 LDR X8, [X8 + 0xB8]
+	0x01CE8768 ADRP X9, 0x18D000
+	0x01CE876C LDR X9, [X9 + 0x118]
+	0x01CE8770 LDR X22, [X8]
+	0x01CE8774 LDR X0, [X9]
+	0x01CE8778 BL 0xD1D804
+	0x01CE877C ADRP X8, 0x18D000
+	0x01CE8780 MOV X1, X22
+	0x01CE8784 MOV X3, X31
+	0x01CE8788 LDR X8, [X8 + 0xF8]
+	0x01CE878C MOV X21, X0
+	0x01CE8790 LDR X2, [X8]
+	0x01CE8794 BL 0x107E300
+	0x01CE8798 LDR X8, [X23]
+	0x01CE879C LDR X8, [X8 + 0xB8]
+	0x01CE87A0 STR X21, [X8 + 0x10]
+	0x01CE87A4 MOV X0, X19
+	0x01CE87A8 MOV X1, X20
+	0x01CE87AC MOV X2, X21
+	0x01CE87B0 BL 0x1CE895C
+	0x01CE87B4 LDR X0, [X23]
+	0x01CE87B8 LDR X20, [X19 + 0x10]
+	0x01CE87BC LDR W8, [X0 + 0xE4]
+
+ISIL:
+	001 Move [X31-64], D10
+	002 Move [X31+16], D9
+	003 Move [X31+24], D8
+	004 Move [X31+32], X30
+	005 Move [X31+40], X21
+	006 Move [X31+48], X20
+	007 Move [X31+56], X19
+	008 Move X19, X0
+	009 Move W8, [0x37DD7C]
+	010 Move TEMP, X8
+	011 And TEMP, TEMP, 1
+	012 Compare TEMP, 1
+	013 JumpIfEqual {18}
+	014 Move X0, [0x16CB58]
+	015 Call 0xD215B4
+	016 Move W8, 1
+	017 Move [X20+3452], W8
+	018 Move X0, [X19+80]
+	019 Compare X0, 0
+	020 JumpIfEqual {151}
+	021 Move X1, X31
+	022 Call Canvas.get_renderingDisplaySize, X0
+	023 Move X0, [X19+80]
+	024 Compare X0, 0
+	025 JumpIfEqual {151}
+	026 Move X1, X31
+	027 Move S9, S0
+	028 Move S8, S1
+	029 Call Canvas.get_targetDisplay, X0
+	030 NotImplemented "Instruction CMP not yet implemented."
+	031 Move W20, W0
+	032 Move X21, [0x16CB58]
+	033 Move X0, [X21]
+	034 Move W8, [X0+228]
+	035 Compare W8, 0
+	036 JumpIfNotEqual {39}
+	037 Call 0xD216E8
+	038 Move X0, [X21]
+	039 Move X8, [X0+184]
+	040 Move X8, [X8]
+	041 Compare X8, 0
+	042 JumpIfEqual {151}
+	043 Move W9, [X8+24]
+	044 NotImplemented "Instruction CMP not yet implemented."
+	045 Move W9, [X0+228]
+	046 Compare W9, 0
+	047 JumpIfNotEqual {54}
+	048 Call 0xD216E8
+	049 Move X8, [X21]
+	050 Move X8, [X8+184]
+	051 Move X8, [X8]
+	052 Compare X8, 0
+	053 JumpIfEqual {151}
+	054 Move W9, [X8+24]
+	055 NotImplemented "Instruction CMP not yet implemented."
+	056 Add X8, X8, W20
+	057 Move X20, [X8+32]
+	058 Compare X20, 0
+	059 JumpIfEqual {151}
+	060 Move X0, X20
+	061 Move X1, X31
+	062 Call Display.get_renderingWidth, X0
+	063 Move W21, W0
+	064 Move X0, X20
+	065 Move X1, X31
+	066 Call Display.get_renderingHeight, X0
+	067 NotImplemented "Instruction SCVTF not yet implemented."
+	068 NotImplemented "Instruction SCVTF not yet implemented."
+	069 Move W8, [X19+52]
+	070 NotImplemented "Instruction CMP not yet implemented."
+	071 NotImplemented "Instruction CMP not yet implemented."
+	072 NotImplemented "Instruction MOVI not yet implemented."
+	073 Compare W8, 0
+	074 JumpIfNotEqual {138}
+	075 Move S10, [X19+44]
+	076 Move W8, [0x376B0E]
+	077 Compare W8, 0
+	078 JumpIfNotEqual {83}
+	079 Move X0, [0x139B40]
+	080 Call 0xD215B4
+	081 Move W8, 1
+	082 Move [X20+2830], W8
+	083 NotImplemented "Instruction FDIV not yet implemented."
+	084 Move X21, [0x139B40]
+	085 Move X0, [X21]
+	086 Move W8, [X0+228]
+	087 Compare W8, 0
+	088 JumpIfNotEqual {90}
+	089 Call 0xD216E8
+	090 NotImplemented "Instruction FCVT not yet implemented."
+	091 Move D1, 2
+	092 Move X0, X31
+	093 Call Math.Log, V0, V1
+	094 Move D9, D0
+	095 Move W8, [0x376B0E]
+	096 Move S10, [X19+48]
+	097 Compare W8, 0
+	098 JumpIfNotEqual {103}
+	099 Move X0, [0x139B40]
+	100 Call 0xD215B4
+	101 Move W8, 1
+	102 Move [X20+2830], W8
+	103 NotImplemented "Instruction FDIV not yet implemented."
+	104 Move X0, [X21]
+	105 NotImplemented "Instruction INVALID not yet implemented."
+	106 Move W8, [X0+228]
+	107 Compare W8, 0
+	108 JumpIfNotEqual {110}
+	109 Call 0xD216E8
+	110 NotImplemented "Instruction FCVT not yet implemented."
+	111 Move D1, 2
+	112 Move X0, X31
+	113 Call Math.Log, V0, V1
+	114 Move S1, 1
+	115 Move S2, [X19+56]
+	116 NotImplemented "Instruction INVALID not yet implemented."
+	117 NotImplemented "Instruction MOVI not yet implemented."
+	118 NotImplemented "Instruction FCMP not yet implemented."
+	119 Subtract S0, S0, S8
+	120 NotImplemented "Instruction FCSEL not yet implemented."
+	121 NotImplemented "Instruction FCMP not yet implemented."
+	122 NotImplemented "Instruction FCSEL not yet implemented."
+	123 Multiply S0, S0, S1
+	124 Add S0, S0, S8
+	125 Call 0x1D1C940
+	126 Move S0, [X19+44]
+	127 Move S1, [X19+48]
+	128 NotImplemented "Instruction FDIV not yet implemented."
+	129 NotImplemented "Instruction FDIV not yet implemented."
+	130 NotImplemented "Instruction FCMP not yet implemented."
+	131 NotImplemented "Instruction FCSEL not yet implemented."
+	132 Move S0, [X19+44]
+	133 Move S1, [X19+48]
+	134 NotImplemented "Instruction FDIV not yet implemented."
+	135 NotImplemented "Instruction FDIV not yet implemented."
+	136 NotImplemented "Instruction FCMP not yet implemented."
+	137 NotImplemented "Instruction FCSEL not yet implemented."
+	138 Move X0, X19
+	139 Call CanvasScaler.SetScaleFactor, X0, V0
+	140 Move S0, [X19+36]
+	141 Move X0, X19
+	142 Move X20, [X31+48]
+	143 Move X19, [X31+56]
+	144 Move X30, [X31+32]
+	145 Move X21, [X31+40]
+	146 Move D9, [X31+16]
+	147 Move D8, [X31+24]
+	148 Move V10, [X31+64]
+	149 Call CanvasScaler.SetReferencePixelsPerUnit, X0, V0
+	150 Return 
+	151 Call 0xD21814
+	152 Call 0xD2181C
+
+Method: System.Void HandleConstantPhysicalSize()
+
+Disassembly:
+	0x01CE87C0 CBNZ W8, 0x1CE87CC
+	0x01CE87C4 BL 0xD1D6E8
+	0x01CE87C8 LDR X0, [X23]
+	0x01CE87CC LDR X8, [X0 + 0xB8]
+	0x01CE87D0 LDR X21, [X8 + 0x18]
+	0x01CE87D4 CBNZ X21, 0x1CE8828
+	0x01CE87D8 LDR W9, [X0 + 0xE4]
+	0x01CE87DC CBNZ W9, 0x1CE87EC
+	0x01CE87E0 BL 0xD1D6E8
+	0x01CE87E4 LDR X8, [X23]
+	0x01CE87E8 LDR X8, [X8 + 0xB8]
+	0x01CE87EC ADRP X9, 0x18D000
+	0x01CE87F0 LDR X9, [X9 + 0x118]
+	0x01CE87F4 LDR X22, [X8]
+	0x01CE87F8 LDR X0, [X9]
+	0x01CE87FC BL 0xD1D804
+	0x01CE8800 ADRP X8, 0x18D000
+	0x01CE8804 MOV X1, X22
+	0x01CE8808 MOV X3, X31
+	0x01CE880C LDR X8, [X8 + 0x100]
+	0x01CE8810 MOV X21, X0
+	0x01CE8814 LDR X2, [X8]
+	0x01CE8818 BL 0x107E300
+	0x01CE881C LDR X8, [X23]
+	0x01CE8820 LDR X8, [X8 + 0xB8]
+	0x01CE8824 STR X21, [X8 + 0x18]
+
+ISIL:
+	001 Move [X31-32], D8
+	002 Move [X31+16], X30
+	003 Move [X31+24], X19
+	004 Move X19, X0
+	005 Move X0, X31
+	006 Call Screen.get_dpi
+	007 NotImplemented "Instruction FCMP not yet implemented."
+	008 Move S0, [X19+64]
+	009 Move W8, [X19+60]
+	010 Move S8, 1
+	011 NotImplemented "Instruction CMP not yet implemented."
+	012 Add X9, X9, 2924
+	013 Move V8, [X9]
+	014 NotImplemented "Instruction FDIV not yet implemented."
+	015 Move X0, X19
+	016 Call CanvasScaler.SetScaleFactor, X0, V0
+	017 Move S0, [X19+36]
+	018 Move S1, [X19+68]
+	019 Move X0, X19
+	020 Move X30, [X31+16]
+	021 Move X19, [X31+24]
+	022 Multiply S0, S8, S0
+	023 NotImplemented "Instruction FDIV not yet implemented."
+	024 Move V8, [X31+32]
+	025 Call CanvasScaler.SetReferencePixelsPerUnit, X0, V0
+	026 Return 
+
+Method: System.Void SetScaleFactor(System.Single scaleFactor)
+
+Disassembly:
+	0x01CE83B4 STRB W8, [X20 + 0xDAE]
+	0x01CE83B8 LDR X0, [X21]
+	0x01CE83BC LDR W8, [X0 + 0xE4]
+	0x01CE83C0 CBNZ W8, 0x1CE83C8
+	0x01CE83C4 BL 0xD1D6E8
+	0x01CE83C8 MOV X0, X19
+	0x01CE83CC LDP X20, X19, [X31 + 0x10]
+	0x01CE83D0 LDP X30, X21, [X31], #0x20
+	0x01CE83D4 B 0x1CE37E8
+	0x01CE83D8 LDR X0, [X0 + 0x10]
+	0x01CE83DC RET
+	0x01CE83E0 STP X30, X21, [X31 - 0x20]!
+	0x01CE83E4 STP X20, X19, [X31 + 0x10]
+	0x01CE83E8 ADRP X21, 0x379000
+	0x01CE83EC ADRP X20, 0x135000
+	0x01CE83F0 MOV X19, X0
+	0x01CE83F4 LDRB W8, [X21 + 0xDAF]
+	0x01CE83F8 LDR X20, [X20 + 0xA10]
+	0x01CE83FC TBNZ X8, 0x0, 0x1CE8414
+	0x01CE8400 ADRP X0, 0x135000
+
+ISIL:
+	001 Move [X31-32], D8
+	002 Move [X31+16], X30
+	003 Move [X31+24], X19
+	004 Move S1, [X0+88]
+	005 Move S8, S0
+	006 NotImplemented "Instruction FABD not yet implemented."
+	007 Move S1, [23838592]
+	008 NotImplemented "Instruction FCMP not yet implemented."
+	009 Move X19, X0
+	010 Move X0, [X0+80]
+	011 Compare X0, 0
+	012 JumpIfEqual {21}
+	013 Move S0, S8
+	014 Move X1, X31
+	015 Call Canvas.set_scaleFactor, X0, V0
+	016 Move [X19+88], S8
+	017 Move X30, [X31+16]
+	018 Move X19, [X31+24]
+	019 Move V8, [X31+32]
+	020 Return 
+	021 Call 0xD21814
+
+Method: System.Void SetReferencePixelsPerUnit(System.Single referencePixelsPerUnit)
+
+Disassembly:
+	0x01CE8404 LDR X0, [X0 + 0xA10]
+	0x01CE8408 BL 0xD1D5B4
+	0x01CE840C MOVZ W8, 0x1
+	0x01CE8410 STRB W8, [X21 + 0xDAF]
+	0x01CE8414 LDR X0, [X20]
+	0x01CE8418 LDR X19, [X19 + 0x10]
+	0x01CE841C LDR W8, [X0 + 0xE4]
+	0x01CE8420 CBNZ W8, 0x1CE8428
+	0x01CE8424 BL 0xD1D6E8
+	0x01CE8428 MOV X0, X19
+	0x01CE842C LDP X20, X19, [X31 + 0x10]
+	0x01CE8430 MOV X1, X31
+	0x01CE8434 MOV X2, X31
+	0x01CE8438 LDP X30, X21, [X31], #0x20
+	0x01CE843C B 0x1A33320
+	0x01CE8440 STR X30, [X31 - 0x30]!
+
+ISIL:
+	001 Move [X31-32], D8
+	002 Move [X31+16], X30
+	003 Move [X31+24], X19
+	004 Move S1, [X0+92]
+	005 NotImplemented "Instruction FCMP not yet implemented."
+	006 Move X19, X0
+	007 Move X0, [X0+80]
+	008 Compare X0, 0
+	009 JumpIfEqual {18}
+	010 Move X1, X31
+	011 Move S8, S0
+	012 Call Canvas.set_referencePixelsPerUnit, X0, V0
+	013 Move [X19+92], S8
+	014 Move X30, [X31+16]
+	015 Move X19, [X31+24]
+	016 Move V8, [X31+32]
+	017 Return 
+	018 Call 0xD21814
+

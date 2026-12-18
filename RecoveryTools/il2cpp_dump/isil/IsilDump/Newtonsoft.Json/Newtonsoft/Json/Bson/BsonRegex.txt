@@ -1,0 +1,128 @@
+Type: Newtonsoft.Json.Bson.BsonRegex
+
+Method: System.Void set_Pattern(Newtonsoft.Json.Bson.BsonString value)
+
+Disassembly:
+	0x013A16B0 CBNZ W9, 0x13A16C0
+	0x013A16B4 BL 0xD1D6E8
+
+ISIL:
+	001 Move [X0+24], X1
+	002 Return 
+
+Method: System.Void set_Options(Newtonsoft.Json.Bson.BsonString value)
+
+Disassembly:
+	0x013A16B8 LDR X8, [X25]
+	0x013A16BC LDR X8, [X8 + 0xB8]
+
+ISIL:
+	001 Move [X0+32], X1
+	002 Return 
+
+Method: System.Void .ctor(System.String pattern, System.String options)
+
+Disassembly:
+	0x013A16C0 ADRP X9, 0xA99000
+	0x013A16C4 LDR X9, [X9 + 0x978]
+	0x013A16C8 LDR X24, [X8]
+	0x013A16CC LDR X0, [X9]
+	0x013A16D0 BL 0xD1D804
+	0x013A16D4 ADRP X8, 0xA99000
+	0x013A16D8 MOV X1, X24
+	0x013A16DC MOV X3, X31
+	0x013A16E0 LDR X8, [X8 + 0x988]
+	0x013A16E4 MOV X23, X0
+	0x013A16E8 LDR X2, [X8]
+	0x013A16EC BL 0xFB76F4
+	0x013A16F0 LDR X8, [X25]
+	0x013A16F4 LDR X8, [X8 + 0xB8]
+	0x013A16F8 STR X23, [X8 + 0x8]
+	0x013A16FC LDR X2, [X27]
+	0x013A1700 MOV X0, X22
+	0x013A1704 MOV X1, X23
+	0x013A1708 BL 0xEF99A8
+	0x013A170C LDR X8, [X26]
+	0x013A1710 MOV X23, X0
+	0x013A1714 MOV X0, X8
+	0x013A1718 BL 0xD1D804
+	0x013A171C MOV X1, X20
+	0x013A1720 MOV X2, X19
+	0x013A1724 MOV X22, X0
+	0x013A1728 BL 0x13A17F8
+	0x013A172C LDR X19, [X21 + 0x10]
+	0x013A1730 CBZ X19, 0x13A17CC
+	0x013A1734 ADRP X8, 0xA7F000
+	0x013A1738 MOVZ W1, 0x2
+	0x013A173C LDR X8, [X8 + 0x738]
+	0x013A1740 LDR X0, [X8]
+	0x013A1744 BL 0xD1D658
+	0x013A1748 CBZ X0, 0x13A17F4
+	0x013A174C MOV X20, X0
+	0x013A1750 CBZ X23, 0x13A1768
+	0x013A1754 LDR X8, [X20]
+	0x013A1758 MOV X0, X23
+	0x013A175C LDR X1, [X8 + 0x40]
+	0x013A1760 BL 0xD1D6EC
+	0x013A1764 CBZ X0, 0x13A17E8
+
+ISIL:
+	001 Move [X31-64], X30
+	002 Move [X31+16], X24
+	003 Move [X31+24], X23
+	004 Move [X31+32], X22
+	005 Move [X31+40], X21
+	006 Move [X31+48], X20
+	007 Move [X31+56], X19
+	008 Move X19, X2
+	009 Move W8, [0xCBB9B9]
+	010 Move X23, [0xA9D6F0]
+	011 Move X21, X1
+	012 Move X20, X0
+	013 Move TEMP, X8
+	014 And TEMP, TEMP, 1
+	015 Compare TEMP, 1
+	016 JumpIfEqual {21}
+	017 Move X0, [0xA9D6F0]
+	018 Call 0xD215B4
+	019 Move W8, 1
+	020 Move [X22+2489], W8
+	021 Move X0, X20
+	022 Move X1, X31
+	023 Call Object..ctor, X0
+	024 Move X0, [X23]
+	025 Call 0xD21804
+	026 Move X1, X31
+	027 Move X22, X0
+	028 Call Object..ctor, X0
+	029 Move X0, [X23]
+	030 Move W24, 2
+	031 Move [X22+24], X21
+	032 NotImplemented "Instruction STRH not yet implemented."
+	033 Move [X20+24], X22
+	034 Call 0xD21804
+	035 Move X1, X31
+	036 Move X21, X0
+	037 Call Object..ctor, X0
+	038 Move [X21+24], X19
+	039 NotImplemented "Instruction STRH not yet implemented."
+	040 Move X24, [X31+16]
+	041 Move X23, [X31+24]
+	042 Move [X20+32], X21
+	043 Move X20, [X31+48]
+	044 Move X19, [X31+56]
+	045 Move X22, [X31+32]
+	046 Move X21, [X31+40]
+	047 Move X30, [X31+64]
+	048 Return 
+
+Method: Newtonsoft.Json.Bson.BsonType get_Type()
+
+Disassembly:
+	0x013A1768 LDR W8, [X20 + 0x18]
+	0x013A176C CBZ X8, 0x13A17E4
+
+ISIL:
+	001 Move W0, 11
+	002 Return X0
+

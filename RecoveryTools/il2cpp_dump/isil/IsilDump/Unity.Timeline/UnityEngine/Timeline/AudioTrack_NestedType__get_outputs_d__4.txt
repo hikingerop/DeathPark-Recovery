@@ -1,0 +1,324 @@
+Type: UnityEngine.Timeline.AudioTrack+<get_outputs>d__4
+
+Method: System.Void .ctor(System.Int32 <>1__state)
+
+Disassembly:
+	0x019BC5E0 BL 0x1299E38
+	0x019BC5E4 ADRP X0, 0x4A4000
+	0x019BC5E8 LDR X0, [X0 + 0x138]
+	0x019BC5EC BL 0xD1D5C8
+	0x019BC5F0 MOV X1, X0
+	0x019BC5F4 MOV X0, X19
+	0x019BC5F8 BL 0xD1D6D8
+	0x019BC5FC LDR X0, [X0 + 0x18]
+	0x019BC600 RET
+	0x019BC604 STR X30, [X31 - 0x20]!
+	0x019BC608 STP X20, X19, [X31 + 0x10]
+	0x019BC60C ADRP X20, 0x69F000
+	0x019BC610 MOV X19, X0
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W19, W1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Object..ctor, X0
+	008 Move X0, X31
+	009 Move [X20+16], W19
+	010 Call Environment.get_CurrentManagedThreadId
+	011 Move [X20+56], W0
+	012 Move X20, [X31+16]
+	013 Move X19, [X31+24]
+	014 Move X30, [X31+32]
+	015 Return 
+
+Method: System.Void System.IDisposable.Dispose()
+
+Disassembly:
+	0x019BC6FC STR X30, [X31 + 0x8]
+
+ISIL:
+	001 Return 
+
+Method: System.Boolean MoveNext()
+
+Disassembly:
+	0x019BC700 STP X24, X23, [X31 + 0x10]
+	0x019BC704 STP X22, X21, [X31 + 0x20]
+	0x019BC708 STP X20, X19, [X31 + 0x30]
+	0x019BC70C ADRP X20, 0x69F000
+	0x019BC710 MOV X19, X0
+	0x019BC714 LDRB W8, [X20 + 0xB66]
+	0x019BC718 TBNZ X8, 0x0, 0x19BC730
+	0x019BC71C ADRP X0, 0x46D000
+	0x019BC720 LDR X0, [X0 + 0xB30]
+	0x019BC724 BL 0xD1D5B4
+	0x019BC728 MOVZ W8, 0x1
+	0x019BC72C STRB W8, [X20 + 0xB66]
+	0x019BC730 CBZ X19, 0x19BC898
+	0x019BC734 MOV X0, X19
+	0x019BC738 MOV X1, X31
+	0x019BC73C BL 0x19F2AD8
+	0x019BC740 CBZ X0, 0x19BC898
+	0x019BC744 LDR W8, [X0 + 0x18]
+	0x019BC748 MOV X19, X0
+	0x019BC74C CBZ W8, 0x19BC858
+	0x019BC750 FMOV S8, 1
+	0x019BC754 MOV W21, W31
+	0x019BC758 ADD X22, X19, 0x20
+	0x019BC75C MOVZ W23, 0x1C
+	0x019BC760 MOVZ W24, 0x7F800000
+	0x019BC764 CMP W21, W8
+	0x019BC768 B.CS 0x19BC894
+	0x019BC76C SMADDL X20, X21, X23, X22
+	0x019BC770 MOV X1, X31
+	0x019BC774 MOV X0, X20
+	0x019BC778 BL 0x19F26A0
+	0x019BC77C FMOV S1, W24
+	0x019BC780 FCMP S0, S1
+
+ISIL:
+	001 Subtract X31, X31, 64
+	002 Move [X31+32], X30
+	003 Move [X31+40], X21
+	004 Move [X31+48], X20
+	005 Move [X31+56], X19
+	006 Move W21, [X0+16]
+	007 Move X19, X0
+	008 Compare W21, 0
+	009 JumpIfEqual {14}
+	010 NotImplemented "Instruction CMP not yet implemented."
+	011 Move TEMP, 0
+	012 Not TEMP
+	013 Move W8, TEMP
+	014 Move X20, [X19+64]
+	015 Move TEMP, 0
+	016 Not TEMP
+	017 Move W8, TEMP
+	018 Move [X19+16], W8
+	019 Compare X20, 0
+	020 JumpIfEqual {42}
+	021 Move X0, X20
+	022 Move X1, X31
+	023 Call Object.get_name, X0
+	024 Add X8, X31, 0
+	025 Move X1, X20
+	026 Move X2, X31
+	027 Call AudioPlayableBinding.Create, X0, X1
+	028 Move V0, [X31]
+	029 Move V1, [X31+16]
+	030 Move W8, 1
+	031 Move [X19+24], V0
+	032 Move [X19+40], V1
+	033 Move [X19+16], W8
+	034 NotImplemented "Instruction CMP not yet implemented."
+	035 Move X20, [X31+48]
+	036 Move X19, [X31+56]
+	037 Move X30, [X31+32]
+	038 Move X21, [X31+40]
+	039 NotImplemented "Instruction CSET not yet implemented."
+	040 Add X31, X31, 64
+	041 Return X0
+	042 Call 0xD21814
+
+Method: UnityEngine.Playables.PlayableBinding System.Collections.Generic.IEnumerator<UnityEngine.Playables.PlayableBinding>.get_Current()
+
+Disassembly:
+	0x019BC784 B.EQ 0x19BC7BC
+	0x019BC788 LDR W8, [X19 + 0x18]
+	0x019BC78C CMP W21, W8
+	0x019BC790 B.CS 0x19BC894
+
+ISIL:
+	001 NotImplemented "Instruction LDUR not yet implemented."
+	002 NotImplemented "Instruction LDUR not yet implemented."
+	003 Move [X8], V0
+	004 Move [X8+8], V1
+	005 Return X0
+
+Method: System.Void System.Collections.IEnumerator.Reset()
+
+Disassembly:
+	0x019BC794 MOV X0, X20
+	0x019BC798 MOV X1, X31
+	0x019BC79C BL 0x19F26A0
+	0x019BC7A0 LDR W8, [X19 + 0x18]
+	0x019BC7A4 CMP W21, W8
+	0x019BC7A8 B.CS 0x19BC894
+	0x019BC7AC FNEG S0, S0
+	0x019BC7B0 MOV X0, X20
+	0x019BC7B4 MOV X1, X31
+	0x019BC7B8 BL 0x19F26A8
+	0x019BC7BC LDR W8, [X19 + 0x18]
+	0x019BC7C0 CMP W21, W8
+	0x019BC7C4 B.CS 0x19BC894
+	0x019BC7C8 MOV X0, X20
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X0, [0x4659F0]
+	004 Call 0xD215C8
+	005 Call 0xD21804
+	006 Move X1, X31
+	007 Move X19, X0
+	008 Call NotSupportedException..ctor, X0
+	009 Move X0, [0x4A7F28]
+	010 Call 0xD215C8
+	011 Move X1, X0
+	012 Move X0, X19
+	013 Call 0xD216D8
+
+Method: System.Object System.Collections.IEnumerator.get_Current()
+
+Disassembly:
+	0x019BC7CC MOV X1, X31
+	0x019BC7D0 BL 0x19F26B0
+	0x019BC7D4 FMOV S1, W24
+	0x019BC7D8 FCMP S0, S1
+	0x019BC7DC B.EQ 0x19BC814
+	0x019BC7E0 LDR W8, [X19 + 0x18]
+	0x019BC7E4 CMP W21, W8
+	0x019BC7E8 B.CS 0x19BC894
+	0x019BC7EC MOV X0, X20
+	0x019BC7F0 MOV X1, X31
+	0x019BC7F4 BL 0x19F26B0
+	0x019BC7F8 LDR W8, [X19 + 0x18]
+	0x019BC7FC CMP W21, W8
+	0x019BC800 B.CS 0x19BC894
+	0x019BC804 FNEG S0, S0
+	0x019BC808 MOV X0, X20
+	0x019BC80C MOV X1, X31
+	0x019BC810 BL 0x19F26B8
+	0x019BC814 LDR W8, [X19 + 0x18]
+	0x019BC818 CMP W21, W8
+	0x019BC81C B.CS 0x19BC894
+	0x019BC820 MOV X0, X20
+	0x019BC824 MOV X1, X31
+	0x019BC828 BL 0x19F2690
+
+ISIL:
+	001 Subtract X31, X31, 64
+	002 Move [X31+32], X30
+	003 Move [X31+40], X21
+	004 Move [X31+48], X20
+	005 Move [X31+56], X19
+	006 Move X19, X0
+	007 Move W8, [0x6A3B4E]
+	008 Move X20, [0x4A78A0]
+	009 Move TEMP, X8
+	010 And TEMP, TEMP, 1
+	011 Compare TEMP, 1
+	012 JumpIfEqual {17}
+	013 Move X0, [0x4A78A0]
+	014 Call 0xD215B4
+	015 Move W8, 1
+	016 Move [X21+2894], W8
+	017 NotImplemented "Instruction LDUR not yet implemented."
+	018 NotImplemented "Instruction LDUR not yet implemented."
+	019 Add X1, X31, 0
+	020 Move X0, [X20]
+	021 Move [X31], V0
+	022 Move [X31+8], V1
+	023 Call 0xD216F0
+	024 Move X20, [X31+48]
+	025 Move X19, [X31+56]
+	026 Move X30, [X31+32]
+	027 Move X21, [X31+40]
+	028 Add X31, X31, 64
+	029 Return X0
+
+Method: System.Collections.Generic.IEnumerator`1<UnityEngine.Playables.PlayableBinding> System.Collections.Generic.IEnumerable<UnityEngine.Playables.PlayableBinding>.GetEnumerator()
+
+Disassembly:
+	0x019BC82C LDR W8, [X19 + 0x18]
+	0x019BC830 CMP W21, W8
+	0x019BC834 B.CS 0x19BC894
+	0x019BC838 FSUB S0, S8, S0
+	0x019BC83C MOV X0, X20
+	0x019BC840 MOV X1, X31
+	0x019BC844 BL 0x19F2698
+	0x019BC848 LDR W8, [X19 + 0x18]
+	0x019BC84C ADD W21, W21, 0x1
+	0x019BC850 CMP W21, W8
+	0x019BC854 B.NE 0x19BC764
+	0x019BC858 ADRP X8, 0x46D000
+	0x019BC85C LDR X8, [X8 + 0xB30]
+	0x019BC860 LDR X0, [X8]
+	0x019BC864 BL 0xD1D804
+	0x019BC868 MOV X1, X19
+	0x019BC86C MOV X2, X31
+	0x019BC870 MOV X20, X0
+	0x019BC874 BL 0x19F351C
+	0x019BC878 MOV X0, X20
+	0x019BC87C LDP X20, X19, [X31 + 0x30]
+	0x019BC880 LDP X22, X21, [X31 + 0x20]
+	0x019BC884 LDR X30, [X31 + 0x8]
+	0x019BC888 LDP X24, X23, [X31 + 0x10]
+	0x019BC88C LDR V8, [X31], #0x40
+	0x019BC890 RET
+	0x019BC894 BL 0xD1D81C
+	0x019BC898 BL 0xD1D814
+	0x019BC89C ADRP X8, 0xFFFFFFFFFEC6D000
+	0x019BC8A0 LDR D0, [X8 + 0x640]
+	0x019BC8A4 RET
+	0x019BC8A8 STR X1, [X0]
+	0x019BC8AC RET
+	0x019BC8B0 STR X1, [X0]
+	0x019BC8B4 RET
+	0x019BC8B8 STR D8, [X31 - 0x30]!
+	0x019BC8BC STP X30, X21, [X31 + 0x10]
+	0x019BC8C0 STP X20, X19, [X31 + 0x20]
+	0x019BC8C4 FMOV D8, D0
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X0
+	005 Move W8, [0x6A3B4F]
+	006 Move TEMP, X8
+	007 And TEMP, TEMP, 1
+	008 Compare TEMP, 1
+	009 JumpIfEqual {14}
+	010 Move X0, [0x4A7F18]
+	011 Call 0xD215B4
+	012 Move W8, 1
+	013 Move [X20+2895], W8
+	014 Move W8, [X19+16]
+	015 Add W31, W8, 2
+	016 Move W20, [X19+56]
+	017 Move X0, X31
+	018 Call Environment.get_CurrentManagedThreadId
+	019 NotImplemented "Instruction CMP not yet implemented."
+	020 Move [X19+16], W31
+	021 Move X8, [0x4A7F18]
+	022 Move X0, [X8]
+	023 Call 0xD21804
+	024 Move X1, X31
+	025 Move X20, X0
+	026 Call Object..ctor, X0
+	027 Move X0, X31
+	028 Move [X20+16], W31
+	029 Call Environment.get_CurrentManagedThreadId
+	030 Move X8, [X19+64]
+	031 Move X19, X20
+	032 Move [X20+56], W0
+	033 Move [X20+64], X8
+	034 Move X0, X19
+	035 Move X20, [X31+16]
+	036 Move X19, [X31+24]
+	037 Move X30, [X31+32]
+	038 Return X0
+
+Method: System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator()
+
+Disassembly:
+	0x019BC8C8 ADRP X20, 0x69F000
+
+ISIL:
+	001 Call <get_outputs>d__4.System.Collections.Generic.IEnumerable<UnityEngine.Playables.PlayableBinding>.GetEnumerator, X0
+	002 Return X0
+

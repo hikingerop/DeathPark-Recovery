@@ -1,0 +1,5219 @@
+Type: UnityEngine.Rendering.ComputeCommandBuffer
+
+Method: System.Void .ctor(UnityEngine.Rendering.CommandBuffer wrapped, UnityEngine.Rendering.RenderGraphModule.RenderGraphPass executingPass, System.Boolean isAsync)
+
+Disassembly:
+	0x018E1484 MOV X0, X22
+
+ISIL:
+	001 Call BaseCommandBuffer..ctor, X0, X1, X2, X3
+	002 Return 
+
+Method: System.Void SetInvertCulling(System.Boolean invertCulling)
+
+Disassembly:
+	0x018E148C MOV X2, X31
+	0x018E1490 BL 0x1978874
+	0x018E1494 CBZ X23, 0x18E14DC
+	0x018E1498 LDUR V0, [X31 + 0x28]
+	0x018E149C LDUR V1, [X31 + 0x38]
+	0x018E14A0 ADD X3, X31, 0x0
+	0x018E14A4 LDR X8, [X31 + 0x48]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {8}
+	004 And W1, W1, 1
+	005 Move X2, X31
+	006 Call CommandBuffer.SetInvertCulling, X0, X1
+	007 Return 
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+
+Method: System.Void SetComputeFloatParam(UnityEngine.ComputeShader computeShader, System.Int32 nameID, System.Single val)
+
+Disassembly:
+	0x018E14A8 MOV X0, X23
+	0x018E14AC MOV X1, X20
+	0x018E14B0 MOV X2, X19
+	0x018E14B4 MOV X4, X31
+	0x018E14B8 STP V0, V1, [X31]
+	0x018E14BC STR X8, [X31 + 0x20]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X3, X31
+	005 Call CommandBuffer.SetComputeFloatParam, X0, X1, X2, V0
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void SetComputeIntParam(UnityEngine.ComputeShader computeShader, System.Int32 nameID, System.Int32 val)
+
+Disassembly:
+	0x018E14C0 BL 0x1A5D858
+	0x018E14C4 LDP X20, X19, [X31 + 0x80]
+	0x018E14C8 LDP X22, X21, [X31 + 0x70]
+	0x018E14CC LDP X24, X23, [X31 + 0x60]
+	0x018E14D0 LDP X30, X25, [X31 + 0x50]
+	0x018E14D4 ADD X31, X31, 0x90
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X4, X31
+	005 Call CommandBuffer.SetComputeIntParam, X0, X1, X2, X3
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void SetComputeVectorParam(UnityEngine.ComputeShader computeShader, System.Int32 nameID, UnityEngine.Vector4 val)
+
+Disassembly:
+	0x018E14D8 RET
+	0x018E14DC BL 0xD1D814
+	0x018E14E0 SUB X31, X31, 0x90
+	0x018E14E4 STP X30, X25, [X31 + 0x50]
+	0x018E14E8 STP X24, X23, [X31 + 0x60]
+	0x018E14EC STP X22, X21, [X31 + 0x70]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X3, X31
+	005 Call CommandBuffer.SetComputeVectorParam, X0, X1, X2, X3
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void SetComputeVectorArrayParam(UnityEngine.ComputeShader computeShader, System.Int32 nameID, UnityEngine.Vector4[] values)
+
+Disassembly:
+	0x018E14F0 STP X20, X19, [X31 + 0x80]
+	0x018E14F4 ADRP X25, 0x77A000
+	0x018E14F8 ADRP X24, 0x578000
+	0x018E14FC MOV X21, X4
+	0x018E1500 LDRB W8, [X25 + 0x30E]
+	0x018E1504 LDR X24, [X24 + 0xD48]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X4, X31
+	005 Call CommandBuffer.SetComputeVectorArrayParam, X0, X1, X2, X3
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void SetComputeMatrixParam(UnityEngine.ComputeShader computeShader, System.Int32 nameID, UnityEngine.Matrix4x4 val)
+
+Disassembly:
+	0x018E1508 MOV X22, X3
+	0x018E150C MOV W19, W2
+	0x018E1510 MOV X20, X1
+	0x018E1514 MOV X23, X0
+	0x018E1518 TBNZ X8, 0x0, 0x18E1530
+	0x018E151C ADRP X0, 0x578000
+	0x018E1520 LDR X0, [X0 + 0xD48]
+	0x018E1524 BL 0xD1D5B4
+	0x018E1528 MOVZ W8, 0x1
+	0x018E152C STRB W8, [X25 + 0x30E]
+	0x018E1530 LDR X0, [X24]
+	0x018E1534 LDR X23, [X23 + 0x10]
+	0x018E1538 LDR W8, [X0 + 0xE4]
+	0x018E153C CBNZ W8, 0x18E1544
+	0x018E1540 BL 0xD1D6E8
+
+ISIL:
+	001 Subtract X31, X31, 80
+	002 Move [X31+64], X30
+	003 Move X0, [X0+16]
+	004 Compare X0, 0
+	005 JumpIfEqual {20}
+	006 Move V0, [X3]
+	007 Move V1, [X3+16]
+	008 Move X4, X31
+	009 Move [X31], V0
+	010 Move [X31+8], V1
+	011 Move V0, [X3+32]
+	012 Move V2, [X3+48]
+	013 Add X3, X31, 0
+	014 Move [X31+32], V0
+	015 Move [X31+40], V2
+	016 Call CommandBuffer.SetComputeMatrixParam, X0, X1, X2, X3
+	017 Move X30, [X31+64]
+	018 Add X31, X31, 80
+	019 Return 
+	020 Call 0xD21814
+
+Method: System.Void SetComputeMatrixArrayParam(UnityEngine.ComputeShader computeShader, System.Int32 nameID, UnityEngine.Matrix4x4[] values)
+
+Disassembly:
+	0x018E1544 ADD X8, X31, 0x28
+	0x018E1548 MOV X0, X22
+	0x018E154C MOV X1, X21
+	0x018E1550 MOV X2, X31
+	0x018E1554 BL 0x1978874
+	0x018E1558 CBZ X23, 0x18E15A0
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X4, X31
+	005 Call CommandBuffer.SetComputeMatrixArrayParam, X0, X1, X2, X3
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void SetViewport(UnityEngine.Rect pixelRect)
+
+Disassembly:
+	0x018E155C LDUR V0, [X31 + 0x28]
+	0x018E1560 LDUR V1, [X31 + 0x38]
+	0x018E1564 ADD X3, X31, 0x0
+	0x018E1568 LDR X8, [X31 + 0x48]
+	0x018E156C MOV X0, X23
+	0x018E1570 MOV X1, X20
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X1, X31
+	005 Call CommandBuffer.SetViewport, X0, X1
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void EnableScissorRect(UnityEngine.Rect scissor)
+
+Disassembly:
+	0x018E1574 MOV W2, W19
+	0x018E1578 MOV X4, X31
+	0x018E157C STP V0, V1, [X31]
+	0x018E1580 STR X8, [X31 + 0x20]
+	0x018E1584 BL 0x1A5D894
+	0x018E1588 LDP X20, X19, [X31 + 0x80]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X1, X31
+	005 Call CommandBuffer.EnableScissorRect, X0, X1
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void DisableScissorRect()
+
+Disassembly:
+	0x018E158C LDP X22, X21, [X31 + 0x70]
+	0x018E1590 LDP X24, X23, [X31 + 0x60]
+	0x018E1594 LDP X30, X25, [X31 + 0x50]
+	0x018E1598 ADD X31, X31, 0x90
+	0x018E159C RET
+	0x018E15A0 BL 0xD1D814
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X1, X31
+	005 Call CommandBuffer.DisableScissorRect, X0
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void SetGlobalFloat(System.Int32 nameID, System.Single value)
+
+Disassembly:
+	0x018E15A4 LDR X0, [X0 + 0x10]
+	0x018E15A8 CBZ X0, 0x18E15B4
+	0x018E15AC MOV X3, X31
+	0x018E15B0 B 0x1A5D898
+	0x018E15B4 STR X30, [X31 - 0x10]!
+	0x018E15B8 BL 0xD1D814
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X2, X31
+	005 Call CommandBuffer.SetGlobalFloat, X0, X1, V0
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void SetGlobalInt(System.Int32 nameID, System.Int32 value)
+
+Disassembly:
+	0x018E15BC LDR X0, [X0 + 0x10]
+	0x018E15C0 CBZ X0, 0x18E15CC
+	0x018E15C4 MOV X3, X31
+	0x018E15C8 B 0x1A5D8DC
+	0x018E15CC STR X30, [X31 - 0x10]!
+	0x018E15D0 BL 0xD1D814
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X3, X31
+	005 Call CommandBuffer.SetGlobalInt, X0, X1, X2
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void SetGlobalInteger(System.Int32 nameID, System.Int32 value)
+
+Disassembly:
+	0x018E15D4 LDR X0, [X0 + 0x10]
+	0x018E15D8 CBZ X0, 0x18E15E4
+	0x018E15DC MOV X4, X31
+	0x018E15E0 B 0x1A5D8E0
+	0x018E15E4 STR X30, [X31 - 0x10]!
+	0x018E15E8 BL 0xD1D814
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X3, X31
+	005 Call CommandBuffer.SetGlobalInteger, X0, X1, X2
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void SetGlobalVector(System.Int32 nameID, UnityEngine.Vector4 value)
+
+Disassembly:
+	0x018E15EC LDR X0, [X0 + 0x10]
+	0x018E15F0 CBZ X0, 0x18E15FC
+	0x018E15F4 MOV X4, X31
+	0x018E15F8 B 0x1A5D91C
+	0x018E15FC STR X30, [X31 - 0x10]!
+	0x018E1600 BL 0xD1D814
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X2, X31
+	005 Call CommandBuffer.SetGlobalVector, X0, X1, X2
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void SetGlobalColor(System.Int32 nameID, UnityEngine.Color value)
+
+Disassembly:
+	0x018E1604 LDR X0, [X0 + 0x10]
+	0x018E1608 CBZ X0, 0x18E1614
+	0x018E160C MOV X4, X31
+	0x018E1610 B 0x1A5D920
+	0x018E1614 STR X30, [X31 - 0x10]!
+	0x018E1618 BL 0xD1D814
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X2, X31
+	005 Call CommandBuffer.SetGlobalColor, X0, X1, X2
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void SetGlobalMatrix(System.Int32 nameID, UnityEngine.Matrix4x4 value)
+
+Disassembly:
+	0x018E161C LDR X0, [X0 + 0x10]
+	0x018E1620 CBZ X0, 0x18E162C
+	0x018E1624 MOV X4, X31
+	0x018E1628 B 0x1A5D95C
+	0x018E162C STR X30, [X31 - 0x10]!
+	0x018E1630 BL 0xD1D814
+	0x018E1634 LDR X0, [X0 + 0x10]
+	0x018E1638 CBZ X0, 0x18E1644
+	0x018E163C MOV X4, X31
+	0x018E1640 B 0x1A5D960
+	0x018E1644 STR X30, [X31 - 0x10]!
+	0x018E1648 BL 0xD1D814
+	0x018E164C LDR X0, [X0 + 0x10]
+	0x018E1650 CBZ X0, 0x18E165C
+	0x018E1654 MOV X4, X31
+
+ISIL:
+	001 Subtract X31, X31, 80
+	002 Move [X31+64], X30
+	003 Move X0, [X0+16]
+	004 Compare X0, 0
+	005 JumpIfEqual {20}
+	006 Move V0, [X2]
+	007 Move V1, [X2+16]
+	008 Move X3, X31
+	009 Move [X31], V0
+	010 Move [X31+8], V1
+	011 Move V0, [X2+32]
+	012 Move V2, [X2+48]
+	013 Add X2, X31, 0
+	014 Move [X31+32], V0
+	015 Move [X31+40], V2
+	016 Call CommandBuffer.SetGlobalMatrix, X0, X1, X2
+	017 Move X30, [X31+64]
+	018 Add X31, X31, 80
+	019 Return 
+	020 Call 0xD21814
+
+Method: System.Void EnableShaderKeyword(System.String keyword)
+
+Disassembly:
+	0x018E1658 B 0x1A5D99C
+	0x018E165C STR X30, [X31 - 0x10]!
+	0x018E1660 BL 0xD1D814
+	0x018E1664 LDR X0, [X0 + 0x10]
+	0x018E1668 CBZ X0, 0x18E1674
+	0x018E166C MOV X3, X31
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X2, X31
+	005 Call CommandBuffer.EnableShaderKeyword, X0, X1
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void EnableKeyword(in UnityEngine.Rendering.GlobalKeyword keyword)
+
+Disassembly:
+	0x018E1670 B 0x1A5D9A0
+	0x018E1674 STR X30, [X31 - 0x10]!
+	0x018E1678 BL 0xD1D814
+	0x018E167C LDR X0, [X0 + 0x10]
+	0x018E1680 CBZ X0, 0x18E168C
+	0x018E1684 MOV X3, X31
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X2, X31
+	005 Call CommandBuffer.EnableKeyword, X0, X1
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void EnableKeyword(UnityEngine.Material material, in UnityEngine.Rendering.LocalKeyword keyword)
+
+Disassembly:
+	0x018E1688 B 0x1A5DA04
+	0x018E168C STR X30, [X31 - 0x10]!
+	0x018E1690 BL 0xD1D814
+	0x018E1694 LDR X0, [X0 + 0x10]
+	0x018E1698 CBZ X0, 0x18E16A4
+	0x018E169C MOV X4, X31
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X3, X31
+	005 Call CommandBuffer.EnableKeyword, X0, X1, X2
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void EnableKeyword(UnityEngine.ComputeShader computeShader, in UnityEngine.Rendering.LocalKeyword keyword)
+
+Disassembly:
+	0x018E16A0 B 0x1A5DA08
+	0x018E16A4 STR X30, [X31 - 0x10]!
+	0x018E16A8 BL 0xD1D814
+	0x018E16AC LDR X0, [X0 + 0x10]
+	0x018E16B0 CBZ X0, 0x18E16BC
+	0x018E16B4 MOV X4, X31
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X3, X31
+	005 Call CommandBuffer.EnableKeyword, X0, X1, X2
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void DisableShaderKeyword(System.String keyword)
+
+Disassembly:
+	0x018E16B8 B 0x1A5DA44
+	0x018E16BC STR X30, [X31 - 0x10]!
+	0x018E16C0 BL 0xD1D814
+	0x018E16C4 SUB X31, X31, 0x50
+	0x018E16C8 STR X30, [X31 + 0x40]
+	0x018E16CC LDR X0, [X0 + 0x10]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X2, X31
+	005 Call CommandBuffer.DisableShaderKeyword, X0, X1
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void DisableKeyword(in UnityEngine.Rendering.GlobalKeyword keyword)
+
+Disassembly:
+	0x018E16D0 CBZ X0, 0x18E16FC
+	0x018E16D4 LDP V0, V1, [X3]
+	0x018E16D8 MOV X4, X31
+	0x018E16DC STP V0, V1, [X31]
+	0x018E16E0 LDP V0, V2, [X3 + 0x20]
+	0x018E16E4 ADD X3, X31, 0x0
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X2, X31
+	005 Call CommandBuffer.DisableKeyword, X0, X1
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void DisableKeyword(UnityEngine.Material material, in UnityEngine.Rendering.LocalKeyword keyword)
+
+Disassembly:
+	0x018E16E8 STP V0, V2, [X31 + 0x20]
+	0x018E16EC BL 0x1A5DA48
+	0x018E16F0 LDR X30, [X31 + 0x40]
+	0x018E16F4 ADD X31, X31, 0x50
+	0x018E16F8 RET
+	0x018E16FC BL 0xD1D814
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X3, X31
+	005 Call CommandBuffer.DisableKeyword, X0, X1, X2
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void DisableKeyword(UnityEngine.ComputeShader computeShader, in UnityEngine.Rendering.LocalKeyword keyword)
+
+Disassembly:
+	0x018E1700 SUB X31, X31, 0x50
+	0x018E1704 STR X30, [X31 + 0x40]
+	0x018E1708 LDR X0, [X0 + 0x10]
+	0x018E170C CBZ X0, 0x18E1738
+	0x018E1710 LDP V0, V1, [X3]
+	0x018E1714 MOV X4, X31
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X3, X31
+	005 Call CommandBuffer.DisableKeyword, X0, X1, X2
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void SetKeyword(in UnityEngine.Rendering.GlobalKeyword keyword, System.Boolean value)
+
+Disassembly:
+	0x018E1718 STP V0, V1, [X31]
+	0x018E171C LDP V0, V2, [X3 + 0x20]
+	0x018E1720 ADD X3, X31, 0x0
+	0x018E1724 STP V0, V2, [X31 + 0x20]
+	0x018E1728 BL 0x1A5DAA0
+	0x018E172C LDR X30, [X31 + 0x40]
+	0x018E1730 ADD X31, X31, 0x50
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {8}
+	004 And W2, W2, 1
+	005 Move X3, X31
+	006 Call CommandBuffer.SetKeyword, X0, X1, X2
+	007 Return 
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+
+Method: System.Void SetKeyword(UnityEngine.Material material, in UnityEngine.Rendering.LocalKeyword keyword, System.Boolean value)
+
+Disassembly:
+	0x018E1734 RET
+	0x018E1738 BL 0xD1D814
+	0x018E173C LDR X0, [X0 + 0x10]
+	0x018E1740 CBZ X0, 0x18E174C
+	0x018E1744 MOV X4, X31
+	0x018E1748 B 0x1A5DACC
+	0x018E174C STR X30, [X31 - 0x10]!
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {8}
+	004 And W3, W3, 1
+	005 Move X4, X31
+	006 Call CommandBuffer.SetKeyword, X0, X1, X2, X3
+	007 Return 
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+
+Method: System.Void SetKeyword(UnityEngine.ComputeShader computeShader, in UnityEngine.Rendering.LocalKeyword keyword, System.Boolean value)
+
+Disassembly:
+	0x018E1750 BL 0xD1D814
+	0x018E1754 LDR X0, [X0 + 0x10]
+	0x018E1758 CBZ X0, 0x18E1764
+	0x018E175C MOV X4, X31
+	0x018E1760 B 0x1A5DB08
+	0x018E1764 STR X30, [X31 - 0x10]!
+	0x018E1768 BL 0xD1D814
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {8}
+	004 And W3, W3, 1
+	005 Move X4, X31
+	006 Call CommandBuffer.SetKeyword, X0, X1, X2, X3
+	007 Return 
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+
+Method: System.Void SetViewProjectionMatrices(UnityEngine.Matrix4x4 view, UnityEngine.Matrix4x4 proj)
+
+Disassembly:
+	0x018E176C LDR X0, [X0 + 0x10]
+	0x018E1770 CBZ X0, 0x18E177C
+	0x018E1774 MOV X7, X31
+	0x018E1778 B 0x1A5DB0C
+	0x018E177C STR X30, [X31 - 0x10]!
+	0x018E1780 BL 0xD1D814
+	0x018E1784 SUB X31, X31, 0x50
+	0x018E1788 STR X30, [X31 + 0x40]
+	0x018E178C LDR X0, [X0 + 0x10]
+	0x018E1790 CBZ X0, 0x18E17BC
+	0x018E1794 LDP V0, V1, [X2]
+	0x018E1798 MOV X7, X31
+	0x018E179C STP V0, V1, [X31]
+	0x018E17A0 LDP V0, V2, [X2 + 0x20]
+	0x018E17A4 ADD X2, X31, 0x0
+	0x018E17A8 STP V0, V2, [X31 + 0x20]
+	0x018E17AC BL 0x1A5DB10
+	0x018E17B0 LDR X30, [X31 + 0x40]
+	0x018E17B4 ADD X31, X31, 0x50
+	0x018E17B8 RET
+
+ISIL:
+	001 Subtract X31, X31, 144
+	002 Move [X31+128], X30
+	003 Move X0, [X0+16]
+	004 Compare X0, 0
+	005 JumpIfEqual {29}
+	006 Move V0, [X1]
+	007 Move V1, [X1+16]
+	008 Move X3, X31
+	009 Move [X31+64], V0
+	010 Move [X31+72], V1
+	011 Move V0, [X1+32]
+	012 Move V2, [X1+48]
+	013 Add X1, X31, 64
+	014 Move [X31+96], V0
+	015 Move [X31+104], V2
+	016 Move V1, [X2]
+	017 Move V0, [X2+16]
+	018 Move [X31], V1
+	019 Move [X31+8], V0
+	020 Move V2, [X2+32]
+	021 Move V0, [X2+48]
+	022 Add X2, X31, 0
+	023 Move [X31+32], V2
+	024 Move [X31+40], V0
+	025 Call CommandBuffer.SetViewProjectionMatrices, X0, X1, X2
+	026 Move X30, [X31+128]
+	027 Add X31, X31, 144
+	028 Return 
+	029 Call 0xD21814
+
+Method: System.Void SetGlobalDepthBias(System.Single bias, System.Single slopeBias)
+
+Disassembly:
+	0x018E17BC BL 0xD1D814
+	0x018E17C0 SUB X31, X31, 0x50
+	0x018E17C4 STR X30, [X31 + 0x40]
+	0x018E17C8 LDR X0, [X0 + 0x10]
+	0x018E17CC CBZ X0, 0x18E17F8
+	0x018E17D0 LDP V0, V1, [X2]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X1, X31
+	005 Call CommandBuffer.SetGlobalDepthBias, X0, V0, V1
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void SetGlobalFloatArray(System.Int32 nameID, System.Single[] values)
+
+Disassembly:
+	0x018E17D4 MOV X6, X31
+	0x018E17D8 STP V0, V1, [X31]
+	0x018E17DC LDP V0, V2, [X2 + 0x20]
+	0x018E17E0 ADD X2, X31, 0x0
+	0x018E17E4 STP V0, V2, [X31 + 0x20]
+	0x018E17E8 BL 0x1A5DD40
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X3, X31
+	005 Call CommandBuffer.SetGlobalFloatArray, X0, X1, X2
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void SetGlobalVectorArray(System.Int32 nameID, UnityEngine.Vector4[] values)
+
+Disassembly:
+	0x018E17EC LDR X30, [X31 + 0x40]
+	0x018E17F0 ADD X31, X31, 0x50
+	0x018E17F4 RET
+	0x018E17F8 BL 0xD1D814
+	0x018E17FC SUB X31, X31, 0x50
+	0x018E1800 STR X30, [X31 + 0x40]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X3, X31
+	005 Call CommandBuffer.SetGlobalVectorArray, X0, X1, X2
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void SetGlobalMatrixArray(System.Int32 nameID, UnityEngine.Matrix4x4[] values)
+
+Disassembly:
+	0x018E1804 LDR X0, [X0 + 0x10]
+	0x018E1808 CBZ X0, 0x18E1834
+	0x018E180C LDP V0, V1, [X2]
+	0x018E1810 MOV X5, X31
+	0x018E1814 STP V0, V1, [X31]
+	0x018E1818 LDP V0, V2, [X2 + 0x20]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X3, X31
+	005 Call CommandBuffer.SetGlobalMatrixArray, X0, X1, X2
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void SetLateLatchProjectionMatrices(UnityEngine.Matrix4x4[] projectionMat)
+
+Disassembly:
+	0x018E181C ADD X2, X31, 0x0
+	0x018E1820 STP V0, V2, [X31 + 0x20]
+	0x018E1824 BL 0x1A5DD70
+	0x018E1828 LDR X30, [X31 + 0x40]
+	0x018E182C ADD X31, X31, 0x50
+	0x018E1830 RET
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X2, X31
+	005 Call CommandBuffer.SetLateLatchProjectionMatrices, X0, X1
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void MarkLateLatchMatrixShaderPropertyID(UnityEngine.Rendering.CameraLateLatchMatrixType matrixPropertyType, System.Int32 shaderPropertyID)
+
+Disassembly:
+	0x018E1834 BL 0xD1D814
+	0x018E1838 SUB X31, X31, 0x50
+	0x018E183C STR X30, [X31 + 0x40]
+	0x018E1840 LDR X0, [X0 + 0x10]
+	0x018E1844 CBZ X0, 0x18E1870
+	0x018E1848 LDP V0, V1, [X2]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X3, X31
+	005 Call CommandBuffer.MarkLateLatchMatrixShaderPropertyID, X0, X1, X2
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void UnmarkLateLatchMatrix(UnityEngine.Rendering.CameraLateLatchMatrixType matrixPropertyType)
+
+Disassembly:
+	0x018E184C MOV X4, X31
+	0x018E1850 STP V0, V1, [X31]
+	0x018E1854 LDP V0, V2, [X2 + 0x20]
+	0x018E1858 ADD X2, X31, 0x0
+	0x018E185C STP V0, V2, [X31 + 0x20]
+	0x018E1860 BL 0x1A5DDA4
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X2, X31
+	005 Call CommandBuffer.UnmarkLateLatchMatrix, X0, X1
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void BeginSample(System.String name)
+
+Disassembly:
+	0x018E1864 LDR X30, [X31 + 0x40]
+	0x018E1868 ADD X31, X31, 0x50
+	0x018E186C RET
+	0x018E1870 BL 0xD1D814
+	0x018E1874 STR X30, [X31 - 0x10]!
+	0x018E1878 LDR X0, [X0 + 0x10]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X2, X31
+	005 Call CommandBuffer.BeginSample, X0, X1
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void EndSample(System.String name)
+
+Disassembly:
+	0x018E187C CBZ X0, 0x18E188C
+	0x018E1880 STR X31, [X31 + 0x10]
+	0x018E1884 LDR X30, [X31], #0x10
+	0x018E1888 B 0x1A5DDDC
+	0x018E188C BL 0xD1D814
+	0x018E1890 LDR X0, [X0 + 0x10]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X2, X31
+	005 Call CommandBuffer.EndSample, X0, X1
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void BeginSample(UnityEngine.Profiling.CustomSampler sampler)
+
+Disassembly:
+	0x018E1894 CBZ X0, 0x18E18A0
+	0x018E1898 MOV X5, X31
+	0x018E189C B 0x1A5DE84
+	0x018E18A0 STR X30, [X31 - 0x10]!
+	0x018E18A4 BL 0xD1D814
+	0x018E18A8 LDR X0, [X0 + 0x10]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X2, X31
+	005 Call CommandBuffer.BeginSample, X0, X1
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void EndSample(UnityEngine.Profiling.CustomSampler sampler)
+
+Disassembly:
+	0x018E18AC CBZ X0, 0x18E18B8
+	0x018E18B0 MOV X4, X31
+	0x018E18B4 B 0x1A5E044
+	0x018E18B8 STR X30, [X31 - 0x10]!
+	0x018E18BC BL 0xD1D814
+	0x018E18C0 LDR X0, [X0 + 0x10]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X2, X31
+	005 Call CommandBuffer.EndSample, X0, X1
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void BeginSample(Unity.Profiling.ProfilerMarker marker)
+
+Disassembly:
+	0x018E18C4 CBZ X0, 0x18E18D0
+
+ISIL:
+	001 Return 
+
+Method: System.Void EndSample(Unity.Profiling.ProfilerMarker marker)
+
+Disassembly:
+	0x018E18C8 MOV X3, X31
+
+ISIL:
+	001 Return 
+
+Method: System.Void IncrementUpdateCount(UnityEngine.Rendering.RenderTargetIdentifier dest)
+
+Disassembly:
+	0x018E18CC B 0x1A5E04C
+	0x018E18D0 STR X30, [X31 - 0x10]!
+	0x018E18D4 BL 0xD1D814
+	0x018E18D8 SUB X31, X31, 0x30
+	0x018E18DC STR X30, [X31 + 0x20]
+	0x018E18E0 LDR X0, [X0 + 0x10]
+	0x018E18E4 CBZ X0, 0x18E1910
+	0x018E18E8 LDR V0, [X1]
+	0x018E18EC LDR X8, [X1 + 0x10]
+	0x018E18F0 ADD X1, X31, 0x0
+	0x018E18F4 MOV X2, X31
+	0x018E18F8 STR V0, [X31]
+	0x018E18FC STR X8, [X31 + 0x10]
+	0x018E1900 BL 0x1A5E058
+	0x018E1904 LDR X30, [X31 + 0x20]
+
+ISIL:
+	001 Subtract X31, X31, 64
+	002 Move [X31+48], X30
+	003 Move X0, [X0+16]
+	004 Compare X0, 0
+	005 JumpIfEqual {18}
+	006 Move V0, [X1]
+	007 Move V1, [X1+16]
+	008 Move X2, X31
+	009 Move X8, [X1+32]
+	010 Add X1, X31, 0
+	011 Move [X31], V0
+	012 Move [X31+8], V1
+	013 Move [X31+32], X8
+	014 Call CommandBuffer.IncrementUpdateCount, X0, X1
+	015 Move X30, [X31+48]
+	016 Add X31, X31, 64
+	017 Return 
+	018 Call 0xD21814
+
+Method: System.Void SetBufferData(UnityEngine.ComputeBuffer buffer, System.Array data)
+
+Disassembly:
+	0x018E1908 ADD X31, X31, 0x30
+	0x018E190C RET
+	0x018E1910 BL 0xD1D814
+	0x018E1914 SUB X31, X31, 0x60
+	0x018E1918 STR X30, [X31 + 0x50]
+	0x018E191C LDR X0, [X0 + 0x10]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X3, X31
+	005 Call CommandBuffer.SetBufferData, X0, X1, X2
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void SetBufferData(UnityEngine.ComputeBuffer buffer, System.Collections.Generic.List`1<T> data)
+
+Disassembly:
+	0x00F0C6C8 TBNZ X9, 0x0, 0xF0C6D4
+	0x00F0C6CC BL 0xD54BD8
+	0x00F0C6D0 LDR X8, [X19 + 0x38]
+	0x00F0C6D4 LDR X1, [X8 + 0x40]
+	0x00F0C6D8 LDUR X2, [X29 - 0x70]
+	0x00F0C6DC SUB X4, X29, 0x28
+	0x00F0C6E0 LDUR X3, [X29 - 0x48]
+	0x00F0C6E4 SUB X5, X29, 0x14
+	0x00F0C6E8 STUR X23, [X29 - 0x28]
+	0x00F0C6EC BL 0xD1E1E8
+	0x00F0C6F0 LDUR W8, [X29 - 0x14]
+	0x00F0C6F4 TBNZ X8, 0x1F, 0xF0C608
+	0x00F0C6F8 SXTW X8, W26
+	0x00F0C6FC LDUR X0, [X29 - 0x40]
+	0x00F0C700 MOV W1, W31
+	0x00F0C704 MOV X2, X20
+	0x00F0C708 STUR X8, [X29 - 0x90]
+	0x00F0C70C BL 0x1D186C0
+	0x00F0C710 MOV X0, X24
+	0x00F0C714 MOV W1, W31
+	0x00F0C718 MOV X2, X22
+	0x00F0C71C BL 0x1D186C0
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move X8, [X3+56]
+	007 Move X21, X3
+	008 Move X19, X2
+	009 Move X20, X1
+	010 Move X22, X0
+	011 Compare X8, 0
+	012 JumpIfNotEqual {15}
+	013 Move X0, X21
+	014 Call 0xD58C34
+	015 Move X0, [X22+16]
+	016 Compare X0, 0
+	017 JumpIfEqual {29}
+	018 Move X8, [X21+56]
+	019 Move X1, X20
+	020 Move X2, X19
+	021 Move X20, [X31+32]
+	022 Move X19, [X31+40]
+	023 Move X22, [X31+16]
+	024 Move X21, [X31+24]
+	025 Move X3, [X8+8]
+	026 Move X30, [X31+48]
+	027 Call 0xF0AB18, X0, X1, X2
+	028 Return 
+	029 Call 0xD21814
+
+Method: System.Void SetBufferData(UnityEngine.ComputeBuffer buffer, Unity.Collections.NativeArray`1<T> data)
+
+Disassembly:
+	0x00F0C720 LDR X21, [X19 + 0x38]
+	0x00F0C724 LDR X20, [X21 + 0x8]
+	0x00F0C728 LDR X8, [X20 + 0x38]
+	0x00F0C72C CBNZ X8, 0xF0C740
+	0x00F0C730 MOV X0, X20
+	0x00F0C734 BL 0xD54C34
+	0x00F0C738 LDR X8, [X20 + 0x38]
+	0x00F0C73C LDR X21, [X19 + 0x38]
+	0x00F0C740 LDR X8, [X8]
+	0x00F0C744 SUB W25, W25, 0x1
+	0x00F0C748 LDUR X9, [X29 - 0x38]
+	0x00F0C74C MOV X0, X27
+	0x00F0C750 LDRSW X8, [X8 + 0xFC]
+	0x00F0C754 NOP
+	0x00F0C758 SMADDL X1, X8, X25, X9
+	0x00F0C75C AND X2, X8, 0x0
+	0x00F0C760 BL 0x1D185E0
+	0x00F0C764 LDUR X20, [X29 - 0x50]
+	0x00F0C768 LDUR X0, [X29 - 0x40]
+	0x00F0C76C MOV X1, X27
+	0x00F0C770 MOV X2, X20
+	0x00F0C774 BL 0x1D185E0
+	0x00F0C778 LDR X0, [X21]
+	0x00F0C77C ADD X8, X0, 0x135
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31-40], X23
+	003 Move [X31+16], X22
+	004 Move [X31+24], X21
+	005 Move [X31+32], X20
+	006 Move [X31+40], X19
+	007 Move X8, [X4+56]
+	008 Move X22, X4
+	009 Move X19, X3
+	010 Move X20, X2
+	011 Move X21, X1
+	012 Move X23, X0
+	013 Compare X8, 0
+	014 JumpIfNotEqual {17}
+	015 Move X0, X22
+	016 Call 0xD58C34
+	017 Move X0, [X23+16]
+	018 Compare X0, 0
+	019 JumpIfEqual {33}
+	020 Move X8, [X22+56]
+	021 Move X1, X21
+	022 Move X2, X20
+	023 Move X3, X19
+	024 Move X20, [X31+32]
+	025 Move X19, [X31+40]
+	026 Move X22, [X31+16]
+	027 Move X21, [X31+24]
+	028 Move X4, [X8+8]
+	029 Move X30, [X31+48]
+	030 Move X23, [X31+56]
+	031 Call 0xF0ACFC, X0, X1, X2
+	032 Return 
+	033 Call 0xD21814
+
+Method: System.Void SetBufferData(UnityEngine.ComputeBuffer buffer, System.Array data, System.Int32 managedBufferStartIndex, System.Int32 graphicsBufferStartIndex, System.Int32 count)
+
+Disassembly:
+	0x018E1920 CBZ X0, 0x18E194C
+	0x018E1924 LDP V0, V1, [X1]
+	0x018E1928 STP V0, V1, [X31 + 0x10]
+	0x018E192C LDP V0, V2, [X1 + 0x20]
+	0x018E1930 ADD X1, X31, 0x10
+	0x018E1934 STR X31, [X31]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X6, X31
+	005 Call CommandBuffer.SetBufferData, X0, X1, X2, X3, X4, X5
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void SetBufferData(UnityEngine.ComputeBuffer buffer, System.Collections.Generic.List`1<T> data, System.Int32 managedBufferStartIndex, System.Int32 graphicsBufferStartIndex, System.Int32 count)
+
+Disassembly:
+	0x00F0C838 MOV X0, X21
+	0x00F0C83C BL 0x1D185E0
+	0x00F0C840 LDR X8, [X19 + 0x38]
+	0x00F0C844 LDR X8, [X8 + 0x48]
+	0x00F0C848 STUR X21, [X29 - 0x28]
+	0x00F0C84C STUR X8, [X29 - 0x88]
+	0x00F0C850 LDR X8, [X8 + 0x38]
+	0x00F0C854 CBNZ X8, 0xF0C86C
+	0x00F0C858 LDUR X0, [X29 - 0x88]
+	0x00F0C85C BL 0xD54C34
+	0x00F0C860 LDUR X8, [X29 - 0x88]
+	0x00F0C864 LDUR X21, [X29 - 0x98]
+	0x00F0C868 LDR X8, [X8 + 0x38]
+	0x00F0C86C LDR X8, [X8]
+	0x00F0C870 SXTW X9, W25
+	0x00F0C874 LDUR X11, [X29 - 0x38]
+	0x00F0C878 LDRSW X10, [X8 + 0xFC]
+	0x00F0C87C LDR W8, [X8 + 0x28]
+	0x00F0C880 NOP
+	0x00F0C884 SMADDL X0, X10, X9, X11
+	0x00F0C888 CMP W8, 0x0
+	0x00F0C88C SUB X8, X29, 0x28
+	0x00F0C890 CSEL X1, X21, X8, LT
+	0x00F0C894 AND X2, X10, 0x0
+	0x00F0C898 BL 0x1D18660
+	0x00F0C89C LDUR X8, [X29 - 0x88]
+	0x00F0C8A0 LDR X8, [X8 + 0x38]
+	0x00F0C8A4 LDR X0, [X8]
+	0x00F0C8A8 ADD X8, X0, 0x135
+	0x00F0C8AC LDRH W8, [X8]
+
+ISIL:
+	001 Move [X31-64], X30
+	002 Move [X31-56], X25
+	003 Move [X31+16], X24
+	004 Move [X31+24], X23
+	005 Move [X31+32], X22
+	006 Move [X31+40], X21
+	007 Move [X31+48], X20
+	008 Move [X31+56], X19
+	009 Move X8, [X6+56]
+	010 Move X23, X6
+	011 Move W19, W5
+	012 Move W20, W4
+	013 Move W21, W3
+	014 Move X22, X2
+	015 Move X24, X1
+	016 Move X25, X0
+	017 Compare X8, 0
+	018 JumpIfNotEqual {21}
+	019 Move X0, X23
+	020 Call 0xD58C34
+	021 Move X0, [X25+16]
+	022 Compare X0, 0
+	023 JumpIfEqual {41}
+	024 Move X8, [X23+56]
+	025 Move X1, X24
+	026 Move X2, X22
+	027 Move W3, W21
+	028 Move W4, W20
+	029 Move W5, W19
+	030 Move X20, [X31+48]
+	031 Move X19, [X31+56]
+	032 Move X6, [X8+8]
+	033 Move X22, [X31+32]
+	034 Move X21, [X31+40]
+	035 Move X24, [X31+16]
+	036 Move X23, [X31+24]
+	037 Move X30, [X31+64]
+	038 Move X25, [X31+72]
+	039 Call 0xF0B020, X0, X1, X2, X3, X4, X5
+	040 Return 
+	041 Call 0xD21814
+
+Method: System.Void SetBufferData(UnityEngine.ComputeBuffer buffer, Unity.Collections.NativeArray`1<T> data, System.Int32 nativeBufferStartIndex, System.Int32 graphicsBufferStartIndex, System.Int32 count)
+
+Disassembly:
+	0x00F0C8B0 TBNZ X8, 0x0, 0xF0C8B8
+	0x00F0C8B4 BL 0xD54BD8
+	0x00F0C8B8 LDUR X21, [X29 - 0xA0]
+	0x00F0C8BC LDUR X1, [X29 - 0x40]
+	0x00F0C8C0 MOV X2, X20
+	0x00F0C8C4 MOV X0, X21
+	0x00F0C8C8 BL 0x1D185E0
+	0x00F0C8CC LDR X8, [X19 + 0x38]
+	0x00F0C8D0 LDR X8, [X8 + 0x48]
+	0x00F0C8D4 STUR X21, [X29 - 0x28]
+	0x00F0C8D8 STUR X8, [X29 - 0x88]
+	0x00F0C8DC LDR X8, [X8 + 0x38]
+	0x00F0C8E0 CBNZ X8, 0xF0C8F8
+	0x00F0C8E4 LDUR X0, [X29 - 0x88]
+	0x00F0C8E8 BL 0xD54C34
+	0x00F0C8EC LDUR X8, [X29 - 0x88]
+	0x00F0C8F0 LDUR X21, [X29 - 0xA0]
+	0x00F0C8F4 LDR X8, [X8 + 0x38]
+	0x00F0C8F8 LDR X8, [X8]
+	0x00F0C8FC LDUR X11, [X29 - 0x90]
+	0x00F0C900 LDUR X10, [X29 - 0x38]
+	0x00F0C904 LDRSW X9, [X8 + 0xFC]
+	0x00F0C908 LDR W8, [X8 + 0x28]
+	0x00F0C90C NOP
+	0x00F0C910 SMADDL X0, X9, X11, X10
+	0x00F0C914 CMP W8, 0x0
+	0x00F0C918 SUB X8, X29, 0x28
+	0x00F0C91C CSEL X1, X21, X8, LT
+	0x00F0C920 AND X2, X9, 0x0
+	0x00F0C924 BL 0x1D18660
+	0x00F0C928 LDUR X8, [X29 - 0x88]
+	0x00F0C92C LDR X8, [X8 + 0x38]
+	0x00F0C930 LDR X0, [X8]
+	0x00F0C934 ADD X8, X0, 0x135
+
+ISIL:
+	001 Move [X31-80], X30
+	002 Move [X31+16], X26
+	003 Move [X31+24], X25
+	004 Move [X31+32], X24
+	005 Move [X31+40], X23
+	006 Move [X31+48], X22
+	007 Move [X31+56], X21
+	008 Move [X31+64], X20
+	009 Move [X31+72], X19
+	010 Move X8, [X7+56]
+	011 Move X23, X7
+	012 Move W19, W6
+	013 Move W20, W5
+	014 Move W21, W4
+	015 Move X22, X3
+	016 Move X24, X2
+	017 Move X25, X1
+	018 Move X26, X0
+	019 Compare X8, 0
+	020 JumpIfNotEqual {23}
+	021 Move X0, X23
+	022 Call 0xD58C34
+	023 Move X0, [X26+16]
+	024 Compare X0, 0
+	025 JumpIfEqual {45}
+	026 Move X8, [X23+56]
+	027 Move X1, X25
+	028 Move X2, X24
+	029 Move X3, X22
+	030 Move W4, W21
+	031 Move W5, W20
+	032 Move W6, W19
+	033 Move X20, [X31+64]
+	034 Move X19, [X31+72]
+	035 Move X22, [X31+48]
+	036 Move X21, [X31+56]
+	037 Move X7, [X8+8]
+	038 Move X24, [X31+32]
+	039 Move X23, [X31+40]
+	040 Move X26, [X31+16]
+	041 Move X25, [X31+24]
+	042 Move X30, [X31+80]
+	043 Call 0xF0B2C0, X0, X1, X2, X3, X4, X5
+	044 Return 
+	045 Call 0xD21814
+
+Method: System.Void SetBufferCounterValue(UnityEngine.ComputeBuffer buffer, System.UInt32 counterValue)
+
+Disassembly:
+	0x018E1938 STP V0, V2, [X31 + 0x30]
+	0x018E193C BL 0x1A5E084
+	0x018E1940 LDR X30, [X31 + 0x50]
+	0x018E1944 ADD X31, X31, 0x60
+	0x018E1948 RET
+	0x018E194C BL 0xD1D814
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X3, X31
+	005 Call CommandBuffer.SetBufferCounterValue, X0, X1, X2
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void SetBufferData(UnityEngine.GraphicsBuffer buffer, System.Array data)
+
+Disassembly:
+	0x018E1950 SUB X31, X31, 0x50
+	0x018E1954 STR X30, [X31 + 0x40]
+	0x018E1958 LDR X0, [X0 + 0x10]
+	0x018E195C CBZ X0, 0x18E1988
+	0x018E1960 LDP V0, V1, [X1]
+	0x018E1964 MOV X7, X31
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X3, X31
+	005 Call CommandBuffer.SetBufferData, X0, X1, X2
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void SetBufferData(UnityEngine.GraphicsBuffer buffer, System.Collections.Generic.List`1<T> data)
+
+Disassembly:
+	0x00F0C780 LDRH W8, [X8]
+	0x00F0C784 TBNZ X8, 0x0, 0xF0C790
+	0x00F0C788 BL 0xD54BD8
+	0x00F0C78C LDR X21, [X19 + 0x38]
+	0x00F0C790 LDR X1, [X21 + 0x20]
+	0x00F0C794 LDUR X8, [X29 - 0x40]
+	0x00F0C798 SUB X4, X29, 0x28
+	0x00F0C79C LDUR X2, [X29 - 0x78]
+	0x00F0C7A0 LDUR X3, [X29 - 0x58]
+	0x00F0C7A4 MOV X5, X28
+	0x00F0C7A8 STP X8, X28, [X29 - 0x28]
+	0x00F0C7AC BL 0xD1E1E8
+	0x00F0C7B0 MOV X0, X24
+	0x00F0C7B4 MOV X1, X28
+	0x00F0C7B8 MOV X2, X22
+	0x00F0C7BC BL 0x1D185E0
+	0x00F0C7C0 LDUR X1, [X29 - 0x60]
+	0x00F0C7C4 MOV X0, X23
+	0x00F0C7C8 MOV X2, X22
+	0x00F0C7CC BL 0x1D185E0
+	0x00F0C7D0 LDR X8, [X19 + 0x38]
+	0x00F0C7D4 LDR X0, [X8 + 0x30]
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move X8, [X3+56]
+	007 Move X21, X3
+	008 Move X19, X2
+	009 Move X20, X1
+	010 Move X22, X0
+	011 Compare X8, 0
+	012 JumpIfNotEqual {15}
+	013 Move X0, X21
+	014 Call 0xD58C34
+	015 Move X0, [X22+16]
+	016 Compare X0, 0
+	017 JumpIfEqual {29}
+	018 Move X8, [X21+56]
+	019 Move X1, X20
+	020 Move X2, X19
+	021 Move X20, [X31+32]
+	022 Move X19, [X31+40]
+	023 Move X22, [X31+16]
+	024 Move X21, [X31+24]
+	025 Move X3, [X8+8]
+	026 Move X30, [X31+48]
+	027 Call 0xF0AD9C, X0, X1, X2
+	028 Return 
+	029 Call 0xD21814
+
+Method: System.Void SetBufferData(UnityEngine.GraphicsBuffer buffer, Unity.Collections.NativeArray`1<T> data)
+
+Disassembly:
+	0x00F0C7D8 ADD X9, X0, 0x135
+	0x00F0C7DC LDRH W9, [X9]
+	0x00F0C7E0 TBNZ X9, 0x0, 0xF0C7EC
+	0x00F0C7E4 BL 0xD54BD8
+	0x00F0C7E8 LDR X8, [X19 + 0x38]
+	0x00F0C7EC LDR X1, [X8 + 0x40]
+	0x00F0C7F0 LDUR X2, [X29 - 0x80]
+	0x00F0C7F4 SUB X4, X29, 0x28
+	0x00F0C7F8 SUB X5, X29, 0x14
+	0x00F0C7FC MOV X3, X24
+	0x00F0C800 STUR X23, [X29 - 0x28]
+	0x00F0C804 BL 0xD1E1E8
+	0x00F0C808 LDUR W8, [X29 - 0x14]
+	0x00F0C80C CMP W8, 0x0
+	0x00F0C810 B.GT 0xF0C720
+	0x00F0C814 CMP W26, W25
+	0x00F0C818 B.GE 0xF0C948
+	0x00F0C81C LDUR X1, [X29 - 0x30]
+	0x00F0C820 MOV X0, X27
+	0x00F0C824 MOV X2, X20
+	0x00F0C828 BL 0x1D185E0
+	0x00F0C82C LDUR X21, [X29 - 0x98]
+	0x00F0C830 LDUR X1, [X29 - 0x30]
+	0x00F0C834 MOV X2, X20
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31-40], X23
+	003 Move [X31+16], X22
+	004 Move [X31+24], X21
+	005 Move [X31+32], X20
+	006 Move [X31+40], X19
+	007 Move X8, [X4+56]
+	008 Move X22, X4
+	009 Move X19, X3
+	010 Move X20, X2
+	011 Move X21, X1
+	012 Move X23, X0
+	013 Compare X8, 0
+	014 JumpIfNotEqual {17}
+	015 Move X0, X22
+	016 Call 0xD58C34
+	017 Move X0, [X23+16]
+	018 Compare X0, 0
+	019 JumpIfEqual {33}
+	020 Move X8, [X22+56]
+	021 Move X1, X21
+	022 Move X2, X20
+	023 Move X3, X19
+	024 Move X20, [X31+32]
+	025 Move X19, [X31+40]
+	026 Move X22, [X31+16]
+	027 Move X21, [X31+24]
+	028 Move X4, [X8+8]
+	029 Move X30, [X31+48]
+	030 Move X23, [X31+56]
+	031 Call 0xF0AF80, X0, X1, X2
+	032 Return 
+	033 Call 0xD21814
+
+Method: System.Void SetBufferData(UnityEngine.GraphicsBuffer buffer, System.Array data, System.Int32 managedBufferStartIndex, System.Int32 graphicsBufferStartIndex, System.Int32 count)
+
+Disassembly:
+	0x018E1968 STP V0, V1, [X31]
+	0x018E196C LDP V0, V2, [X1 + 0x20]
+	0x018E1970 ADD X1, X31, 0x0
+	0x018E1974 STP V0, V2, [X31 + 0x20]
+	0x018E1978 BL 0x1A5E1B8
+	0x018E197C LDR X30, [X31 + 0x40]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X6, X31
+	005 Call CommandBuffer.SetBufferData, X0, X1, X2, X3, X4, X5
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void SetBufferData(UnityEngine.GraphicsBuffer buffer, System.Collections.Generic.List`1<T> data, System.Int32 managedBufferStartIndex, System.Int32 graphicsBufferStartIndex, System.Int32 count)
+
+Disassembly:
+	0x00F0C938 LDRH W8, [X8]
+	0x00F0C93C TBNZ X8, 0x0, 0xF0C5E8
+	0x00F0C940 BL 0xD54BD8
+	0x00F0C944 B 0xF0C5E8
+	0x00F0C948 LDUR X8, [X29 - 0xA8]
+	0x00F0C94C LDR X8, [X8 + 0x28]
+	0x00F0C950 LDUR X9, [X29 - 0x10]
+	0x00F0C954 CMP X8, X9
+	0x00F0C958 B.NE 0xF0C980
+	0x00F0C95C MOV W0, W25
+	0x00F0C960 ADD X31, X29, 0x0
+	0x00F0C964 LDP X20, X19, [X31 + 0x50]
+	0x00F0C968 LDP X22, X21, [X31 + 0x40]
+	0x00F0C96C LDP X24, X23, [X31 + 0x30]
+	0x00F0C970 LDP X26, X25, [X31 + 0x20]
+	0x00F0C974 LDP X28, X27, [X31 + 0x10]
+	0x00F0C978 LDP X29, X30, [X31], #0x60
+	0x00F0C97C RET
+	0x00F0C980 BL 0x1D18670
+	0x00F0C984 STP X30, X21, [X31 - 0x20]!
+	0x00F0C988 STP X20, X19, [X31 + 0x10]
+	0x00F0C98C LDR X8, [X2 + 0x38]
+	0x00F0C990 MOV X19, X1
+	0x00F0C994 MOV W20, W0
+	0x00F0C998 CBNZ X8, 0xF0C9AC
+	0x00F0C99C MOV X0, X2
+	0x00F0C9A0 MOV X21, X2
+	0x00F0C9A4 BL 0xD54C34
+	0x00F0C9A8 LDR X8, [X21 + 0x38]
+	0x00F0C9AC SUB W2, W20, 0x1
+
+ISIL:
+	001 Move [X31-64], X30
+	002 Move [X31-56], X25
+	003 Move [X31+16], X24
+	004 Move [X31+24], X23
+	005 Move [X31+32], X22
+	006 Move [X31+40], X21
+	007 Move [X31+48], X20
+	008 Move [X31+56], X19
+	009 Move X8, [X6+56]
+	010 Move X23, X6
+	011 Move W19, W5
+	012 Move W20, W4
+	013 Move W21, W3
+	014 Move X22, X2
+	015 Move X24, X1
+	016 Move X25, X0
+	017 Compare X8, 0
+	018 JumpIfNotEqual {21}
+	019 Move X0, X23
+	020 Call 0xD58C34
+	021 Move X0, [X25+16]
+	022 Compare X0, 0
+	023 JumpIfEqual {41}
+	024 Move X8, [X23+56]
+	025 Move X1, X24
+	026 Move X2, X22
+	027 Move W3, W21
+	028 Move W4, W20
+	029 Move W5, W19
+	030 Move X20, [X31+48]
+	031 Move X19, [X31+56]
+	032 Move X6, [X8+8]
+	033 Move X22, [X31+32]
+	034 Move X21, [X31+40]
+	035 Move X24, [X31+16]
+	036 Move X23, [X31+24]
+	037 Move X30, [X31+64]
+	038 Move X25, [X31+72]
+	039 Call 0xF0B430, X0, X1, X2, X3, X4, X5
+	040 Return 
+	041 Call 0xD21814
+
+Method: System.Void SetBufferData(UnityEngine.GraphicsBuffer buffer, Unity.Collections.NativeArray`1<T> data, System.Int32 nativeBufferStartIndex, System.Int32 graphicsBufferStartIndex, System.Int32 count)
+
+Disassembly:
+	0x00F0C9B0 MOV X0, X19
+	0x00F0C9B4 LDR X3, [X8]
+	0x00F0C9B8 LDP X20, X19, [X31 + 0x10]
+	0x00F0C9BC MOV W1, W31
+	0x00F0C9C0 LDP X30, X21, [X31], #0x20
+	0x00F0C9C4 B 0xF0CA0C
+	0x00F0C9C8 STP X30, X21, [X31 - 0x20]!
+	0x00F0C9CC STP X20, X19, [X31 + 0x10]
+	0x00F0C9D0 LDR X8, [X2 + 0x38]
+	0x00F0C9D4 MOV X19, X1
+	0x00F0C9D8 MOV W20, W0
+	0x00F0C9DC CBNZ X8, 0xF0C9F0
+	0x00F0C9E0 MOV X0, X2
+	0x00F0C9E4 MOV X21, X2
+	0x00F0C9E8 BL 0xD54C34
+	0x00F0C9EC LDR X8, [X21 + 0x38]
+	0x00F0C9F0 SUB W2, W20, 0x1
+	0x00F0C9F4 MOV X0, X19
+	0x00F0C9F8 LDR X3, [X8]
+	0x00F0C9FC LDP X20, X19, [X31 + 0x10]
+	0x00F0CA00 MOV W1, W31
+	0x00F0CA04 LDP X30, X21, [X31], #0x20
+	0x00F0CA08 B 0xF0CA0C
+	0x00F0CA0C STP X30, X23, [X31 - 0x30]!
+	0x00F0CA10 STP X22, X21, [X31 + 0x10]
+	0x00F0CA14 STP X20, X19, [X31 + 0x20]
+	0x00F0CA18 MOV X20, X3
+	0x00F0CA1C MOV W19, W2
+	0x00F0CA20 MOV W22, W1
+	0x00F0CA24 MOV X21, X0
+	0x00F0CA28 LDR X8, [X20 + 0x38]
+	0x00F0CA2C CBNZ X8, 0xF0CA38
+	0x00F0CA30 MOV X0, X20
+	0x00F0CA34 BL 0xD54C34
+
+ISIL:
+	001 Move [X31-80], X30
+	002 Move [X31+16], X26
+	003 Move [X31+24], X25
+	004 Move [X31+32], X24
+	005 Move [X31+40], X23
+	006 Move [X31+48], X22
+	007 Move [X31+56], X21
+	008 Move [X31+64], X20
+	009 Move [X31+72], X19
+	010 Move X8, [X7+56]
+	011 Move X23, X7
+	012 Move W19, W6
+	013 Move W20, W5
+	014 Move W21, W4
+	015 Move X22, X3
+	016 Move X24, X2
+	017 Move X25, X1
+	018 Move X26, X0
+	019 Compare X8, 0
+	020 JumpIfNotEqual {23}
+	021 Move X0, X23
+	022 Call 0xD58C34
+	023 Move X0, [X26+16]
+	024 Compare X0, 0
+	025 JumpIfEqual {45}
+	026 Move X8, [X23+56]
+	027 Move X1, X25
+	028 Move X2, X24
+	029 Move X3, X22
+	030 Move W4, W21
+	031 Move W5, W20
+	032 Move W6, W19
+	033 Move X20, [X31+64]
+	034 Move X19, [X31+72]
+	035 Move X22, [X31+48]
+	036 Move X21, [X31+56]
+	037 Move X7, [X8+8]
+	038 Move X24, [X31+32]
+	039 Move X23, [X31+40]
+	040 Move X26, [X31+16]
+	041 Move X25, [X31+24]
+	042 Move X30, [X31+80]
+	043 Call 0xF0B6D0, X0, X1, X2, X3, X4, X5
+	044 Return 
+	045 Call 0xD21814
+
+Method: System.Void SetBufferCounterValue(UnityEngine.GraphicsBuffer buffer, System.UInt32 counterValue)
+
+Disassembly:
+	0x018E1980 ADD X31, X31, 0x50
+	0x018E1984 RET
+	0x018E1988 BL 0xD1D814
+	0x018E198C SUB X31, X31, 0x50
+	0x018E1990 STR X30, [X31 + 0x40]
+	0x018E1994 LDR X0, [X0 + 0x10]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X3, X31
+	005 Call CommandBuffer.SetBufferCounterValue, X0, X1, X2
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void SetupCameraProperties(UnityEngine.Camera camera)
+
+Disassembly:
+	0x018E1998 CBZ X0, 0x18E19C4
+	0x018E199C LDP V0, V1, [X1]
+	0x018E19A0 MOV X6, X31
+	0x018E19A4 STP V0, V1, [X31]
+	0x018E19A8 LDP V0, V2, [X1 + 0x20]
+	0x018E19AC ADD X1, X31, 0x0
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X2, X31
+	005 Call CommandBuffer.SetupCameraProperties, X0, X1
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void InvokeOnRenderObjectCallbacks()
+
+Disassembly:
+	0x018E19B0 STP V0, V2, [X31 + 0x20]
+	0x018E19B4 BL 0x1A5E1E8
+	0x018E19B8 LDR X30, [X31 + 0x40]
+	0x018E19BC ADD X31, X31, 0x50
+	0x018E19C0 RET
+	0x018E19C4 BL 0xD1D814
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X1, X31
+	005 Call CommandBuffer.InvokeOnRenderObjectCallbacks, X0
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void SetComputeFloatParam(UnityEngine.ComputeShader computeShader, System.String name, System.Single val)
+
+Disassembly:
+	0x018E19C8 SUB X31, X31, 0x60
+	0x018E19CC STR X30, [X31 + 0x50]
+	0x018E19D0 LDR X0, [X0 + 0x10]
+	0x018E19D4 CBZ X0, 0x18E1A04
+	0x018E19D8 LDP V0, V1, [X2]
+	0x018E19DC LDR X8, [X31 + 0x60]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X3, X31
+	005 Call CommandBuffer.SetComputeFloatParam, X0, X1, X2, V0
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void SetComputeIntParam(UnityEngine.ComputeShader computeShader, System.String name, System.Int32 val)
+
+Disassembly:
+	0x018E19E0 STP V0, V1, [X31 + 0x10]
+	0x018E19E4 LDP V0, V2, [X2 + 0x20]
+	0x018E19E8 ADD X2, X31, 0x10
+	0x018E19EC STP X8, X31, [X31]
+	0x018E19F0 STP V0, V2, [X31 + 0x30]
+	0x018E19F4 BL 0x1A5E21C
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X4, X31
+	005 Call CommandBuffer.SetComputeIntParam, X0, X1, X2, X3
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void SetComputeVectorParam(UnityEngine.ComputeShader computeShader, System.String name, UnityEngine.Vector4 val)
+
+Disassembly:
+	0x018E19F8 LDR X30, [X31 + 0x50]
+	0x018E19FC ADD X31, X31, 0x60
+	0x018E1A00 RET
+	0x018E1A04 BL 0xD1D814
+	0x018E1A08 SUB X31, X31, 0x60
+	0x018E1A0C STR X30, [X31 + 0x50]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X3, X31
+	005 Call CommandBuffer.SetComputeVectorParam, X0, X1, X2, X3
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void SetComputeVectorArrayParam(UnityEngine.ComputeShader computeShader, System.String name, UnityEngine.Vector4[] values)
+
+Disassembly:
+	0x018E1A10 LDR X0, [X0 + 0x10]
+	0x018E1A14 CBZ X0, 0x18E1A40
+	0x018E1A18 LDP V0, V1, [X2]
+	0x018E1A1C STP V0, V1, [X31 + 0x10]
+	0x018E1A20 LDP V0, V2, [X2 + 0x20]
+	0x018E1A24 ADD X2, X31, 0x10
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X4, X31
+	005 Call CommandBuffer.SetComputeVectorArrayParam, X0, X1, X2, X3
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void SetComputeMatrixParam(UnityEngine.ComputeShader computeShader, System.String name, UnityEngine.Matrix4x4 val)
+
+Disassembly:
+	0x018E1A28 STR X31, [X31]
+	0x018E1A2C STP V0, V2, [X31 + 0x30]
+	0x018E1A30 BL 0x1A5E364
+	0x018E1A34 LDR X30, [X31 + 0x50]
+	0x018E1A38 ADD X31, X31, 0x60
+	0x018E1A3C RET
+	0x018E1A40 BL 0xD1D814
+	0x018E1A44 SUB X31, X31, 0x50
+	0x018E1A48 STR X30, [X31 + 0x40]
+	0x018E1A4C LDR X0, [X0 + 0x10]
+	0x018E1A50 CBZ X0, 0x18E1A7C
+	0x018E1A54 LDP V0, V1, [X2]
+	0x018E1A58 MOV X7, X31
+	0x018E1A5C STP V0, V1, [X31]
+	0x018E1A60 LDP V0, V2, [X2 + 0x20]
+
+ISIL:
+	001 Subtract X31, X31, 80
+	002 Move [X31+64], X30
+	003 Move X0, [X0+16]
+	004 Compare X0, 0
+	005 JumpIfEqual {20}
+	006 Move V0, [X3]
+	007 Move V1, [X3+16]
+	008 Move X4, X31
+	009 Move [X31], V0
+	010 Move [X31+8], V1
+	011 Move V0, [X3+32]
+	012 Move V2, [X3+48]
+	013 Add X3, X31, 0
+	014 Move [X31+32], V0
+	015 Move [X31+40], V2
+	016 Call CommandBuffer.SetComputeMatrixParam, X0, X1, X2, X3
+	017 Move X30, [X31+64]
+	018 Add X31, X31, 80
+	019 Return 
+	020 Call 0xD21814
+
+Method: System.Void SetComputeMatrixArrayParam(UnityEngine.ComputeShader computeShader, System.String name, UnityEngine.Matrix4x4[] values)
+
+Disassembly:
+	0x018E1A64 ADD X2, X31, 0x0
+	0x018E1A68 STP V0, V2, [X31 + 0x20]
+	0x018E1A6C BL 0x1A5E394
+	0x018E1A70 LDR X30, [X31 + 0x40]
+	0x018E1A74 ADD X31, X31, 0x50
+	0x018E1A78 RET
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X4, X31
+	005 Call CommandBuffer.SetComputeMatrixArrayParam, X0, X1, X2, X3
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void SetComputeFloatParams(UnityEngine.ComputeShader computeShader, System.String name, System.Single[] values)
+
+Disassembly:
+	0x018E1A7C BL 0xD1D814
+	0x018E1A80 SUB X31, X31, 0x60
+	0x018E1A84 STR X30, [X31 + 0x50]
+	0x018E1A88 LDR X0, [X0 + 0x10]
+	0x018E1A8C CBZ X0, 0x18E1AB8
+	0x018E1A90 LDP V0, V1, [X1]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X4, X31
+	005 Call CommandBuffer.SetComputeFloatParams, X0, X1, X2, X3
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void SetComputeFloatParams(UnityEngine.ComputeShader computeShader, System.Int32 nameID, System.Single[] values)
+
+Disassembly:
+	0x018E1A94 STP V0, V1, [X31 + 0x10]
+	0x018E1A98 LDP V0, V2, [X1 + 0x20]
+	0x018E1A9C ADD X1, X31, 0x10
+	0x018E1AA0 STR X31, [X31]
+	0x018E1AA4 STP V0, V2, [X31 + 0x30]
+	0x018E1AA8 BL 0x1A5E3C8
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X4, X31
+	005 Call CommandBuffer.SetComputeFloatParams, X0, X1, X2, X3
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void SetComputeIntParams(UnityEngine.ComputeShader computeShader, System.String name, System.Int32[] values)
+
+Disassembly:
+	0x018E1AAC LDR X30, [X31 + 0x50]
+	0x018E1AB0 ADD X31, X31, 0x60
+	0x018E1AB4 RET
+	0x018E1AB8 BL 0xD1D814
+	0x018E1ABC SUB X31, X31, 0x50
+	0x018E1AC0 STR X30, [X31 + 0x40]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X4, X31
+	005 Call CommandBuffer.SetComputeIntParams, X0, X1, X2, X3
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void SetComputeIntParams(UnityEngine.ComputeShader computeShader, System.Int32 nameID, System.Int32[] values)
+
+Disassembly:
+	0x018E1AC4 LDR X0, [X0 + 0x10]
+	0x018E1AC8 CBZ X0, 0x18E1AF4
+	0x018E1ACC LDP V0, V1, [X1]
+	0x018E1AD0 MOV X7, X31
+	0x018E1AD4 STP V0, V1, [X31]
+	0x018E1AD8 LDP V0, V2, [X1 + 0x20]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X4, X31
+	005 Call CommandBuffer.SetComputeIntParams, X0, X1, X2, X3
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void SetComputeTextureParam(UnityEngine.ComputeShader computeShader, System.Int32 kernelIndex, System.String name, UnityEngine.Rendering.RenderGraphModule.TextureHandle rt)
+
+Disassembly:
+	0x018E1ADC ADD X1, X31, 0x0
+	0x018E1AE0 STP V0, V2, [X31 + 0x20]
+	0x018E1AE4 BL 0x1A5E570
+	0x018E1AE8 LDR X30, [X31 + 0x40]
+	0x018E1AEC ADD X31, X31, 0x50
+	0x018E1AF0 RET
+	0x018E1AF4 BL 0xD1D814
+	0x018E1AF8 SUB X31, X31, 0x50
+	0x018E1AFC STR X30, [X31 + 0x40]
+	0x018E1B00 LDR X0, [X0 + 0x10]
+	0x018E1B04 CBZ X0, 0x18E1B30
+	0x018E1B08 LDP V0, V1, [X1]
+	0x018E1B0C MOV X6, X31
+	0x018E1B10 STP V0, V1, [X31]
+	0x018E1B14 LDP V0, V2, [X1 + 0x20]
+	0x018E1B18 ADD X1, X31, 0x0
+	0x018E1B1C STP V0, V2, [X31 + 0x20]
+	0x018E1B20 BL 0x1A5E5A0
+	0x018E1B24 LDR X30, [X31 + 0x40]
+	0x018E1B28 ADD X31, X31, 0x50
+	0x018E1B2C RET
+	0x018E1B30 BL 0xD1D814
+	0x018E1B34 SUB X31, X31, 0x60
+	0x018E1B38 STR X30, [X31 + 0x50]
+	0x018E1B3C LDR X0, [X0 + 0x10]
+	0x018E1B40 CBZ X0, 0x18E1B70
+	0x018E1B44 LDP V0, V1, [X2]
+	0x018E1B48 LDR X8, [X31 + 0x60]
+	0x018E1B4C STP V0, V1, [X31 + 0x10]
+	0x018E1B50 LDP V0, V2, [X2 + 0x20]
+	0x018E1B54 ADD X2, X31, 0x10
+	0x018E1B58 STP X8, X31, [X31]
+	0x018E1B5C STP V0, V2, [X31 + 0x30]
+	0x018E1B60 BL 0x1A5E5D4
+	0x018E1B64 LDR X30, [X31 + 0x50]
+	0x018E1B68 ADD X31, X31, 0x60
+	0x018E1B6C RET
+	0x018E1B70 BL 0xD1D814
+	0x018E1B74 SUB X31, X31, 0x60
+	0x018E1B78 STR X30, [X31 + 0x50]
+	0x018E1B7C LDR X0, [X0 + 0x10]
+	0x018E1B80 CBZ X0, 0x18E1BAC
+	0x018E1B84 LDP V0, V1, [X2]
+	0x018E1B88 STP V0, V1, [X31 + 0x10]
+	0x018E1B8C LDP V0, V2, [X2 + 0x20]
+	0x018E1B90 ADD X2, X31, 0x10
+	0x018E1B94 STR X31, [X31]
+	0x018E1B98 STP V0, V2, [X31 + 0x30]
+	0x018E1B9C BL 0x1A5E798
+	0x018E1BA0 LDR X30, [X31 + 0x50]
+	0x018E1BA4 ADD X31, X31, 0x60
+	0x018E1BA8 RET
+	0x018E1BAC BL 0xD1D814
+
+ISIL:
+	001 Subtract X31, X31, 160
+	002 Move [X31+80], X30
+	003 Move [X31+96], X26
+	004 Move [X31+104], X25
+	005 Move [X31+112], X24
+	006 Move [X31+120], X23
+	007 Move [X31+128], X22
+	008 Move [X31+136], X21
+	009 Move [X31+144], X20
+	010 Move [X31+152], X19
+	011 Move X22, X5
+	012 Move W8, [0x77E2F7]
+	013 Move X25, [0x57CD48]
+	014 Move X23, X4
+	015 Move X19, X3
+	016 Move W20, W2
+	017 Move X21, X1
+	018 Move X24, X0
+	019 Move TEMP, X8
+	020 And TEMP, TEMP, 1
+	021 Compare TEMP, 1
+	022 JumpIfEqual {27}
+	023 Move X0, [0x57CD48]
+	024 Call 0xD215B4
+	025 Move W8, 1
+	026 Move [X26+759], W8
+	027 Move X0, [X25]
+	028 Move X24, [X24+16]
+	029 Move W8, [X0+228]
+	030 Compare W8, 0
+	031 JumpIfNotEqual {33}
+	032 Call 0xD216E8
+	033 Add X8, X31, 40
+	034 Move X0, X23
+	035 Move X1, X22
+	036 Move X2, X31
+	037 Call TextureHandle.op_Implicit, X0
+	038 Compare X24, 0
+	039 JumpIfEqual {64}
+	040 NotImplemented "Instruction LDUR not yet implemented."
+	041 NotImplemented "Instruction LDUR not yet implemented."
+	042 Add X4, X31, 0
+	043 Move X8, [X31+72]
+	044 Move X0, X24
+	045 Move X1, X21
+	046 Move W2, W20
+	047 Move X3, X19
+	048 Move X5, X31
+	049 Move [X31], V0
+	050 Move [X31+8], V1
+	051 Move [X31+32], X8
+	052 Call CommandBuffer.SetComputeTextureParam, X0, X1, X2, X3, X4
+	053 Move X20, [X31+144]
+	054 Move X19, [X31+152]
+	055 Move X30, [X31+80]
+	056 Move X22, [X31+128]
+	057 Move X21, [X31+136]
+	058 Move X24, [X31+112]
+	059 Move X23, [X31+120]
+	060 Move X26, [X31+96]
+	061 Move X25, [X31+104]
+	062 Add X31, X31, 160
+	063 Return 
+	064 Call 0xD21814
+
+Method: System.Void SetComputeTextureParam(UnityEngine.ComputeShader computeShader, System.Int32 kernelIndex, System.Int32 nameID, UnityEngine.Rendering.RenderGraphModule.TextureHandle rt)
+
+Disassembly:
+	0x018E1BB0 SUB X31, X31, 0x50
+	0x018E1BB4 STR X30, [X31 + 0x40]
+	0x018E1BB8 LDR X0, [X0 + 0x10]
+	0x018E1BBC CBZ X0, 0x18E1BE8
+	0x018E1BC0 LDP V0, V1, [X2]
+	0x018E1BC4 MOV X7, X31
+	0x018E1BC8 STP V0, V1, [X31]
+	0x018E1BCC LDP V0, V2, [X2 + 0x20]
+	0x018E1BD0 ADD X2, X31, 0x0
+	0x018E1BD4 STP V0, V2, [X31 + 0x20]
+	0x018E1BD8 BL 0x1A5E7C8
+	0x018E1BDC LDR X30, [X31 + 0x40]
+	0x018E1BE0 ADD X31, X31, 0x50
+	0x018E1BE4 RET
+	0x018E1BE8 BL 0xD1D814
+	0x018E1BEC SUB X31, X31, 0x60
+	0x018E1BF0 STR X30, [X31 + 0x50]
+	0x018E1BF4 LDR X0, [X0 + 0x10]
+	0x018E1BF8 CBZ X0, 0x18E1C24
+	0x018E1BFC LDP V0, V1, [X1]
+	0x018E1C00 STP V0, V1, [X31 + 0x10]
+	0x018E1C04 LDP V0, V2, [X1 + 0x20]
+	0x018E1C08 ADD X1, X31, 0x10
+	0x018E1C0C STR X31, [X31]
+	0x018E1C10 STP V0, V2, [X31 + 0x30]
+	0x018E1C14 BL 0x1A5E7FC
+	0x018E1C18 LDR X30, [X31 + 0x50]
+	0x018E1C1C ADD X31, X31, 0x60
+	0x018E1C20 RET
+	0x018E1C24 BL 0xD1D814
+	0x018E1C28 SUB X31, X31, 0x50
+	0x018E1C2C STR X30, [X31 + 0x40]
+	0x018E1C30 LDR X0, [X0 + 0x10]
+	0x018E1C34 CBZ X0, 0x18E1C60
+	0x018E1C38 LDP V0, V1, [X1]
+	0x018E1C3C MOV X7, X31
+	0x018E1C40 STP V0, V1, [X31]
+	0x018E1C44 LDP V0, V2, [X1 + 0x20]
+	0x018E1C48 ADD X1, X31, 0x0
+	0x018E1C4C STP V0, V2, [X31 + 0x20]
+	0x018E1C50 BL 0x1A5E9A4
+	0x018E1C54 LDR X30, [X31 + 0x40]
+	0x018E1C58 ADD X31, X31, 0x50
+	0x018E1C5C RET
+	0x018E1C60 BL 0xD1D814
+	0x018E1C64 SUB X31, X31, 0x50
+	0x018E1C68 STR X30, [X31 + 0x40]
+	0x018E1C6C LDR X0, [X0 + 0x10]
+	0x018E1C70 CBZ X0, 0x18E1C9C
+	0x018E1C74 LDP V0, V1, [X1]
+	0x018E1C78 MOV X6, X31
+	0x018E1C7C STP V0, V1, [X31]
+	0x018E1C80 LDP V0, V2, [X1 + 0x20]
+
+ISIL:
+	001 Subtract X31, X31, 160
+	002 Move [X31+80], X30
+	003 Move [X31+96], X26
+	004 Move [X31+104], X25
+	005 Move [X31+112], X24
+	006 Move [X31+120], X23
+	007 Move [X31+128], X22
+	008 Move [X31+136], X21
+	009 Move [X31+144], X20
+	010 Move [X31+152], X19
+	011 Move X22, X5
+	012 Move W8, [0x77E2F8]
+	013 Move X25, [0x57CD48]
+	014 Move X23, X4
+	015 Move W19, W3
+	016 Move W20, W2
+	017 Move X21, X1
+	018 Move X24, X0
+	019 Move TEMP, X8
+	020 And TEMP, TEMP, 1
+	021 Compare TEMP, 1
+	022 JumpIfEqual {27}
+	023 Move X0, [0x57CD48]
+	024 Call 0xD215B4
+	025 Move W8, 1
+	026 Move [X26+760], W8
+	027 Move X0, [X25]
+	028 Move X24, [X24+16]
+	029 Move W8, [X0+228]
+	030 Compare W8, 0
+	031 JumpIfNotEqual {33}
+	032 Call 0xD216E8
+	033 Add X8, X31, 40
+	034 Move X0, X23
+	035 Move X1, X22
+	036 Move X2, X31
+	037 Call TextureHandle.op_Implicit, X0
+	038 Compare X24, 0
+	039 JumpIfEqual {64}
+	040 NotImplemented "Instruction LDUR not yet implemented."
+	041 NotImplemented "Instruction LDUR not yet implemented."
+	042 Add X4, X31, 0
+	043 Move X8, [X31+72]
+	044 Move X0, X24
+	045 Move X1, X21
+	046 Move W2, W20
+	047 Move W3, W19
+	048 Move X5, X31
+	049 Move [X31], V0
+	050 Move [X31+8], V1
+	051 Move [X31+32], X8
+	052 Call CommandBuffer.SetComputeTextureParam, X0, X1, X2, X3, X4
+	053 Move X20, [X31+144]
+	054 Move X19, [X31+152]
+	055 Move X30, [X31+80]
+	056 Move X22, [X31+128]
+	057 Move X21, [X31+136]
+	058 Move X24, [X31+112]
+	059 Move X23, [X31+120]
+	060 Move X26, [X31+96]
+	061 Move X25, [X31+104]
+	062 Add X31, X31, 160
+	063 Return 
+	064 Call 0xD21814
+
+Method: System.Void SetComputeTextureParam(UnityEngine.ComputeShader computeShader, System.Int32 kernelIndex, System.String name, UnityEngine.Rendering.RenderGraphModule.TextureHandle rt, System.Int32 mipLevel)
+
+Disassembly:
+	0x018E1C84 ADD X1, X31, 0x0
+	0x018E1C88 STP V0, V2, [X31 + 0x20]
+	0x018E1C8C BL 0x1A5E9D4
+	0x018E1C90 LDR X30, [X31 + 0x40]
+	0x018E1C94 ADD X31, X31, 0x50
+	0x018E1C98 RET
+	0x018E1C9C BL 0xD1D814
+	0x018E1CA0 SUB X31, X31, 0x60
+	0x018E1CA4 STR X30, [X31 + 0x50]
+	0x018E1CA8 LDR X0, [X0 + 0x10]
+	0x018E1CAC CBZ X0, 0x18E1CDC
+	0x018E1CB0 LDP V0, V1, [X2]
+	0x018E1CB4 LDR X8, [X31 + 0x60]
+	0x018E1CB8 STP V0, V1, [X31 + 0x10]
+	0x018E1CBC LDP V0, V2, [X2 + 0x20]
+	0x018E1CC0 ADD X2, X31, 0x10
+	0x018E1CC4 STP X8, X31, [X31]
+	0x018E1CC8 STP V0, V2, [X31 + 0x30]
+	0x018E1CCC BL 0x1A5EA08
+	0x018E1CD0 LDR X30, [X31 + 0x50]
+	0x018E1CD4 ADD X31, X31, 0x60
+	0x018E1CD8 RET
+	0x018E1CDC BL 0xD1D814
+	0x018E1CE0 SUB X31, X31, 0x60
+	0x018E1CE4 STR X30, [X31 + 0x50]
+	0x018E1CE8 LDR X0, [X0 + 0x10]
+	0x018E1CEC CBZ X0, 0x18E1D18
+	0x018E1CF0 LDP V0, V1, [X2]
+	0x018E1CF4 STP V0, V1, [X31 + 0x10]
+	0x018E1CF8 LDP V0, V2, [X2 + 0x20]
+	0x018E1CFC ADD X2, X31, 0x10
+	0x018E1D00 STR X31, [X31]
+	0x018E1D04 STP V0, V2, [X31 + 0x30]
+	0x018E1D08 BL 0x1A5EBCC
+	0x018E1D0C LDR X30, [X31 + 0x50]
+	0x018E1D10 ADD X31, X31, 0x60
+	0x018E1D14 RET
+	0x018E1D18 BL 0xD1D814
+	0x018E1D1C SUB X31, X31, 0x50
+	0x018E1D20 STR X30, [X31 + 0x40]
+	0x018E1D24 LDR X0, [X0 + 0x10]
+	0x018E1D28 CBZ X0, 0x18E1D54
+	0x018E1D2C LDP V0, V1, [X2]
+	0x018E1D30 MOV X7, X31
+	0x018E1D34 STP V0, V1, [X31]
+	0x018E1D38 LDP V0, V2, [X2 + 0x20]
+	0x018E1D3C ADD X2, X31, 0x0
+	0x018E1D40 STP V0, V2, [X31 + 0x20]
+	0x018E1D44 BL 0x1A5EBFC
+	0x018E1D48 LDR X30, [X31 + 0x40]
+	0x018E1D4C ADD X31, X31, 0x50
+	0x018E1D50 RET
+	0x018E1D54 BL 0xD1D814
+	0x018E1D58 STR X30, [X31 - 0x10]!
+	0x018E1D5C LDR X0, [X0 + 0x10]
+
+ISIL:
+	001 Subtract X31, X31, 160
+	002 Move [X31+80], X30
+	003 Move [X31+88], X27
+	004 Move [X31+96], X26
+	005 Move [X31+104], X25
+	006 Move [X31+112], X24
+	007 Move [X31+120], X23
+	008 Move [X31+128], X22
+	009 Move [X31+136], X21
+	010 Move [X31+144], X20
+	011 Move [X31+152], X19
+	012 Move W19, W6
+	013 Move W8, [0x77E2F9]
+	014 Move X26, [0x57CD48]
+	015 Move X23, X5
+	016 Move X24, X4
+	017 Move X20, X3
+	018 Move W21, W2
+	019 Move X22, X1
+	020 Move X25, X0
+	021 Move TEMP, X8
+	022 And TEMP, TEMP, 1
+	023 Compare TEMP, 1
+	024 JumpIfEqual {29}
+	025 Move X0, [0x57CD48]
+	026 Call 0xD215B4
+	027 Move W8, 1
+	028 Move [X27+761], W8
+	029 Move X0, [X26]
+	030 Move X25, [X25+16]
+	031 Move W8, [X0+228]
+	032 Compare W8, 0
+	033 JumpIfNotEqual {35}
+	034 Call 0xD216E8
+	035 Add X8, X31, 40
+	036 Move X0, X24
+	037 Move X1, X23
+	038 Move X2, X31
+	039 Call TextureHandle.op_Implicit, X0
+	040 Compare X25, 0
+	041 JumpIfEqual {68}
+	042 NotImplemented "Instruction LDUR not yet implemented."
+	043 NotImplemented "Instruction LDUR not yet implemented."
+	044 Add X4, X31, 0
+	045 Move X8, [X31+72]
+	046 Move X0, X25
+	047 Move X1, X22
+	048 Move W2, W21
+	049 Move X3, X20
+	050 Move W5, W19
+	051 Move X6, X31
+	052 Move [X31], V0
+	053 Move [X31+8], V1
+	054 Move [X31+32], X8
+	055 Call CommandBuffer.SetComputeTextureParam, X0, X1, X2, X3, X4, X5
+	056 Move X20, [X31+144]
+	057 Move X19, [X31+152]
+	058 Move X22, [X31+128]
+	059 Move X21, [X31+136]
+	060 Move X24, [X31+112]
+	061 Move X23, [X31+120]
+	062 Move X26, [X31+96]
+	063 Move X25, [X31+104]
+	064 Move X30, [X31+80]
+	065 Move X27, [X31+88]
+	066 Add X31, X31, 160
+	067 Return 
+	068 Call 0xD21814
+
+Method: System.Void SetComputeTextureParam(UnityEngine.ComputeShader computeShader, System.Int32 kernelIndex, System.Int32 nameID, UnityEngine.Rendering.RenderGraphModule.TextureHandle rt, System.Int32 mipLevel)
+
+Disassembly:
+	0x018E1D60 CBZ X0, 0x18E1D70
+	0x018E1D64 STR X31, [X31 + 0x10]
+	0x018E1D68 LDR X30, [X31], #0x10
+	0x018E1D6C B 0x1A5EC30
+	0x018E1D70 BL 0xD1D814
+	0x018E1D74 LDR X0, [X0 + 0x10]
+	0x018E1D78 CBZ X0, 0x18E1D84
+	0x018E1D7C MOV X7, X31
+	0x018E1D80 B 0x1A5EFC8
+	0x018E1D84 STR X30, [X31 - 0x10]!
+	0x018E1D88 BL 0xD1D814
+	0x018E1D8C LDR X0, [X0 + 0x10]
+	0x018E1D90 CBZ X0, 0x18E1D9C
+	0x018E1D94 MOV X6, X31
+	0x018E1D98 B 0x1A5EFE4
+	0x018E1D9C STR X30, [X31 - 0x10]!
+	0x018E1DA0 BL 0xD1D814
+	0x018E1DA4 LDR X0, [X0 + 0x10]
+	0x018E1DA8 CBZ X0, 0x18E1DB4
+	0x018E1DAC MOV X7, X31
+	0x018E1DB0 B 0x1A5F00C
+	0x018E1DB4 STR X30, [X31 - 0x10]!
+	0x018E1DB8 BL 0xD1D814
+	0x018E1DBC STR X30, [X31 - 0x10]!
+	0x018E1DC0 LDR X0, [X0 + 0x10]
+	0x018E1DC4 CBZ X0, 0x18E1DD4
+	0x018E1DC8 STR X31, [X31 + 0x10]
+	0x018E1DCC LDR X30, [X31], #0x10
+	0x018E1DD0 B 0x1A5F254
+	0x018E1DD4 BL 0xD1D814
+	0x018E1DD8 LDR X0, [X0 + 0x10]
+	0x018E1DDC CBZ X0, 0x18E1DE8
+	0x018E1DE0 MOV X7, X31
+	0x018E1DE4 B 0x1A5F4C0
+	0x018E1DE8 STR X30, [X31 - 0x10]!
+	0x018E1DEC BL 0xD1D814
+	0x018E1DF0 LDR X0, [X0 + 0x10]
+	0x018E1DF4 CBZ X0, 0x18E1E00
+	0x018E1DF8 MOV X6, X31
+	0x018E1DFC B 0x1A5F4DC
+	0x018E1E00 STR X30, [X31 - 0x10]!
+	0x018E1E04 BL 0xD1D814
+	0x018E1E08 STR X30, [X31 - 0x10]!
+	0x018E1E0C LDR X0, [X0 + 0x10]
+	0x018E1E10 CBZ X0, 0x18E1E20
+	0x018E1E14 STR X31, [X31 + 0x10]
+	0x018E1E18 LDR X30, [X31], #0x10
+	0x018E1E1C B 0x1A5F4FC
+	0x018E1E20 BL 0xD1D814
+	0x018E1E24 LDR X0, [X0 + 0x10]
+	0x018E1E28 CBZ X0, 0x18E1E34
+	0x018E1E2C MOV X7, X31
+	0x018E1E30 B 0x1A5F768
+	0x018E1E34 STR X30, [X31 - 0x10]!
+	0x018E1E38 BL 0xD1D814
+
+ISIL:
+	001 Subtract X31, X31, 160
+	002 Move [X31+80], X30
+	003 Move [X31+88], X27
+	004 Move [X31+96], X26
+	005 Move [X31+104], X25
+	006 Move [X31+112], X24
+	007 Move [X31+120], X23
+	008 Move [X31+128], X22
+	009 Move [X31+136], X21
+	010 Move [X31+144], X20
+	011 Move [X31+152], X19
+	012 Move W19, W6
+	013 Move W8, [0x77E2FA]
+	014 Move X26, [0x57CD48]
+	015 Move X23, X5
+	016 Move X24, X4
+	017 Move W20, W3
+	018 Move W21, W2
+	019 Move X22, X1
+	020 Move X25, X0
+	021 Move TEMP, X8
+	022 And TEMP, TEMP, 1
+	023 Compare TEMP, 1
+	024 JumpIfEqual {29}
+	025 Move X0, [0x57CD48]
+	026 Call 0xD215B4
+	027 Move W8, 1
+	028 Move [X27+762], W8
+	029 Move X0, [X26]
+	030 Move X25, [X25+16]
+	031 Move W8, [X0+228]
+	032 Compare W8, 0
+	033 JumpIfNotEqual {35}
+	034 Call 0xD216E8
+	035 Add X8, X31, 40
+	036 Move X0, X24
+	037 Move X1, X23
+	038 Move X2, X31
+	039 Call TextureHandle.op_Implicit, X0
+	040 Compare X25, 0
+	041 JumpIfEqual {68}
+	042 NotImplemented "Instruction LDUR not yet implemented."
+	043 NotImplemented "Instruction LDUR not yet implemented."
+	044 Add X4, X31, 0
+	045 Move X8, [X31+72]
+	046 Move X0, X25
+	047 Move X1, X22
+	048 Move W2, W21
+	049 Move W3, W20
+	050 Move W5, W19
+	051 Move X6, X31
+	052 Move [X31], V0
+	053 Move [X31+8], V1
+	054 Move [X31+32], X8
+	055 Call CommandBuffer.SetComputeTextureParam, X0, X1, X2, X3, X4, X5
+	056 Move X20, [X31+144]
+	057 Move X19, [X31+152]
+	058 Move X22, [X31+128]
+	059 Move X21, [X31+136]
+	060 Move X24, [X31+112]
+	061 Move X23, [X31+120]
+	062 Move X26, [X31+96]
+	063 Move X25, [X31+104]
+	064 Move X30, [X31+80]
+	065 Move X27, [X31+88]
+	066 Add X31, X31, 160
+	067 Return 
+	068 Call 0xD21814
+
+Method: System.Void SetComputeTextureParam(UnityEngine.ComputeShader computeShader, System.Int32 kernelIndex, System.String name, UnityEngine.Rendering.RenderGraphModule.TextureHandle rt, System.Int32 mipLevel, UnityEngine.Rendering.RenderTextureSubElement element)
+
+Disassembly:
+	0x018E1E3C LDR X0, [X0 + 0x10]
+	0x018E1E40 CBZ X0, 0x18E1E4C
+	0x018E1E44 MOV X6, X31
+	0x018E1E48 B 0x1A5F784
+	0x018E1E4C STR X30, [X31 - 0x10]!
+	0x018E1E50 BL 0xD1D814
+	0x018E1E54 LDR X0, [X0 + 0x10]
+	0x018E1E58 CBZ X0, 0x18E1E64
+	0x018E1E5C MOV X3, X31
+	0x018E1E60 B 0x1A5F7A4
+	0x018E1E64 STR X30, [X31 - 0x10]!
+	0x018E1E68 BL 0xD1D814
+	0x018E1E6C LDR X0, [X0 + 0x10]
+	0x018E1E70 CBZ X0, 0x18E1E7C
+	0x018E1E74 MOV X4, X31
+	0x018E1E78 B 0x1A5F864
+	0x018E1E7C STR X30, [X31 - 0x10]!
+	0x018E1E80 BL 0xD1D814
+	0x018E1E84 LDR X0, [X0 + 0x10]
+	0x018E1E88 CBZ X0, 0x18E1E94
+	0x018E1E8C MOV X4, X31
+	0x018E1E90 B 0x1A5F868
+	0x018E1E94 STR X30, [X31 - 0x10]!
+	0x018E1E98 BL 0xD1D814
+	0x018E1E9C LDR X0, [X0 + 0x10]
+	0x018E1EA0 CBZ X0, 0x18E1EAC
+	0x018E1EA4 MOV X4, X31
+	0x018E1EA8 B 0x1A5F86C
+	0x018E1EAC STR X30, [X31 - 0x10]!
+	0x018E1EB0 BL 0xD1D814
+	0x018E1EB4 LDR X0, [X0 + 0x10]
+	0x018E1EB8 CBZ X0, 0x18E1EC4
+	0x018E1EBC MOV X4, X31
+	0x018E1EC0 B 0x1A5F870
+	0x018E1EC4 STR X30, [X31 - 0x10]!
+	0x018E1EC8 BL 0xD1D814
+	0x018E1ECC LDR X0, [X0 + 0x10]
+	0x018E1ED0 CBZ X0, 0x18E1EDC
+	0x018E1ED4 MOV X2, X31
+	0x018E1ED8 B 0x1A5FA44
+	0x018E1EDC STR X30, [X31 - 0x10]!
+	0x018E1EE0 BL 0xD1D814
+	0x018E1EE4 LDR X0, [X0 + 0x10]
+	0x018E1EE8 CBZ X0, 0x18E1EF4
+	0x018E1EEC MOV X3, X31
+	0x018E1EF0 B 0x1A5FA78
+	0x018E1EF4 STR X30, [X31 - 0x10]!
+	0x018E1EF8 BL 0xD1D814
+	0x018E1EFC LDR X0, [X0 + 0x10]
+	0x018E1F00 CBZ X0, 0x18E1F0C
+	0x018E1F04 MOV X3, X31
+	0x018E1F08 B 0x1A5FAAC
+	0x018E1F0C STR X30, [X31 - 0x10]!
+	0x018E1F10 BL 0xD1D814
+	0x018E1F14 LDR X0, [X0 + 0x10]
+	0x018E1F18 CBZ X0, 0x18E1F24
+	0x018E1F1C MOV X2, X31
+	0x018E1F20 B 0x1A5FAE0
+	0x018E1F24 STR X30, [X31 - 0x10]!
+
+ISIL:
+	001 Subtract X31, X31, 176
+	002 Move [X31+80], X30
+	003 Move [X31+96], X28
+	004 Move [X31+104], X27
+	005 Move [X31+112], X26
+	006 Move [X31+120], X25
+	007 Move [X31+128], X24
+	008 Move [X31+136], X23
+	009 Move [X31+144], X22
+	010 Move [X31+152], X21
+	011 Move [X31+160], X20
+	012 Move [X31+168], X19
+	013 Move W19, W7
+	014 Move W8, [0x77E2FB]
+	015 Move X27, [0x57CD48]
+	016 Move W20, W6
+	017 Move X24, X5
+	018 Move X25, X4
+	019 Move X21, X3
+	020 Move W22, W2
+	021 Move X23, X1
+	022 Move X26, X0
+	023 Move TEMP, X8
+	024 And TEMP, TEMP, 1
+	025 Compare TEMP, 1
+	026 JumpIfEqual {31}
+	027 Move X0, [0x57CD48]
+	028 Call 0xD215B4
+	029 Move W8, 1
+	030 Move [X28+763], W8
+	031 Move X0, [X27]
+	032 Move X26, [X26+16]
+	033 Move W8, [X0+228]
+	034 Compare W8, 0
+	035 JumpIfNotEqual {37}
+	036 Call 0xD216E8
+	037 Add X8, X31, 40
+	038 Move X0, X25
+	039 Move X1, X24
+	040 Move X2, X31
+	041 Call TextureHandle.op_Implicit, X0
+	042 Compare X26, 0
+	043 JumpIfEqual {72}
+	044 NotImplemented "Instruction LDUR not yet implemented."
+	045 NotImplemented "Instruction LDUR not yet implemented."
+	046 Add X4, X31, 0
+	047 Move X8, [X31+72]
+	048 Move X0, X26
+	049 Move X1, X23
+	050 Move W2, W22
+	051 Move X3, X21
+	052 Move W5, W20
+	053 Move W6, W19
+	054 Move X7, X31
+	055 Move [X31], V0
+	056 Move [X31+8], V1
+	057 Move [X31+32], X8
+	058 Call CommandBuffer.SetComputeTextureParam, X0, X1, X2, X3, X4, X5, X6
+	059 Move X20, [X31+160]
+	060 Move X19, [X31+168]
+	061 Move X30, [X31+80]
+	062 Move X22, [X31+144]
+	063 Move X21, [X31+152]
+	064 Move X24, [X31+128]
+	065 Move X23, [X31+136]
+	066 Move X26, [X31+112]
+	067 Move X25, [X31+120]
+	068 Move X28, [X31+96]
+	069 Move X27, [X31+104]
+	070 Add X31, X31, 176
+	071 Return 
+	072 Call 0xD21814
+
+Method: System.Void SetComputeTextureParam(UnityEngine.ComputeShader computeShader, System.Int32 kernelIndex, System.Int32 nameID, UnityEngine.Rendering.RenderGraphModule.TextureHandle rt, System.Int32 mipLevel, UnityEngine.Rendering.RenderTextureSubElement element)
+
+Disassembly:
+	0x018E1F28 BL 0xD1D814
+	0x018E1F2C LDR X0, [X0 + 0x10]
+	0x018E1F30 CBZ X0, 0x18E1F3C
+	0x018E1F34 MOV X2, X31
+	0x018E1F38 B 0x1A5FB34
+	0x018E1F3C STR X30, [X31 - 0x10]!
+	0x018E1F40 BL 0xD1D814
+	0x018E1F44 SUB X31, X31, 0x50
+	0x018E1F48 STR X30, [X31 + 0x40]
+	0x018E1F4C LDR X0, [X0 + 0x10]
+	0x018E1F50 CBZ X0, 0x18E1F7C
+	0x018E1F54 LDP V0, V1, [X2]
+	0x018E1F58 MOV X3, X31
+	0x018E1F5C STP V0, V1, [X31]
+	0x018E1F60 LDP V0, V2, [X2 + 0x20]
+	0x018E1F64 ADD X2, X31, 0x0
+	0x018E1F68 STP V0, V2, [X31 + 0x20]
+	0x018E1F6C BL 0x1A5FB88
+	0x018E1F70 LDR X30, [X31 + 0x40]
+	0x018E1F74 ADD X31, X31, 0x50
+	0x018E1F78 RET
+	0x018E1F7C BL 0xD1D814
+	0x018E1F80 LDR X0, [X0 + 0x10]
+	0x018E1F84 CBZ X0, 0x18E1F90
+	0x018E1F88 MOV X3, X31
+	0x018E1F8C B 0x1A5FBD8
+	0x018E1F90 STR X30, [X31 - 0x10]!
+	0x018E1F94 BL 0xD1D814
+	0x018E1F98 LDR X0, [X0 + 0x10]
+	0x018E1F9C CBZ X0, 0x18E1FA8
+	0x018E1FA0 MOV X3, X31
+	0x018E1FA4 B 0x1A5FC0C
+	0x018E1FA8 STR X30, [X31 - 0x10]!
+	0x018E1FAC BL 0xD1D814
+	0x018E1FB0 LDR X0, [X0 + 0x10]
+	0x018E1FB4 CBZ X0, 0x18E1FC0
+	0x018E1FB8 MOV X3, X31
+	0x018E1FBC B 0x1A5FCE8
+	0x018E1FC0 STR X30, [X31 - 0x10]!
+	0x018E1FC4 BL 0xD1D814
+	0x018E1FC8 LDR X0, [X0 + 0x10]
+	0x018E1FCC CBZ X0, 0x18E1FD8
+	0x018E1FD0 MOV X3, X31
+	0x018E1FD4 B 0x1A5FD1C
+	0x018E1FD8 STR X30, [X31 - 0x10]!
+	0x018E1FDC BL 0xD1D814
+	0x018E1FE0 LDR X0, [X0 + 0x10]
+	0x018E1FE4 CBZ X0, 0x18E1FF0
+	0x018E1FE8 MOV X3, X31
+	0x018E1FEC B 0x1A5FD50
+	0x018E1FF0 STR X30, [X31 - 0x10]!
+	0x018E1FF4 BL 0xD1D814
+	0x018E1FF8 LDR X0, [X0 + 0x10]
+	0x018E1FFC CBZ X0, 0x18E2008
+	0x018E2000 MOV X3, X31
+	0x018E2004 B 0x1A5FE2C
+	0x018E2008 STR X30, [X31 - 0x10]!
+	0x018E200C BL 0xD1D814
+	0x018E2010 LDR X0, [X0 + 0x10]
+
+ISIL:
+	001 Subtract X31, X31, 176
+	002 Move [X31+80], X30
+	003 Move [X31+96], X28
+	004 Move [X31+104], X27
+	005 Move [X31+112], X26
+	006 Move [X31+120], X25
+	007 Move [X31+128], X24
+	008 Move [X31+136], X23
+	009 Move [X31+144], X22
+	010 Move [X31+152], X21
+	011 Move [X31+160], X20
+	012 Move [X31+168], X19
+	013 Move W19, W7
+	014 Move W8, [0x77E2FC]
+	015 Move X27, [0x57CD48]
+	016 Move W20, W6
+	017 Move X24, X5
+	018 Move X25, X4
+	019 Move W21, W3
+	020 Move W22, W2
+	021 Move X23, X1
+	022 Move X26, X0
+	023 Move TEMP, X8
+	024 And TEMP, TEMP, 1
+	025 Compare TEMP, 1
+	026 JumpIfEqual {31}
+	027 Move X0, [0x57CD48]
+	028 Call 0xD215B4
+	029 Move W8, 1
+	030 Move [X28+764], W8
+	031 Move X0, [X27]
+	032 Move X26, [X26+16]
+	033 Move W8, [X0+228]
+	034 Compare W8, 0
+	035 JumpIfNotEqual {37}
+	036 Call 0xD216E8
+	037 Add X8, X31, 40
+	038 Move X0, X25
+	039 Move X1, X24
+	040 Move X2, X31
+	041 Call TextureHandle.op_Implicit, X0
+	042 Compare X26, 0
+	043 JumpIfEqual {72}
+	044 NotImplemented "Instruction LDUR not yet implemented."
+	045 NotImplemented "Instruction LDUR not yet implemented."
+	046 Add X4, X31, 0
+	047 Move X8, [X31+72]
+	048 Move X0, X26
+	049 Move X1, X23
+	050 Move W2, W22
+	051 Move W3, W21
+	052 Move W5, W20
+	053 Move W6, W19
+	054 Move X7, X31
+	055 Move [X31], V0
+	056 Move [X31+8], V1
+	057 Move [X31+32], X8
+	058 Call CommandBuffer.SetComputeTextureParam, X0, X1, X2, X3, X4, X5, X6
+	059 Move X20, [X31+160]
+	060 Move X19, [X31+168]
+	061 Move X30, [X31+80]
+	062 Move X22, [X31+144]
+	063 Move X21, [X31+152]
+	064 Move X24, [X31+128]
+	065 Move X23, [X31+136]
+	066 Move X26, [X31+112]
+	067 Move X25, [X31+120]
+	068 Move X28, [X31+96]
+	069 Move X27, [X31+104]
+	070 Add X31, X31, 176
+	071 Return 
+	072 Call 0xD21814
+
+Method: System.Void SetComputeBufferParam(UnityEngine.ComputeShader computeShader, System.Int32 kernelIndex, System.Int32 nameID, UnityEngine.ComputeBuffer buffer)
+
+Disassembly:
+	0x018E2014 CBZ X0, 0x18E2020
+	0x018E2018 MOV X3, X31
+	0x018E201C B 0x1A5FE60
+	0x018E2020 STR X30, [X31 - 0x10]!
+	0x018E2024 BL 0xD1D814
+	0x018E2028 LDR X0, [X0 + 0x10]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X5, X31
+	005 Call CommandBuffer.SetComputeBufferParam, X0, X1, X2, X3, X4
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void SetComputeBufferParam(UnityEngine.ComputeShader computeShader, System.Int32 kernelIndex, System.String name, UnityEngine.ComputeBuffer buffer)
+
+Disassembly:
+	0x018E202C CBZ X0, 0x18E2038
+	0x018E2030 MOV X3, X31
+	0x018E2034 B 0x1A5FE94
+	0x018E2038 STR X30, [X31 - 0x10]!
+	0x018E203C BL 0xD1D814
+	0x018E2040 LDR X0, [X0 + 0x10]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X5, X31
+	005 Call CommandBuffer.SetComputeBufferParam, X0, X1, X2, X3, X4
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void SetComputeBufferParam(UnityEngine.ComputeShader computeShader, System.Int32 kernelIndex, System.Int32 nameID, UnityEngine.GraphicsBufferHandle bufferHandle)
+
+Disassembly:
+	0x018E2044 CBZ X0, 0x18E2050
+	0x018E2048 MOV X3, X31
+	0x018E204C B 0x1A5FF70
+	0x018E2050 STR X30, [X31 - 0x10]!
+	0x018E2054 BL 0xD1D814
+	0x018E2058 SUB X31, X31, 0x90
+	0x018E205C STR X30, [X31 + 0x50]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {8}
+	004 And X4, X4, 0
+	005 Move X5, X31
+	006 Call CommandBuffer.SetComputeBufferParam, X0, X1, X2, X3, X4
+	007 Return 
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+
+Method: System.Void SetComputeBufferParam(UnityEngine.ComputeShader computeShader, System.Int32 kernelIndex, System.String name, UnityEngine.GraphicsBufferHandle bufferHandle)
+
+Disassembly:
+	0x018E2060 STP X24, X23, [X31 + 0x60]
+	0x018E2064 STP X22, X21, [X31 + 0x70]
+	0x018E2068 STP X20, X19, [X31 + 0x80]
+	0x018E206C ADRP X24, 0x779000
+	0x018E2070 ADRP X23, 0x577000
+	0x018E2074 MOV X20, X3
+	0x018E2078 LDRB W8, [X24 + 0x30F]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {8}
+	004 And X4, X4, 0
+	005 Move X5, X31
+	006 Call CommandBuffer.SetComputeBufferParam, X0, X1, X2, X3, X4
+	007 Return 
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+
+Method: System.Void SetComputeBufferParam(UnityEngine.ComputeShader computeShader, System.Int32 kernelIndex, System.Int32 nameID, UnityEngine.GraphicsBuffer buffer)
+
+Disassembly:
+	0x018E207C LDR X23, [X23 + 0xD48]
+	0x018E2080 MOV X21, X2
+	0x018E2084 MOV X19, X1
+	0x018E2088 MOV X22, X0
+	0x018E208C TBNZ X8, 0x0, 0x18E20A4
+	0x018E2090 ADRP X0, 0x577000
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X5, X31
+	005 Call CommandBuffer.SetComputeBufferParam, X0, X1, X2, X3, X4
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void SetComputeBufferParam(UnityEngine.ComputeShader computeShader, System.Int32 kernelIndex, System.String name, UnityEngine.GraphicsBuffer buffer)
+
+Disassembly:
+	0x018E2094 LDR X0, [X0 + 0xD48]
+	0x018E2098 BL 0xD1D5B4
+	0x018E209C MOVZ W8, 0x1
+	0x018E20A0 STRB W8, [X24 + 0x30F]
+	0x018E20A4 LDR X0, [X23]
+	0x018E20A8 LDR X22, [X22 + 0x10]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X5, X31
+	005 Call CommandBuffer.SetComputeBufferParam, X0, X1, X2, X3, X4
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void SetComputeConstantBufferParam(UnityEngine.ComputeShader computeShader, System.Int32 nameID, UnityEngine.ComputeBuffer buffer, System.Int32 offset, System.Int32 size)
+
+Disassembly:
+	0x018E20AC LDR W8, [X0 + 0xE4]
+	0x018E20B0 CBNZ W8, 0x18E20B8
+	0x018E20B4 BL 0xD1D6E8
+	0x018E20B8 ADD X8, X31, 0x28
+	0x018E20BC MOV X0, X21
+	0x018E20C0 MOV X1, X20
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X6, X31
+	005 Call CommandBuffer.SetComputeConstantBufferParam, X0, X1, X2, X3, X4, X5
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void SetComputeConstantBufferParam(UnityEngine.ComputeShader computeShader, System.String name, UnityEngine.ComputeBuffer buffer, System.Int32 offset, System.Int32 size)
+
+Disassembly:
+	0x018E20C4 MOV X2, X31
+	0x018E20C8 BL 0x1978874
+	0x018E20CC CBZ X22, 0x18E2110
+	0x018E20D0 LDUR V0, [X31 + 0x28]
+	0x018E20D4 LDUR V1, [X31 + 0x38]
+	0x018E20D8 ADD X2, X31, 0x0
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X6, X31
+	005 Call CommandBuffer.SetComputeConstantBufferParam, X0, X1, X2, X3, X4, X5
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void SetComputeConstantBufferParam(UnityEngine.ComputeShader computeShader, System.Int32 nameID, UnityEngine.GraphicsBuffer buffer, System.Int32 offset, System.Int32 size)
+
+Disassembly:
+	0x018E20DC LDR X8, [X31 + 0x48]
+	0x018E20E0 MOV X0, X22
+	0x018E20E4 MOV X1, X19
+	0x018E20E8 MOV X3, X31
+	0x018E20EC STP V0, V1, [X31]
+	0x018E20F0 STR X8, [X31 + 0x20]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X6, X31
+	005 Call CommandBuffer.SetComputeConstantBufferParam, X0, X1, X2, X3, X4, X5
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void SetComputeConstantBufferParam(UnityEngine.ComputeShader computeShader, System.String name, UnityEngine.GraphicsBuffer buffer, System.Int32 offset, System.Int32 size)
+
+Disassembly:
+	0x018E20F4 BL 0x1A5FFA4
+	0x018E20F8 LDP X20, X19, [X31 + 0x80]
+	0x018E20FC LDR X30, [X31 + 0x50]
+	0x018E2100 LDP X22, X21, [X31 + 0x70]
+	0x018E2104 LDP X24, X23, [X31 + 0x60]
+	0x018E2108 ADD X31, X31, 0x90
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X6, X31
+	005 Call CommandBuffer.SetComputeConstantBufferParam, X0, X1, X2, X3, X4, X5
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void DispatchCompute(UnityEngine.ComputeShader computeShader, System.Int32 kernelIndex, System.Int32 threadGroupsX, System.Int32 threadGroupsY, System.Int32 threadGroupsZ)
+
+Disassembly:
+	0x018E210C RET
+	0x018E2110 BL 0xD1D814
+	0x018E2114 SUB X31, X31, 0x90
+	0x018E2118 STR X30, [X31 + 0x50]
+	0x018E211C STP X24, X23, [X31 + 0x60]
+	0x018E2120 STP X22, X21, [X31 + 0x70]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X6, X31
+	005 Call CommandBuffer.DispatchCompute, X0, X1, X2, X3, X4, X5
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void DispatchCompute(UnityEngine.ComputeShader computeShader, System.Int32 kernelIndex, UnityEngine.ComputeBuffer indirectBuffer, System.UInt32 argsOffset)
+
+Disassembly:
+	0x018E2124 STP X20, X19, [X31 + 0x80]
+	0x018E2128 ADRP X24, 0x779000
+	0x018E212C ADRP X23, 0x577000
+	0x018E2130 MOV X20, X3
+	0x018E2134 LDRB W8, [X24 + 0x310]
+	0x018E2138 LDR X23, [X23 + 0xD48]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X5, X31
+	005 Call CommandBuffer.DispatchCompute, X0, X1, X2, X3, X4
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void DispatchCompute(UnityEngine.ComputeShader computeShader, System.Int32 kernelIndex, UnityEngine.GraphicsBuffer indirectBuffer, System.UInt32 argsOffset)
+
+Disassembly:
+	0x018E213C MOV X21, X2
+	0x018E2140 MOV W19, W1
+	0x018E2144 MOV X22, X0
+	0x018E2148 TBNZ X8, 0x0, 0x18E2160
+	0x018E214C ADRP X0, 0x577000
+	0x018E2150 LDR X0, [X0 + 0xD48]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X5, X31
+	005 Call CommandBuffer.DispatchCompute, X0, X1, X2, X3, X4
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void BuildRayTracingAccelerationStructure(UnityEngine.Rendering.RayTracingAccelerationStructure accelerationStructure)
+
+Disassembly:
+	0x018E2154 BL 0xD1D5B4
+	0x018E2158 MOVZ W8, 0x1
+	0x018E215C STRB W8, [X24 + 0x310]
+	0x018E2160 LDR X0, [X23]
+	0x018E2164 LDR X22, [X22 + 0x10]
+	0x018E2168 LDR W8, [X0 + 0xE4]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X2, X31
+	005 Call CommandBuffer.BuildRayTracingAccelerationStructure, X0, X1
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void BuildRayTracingAccelerationStructure(UnityEngine.Rendering.RayTracingAccelerationStructure accelerationStructure, UnityEngine.Vector3 relativeOrigin)
+
+Disassembly:
+	0x018E216C CBNZ W8, 0x18E2174
+	0x018E2170 BL 0xD1D6E8
+	0x018E2174 ADD X8, X31, 0x28
+	0x018E2178 MOV X0, X21
+	0x018E217C MOV X1, X20
+	0x018E2180 MOV X2, X31
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X2, X31
+	005 Call CommandBuffer.BuildRayTracingAccelerationStructure, X0, X1, X2
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void SetRayTracingAccelerationStructure(UnityEngine.Rendering.RayTracingShader rayTracingShader, System.String name, UnityEngine.Rendering.RayTracingAccelerationStructure rayTracingAccelerationStructure)
+
+Disassembly:
+	0x018E2184 BL 0x1978874
+	0x018E2188 CBZ X22, 0x18E21CC
+	0x018E218C LDUR V0, [X31 + 0x28]
+	0x018E2190 LDUR V1, [X31 + 0x38]
+	0x018E2194 ADD X2, X31, 0x0
+	0x018E2198 LDR X8, [X31 + 0x48]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X4, X31
+	005 Call CommandBuffer.SetRayTracingAccelerationStructure, X0, X1, X2, X3
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void SetRayTracingAccelerationStructure(UnityEngine.Rendering.RayTracingShader rayTracingShader, System.Int32 nameID, UnityEngine.Rendering.RayTracingAccelerationStructure rayTracingAccelerationStructure)
+
+Disassembly:
+	0x018E219C MOV X0, X22
+	0x018E21A0 MOV W1, W19
+	0x018E21A4 MOV X3, X31
+	0x018E21A8 STP V0, V1, [X31]
+	0x018E21AC STR X8, [X31 + 0x20]
+	0x018E21B0 BL 0x1A5FFFC
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X4, X31
+	005 Call CommandBuffer.SetRayTracingAccelerationStructure, X0, X1, X2, X3
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void SetRayTracingAccelerationStructure(UnityEngine.ComputeShader computeShader, System.Int32 kernelIndex, System.String name, UnityEngine.Rendering.RayTracingAccelerationStructure rayTracingAccelerationStructure)
+
+Disassembly:
+	0x018E21B4 LDP X20, X19, [X31 + 0x80]
+	0x018E21B8 LDR X30, [X31 + 0x50]
+	0x018E21BC LDP X22, X21, [X31 + 0x70]
+	0x018E21C0 LDP X24, X23, [X31 + 0x60]
+	0x018E21C4 ADD X31, X31, 0x90
+	0x018E21C8 RET
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X5, X31
+	005 Call CommandBuffer.SetRayTracingAccelerationStructure, X0, X1, X2, X3, X4
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void SetRayTracingAccelerationStructure(UnityEngine.ComputeShader computeShader, System.Int32 kernelIndex, System.Int32 nameID, UnityEngine.Rendering.RayTracingAccelerationStructure rayTracingAccelerationStructure)
+
+Disassembly:
+	0x018E21CC BL 0xD1D814
+	0x018E21D0 SUB X31, X31, 0x90
+	0x018E21D4 STP X30, X25, [X31 + 0x50]
+	0x018E21D8 STP X24, X23, [X31 + 0x60]
+	0x018E21DC STP X22, X21, [X31 + 0x70]
+	0x018E21E0 STP X20, X19, [X31 + 0x80]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X5, X31
+	005 Call CommandBuffer.SetRayTracingAccelerationStructure, X0, X1, X2, X3, X4
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void SetRayTracingBufferParam(UnityEngine.Rendering.RayTracingShader rayTracingShader, System.String name, UnityEngine.ComputeBuffer buffer)
+
+Disassembly:
+	0x018E21E4 ADRP X25, 0x779000
+	0x018E21E8 ADRP X24, 0x577000
+	0x018E21EC MOV W19, W4
+	0x018E21F0 LDRB W8, [X25 + 0x311]
+	0x018E21F4 LDR X24, [X24 + 0xD48]
+	0x018E21F8 MOV X21, X3
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X4, X31
+	005 Call CommandBuffer.SetRayTracingBufferParam, X0, X1, X2, X3
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void SetRayTracingBufferParam(UnityEngine.Rendering.RayTracingShader rayTracingShader, System.Int32 nameID, UnityEngine.ComputeBuffer buffer)
+
+Disassembly:
+	0x018E21FC MOV X22, X2
+	0x018E2200 MOV X20, X1
+	0x018E2204 MOV X23, X0
+	0x018E2208 TBNZ X8, 0x0, 0x18E2220
+	0x018E220C ADRP X0, 0x577000
+	0x018E2210 LDR X0, [X0 + 0xD48]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X4, X31
+	005 Call CommandBuffer.SetRayTracingBufferParam, X0, X1, X2, X3
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void SetRayTracingBufferParam(UnityEngine.Rendering.RayTracingShader rayTracingShader, System.String name, UnityEngine.GraphicsBuffer buffer)
+
+Disassembly:
+	0x018E2214 BL 0xD1D5B4
+	0x018E2218 MOVZ W8, 0x1
+	0x018E221C STRB W8, [X25 + 0x311]
+	0x018E2220 LDR X0, [X24]
+	0x018E2224 LDR X23, [X23 + 0x10]
+	0x018E2228 LDR W8, [X0 + 0xE4]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X4, X31
+	005 Call CommandBuffer.SetRayTracingBufferParam, X0, X1, X2, X3
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void SetRayTracingBufferParam(UnityEngine.Rendering.RayTracingShader rayTracingShader, System.Int32 nameID, UnityEngine.GraphicsBuffer buffer)
+
+Disassembly:
+	0x018E222C CBNZ W8, 0x18E2234
+	0x018E2230 BL 0xD1D6E8
+	0x018E2234 ADD X8, X31, 0x28
+	0x018E2238 MOV X0, X22
+	0x018E223C MOV X1, X21
+	0x018E2240 MOV X2, X31
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X4, X31
+	005 Call CommandBuffer.SetRayTracingBufferParam, X0, X1, X2, X3
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void SetRayTracingBufferParam(UnityEngine.Rendering.RayTracingShader rayTracingShader, System.String name, UnityEngine.GraphicsBufferHandle bufferHandle)
+
+Disassembly:
+	0x018E2244 BL 0x1978874
+	0x018E2248 CBZ X23, 0x18E2290
+	0x018E224C LDUR V0, [X31 + 0x28]
+	0x018E2250 LDUR V1, [X31 + 0x38]
+	0x018E2254 ADD X2, X31, 0x0
+	0x018E2258 LDR X8, [X31 + 0x48]
+	0x018E225C MOV X0, X23
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {8}
+	004 And X3, X3, 0
+	005 Move X4, X31
+	006 Call CommandBuffer.SetRayTracingBufferParam, X0, X1, X2, X3
+	007 Return 
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+
+Method: System.Void SetRayTracingBufferParam(UnityEngine.Rendering.RayTracingShader rayTracingShader, System.Int32 nameID, UnityEngine.GraphicsBufferHandle bufferHandle)
+
+Disassembly:
+	0x018E2260 MOV X1, X20
+	0x018E2264 MOV W3, W19
+	0x018E2268 MOV X4, X31
+	0x018E226C STP V0, V1, [X31]
+	0x018E2270 STR X8, [X31 + 0x20]
+	0x018E2274 BL 0x1A60004
+	0x018E2278 LDP X20, X19, [X31 + 0x80]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {8}
+	004 And X3, X3, 0
+	005 Move X4, X31
+	006 Call CommandBuffer.SetRayTracingBufferParam, X0, X1, X2, X3
+	007 Return 
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+
+Method: System.Void SetRayTracingConstantBufferParam(UnityEngine.Rendering.RayTracingShader rayTracingShader, System.Int32 nameID, UnityEngine.ComputeBuffer buffer, System.Int32 offset, System.Int32 size)
+
+Disassembly:
+	0x018E227C LDP X22, X21, [X31 + 0x70]
+	0x018E2280 LDP X24, X23, [X31 + 0x60]
+	0x018E2284 LDP X30, X25, [X31 + 0x50]
+	0x018E2288 ADD X31, X31, 0x90
+	0x018E228C RET
+	0x018E2290 BL 0xD1D814
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X6, X31
+	005 Call CommandBuffer.SetRayTracingConstantBufferParam, X0, X1, X2, X3, X4, X5
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void SetRayTracingConstantBufferParam(UnityEngine.Rendering.RayTracingShader rayTracingShader, System.String name, UnityEngine.ComputeBuffer buffer, System.Int32 offset, System.Int32 size)
+
+Disassembly:
+	0x018E2294 SUB X31, X31, 0x90
+	0x018E2298 STP X30, X25, [X31 + 0x50]
+	0x018E229C STP X24, X23, [X31 + 0x60]
+	0x018E22A0 STP X22, X21, [X31 + 0x70]
+	0x018E22A4 STP X20, X19, [X31 + 0x80]
+	0x018E22A8 ADRP X25, 0x779000
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X6, X31
+	005 Call CommandBuffer.SetRayTracingConstantBufferParam, X0, X1, X2, X3, X4, X5
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void SetRayTracingConstantBufferParam(UnityEngine.Rendering.RayTracingShader rayTracingShader, System.Int32 nameID, UnityEngine.GraphicsBuffer buffer, System.Int32 offset, System.Int32 size)
+
+Disassembly:
+	0x018E22AC ADRP X24, 0x577000
+	0x018E22B0 MOV W19, W4
+	0x018E22B4 LDRB W8, [X25 + 0x312]
+	0x018E22B8 LDR X24, [X24 + 0xD48]
+	0x018E22BC MOV X21, X3
+	0x018E22C0 MOV X22, X2
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X6, X31
+	005 Call CommandBuffer.SetRayTracingConstantBufferParam, X0, X1, X2, X3, X4, X5
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void SetRayTracingConstantBufferParam(UnityEngine.Rendering.RayTracingShader rayTracingShader, System.String name, UnityEngine.GraphicsBuffer buffer, System.Int32 offset, System.Int32 size)
+
+Disassembly:
+	0x018E22C4 MOV W20, W1
+	0x018E22C8 MOV X23, X0
+	0x018E22CC TBNZ X8, 0x0, 0x18E22E4
+	0x018E22D0 ADRP X0, 0x577000
+	0x018E22D4 LDR X0, [X0 + 0xD48]
+	0x018E22D8 BL 0xD1D5B4
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X6, X31
+	005 Call CommandBuffer.SetRayTracingConstantBufferParam, X0, X1, X2, X3, X4, X5
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void SetRayTracingTextureParam(UnityEngine.Rendering.RayTracingShader rayTracingShader, System.String name, UnityEngine.Rendering.RenderGraphModule.TextureHandle rt)
+
+Disassembly:
+	0x018E22DC MOVZ W8, 0x1
+	0x018E22E0 STRB W8, [X25 + 0x312]
+	0x018E22E4 LDR X0, [X24]
+	0x018E22E8 LDR X23, [X23 + 0x10]
+	0x018E22EC LDR W8, [X0 + 0xE4]
+	0x018E22F0 CBNZ W8, 0x18E22F8
+	0x018E22F4 BL 0xD1D6E8
+	0x018E22F8 ADD X8, X31, 0x28
+	0x018E22FC MOV X0, X22
+	0x018E2300 MOV X1, X21
+	0x018E2304 MOV X2, X31
+	0x018E2308 BL 0x1978874
+	0x018E230C CBZ X23, 0x18E2354
+	0x018E2310 LDUR V0, [X31 + 0x28]
+	0x018E2314 LDUR V1, [X31 + 0x38]
+	0x018E2318 ADD X2, X31, 0x0
+	0x018E231C LDR X8, [X31 + 0x48]
+	0x018E2320 MOV X0, X23
+	0x018E2324 MOV W1, W20
+	0x018E2328 MOV W3, W19
+	0x018E232C MOV X4, X31
+	0x018E2330 STP V0, V1, [X31]
+	0x018E2334 STR X8, [X31 + 0x20]
+	0x018E2338 BL 0x1A5FFF8
+	0x018E233C LDP X20, X19, [X31 + 0x80]
+	0x018E2340 LDP X22, X21, [X31 + 0x70]
+	0x018E2344 LDP X24, X23, [X31 + 0x60]
+	0x018E2348 LDP X30, X25, [X31 + 0x50]
+	0x018E234C ADD X31, X31, 0x90
+	0x018E2350 RET
+	0x018E2354 BL 0xD1D814
+	0x018E2358 LDR X0, [X0 + 0x10]
+	0x018E235C CBZ X0, 0x18E2368
+	0x018E2360 MOV X3, X31
+	0x018E2364 B 0x1A6005C
+	0x018E2368 STR X30, [X31 - 0x10]!
+	0x018E236C BL 0xD1D814
+	0x018E2370 LDR X0, [X0 + 0x10]
+	0x018E2374 CBZ X0, 0x18E2380
+	0x018E2378 MOV X3, X31
+	0x018E237C B 0x1A60090
+	0x018E2380 STR X30, [X31 - 0x10]!
+	0x018E2384 BL 0xD1D814
+	0x018E2388 LDR X0, [X0 + 0x10]
+	0x018E238C CBZ X0, 0x18E2398
+	0x018E2390 MOV X3, X31
+	0x018E2394 B 0x1A60094
+	0x018E2398 STR X30, [X31 - 0x10]!
+	0x018E239C BL 0xD1D814
+
+ISIL:
+	001 Subtract X31, X31, 144
+	002 Move [X31+80], X30
+	003 Move [X31+88], X25
+	004 Move [X31+96], X24
+	005 Move [X31+104], X23
+	006 Move [X31+112], X22
+	007 Move [X31+120], X21
+	008 Move [X31+128], X20
+	009 Move [X31+136], X19
+	010 Move X21, X4
+	011 Move W8, [0x77D2FD]
+	012 Move X24, [0x57BD48]
+	013 Move X22, X3
+	014 Move X19, X2
+	015 Move X20, X1
+	016 Move X23, X0
+	017 Move TEMP, X8
+	018 And TEMP, TEMP, 1
+	019 Compare TEMP, 1
+	020 JumpIfEqual {25}
+	021 Move X0, [0x57BD48]
+	022 Call 0xD215B4
+	023 Move W8, 1
+	024 Move [X25+765], W8
+	025 Move X0, [X24]
+	026 Move X23, [X23+16]
+	027 Move W8, [X0+228]
+	028 Compare W8, 0
+	029 JumpIfNotEqual {31}
+	030 Call 0xD216E8
+	031 Add X8, X31, 40
+	032 Move X0, X22
+	033 Move X1, X21
+	034 Move X2, X31
+	035 Call TextureHandle.op_Implicit, X0
+	036 Compare X23, 0
+	037 JumpIfEqual {60}
+	038 NotImplemented "Instruction LDUR not yet implemented."
+	039 NotImplemented "Instruction LDUR not yet implemented."
+	040 Add X3, X31, 0
+	041 Move X8, [X31+72]
+	042 Move X0, X23
+	043 Move X1, X20
+	044 Move X2, X19
+	045 Move X4, X31
+	046 Move [X31], V0
+	047 Move [X31+8], V1
+	048 Move [X31+32], X8
+	049 Call CommandBuffer.SetRayTracingTextureParam, X0, X1, X2, X3
+	050 Move X20, [X31+128]
+	051 Move X19, [X31+136]
+	052 Move X22, [X31+112]
+	053 Move X21, [X31+120]
+	054 Move X24, [X31+96]
+	055 Move X23, [X31+104]
+	056 Move X30, [X31+80]
+	057 Move X25, [X31+88]
+	058 Add X31, X31, 144
+	059 Return 
+	060 Call 0xD21814
+
+Method: System.Void SetRayTracingTextureParam(UnityEngine.Rendering.RayTracingShader rayTracingShader, System.Int32 nameID, UnityEngine.Rendering.RenderGraphModule.TextureHandle rt)
+
+Disassembly:
+	0x018E23A0 LDR X0, [X0 + 0x10]
+	0x018E23A4 CBZ X0, 0x18E23B0
+	0x018E23A8 MOV X3, X31
+	0x018E23AC B 0x1A600C8
+	0x018E23B0 STR X30, [X31 - 0x10]!
+	0x018E23B4 BL 0xD1D814
+	0x018E23B8 LDR X0, [X0 + 0x10]
+	0x018E23BC CBZ X0, 0x18E23C8
+	0x018E23C0 MOV X5, X31
+	0x018E23C4 B 0x1A600CC
+	0x018E23C8 STR X30, [X31 - 0x10]!
+	0x018E23CC BL 0xD1D814
+	0x018E23D0 LDR X0, [X0 + 0x10]
+	0x018E23D4 CBZ X0, 0x18E23E0
+	0x018E23D8 MOV X5, X31
+	0x018E23DC B 0x1A600D0
+	0x018E23E0 STR X30, [X31 - 0x10]!
+	0x018E23E4 BL 0xD1D814
+	0x018E23E8 LDR X0, [X0 + 0x10]
+	0x018E23EC CBZ X0, 0x18E23F8
+	0x018E23F0 MOV X5, X31
+	0x018E23F4 B 0x1A6011C
+	0x018E23F8 STR X30, [X31 - 0x10]!
+	0x018E23FC BL 0xD1D814
+	0x018E2400 LDR X0, [X0 + 0x10]
+	0x018E2404 CBZ X0, 0x18E2410
+	0x018E2408 MOV X5, X31
+	0x018E240C B 0x1A60120
+	0x018E2410 STR X30, [X31 - 0x10]!
+	0x018E2414 BL 0xD1D814
+	0x018E2418 SUB X31, X31, 0x40
+	0x018E241C STR X30, [X31 + 0x30]
+	0x018E2420 LDR X0, [X0 + 0x10]
+	0x018E2424 CBZ X0, 0x18E2450
+	0x018E2428 LDP V0, V1, [X1]
+	0x018E242C MOV X3, X31
+	0x018E2430 LDR X8, [X1 + 0x20]
+	0x018E2434 ADD X1, X31, 0x0
+	0x018E2438 STP V0, V1, [X31]
+	0x018E243C STR X8, [X31 + 0x20]
+	0x018E2440 BL 0x1A6016C
+	0x018E2444 LDR X30, [X31 + 0x30]
+	0x018E2448 ADD X31, X31, 0x40
+	0x018E244C RET
+	0x018E2450 BL 0xD1D814
+	0x018E2454 LDR X0, [X0 + 0x10]
+	0x018E2458 CBZ X0, 0x18E2464
+	0x018E245C MOV X2, X31
+	0x018E2460 B 0x1A601A4
+
+ISIL:
+	001 Subtract X31, X31, 144
+	002 Move [X31+80], X30
+	003 Move [X31+88], X25
+	004 Move [X31+96], X24
+	005 Move [X31+104], X23
+	006 Move [X31+112], X22
+	007 Move [X31+120], X21
+	008 Move [X31+128], X20
+	009 Move [X31+136], X19
+	010 Move X21, X4
+	011 Move W8, [0x77D2FE]
+	012 Move X24, [0x57BD48]
+	013 Move X22, X3
+	014 Move W19, W2
+	015 Move X20, X1
+	016 Move X23, X0
+	017 Move TEMP, X8
+	018 And TEMP, TEMP, 1
+	019 Compare TEMP, 1
+	020 JumpIfEqual {25}
+	021 Move X0, [0x57BD48]
+	022 Call 0xD215B4
+	023 Move W8, 1
+	024 Move [X25+766], W8
+	025 Move X0, [X24]
+	026 Move X23, [X23+16]
+	027 Move W8, [X0+228]
+	028 Compare W8, 0
+	029 JumpIfNotEqual {31}
+	030 Call 0xD216E8
+	031 Add X8, X31, 40
+	032 Move X0, X22
+	033 Move X1, X21
+	034 Move X2, X31
+	035 Call TextureHandle.op_Implicit, X0
+	036 Compare X23, 0
+	037 JumpIfEqual {60}
+	038 NotImplemented "Instruction LDUR not yet implemented."
+	039 NotImplemented "Instruction LDUR not yet implemented."
+	040 Add X3, X31, 0
+	041 Move X8, [X31+72]
+	042 Move X0, X23
+	043 Move X1, X20
+	044 Move W2, W19
+	045 Move X4, X31
+	046 Move [X31], V0
+	047 Move [X31+8], V1
+	048 Move [X31+32], X8
+	049 Call CommandBuffer.SetRayTracingTextureParam, X0, X1, X2, X3
+	050 Move X20, [X31+128]
+	051 Move X19, [X31+136]
+	052 Move X22, [X31+112]
+	053 Move X21, [X31+120]
+	054 Move X24, [X31+96]
+	055 Move X23, [X31+104]
+	056 Move X30, [X31+80]
+	057 Move X25, [X31+88]
+	058 Add X31, X31, 144
+	059 Return 
+	060 Call 0xD21814
+
+Method: System.Void SetRayTracingFloatParam(UnityEngine.Rendering.RayTracingShader rayTracingShader, System.String name, System.Single val)
+
+Disassembly:
+	0x018E2464 STR X30, [X31 - 0x10]!
+	0x018E2468 BL 0xD1D814
+	0x018E246C LDR X0, [X0 + 0x10]
+	0x018E2470 CBZ X0, 0x18E247C
+	0x018E2474 MOV X3, X31
+	0x018E2478 B 0x1A601A8
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X3, X31
+	005 Call CommandBuffer.SetRayTracingFloatParam, X0, X1, X2, V0
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void SetRayTracingFloatParam(UnityEngine.Rendering.RayTracingShader rayTracingShader, System.Int32 nameID, System.Single val)
+
+Disassembly:
+	0x018E247C STR X30, [X31 - 0x10]!
+	0x018E2480 BL 0xD1D814
+	0x018E2484 LDR X0, [X0 + 0x10]
+	0x018E2488 CBZ X0, 0x18E2494
+	0x018E248C MOV X4, X31
+	0x018E2490 B 0x1A601FC
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X3, X31
+	005 Call CommandBuffer.SetRayTracingFloatParam, X0, X1, X2, V0
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void SetRayTracingFloatParams(UnityEngine.Rendering.RayTracingShader rayTracingShader, System.String name, System.Single[] values)
+
+Disassembly:
+	0x018E2494 STR X30, [X31 - 0x10]!
+	0x018E2498 BL 0xD1D814
+	0x018E249C SUB X31, X31, 0x70
+	0x018E24A0 STR X30, [X31 + 0x60]
+	0x018E24A4 LDR X0, [X0 + 0x10]
+	0x018E24A8 CBZ X0, 0x18E24E8
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X4, X31
+	005 Call CommandBuffer.SetRayTracingFloatParams, X0, X1, X2, X3
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void SetRayTracingFloatParams(UnityEngine.Rendering.RayTracingShader rayTracingShader, System.Int32 nameID, System.Single[] values)
+
+Disassembly:
+	0x018E24AC LDP V0, V1, [X3]
+	0x018E24B0 MOV X7, X31
+	0x018E24B4 LDR X8, [X3 + 0x20]
+	0x018E24B8 ADD X3, X31, 0x30
+	0x018E24BC STP V0, V1, [X31 + 0x30]
+	0x018E24C0 LDP V0, V1, [X4]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X4, X31
+	005 Call CommandBuffer.SetRayTracingFloatParams, X0, X1, X2, X3
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void SetRayTracingIntParam(UnityEngine.Rendering.RayTracingShader rayTracingShader, System.String name, System.Int32 val)
+
+Disassembly:
+	0x018E24C4 STR X8, [X31 + 0x50]
+	0x018E24C8 LDR X8, [X4 + 0x20]
+	0x018E24CC ADD X4, X31, 0x0
+	0x018E24D0 STP V0, V1, [X31]
+	0x018E24D4 STR X8, [X31 + 0x20]
+	0x018E24D8 BL 0x1A60290
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X4, X31
+	005 Call CommandBuffer.SetRayTracingIntParam, X0, X1, X2, X3
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void SetRayTracingIntParam(UnityEngine.Rendering.RayTracingShader rayTracingShader, System.Int32 nameID, System.Int32 val)
+
+Disassembly:
+	0x018E24DC LDR X30, [X31 + 0x60]
+	0x018E24E0 ADD X31, X31, 0x70
+	0x018E24E4 RET
+	0x018E24E8 BL 0xD1D814
+	0x018E24EC LDR X0, [X0 + 0x10]
+	0x018E24F0 CBZ X0, 0x18E24FC
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X4, X31
+	005 Call CommandBuffer.SetRayTracingIntParam, X0, X1, X2, X3
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void SetRayTracingIntParams(UnityEngine.Rendering.RayTracingShader rayTracingShader, System.String name, System.Int32[] values)
+
+Disassembly:
+	0x018E24F4 MOV X4, X31
+	0x018E24F8 B 0x1A602F8
+	0x018E24FC STR X30, [X31 - 0x10]!
+	0x018E2500 BL 0xD1D814
+	0x018E2504 LDR X0, [X0 + 0x10]
+	0x018E2508 CBZ X0, 0x18E2514
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X4, X31
+	005 Call CommandBuffer.SetRayTracingIntParams, X0, X1, X2, X3
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void SetRayTracingIntParams(UnityEngine.Rendering.RayTracingShader rayTracingShader, System.Int32 nameID, System.Int32[] values)
+
+Disassembly:
+	0x018E250C MOV X2, X31
+	0x018E2510 B 0x1A573A8
+	0x018E2514 STR X30, [X31 - 0x10]!
+	0x018E2518 BL 0xD1D814
+	0x018E251C LDR X0, [X0 + 0x10]
+	0x018E2520 CBZ X0, 0x18E252C
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X4, X31
+	005 Call CommandBuffer.SetRayTracingIntParams, X0, X1, X2, X3
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void SetRayTracingVectorParam(UnityEngine.Rendering.RayTracingShader rayTracingShader, System.String name, UnityEngine.Vector4 val)
+
+Disassembly:
+	0x018E2524 MOV X3, X31
+	0x018E2528 B 0x1A573B4
+	0x018E252C STR X30, [X31 - 0x10]!
+	0x018E2530 BL 0xD1D814
+	0x018E2534 LDR X0, [X0 + 0x10]
+	0x018E2538 CBZ X0, 0x18E2544
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X3, X31
+	005 Call CommandBuffer.SetRayTracingVectorParam, X0, X1, X2, X3
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void SetRayTracingVectorParam(UnityEngine.Rendering.RayTracingShader rayTracingShader, System.Int32 nameID, UnityEngine.Vector4 val)
+
+Disassembly:
+	0x018E253C MOV X3, X31
+	0x018E2540 B 0x1A573E0
+	0x018E2544 STR X30, [X31 - 0x10]!
+	0x018E2548 BL 0xD1D814
+	0x018E254C LDR X0, [X0 + 0x10]
+	0x018E2550 CBZ X0, 0x18E255C
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X3, X31
+	005 Call CommandBuffer.SetRayTracingVectorParam, X0, X1, X2, X3
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void SetRayTracingVectorArrayParam(UnityEngine.Rendering.RayTracingShader rayTracingShader, System.String name, UnityEngine.Vector4[] values)
+
+Disassembly:
+	0x018E2554 MOV X2, X31
+	0x018E2558 B 0x1A57858
+	0x018E255C STR X30, [X31 - 0x10]!
+	0x018E2560 BL 0xD1D814
+	0x018E2564 LDR X0, [X0 + 0x10]
+	0x018E2568 CBZ X0, 0x18E2574
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X4, X31
+	005 Call CommandBuffer.SetRayTracingVectorArrayParam, X0, X1, X2, X3
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void SetRayTracingVectorArrayParam(UnityEngine.Rendering.RayTracingShader rayTracingShader, System.Int32 nameID, UnityEngine.Vector4[] values)
+
+Disassembly:
+	0x018E256C MOV X3, X31
+	0x018E2570 B 0x1A57864
+	0x018E2574 STR X30, [X31 - 0x10]!
+	0x018E2578 BL 0xD1D814
+	0x018E257C LDR X0, [X0 + 0x10]
+	0x018E2580 CBZ X0, 0x18E258C
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X4, X31
+	005 Call CommandBuffer.SetRayTracingVectorArrayParam, X0, X1, X2, X3
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void SetRayTracingMatrixParam(UnityEngine.Rendering.RayTracingShader rayTracingShader, System.String name, UnityEngine.Matrix4x4 val)
+
+Disassembly:
+	0x018E2584 MOV X3, X31
+	0x018E2588 B 0x1A57890
+	0x018E258C STR X30, [X31 - 0x10]!
+	0x018E2590 BL 0xD1D814
+	0x018E2594 LDR X0, [X0 + 0x10]
+	0x018E2598 CBZ X0, 0x18E25A8
+	0x018E259C AND W2, W2, 0x1
+	0x018E25A0 MOV X3, X31
+	0x018E25A4 B 0x1A57B98
+	0x018E25A8 STR X30, [X31 - 0x10]!
+	0x018E25AC BL 0xD1D814
+	0x018E25B0 LDR X0, [X0 + 0x10]
+	0x018E25B4 CBZ X0, 0x18E25C4
+	0x018E25B8 AND W3, W3, 0x1
+	0x018E25BC MOV X4, X31
+
+ISIL:
+	001 Subtract X31, X31, 80
+	002 Move [X31+64], X30
+	003 Move X0, [X0+16]
+	004 Compare X0, 0
+	005 JumpIfEqual {20}
+	006 Move V0, [X3]
+	007 Move V1, [X3+16]
+	008 Move X4, X31
+	009 Move [X31], V0
+	010 Move [X31+8], V1
+	011 Move V0, [X3+32]
+	012 Move V2, [X3+48]
+	013 Add X3, X31, 0
+	014 Move [X31+32], V0
+	015 Move [X31+40], V2
+	016 Call CommandBuffer.SetRayTracingMatrixParam, X0, X1, X2, X3
+	017 Move X30, [X31+64]
+	018 Add X31, X31, 80
+	019 Return 
+	020 Call 0xD21814
+
+Method: System.Void SetRayTracingMatrixParam(UnityEngine.Rendering.RayTracingShader rayTracingShader, System.Int32 nameID, UnityEngine.Matrix4x4 val)
+
+Disassembly:
+	0x018E25C0 B 0x1A57BAC
+	0x018E25C4 STR X30, [X31 - 0x10]!
+	0x018E25C8 BL 0xD1D814
+	0x018E25CC LDR X0, [X0 + 0x10]
+	0x018E25D0 CBZ X0, 0x18E25E0
+	0x018E25D4 AND W3, W3, 0x1
+	0x018E25D8 MOV X4, X31
+	0x018E25DC B 0x1A57BD8
+	0x018E25E0 STR X30, [X31 - 0x10]!
+	0x018E25E4 BL 0xD1D814
+	0x018E25E8 STR X30, [X31 - 0x20]!
+	0x018E25EC STP X20, X19, [X31 + 0x10]
+	0x018E25F0 ADRP X20, 0x779000
+	0x018E25F4 ADRP X19, 0x577000
+	0x018E25F8 LDRB W8, [X20 + 0x313]
+
+ISIL:
+	001 Subtract X31, X31, 80
+	002 Move [X31+64], X30
+	003 Move X0, [X0+16]
+	004 Compare X0, 0
+	005 JumpIfEqual {20}
+	006 Move V0, [X3]
+	007 Move V1, [X3+16]
+	008 Move X4, X31
+	009 Move [X31], V0
+	010 Move [X31+8], V1
+	011 Move V0, [X3+32]
+	012 Move V2, [X3+48]
+	013 Add X3, X31, 0
+	014 Move [X31+32], V0
+	015 Move [X31+40], V2
+	016 Call CommandBuffer.SetRayTracingMatrixParam, X0, X1, X2, X3
+	017 Move X30, [X31+64]
+	018 Add X31, X31, 80
+	019 Return 
+	020 Call 0xD21814
+
+Method: System.Void SetRayTracingMatrixArrayParam(UnityEngine.Rendering.RayTracingShader rayTracingShader, System.String name, UnityEngine.Matrix4x4[] values)
+
+Disassembly:
+	0x018E25FC LDR X19, [X19 + 0xDE0]
+	0x018E2600 TBNZ X8, 0x0, 0x18E2630
+	0x018E2604 ADRP X0, 0x577000
+	0x018E2608 LDR X0, [X0 + 0xDE0]
+	0x018E260C BL 0xD1D5B4
+	0x018E2610 ADRP X0, 0x577000
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X4, X31
+	005 Call CommandBuffer.SetRayTracingMatrixArrayParam, X0, X1, X2, X3
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void SetRayTracingMatrixArrayParam(UnityEngine.Rendering.RayTracingShader rayTracingShader, System.Int32 nameID, UnityEngine.Matrix4x4[] values)
+
+Disassembly:
+	0x018E2614 LDR X0, [X0 + 0xDE8]
+	0x018E2618 BL 0xD1D5B4
+	0x018E261C ADRP X0, 0x53D000
+	0x018E2620 LDR X0, [X0 + 0x6E8]
+	0x018E2624 BL 0xD1D5B4
+	0x018E2628 MOVZ W8, 0x1
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X4, X31
+	005 Call CommandBuffer.SetRayTracingMatrixArrayParam, X0, X1, X2, X3
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void DispatchRays(UnityEngine.Rendering.RayTracingShader rayTracingShader, System.String rayGenName, System.UInt32 width, System.UInt32 height, System.UInt32 depth, UnityEngine.Camera camera)
+
+Disassembly:
+	0x018E262C STRB W8, [X20 + 0x313]
+	0x018E2630 LDR X0, [X19]
+	0x018E2634 LDR W8, [X0 + 0xE4]
+	0x018E2638 CBNZ W8, 0x18E2644
+	0x018E263C BL 0xD1D6E8
+	0x018E2640 LDR X0, [X19]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X7, X31
+	005 Call CommandBuffer.DispatchRays, X0, X1, X2, X3, X4, X5, X6
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void CopyCounterValue(UnityEngine.ComputeBuffer src, UnityEngine.ComputeBuffer dst, System.UInt32 dstOffsetBytes)
+
+Disassembly:
+	0x018E2644 LDR X8, [X0 + 0xB8]
+	0x018E2648 LDR X0, [X8]
+	0x018E264C CBZ X0, 0x18E2694
+	0x018E2650 ADRP X8, 0x577000
+	0x018E2654 ADD X1, X31, 0x8
+	0x018E2658 LDR X8, [X8 + 0xDE8]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X4, X31
+	005 Call CommandBuffer.CopyCounterValue, X0, X1, X2, X3
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void CopyCounterValue(UnityEngine.GraphicsBuffer src, UnityEngine.ComputeBuffer dst, System.UInt32 dstOffsetBytes)
+
+Disassembly:
+	0x018E265C LDR X2, [X8]
+	0x018E2660 BL 0x1027708
+	0x018E2664 LDR X19, [X31 + 0x8]
+	0x018E2668 CBZ X19, 0x18E2694
+	0x018E266C ADRP X8, 0x53D000
+	0x018E2670 MOV X0, X19
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X4, X31
+	005 Call CommandBuffer.CopyCounterValue, X0, X1, X2, X3
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void CopyCounterValue(UnityEngine.ComputeBuffer src, UnityEngine.GraphicsBuffer dst, System.UInt32 dstOffsetBytes)
+
+Disassembly:
+	0x018E2674 MOV X2, X31
+	0x018E2678 LDR X8, [X8 + 0x6E8]
+	0x018E267C LDR X1, [X8]
+	0x018E2680 BL 0x1A53E30
+	0x018E2684 MOV X0, X19
+	0x018E2688 LDP X20, X19, [X31 + 0x10]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X4, X31
+	005 Call CommandBuffer.CopyCounterValue, X0, X1, X2, X3
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void CopyCounterValue(UnityEngine.GraphicsBuffer src, UnityEngine.GraphicsBuffer dst, System.UInt32 dstOffsetBytes)
+
+Disassembly:
+	0x018E268C LDR X30, [X31], #0x20
+	0x018E2690 RET
+	0x018E2694 BL 0xD1D814
+	0x018E2698 SUB X31, X31, 0x30
+	0x018E269C STP X30, X21, [X31 + 0x10]
+	0x018E26A0 STP X20, X19, [X31 + 0x20]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X4, X31
+	005 Call CommandBuffer.CopyCounterValue, X0, X1, X2, X3
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void SetGlobalFloat(System.String name, System.Single value)
+
+Disassembly:
+	0x018E26A4 ADRP X21, 0x779000
+	0x018E26A8 ADRP X20, 0x577000
+	0x018E26AC MOV X19, X0
+	0x018E26B0 LDRB W8, [X21 + 0x314]
+	0x018E26B4 LDR X20, [X20 + 0xDE0]
+	0x018E26B8 TBNZ X8, 0x0, 0x18E26DC
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X2, X31
+	005 Call CommandBuffer.SetGlobalFloat, X0, X1, V0
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void SetGlobalInt(System.String name, System.Int32 value)
+
+Disassembly:
+	0x018E26BC ADRP X0, 0x577000
+	0x018E26C0 LDR X0, [X0 + 0xDE0]
+	0x018E26C4 BL 0xD1D5B4
+	0x018E26C8 ADRP X0, 0x577000
+	0x018E26CC LDR X0, [X0 + 0xDE8]
+	0x018E26D0 BL 0xD1D5B4
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X3, X31
+	005 Call CommandBuffer.SetGlobalInt, X0, X1, X2
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void SetGlobalInteger(System.String name, System.Int32 value)
+
+Disassembly:
+	0x018E26D4 MOVZ W8, 0x1
+	0x018E26D8 STRB W8, [X21 + 0x314]
+	0x018E26DC LDR X0, [X20]
+	0x018E26E0 LDR W8, [X0 + 0xE4]
+	0x018E26E4 CBNZ W8, 0x18E26F0
+	0x018E26E8 BL 0xD1D6E8
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X3, X31
+	005 Call CommandBuffer.SetGlobalInteger, X0, X1, X2
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void SetGlobalVector(System.String name, UnityEngine.Vector4 value)
+
+Disassembly:
+	0x018E26EC LDR X0, [X20]
+	0x018E26F0 LDR X8, [X0 + 0xB8]
+	0x018E26F4 LDR X0, [X8]
+	0x018E26F8 CBZ X0, 0x18E273C
+	0x018E26FC ADRP X8, 0x577000
+	0x018E2700 ADD X1, X31, 0x8
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X2, X31
+	005 Call CommandBuffer.SetGlobalVector, X0, X1, X2
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void SetGlobalColor(System.String name, UnityEngine.Color value)
+
+Disassembly:
+	0x018E2704 LDR X8, [X8 + 0xDE8]
+	0x018E2708 LDR X2, [X8]
+	0x018E270C BL 0x1027708
+	0x018E2710 LDR X20, [X31 + 0x8]
+	0x018E2714 CBZ X20, 0x18E273C
+	0x018E2718 MOV X0, X20
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X2, X31
+	005 Call CommandBuffer.SetGlobalColor, X0, X1, X2
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void SetGlobalMatrix(System.String name, UnityEngine.Matrix4x4 value)
+
+Disassembly:
+	0x018E271C MOV X1, X19
+	0x018E2720 MOV X2, X31
+	0x018E2724 BL 0x1A53E30
+	0x018E2728 MOV X0, X20
+	0x018E272C LDP X20, X19, [X31 + 0x20]
+	0x018E2730 LDP X30, X21, [X31 + 0x10]
+	0x018E2734 ADD X31, X31, 0x30
+	0x018E2738 RET
+	0x018E273C BL 0xD1D814
+	0x018E2740 STP X30, X21, [X31 - 0x20]!
+	0x018E2744 STP X20, X19, [X31 + 0x10]
+	0x018E2748 ADRP X21, 0x779000
+	0x018E274C ADRP X20, 0x577000
+	0x018E2750 MOV X19, X0
+	0x018E2754 LDRB W8, [X21 + 0x315]
+
+ISIL:
+	001 Subtract X31, X31, 80
+	002 Move [X31+64], X30
+	003 Move X0, [X0+16]
+	004 Compare X0, 0
+	005 JumpIfEqual {20}
+	006 Move V0, [X2]
+	007 Move V1, [X2+16]
+	008 Move X3, X31
+	009 Move [X31], V0
+	010 Move [X31+8], V1
+	011 Move V0, [X2+32]
+	012 Move V2, [X2+48]
+	013 Add X2, X31, 0
+	014 Move [X31+32], V0
+	015 Move [X31+40], V2
+	016 Call CommandBuffer.SetGlobalMatrix, X0, X1, X2
+	017 Move X30, [X31+64]
+	018 Add X31, X31, 80
+	019 Return 
+	020 Call 0xD21814
+
+Method: System.Void SetGlobalFloatArray(System.String propertyName, System.Collections.Generic.List`1<System.Single> values)
+
+Disassembly:
+	0x018E2758 LDR X20, [X20 + 0xDE0]
+	0x018E275C TBNZ X8, 0x0, 0x18E2780
+	0x018E2760 ADRP X0, 0x577000
+	0x018E2764 LDR X0, [X0 + 0xDE0]
+	0x018E2768 BL 0xD1D5B4
+	0x018E276C ADRP X0, 0x577000
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X3, X31
+	005 Call CommandBuffer.SetGlobalFloatArray, X0, X1, X2
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void SetGlobalFloatArray(System.Int32 nameID, System.Collections.Generic.List`1<System.Single> values)
+
+Disassembly:
+	0x018E2770 LDR X0, [X0 + 0xDF0]
+	0x018E2774 BL 0xD1D5B4
+	0x018E2778 MOVZ W8, 0x1
+	0x018E277C STRB W8, [X21 + 0x315]
+	0x018E2780 LDR X0, [X20]
+	0x018E2784 LDR W8, [X0 + 0xE4]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X3, X31
+	005 Call CommandBuffer.SetGlobalFloatArray, X0, X1, X2
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void SetGlobalFloatArray(System.String propertyName, System.Single[] values)
+
+Disassembly:
+	0x018E2788 CBNZ W8, 0x18E2794
+	0x018E278C BL 0xD1D6E8
+	0x018E2790 LDR X0, [X20]
+	0x018E2794 LDR X8, [X0 + 0xB8]
+	0x018E2798 LDR X0, [X8]
+	0x018E279C CBZ X0, 0x18E27BC
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X3, X31
+	005 Call CommandBuffer.SetGlobalFloatArray, X0, X1, X2
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void SetGlobalVectorArray(System.String propertyName, System.Collections.Generic.List`1<UnityEngine.Vector4> values)
+
+Disassembly:
+	0x018E27A0 ADRP X8, 0x577000
+	0x018E27A4 MOV X1, X19
+	0x018E27A8 LDR X8, [X8 + 0xDF0]
+	0x018E27AC LDP X20, X19, [X31 + 0x10]
+	0x018E27B0 LDR X2, [X8]
+	0x018E27B4 LDP X30, X21, [X31], #0x20
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X3, X31
+	005 Call CommandBuffer.SetGlobalVectorArray, X0, X1, X2
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void SetGlobalVectorArray(System.Int32 nameID, System.Collections.Generic.List`1<UnityEngine.Vector4> values)
+
+Disassembly:
+	0x018E27B8 B 0x10279F0
+	0x018E27BC BL 0xD1D814
+	0x018E27C0 STR X30, [X31 - 0x40]!
+	0x018E27C4 STP X24, X23, [X31 + 0x10]
+	0x018E27C8 STP X22, X21, [X31 + 0x20]
+	0x018E27CC STP X20, X19, [X31 + 0x30]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X3, X31
+	005 Call CommandBuffer.SetGlobalVectorArray, X0, X1, X2
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void SetGlobalVectorArray(System.String propertyName, UnityEngine.Vector4[] values)
+
+Disassembly:
+	0x018E27D0 ADRP X20, 0x779000
+	0x018E27D4 ADRP X19, 0x577000
+	0x018E27D8 LDRB W8, [X20 + 0x316]
+	0x018E27DC LDR X19, [X19 + 0xDF8]
+	0x018E27E0 TBNZ X8, 0x0, 0x18E2834
+	0x018E27E4 ADRP X0, 0x577000
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X3, X31
+	005 Call CommandBuffer.SetGlobalVectorArray, X0, X1, X2
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void SetGlobalMatrixArray(System.String propertyName, System.Collections.Generic.List`1<UnityEngine.Matrix4x4> values)
+
+Disassembly:
+	0x018E27E8 LDR X0, [X0 + 0xDE0]
+	0x018E27EC BL 0xD1D5B4
+	0x018E27F0 ADRP X0, 0x577000
+	0x018E27F4 LDR X0, [X0 + 0xE00]
+	0x018E27F8 BL 0xD1D5B4
+	0x018E27FC ADRP X0, 0x577000
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X3, X31
+	005 Call CommandBuffer.SetGlobalMatrixArray, X0, X1, X2
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void SetGlobalMatrixArray(System.Int32 nameID, System.Collections.Generic.List`1<UnityEngine.Matrix4x4> values)
+
+Disassembly:
+	0x018E2800 LDR X0, [X0 + 0xE08]
+	0x018E2804 BL 0xD1D5B4
+	0x018E2808 ADRP X0, 0x577000
+	0x018E280C LDR X0, [X0 + 0xE10]
+	0x018E2810 BL 0xD1D5B4
+	0x018E2814 ADRP X0, 0x577000
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X3, X31
+	005 Call CommandBuffer.SetGlobalMatrixArray, X0, X1, X2
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void SetGlobalMatrixArray(System.String propertyName, UnityEngine.Matrix4x4[] values)
+
+Disassembly:
+	0x018E2818 LDR X0, [X0 + 0xDF8]
+	0x018E281C BL 0xD1D5B4
+	0x018E2820 ADRP X0, 0x577000
+	0x018E2824 LDR X0, [X0 + 0xE18]
+	0x018E2828 BL 0xD1D5B4
+	0x018E282C MOVZ W8, 0x1
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X3, X31
+	005 Call CommandBuffer.SetGlobalMatrixArray, X0, X1, X2
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void SetGlobalTexture(System.String name, UnityEngine.Rendering.RenderGraphModule.TextureHandle value)
+
+Disassembly:
+	0x018E2830 STRB W8, [X20 + 0x316]
+	0x018E2834 ADRP X24, 0x577000
+	0x018E2838 ADRP X20, 0x577000
+	0x018E283C ADRP X23, 0x577000
+	0x018E2840 LDR X24, [X24 + 0xE18]
+	0x018E2844 LDR X20, [X20 + 0xE10]
+	0x018E2848 LDR X0, [X19]
+	0x018E284C ADRP X22, 0x577000
+	0x018E2850 ADRP X21, 0x577000
+	0x018E2854 LDR X23, [X23 + 0xE08]
+	0x018E2858 LDR X22, [X22 + 0xE00]
+	0x018E285C LDR W8, [X0 + 0xE4]
+	0x018E2860 LDR X21, [X21 + 0xDE0]
+	0x018E2864 CBNZ W8, 0x18E2870
+	0x018E2868 BL 0xD1D6E8
+	0x018E286C LDR X0, [X19]
+	0x018E2870 LDR X8, [X0 + 0xB8]
+	0x018E2874 LDR X0, [X24]
+	0x018E2878 LDR X19, [X8]
+	0x018E287C BL 0xD1D804
+	0x018E2880 LDR X2, [X20]
+	0x018E2884 MOV X1, X19
+	0x018E2888 MOV X3, X31
+	0x018E288C MOV X20, X0
+	0x018E2890 BL 0x107E300
+	0x018E2894 LDR X0, [X23]
+	0x018E2898 BL 0xD1D804
+	0x018E289C LDR X4, [X22]
+	0x018E28A0 MOV X1, X31
+	0x018E28A4 MOV X2, X20
+	0x018E28A8 MOVZ W3, 0x1
+	0x018E28AC MOV X19, X0
+	0x018E28B0 BL 0x1027674
+	0x018E28B4 LDR X8, [X21]
+	0x018E28B8 LDP X22, X21, [X31 + 0x20]
+	0x018E28BC LDP X24, X23, [X31 + 0x10]
+	0x018E28C0 LDR X8, [X8 + 0xB8]
+	0x018E28C4 STR X19, [X8]
+	0x018E28C8 LDP X20, X19, [X31 + 0x30]
+	0x018E28CC LDR X30, [X31], #0x40
+	0x018E28D0 RET
+	0x018E28D4 STR X30, [X31 - 0x20]!
+	0x018E28D8 STP X20, X19, [X31 + 0x10]
+	0x018E28DC ADRP X19, 0x779000
+	0x018E28E0 ADRP X20, 0x577000
+	0x018E28E4 LDRB W8, [X19 + 0x317]
+	0x018E28E8 LDR X20, [X20 + 0xDF8]
+
+ISIL:
+	001 Subtract X31, X31, 144
+	002 Move [X31+80], X30
+	003 Move [X31+96], X24
+	004 Move [X31+104], X23
+	005 Move [X31+112], X22
+	006 Move [X31+120], X21
+	007 Move [X31+128], X20
+	008 Move [X31+136], X19
+	009 Move X20, X3
+	010 Move W8, [0x77D2FF]
+	011 Move X23, [0x57BD48]
+	012 Move X21, X2
+	013 Move X19, X1
+	014 Move X22, X0
+	015 Move TEMP, X8
+	016 And TEMP, TEMP, 1
+	017 Compare TEMP, 1
+	018 JumpIfEqual {23}
+	019 Move X0, [0x57BD48]
+	020 Call 0xD215B4
+	021 Move W8, 1
+	022 Move [X24+767], W8
+	023 Move X0, [X23]
+	024 Move X22, [X22+16]
+	025 Move W8, [X0+228]
+	026 Compare W8, 0
+	027 JumpIfNotEqual {29}
+	028 Call 0xD216E8
+	029 Add X8, X31, 40
+	030 Move X0, X21
+	031 Move X1, X20
+	032 Move X2, X31
+	033 Call TextureHandle.op_Implicit, X0
+	034 Compare X22, 0
+	035 JumpIfEqual {56}
+	036 NotImplemented "Instruction LDUR not yet implemented."
+	037 NotImplemented "Instruction LDUR not yet implemented."
+	038 Add X2, X31, 0
+	039 Move X8, [X31+72]
+	040 Move X0, X22
+	041 Move X1, X19
+	042 Move X3, X31
+	043 Move [X31], V0
+	044 Move [X31+8], V1
+	045 Move [X31+32], X8
+	046 Call CommandBuffer.SetGlobalTexture, X0, X1, X2
+	047 Move X20, [X31+128]
+	048 Move X19, [X31+136]
+	049 Move X30, [X31+80]
+	050 Move X22, [X31+112]
+	051 Move X21, [X31+120]
+	052 Move X24, [X31+96]
+	053 Move X23, [X31+104]
+	054 Add X31, X31, 144
+	055 Return 
+	056 Call 0xD21814
+
+Method: System.Void SetGlobalTexture(System.Int32 nameID, UnityEngine.Rendering.RenderGraphModule.TextureHandle value)
+
+Disassembly:
+	0x018E28EC TBNZ X8, 0x0, 0x18E2904
+	0x018E28F0 ADRP X0, 0x577000
+	0x018E28F4 LDR X0, [X0 + 0xDF8]
+	0x018E28F8 BL 0xD1D5B4
+	0x018E28FC MOVZ W8, 0x1
+	0x018E2900 STRB W8, [X19 + 0x317]
+	0x018E2904 LDR X0, [X20]
+	0x018E2908 BL 0xD1D804
+	0x018E290C MOV X1, X31
+	0x018E2910 MOV X19, X0
+	0x018E2914 BL 0x12D8828
+	0x018E2918 LDR X8, [X20]
+	0x018E291C LDR X8, [X8 + 0xB8]
+	0x018E2920 STR X19, [X8]
+	0x018E2924 LDP X20, X19, [X31 + 0x10]
+	0x018E2928 LDR X30, [X31], #0x20
+	0x018E292C RET
+	0x018E2930 MOV X1, X31
+	0x018E2934 B 0x12D8828
+	0x018E2938 CBZ X1, 0x18E2948
+	0x018E293C MOV X0, X1
+	0x018E2940 MOV X1, X31
+	0x018E2944 B 0x1A54060
+	0x018E2948 STR X30, [X31 - 0x10]!
+	0x018E294C BL 0xD1D814
+	0x018E2950 SUB X31, X31, 0x80
+	0x018E2954 STR X30, [X31 + 0x40]
+	0x018E2958 STP X24, X23, [X31 + 0x50]
+	0x018E295C STP X22, X21, [X31 + 0x60]
+	0x018E2960 STP X20, X19, [X31 + 0x70]
+	0x018E2964 ADRP X19, 0x779000
+	0x018E2968 ADRP X20, 0x544000
+	0x018E296C LDRB W8, [X19 + 0x318]
+	0x018E2970 LDR X20, [X20 + 0x5A8]
+	0x018E2974 TBNZ X8, 0x0, 0x18E29C8
+	0x018E2978 ADRP X0, 0x544000
+	0x018E297C LDR X0, [X0 + 0x5A8]
+	0x018E2980 BL 0xD1D5B4
+	0x018E2984 ADRP X0, 0x577000
+	0x018E2988 LDR X0, [X0 + 0xE20]
+	0x018E298C BL 0xD1D5B4
+	0x018E2990 ADRP X0, 0x577000
+	0x018E2994 LDR X0, [X0 + 0xE28]
+	0x018E2998 BL 0xD1D5B4
+	0x018E299C ADRP X0, 0x577000
+	0x018E29A0 LDR X0, [X0 + 0xE30]
+	0x018E29A4 BL 0xD1D5B4
+
+ISIL:
+	001 Subtract X31, X31, 144
+	002 Move [X31+80], X30
+	003 Move [X31+96], X24
+	004 Move [X31+104], X23
+	005 Move [X31+112], X22
+	006 Move [X31+120], X21
+	007 Move [X31+128], X20
+	008 Move [X31+136], X19
+	009 Move X20, X3
+	010 Move W8, [0x77D300]
+	011 Move X23, [0x57BD48]
+	012 Move X21, X2
+	013 Move W19, W1
+	014 Move X22, X0
+	015 Move TEMP, X8
+	016 And TEMP, TEMP, 1
+	017 Compare TEMP, 1
+	018 JumpIfEqual {23}
+	019 Move X0, [0x57BD48]
+	020 Call 0xD215B4
+	021 Move W8, 1
+	022 Move [X24+768], W8
+	023 Move X0, [X23]
+	024 Move X22, [X22+16]
+	025 Move W8, [X0+228]
+	026 Compare W8, 0
+	027 JumpIfNotEqual {29}
+	028 Call 0xD216E8
+	029 Add X8, X31, 40
+	030 Move X0, X21
+	031 Move X1, X20
+	032 Move X2, X31
+	033 Call TextureHandle.op_Implicit, X0
+	034 Compare X22, 0
+	035 JumpIfEqual {56}
+	036 NotImplemented "Instruction LDUR not yet implemented."
+	037 NotImplemented "Instruction LDUR not yet implemented."
+	038 Add X2, X31, 0
+	039 Move X8, [X31+72]
+	040 Move X0, X22
+	041 Move W1, W19
+	042 Move X3, X31
+	043 Move [X31], V0
+	044 Move [X31+8], V1
+	045 Move [X31+32], X8
+	046 Call CommandBuffer.SetGlobalTexture, X0, X1, X2
+	047 Move X20, [X31+128]
+	048 Move X19, [X31+136]
+	049 Move X30, [X31+80]
+	050 Move X22, [X31+112]
+	051 Move X21, [X31+120]
+	052 Move X24, [X31+96]
+	053 Move X23, [X31+104]
+	054 Add X31, X31, 144
+	055 Return 
+	056 Call 0xD21814
+
+Method: System.Void SetGlobalTexture(System.String name, UnityEngine.Rendering.RenderGraphModule.TextureHandle value, UnityEngine.Rendering.RenderTextureSubElement element)
+
+Disassembly:
+	0x018E29A8 ADRP X0, 0x577000
+	0x018E29AC LDR X0, [X0 + 0xE38]
+	0x018E29B0 BL 0xD1D5B4
+	0x018E29B4 ADRP X0, 0x577000
+	0x018E29B8 LDR X0, [X0 + 0xE40]
+	0x018E29BC BL 0xD1D5B4
+	0x018E29C0 MOVZ W8, 0x1
+	0x018E29C4 STRB W8, [X19 + 0x318]
+	0x018E29C8 LDR X0, [X20]
+	0x018E29CC STP X31, X31, [X31 + 0x20]
+	0x018E29D0 STR X31, [X31 + 0x30]
+	0x018E29D4 LDR W8, [X0 + 0xE4]
+	0x018E29D8 CBNZ W8, 0x18E29E4
+	0x018E29DC BL 0xD1D6E8
+	0x018E29E0 LDR X0, [X20]
+	0x018E29E4 LDR X8, [X0 + 0xB8]
+	0x018E29E8 LDR X0, [X8]
+	0x018E29EC CBZ X0, 0x18E2B64
+	0x018E29F0 ADRP X8, 0x577000
+	0x018E29F4 ADRP X23, 0x577000
+	0x018E29F8 ADRP X24, 0x577000
+	0x018E29FC LDR X8, [X8 + 0xE40]
+	0x018E2A00 ADRP X21, 0x577000
+	0x018E2A04 ADRP X22, 0x577000
+	0x018E2A08 LDR X23, [X23 + 0xE28]
+	0x018E2A0C LDR X24, [X24 + 0xE30]
+	0x018E2A10 LDR X21, [X21 + 0xE38]
+	0x018E2A14 LDR X22, [X22 + 0xE20]
+	0x018E2A18 LDR X2, [X8]
+	0x018E2A1C ADD X1, X31, 0x8
+	0x018E2A20 BL 0x1013A40
+	0x018E2A24 LDR X8, [X31 + 0x18]
+	0x018E2A28 LDUR V0, [X31 + 0x8]
+	0x018E2A2C STR X8, [X31 + 0x30]
+	0x018E2A30 ADD X8, X31, 0x20
+	0x018E2A34 STR V0, [X31 + 0x2]
+	0x018E2A38 STP X31, X8, [X31 + 0x8]
+	0x018E2A3C LDR X1, [X23]
+	0x018E2A40 ADD X0, X31, 0x20
+	0x018E2A44 BL 0xFD90CC
+	0x018E2A48 TBZ X0, 0x0, 0x18E2AD0
+	0x018E2A4C LDR X19, [X24]
+	0x018E2A50 LDR X0, [X19 + 0x20]
+	0x018E2A54 ADD X8, X0, 0x135
+	0x018E2A58 LDRH W9, [X8]
+	0x018E2A5C TBNZ X9, 0x0, 0x18E2A78
+	0x018E2A60 BL 0xD54BD8
+	0x018E2A64 MOV X8, X0
+	0x018E2A68 LDR X0, [X19 + 0x20]
+
+ISIL:
+	001 Subtract X31, X31, 144
+	002 Move [X31+80], X30
+	003 Move [X31+88], X25
+	004 Move [X31+96], X24
+	005 Move [X31+104], X23
+	006 Move [X31+112], X22
+	007 Move [X31+120], X21
+	008 Move [X31+128], X20
+	009 Move [X31+136], X19
+	010 Move W19, W4
+	011 Move W8, [0x77D301]
+	012 Move X24, [0x57BD48]
+	013 Move X21, X3
+	014 Move X22, X2
+	015 Move X20, X1
+	016 Move X23, X0
+	017 Move TEMP, X8
+	018 And TEMP, TEMP, 1
+	019 Compare TEMP, 1
+	020 JumpIfEqual {25}
+	021 Move X0, [0x57BD48]
+	022 Call 0xD215B4
+	023 Move W8, 1
+	024 Move [X25+769], W8
+	025 Move X0, [X24]
+	026 Move X23, [X23+16]
+	027 Move W8, [X0+228]
+	028 Compare W8, 0
+	029 JumpIfNotEqual {31}
+	030 Call 0xD216E8
+	031 Add X8, X31, 40
+	032 Move X0, X22
+	033 Move X1, X21
+	034 Move X2, X31
+	035 Call TextureHandle.op_Implicit, X0
+	036 Compare X23, 0
+	037 JumpIfEqual {60}
+	038 NotImplemented "Instruction LDUR not yet implemented."
+	039 NotImplemented "Instruction LDUR not yet implemented."
+	040 Add X2, X31, 0
+	041 Move X8, [X31+72]
+	042 Move X0, X23
+	043 Move X1, X20
+	044 Move W3, W19
+	045 Move X4, X31
+	046 Move [X31], V0
+	047 Move [X31+8], V1
+	048 Move [X31+32], X8
+	049 Call CommandBuffer.SetGlobalTexture, X0, X1, X2, X3
+	050 Move X20, [X31+128]
+	051 Move X19, [X31+136]
+	052 Move X22, [X31+112]
+	053 Move X21, [X31+120]
+	054 Move X24, [X31+96]
+	055 Move X23, [X31+104]
+	056 Move X30, [X31+80]
+	057 Move X25, [X31+88]
+	058 Add X31, X31, 144
+	059 Return 
+	060 Call 0xD21814
+
+Method: System.Void SetGlobalTexture(System.Int32 nameID, UnityEngine.Rendering.RenderGraphModule.TextureHandle value, UnityEngine.Rendering.RenderTextureSubElement element)
+
+Disassembly:
+	0x018E2A6C ADD X9, X0, 0x135
+	0x018E2A70 LDRH W9, [X9]
+	0x018E2A74 B 0x18E2A7C
+	0x018E2A78 MOV X8, X0
+	0x018E2A7C LDR X8, [X8 + 0xC0]
+	0x018E2A80 LDR X8, [X8 + 0x10]
+	0x018E2A84 LDR W19, [X8 + 0xFC]
+	0x018E2A88 TBNZ X9, 0x0, 0x18E2A90
+	0x018E2A8C BL 0xD54BD8
+	0x018E2A90 LDR X8, [X0 + 0xC0]
+	0x018E2A94 LDR X8, [X8 + 0x8]
+	0x018E2A98 LDR X8, [X8 + 0x80]
+	0x018E2A9C ADD X0, X31, 0x20
+	0x018E2AA0 ADD X1, X8, 0x60
+	0x018E2AA4 BL 0xD1D5D8
+	0x018E2AA8 MOV X1, X0
+	0x018E2AAC ADD X0, X31, 0x48
+	0x018E2AB0 MOV X2, X19
+	0x018E2AB4 BL 0x1D185E0
+	0x018E2AB8 LDR X0, [X31 + 0x48]
+	0x018E2ABC CBZ X0, 0x18E2B60
+	0x018E2AC0 LDR X8, [X0]
+	0x018E2AC4 LDP X9, X1, [X8 + 0x178]
+	0x018E2AC8 BLR X9
+	0x018E2ACC B 0x18E2A3C
+	0x018E2AD0 LDR X1, [X22]
+	0x018E2AD4 ADD X0, X31, 0x20
+	0x018E2AD8 BL 0xFD90C8
+	0x018E2ADC LDR X0, [X20]
+	0x018E2AE0 LDR W8, [X0 + 0xE4]
+	0x018E2AE4 CBNZ W8, 0x18E2AF0
+	0x018E2AE8 BL 0xD1D6E8
+	0x018E2AEC LDR X0, [X20]
+	0x018E2AF0 LDR X8, [X0 + 0xB8]
+	0x018E2AF4 LDR X19, [X8]
+	0x018E2AF8 CBZ X19, 0x18E2B64
+	0x018E2AFC LDR W8, [X19 + 0x1C]
+	0x018E2B00 LDR X9, [X21]
+	0x018E2B04 ADD W8, W8, 0x1
+	0x018E2B08 STR W8, [X19 + 0x1C]
+	0x018E2B0C LDR X8, [X9 + 0x20]
+	0x018E2B10 LDR X8, [X8 + 0xC0]
+	0x018E2B14 LDR X0, [X8 + 0xC8]
+	0x018E2B18 BL 0xD1E300
+	0x018E2B1C TBZ X0, 0x0, 0x18E2B44
+	0x018E2B20 LDR W2, [X19 + 0x18]
+	0x018E2B24 STR W31, [X19 + 0x18]
+	0x018E2B28 CMP W2, 0x1
+	0x018E2B2C B.LT 0x18E2B48
+
+ISIL:
+	001 Subtract X31, X31, 144
+	002 Move [X31+80], X30
+	003 Move [X31+88], X25
+	004 Move [X31+96], X24
+	005 Move [X31+104], X23
+	006 Move [X31+112], X22
+	007 Move [X31+120], X21
+	008 Move [X31+128], X20
+	009 Move [X31+136], X19
+	010 Move W19, W4
+	011 Move W8, [0x77D302]
+	012 Move X24, [0x57BD48]
+	013 Move X21, X3
+	014 Move X22, X2
+	015 Move W20, W1
+	016 Move X23, X0
+	017 Move TEMP, X8
+	018 And TEMP, TEMP, 1
+	019 Compare TEMP, 1
+	020 JumpIfEqual {25}
+	021 Move X0, [0x57BD48]
+	022 Call 0xD215B4
+	023 Move W8, 1
+	024 Move [X25+770], W8
+	025 Move X0, [X24]
+	026 Move X23, [X23+16]
+	027 Move W8, [X0+228]
+	028 Compare W8, 0
+	029 JumpIfNotEqual {31}
+	030 Call 0xD216E8
+	031 Add X8, X31, 40
+	032 Move X0, X22
+	033 Move X1, X21
+	034 Move X2, X31
+	035 Call TextureHandle.op_Implicit, X0
+	036 Compare X23, 0
+	037 JumpIfEqual {60}
+	038 NotImplemented "Instruction LDUR not yet implemented."
+	039 NotImplemented "Instruction LDUR not yet implemented."
+	040 Add X2, X31, 0
+	041 Move X8, [X31+72]
+	042 Move X0, X23
+	043 Move W1, W20
+	044 Move W3, W19
+	045 Move X4, X31
+	046 Move [X31], V0
+	047 Move [X31+8], V1
+	048 Move [X31+32], X8
+	049 Call CommandBuffer.SetGlobalTexture, X0, X1, X2, X3
+	050 Move X20, [X31+128]
+	051 Move X19, [X31+136]
+	052 Move X22, [X31+112]
+	053 Move X21, [X31+120]
+	054 Move X24, [X31+96]
+	055 Move X23, [X31+104]
+	056 Move X30, [X31+80]
+	057 Move X25, [X31+88]
+	058 Add X31, X31, 144
+	059 Return 
+	060 Call 0xD21814
+
+Method: System.Void SetGlobalBuffer(System.String name, UnityEngine.ComputeBuffer value)
+
+Disassembly:
+	0x018E2B30 LDR X0, [X19 + 0x10]
+	0x018E2B34 MOV W1, W31
+	0x018E2B38 MOV X3, X31
+	0x018E2B3C BL 0x12B9FCC
+	0x018E2B40 B 0x18E2B48
+	0x018E2B44 STR W31, [X19 + 0x18]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X3, X31
+	005 Call CommandBuffer.SetGlobalBuffer, X0, X1, X2
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void SetGlobalBuffer(System.Int32 nameID, UnityEngine.ComputeBuffer value)
+
+Disassembly:
+	0x018E2B48 LDP X20, X19, [X31 + 0x70]
+	0x018E2B4C LDR X30, [X31 + 0x40]
+	0x018E2B50 LDP X22, X21, [X31 + 0x60]
+	0x018E2B54 LDP X24, X23, [X31 + 0x50]
+	0x018E2B58 ADD X31, X31, 0x80
+	0x018E2B5C RET
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X3, X31
+	005 Call CommandBuffer.SetGlobalBuffer, X0, X1, X2
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void SetGlobalBuffer(System.String name, UnityEngine.GraphicsBuffer value)
+
+Disassembly:
+	0x018E2B60 BL 0xD1D814
+	0x018E2B64 BL 0xD1D814
+	0x018E2B68 B 0x18E2B70
+	0x018E2B6C B 0x18E2B70
+	0x018E2B70 CMP W1, 0x1
+	0x018E2B74 B.NE 0x18E2BA0
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X3, X31
+	005 Call CommandBuffer.SetGlobalBuffer, X0, X1, X2
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void SetGlobalBuffer(System.Int32 nameID, UnityEngine.GraphicsBuffer value)
+
+Disassembly:
+	0x018E2B78 BL 0x1D18610
+	0x018E2B7C LDR X19, [X0]
+	0x018E2B80 STR X19, [X31 + 0x8]
+	0x018E2B84 BL 0x1D18620
+	0x018E2B88 LDR X0, [X31 + 0x10]
+	0x018E2B8C LDR X1, [X22]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X3, X31
+	005 Call CommandBuffer.SetGlobalBuffer, X0, X1, X2
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void SetGlobalConstantBuffer(UnityEngine.ComputeBuffer buffer, System.Int32 nameID, System.Int32 offset, System.Int32 size)
+
+Disassembly:
+	0x018E2B90 BL 0xFD90C8
+	0x018E2B94 CBZ X19, 0x18E2ADC
+	0x018E2B98 MOV X0, X19
+	0x018E2B9C BL 0xD1D80C
+	0x018E2BA0 MOV X19, X0
+	0x018E2BA4 ADD X0, X31, 0x8
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X5, X31
+	005 Call CommandBuffer.SetGlobalConstantBuffer, X0, X1, X2, X3, X4
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void SetGlobalConstantBuffer(UnityEngine.ComputeBuffer buffer, System.String name, System.Int32 offset, System.Int32 size)
+
+Disassembly:
+	0x018E2BA8 BL 0xCF1894
+	0x018E2BAC MOV X0, X19
+	0x018E2BB0 BL 0xE09EDC
+	0x018E2BB4 BL 0xC44470
+	0x018E2BB8 STP X30, X21, [X31 - 0x20]!
+	0x018E2BBC STP X20, X19, [X31 + 0x10]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X5, X31
+	005 Call CommandBuffer.SetGlobalConstantBuffer, X0, X1, X2, X3, X4
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void SetGlobalConstantBuffer(UnityEngine.GraphicsBuffer buffer, System.Int32 nameID, System.Int32 offset, System.Int32 size)
+
+Disassembly:
+	0x018E2BC0 ADRP X21, 0x779000
+	0x018E2BC4 ADRP X20, 0x544000
+	0x018E2BC8 MOV X19, X0
+	0x018E2BCC LDRB W8, [X21 + 0x319]
+	0x018E2BD0 LDR X20, [X20 + 0x5A8]
+	0x018E2BD4 TBNZ X8, 0x0, 0x18E2BF8
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X5, X31
+	005 Call CommandBuffer.SetGlobalConstantBuffer, X0, X1, X2, X3, X4
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void SetGlobalConstantBuffer(UnityEngine.GraphicsBuffer buffer, System.String name, System.Int32 offset, System.Int32 size)
+
+Disassembly:
+	0x018E2BD8 ADRP X0, 0x544000
+	0x018E2BDC LDR X0, [X0 + 0x5A8]
+	0x018E2BE0 BL 0xD1D5B4
+	0x018E2BE4 ADRP X0, 0x577000
+	0x018E2BE8 LDR X0, [X0 + 0xE48]
+	0x018E2BEC BL 0xD1D5B4
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X5, X31
+	005 Call CommandBuffer.SetGlobalConstantBuffer, X0, X1, X2, X3, X4
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void SetShadowSamplingMode(UnityEngine.Rendering.RenderTargetIdentifier shadowmap, UnityEngine.Rendering.ShadowSamplingMode mode)
+
+Disassembly:
+	0x018E2BF0 MOVZ W8, 0x1
+	0x018E2BF4 STRB W8, [X21 + 0x319]
+	0x018E2BF8 LDR X0, [X20]
+	0x018E2BFC LDR W8, [X0 + 0xE4]
+	0x018E2C00 CBNZ W8, 0x18E2C0C
+	0x018E2C04 BL 0xD1D6E8
+	0x018E2C08 LDR X0, [X20]
+	0x018E2C0C LDR X8, [X0 + 0xB8]
+	0x018E2C10 LDR X0, [X8]
+	0x018E2C14 CBZ X0, 0x18E2C34
+	0x018E2C18 ADRP X8, 0x577000
+	0x018E2C1C MOV X1, X19
+	0x018E2C20 LDR X8, [X8 + 0xE48]
+	0x018E2C24 LDP X20, X19, [X31 + 0x10]
+	0x018E2C28 LDR X2, [X8]
+
+ISIL:
+	001 Subtract X31, X31, 64
+	002 Move [X31+48], X30
+	003 Move X0, [X0+16]
+	004 Compare X0, 0
+	005 JumpIfEqual {18}
+	006 Move V0, [X1]
+	007 Move V1, [X1+16]
+	008 Move X3, X31
+	009 Move X8, [X1+32]
+	010 Add X1, X31, 0
+	011 Move [X31], V0
+	012 Move [X31+8], V1
+	013 Move [X31+32], X8
+	014 Call CommandBuffer.SetShadowSamplingMode, X0, X1, X2
+	015 Move X30, [X31+48]
+	016 Add X31, X31, 64
+	017 Return 
+	018 Call 0xD21814
+
+Method: System.Void SetSinglePassStereo(UnityEngine.Rendering.SinglePassStereoMode mode)
+
+Disassembly:
+	0x018E2C2C LDP X30, X21, [X31], #0x20
+	0x018E2C30 B 0xE231F8
+	0x018E2C34 BL 0xD1D814
+	0x018E2C38 MOV X1, X31
+	0x018E2C3C B 0x12D8828
+	0x018E2C40 STR X30, [X31 - 0x30]!
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X2, X31
+	005 Call CommandBuffer.SetSinglePassStereo, X0, X1
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void IssuePluginEvent(System.IntPtr callback, System.Int32 eventID)
+
+Disassembly:
+	0x018E2C44 STP X22, X21, [X31 + 0x10]
+	0x018E2C48 STP X20, X19, [X31 + 0x20]
+	0x018E2C4C ADRP X21, 0x779000
+	0x018E2C50 ADRP X22, 0x577000
+	0x018E2C54 ADRP X19, 0x577000
+	0x018E2C58 ADRP X20, 0x544000
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X3, X31
+	005 Call CommandBuffer.IssuePluginEvent, X0, X1, X2
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void IssuePluginEventAndData(System.IntPtr callback, System.Int32 eventID, System.IntPtr data)
+
+Disassembly:
+	0x018E2C5C LDR X22, [X22 + 0xE50]
+	0x018E2C60 LDRB W8, [X21 + 0x31A]
+	0x018E2C64 LDR X19, [X19 + 0xE58]
+	0x018E2C68 LDR X20, [X20 + 0x5A8]
+	0x018E2C6C TBNZ X8, 0x0, 0x18E2C9C
+	0x018E2C70 ADRP X0, 0x544000
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X4, X31
+	005 Call CommandBuffer.IssuePluginEventAndData, X0, X1, X2, X3
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void IssuePluginCustomBlit(System.IntPtr callback, System.UInt32 command, UnityEngine.Rendering.RenderTargetIdentifier source, UnityEngine.Rendering.RenderTargetIdentifier dest, System.UInt32 commandParam, System.UInt32 commandFlags)
+
+Disassembly:
+	0x018E2C74 LDR X0, [X0 + 0x5A8]
+	0x018E2C78 BL 0xD1D5B4
+	0x018E2C7C ADRP X0, 0x577000
+	0x018E2C80 LDR X0, [X0 + 0xE58]
+	0x018E2C84 BL 0xD1D5B4
+	0x018E2C88 ADRP X0, 0x577000
+	0x018E2C8C LDR X0, [X0 + 0xE50]
+	0x018E2C90 BL 0xD1D5B4
+	0x018E2C94 MOVZ W8, 0x1
+	0x018E2C98 STRB W8, [X21 + 0x31A]
+	0x018E2C9C LDR X0, [X22]
+	0x018E2CA0 BL 0xD1D804
+	0x018E2CA4 LDR X1, [X19]
+	0x018E2CA8 MOV X19, X0
+	0x018E2CAC BL 0x1011C90
+	0x018E2CB0 LDR X8, [X20]
+	0x018E2CB4 LDP X22, X21, [X31 + 0x10]
+	0x018E2CB8 LDR X8, [X8 + 0xB8]
+	0x018E2CBC STR X19, [X8]
+	0x018E2CC0 LDP X20, X19, [X31 + 0x20]
+
+ISIL:
+	001 Subtract X31, X31, 112
+	002 Move [X31+96], X30
+	003 Move X0, [X0+16]
+	004 Compare X0, 0
+	005 JumpIfEqual {25}
+	006 Move V0, [X3]
+	007 Move V1, [X3+16]
+	008 Move X7, X31
+	009 Move X8, [X3+32]
+	010 Add X3, X31, 48
+	011 Move [X31+48], V0
+	012 Move [X31+56], V1
+	013 Move V0, [X4]
+	014 Move V1, [X4+16]
+	015 Move [X31+80], X8
+	016 Move X8, [X4+32]
+	017 Add X4, X31, 0
+	018 Move [X31], V0
+	019 Move [X31+8], V1
+	020 Move [X31+32], X8
+	021 Call CommandBuffer.IssuePluginCustomBlit, X0, X1, X2, X3, X4, X5, X6
+	022 Move X30, [X31+96]
+	023 Add X31, X31, 112
+	024 Return 
+	025 Call 0xD21814
+
+Method: System.Void IssuePluginCustomTextureUpdateV2(System.IntPtr callback, UnityEngine.Texture targetTexture, System.UInt32 userData)
+
+Disassembly:
+	0x018E2CC4 LDR X30, [X31], #0x30
+	0x018E2CC8 RET
+	0x018E2CCC MOV X1, X31
+	0x018E2CD0 B 0x12D8828
+	0x018E2CD4 STR X30, [X31 - 0x10]!
+	0x018E2CD8 LDR X8, [X0 + 0x10]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X4, X31
+	005 Call CommandBuffer.IssuePluginCustomTextureUpdateV2, X0, X1, X2, X3
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void UnityEngine.Rendering.IBaseCommandBuffer.EnableKeyword(in UnityEngine.Rendering.GlobalKeyword keyword)
+
+Disassembly:
+	0x018E2CDC CBZ X8, 0x18E2D18
+	0x018E2CE0 LDR X10, [X8 + 0x18]
+	0x018E2CE4 MOV W9, W1
+	0x018E2CE8 CMP X9, W10, SXTW
+	0x018E2CEC B.GE 0x18E2D0C
+	0x018E2CF0 CMP W10, W1
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X2, X31
+	005 Call CommandBuffer.EnableKeyword, X0, X1
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void UnityEngine.Rendering.IBaseCommandBuffer.EnableKeyword(UnityEngine.Material material, in UnityEngine.Rendering.LocalKeyword keyword)
+
+Disassembly:
+	0x018E2CF4 B.LS 0x18E2D1C
+	0x018E2CF8 ADD X8, X8, X9, 0x4, LSL
+	0x018E2CFC LDRB W8, [X8 + 0x28]
+	0x018E2D00 CMP W8, 0x0
+	0x018E2D04 CSET W0, NE
+	0x018E2D08 B 0x18E2D10
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X3, X31
+	005 Call CommandBuffer.EnableKeyword, X0, X1, X2
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void UnityEngine.Rendering.IBaseCommandBuffer.EnableKeyword(UnityEngine.ComputeShader computeShader, in UnityEngine.Rendering.LocalKeyword keyword)
+
+Disassembly:
+	0x018E2D0C MOV W0, W31
+	0x018E2D10 LDR X30, [X31], #0x10
+	0x018E2D14 RET
+	0x018E2D18 BL 0xD1D814
+	0x018E2D1C BL 0xD1D81C
+	0x018E2D20 SUB X31, X31, 0x80
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X3, X31
+	005 Call CommandBuffer.EnableKeyword, X0, X1, X2
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void UnityEngine.Rendering.IBaseCommandBuffer.DisableKeyword(in UnityEngine.Rendering.GlobalKeyword keyword)
+
+Disassembly:
+	0x018E2D24 STP X30, X25, [X31 + 0x40]
+	0x018E2D28 STP X24, X23, [X31 + 0x50]
+	0x018E2D2C STP X22, X21, [X31 + 0x60]
+	0x018E2D30 STP X20, X19, [X31 + 0x70]
+	0x018E2D34 ADRP X20, 0x779000
+	0x018E2D38 MOV X19, X0
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X2, X31
+	005 Call CommandBuffer.DisableKeyword, X0, X1
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void UnityEngine.Rendering.IBaseCommandBuffer.DisableKeyword(UnityEngine.Material material, in UnityEngine.Rendering.LocalKeyword keyword)
+
+Disassembly:
+	0x018E2D3C LDRB W8, [X20 + 0x31B]
+	0x018E2D40 TBNZ X8, 0x0, 0x18E2D88
+	0x018E2D44 ADRP X0, 0x577000
+	0x018E2D48 LDR X0, [X0 + 0xE60]
+	0x018E2D4C BL 0xD1D5B4
+	0x018E2D50 ADRP X0, 0x577000
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X3, X31
+	005 Call CommandBuffer.DisableKeyword, X0, X1, X2
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void UnityEngine.Rendering.IBaseCommandBuffer.DisableKeyword(UnityEngine.ComputeShader computeShader, in UnityEngine.Rendering.LocalKeyword keyword)
+
+Disassembly:
+	0x018E2D54 LDR X0, [X0 + 0xE68]
+	0x018E2D58 BL 0xD1D5B4
+	0x018E2D5C ADRP X0, 0x577000
+	0x018E2D60 LDR X0, [X0 + 0xE70]
+	0x018E2D64 BL 0xD1D5B4
+	0x018E2D68 ADRP X0, 0x577000
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X3, X31
+	005 Call CommandBuffer.DisableKeyword, X0, X1, X2
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void UnityEngine.Rendering.IBaseCommandBuffer.SetKeyword(in UnityEngine.Rendering.GlobalKeyword keyword, System.Boolean value)
+
+Disassembly:
+	0x018E2D6C LDR X0, [X0 + 0xE78]
+	0x018E2D70 BL 0xD1D5B4
+	0x018E2D74 ADRP X0, 0x577000
+	0x018E2D78 LDR X0, [X0 + 0xE80]
+	0x018E2D7C BL 0xD1D5B4
+	0x018E2D80 MOVZ W8, 0x1
+	0x018E2D84 STRB W8, [X20 + 0x31B]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {8}
+	004 And W2, W2, 1
+	005 Move X3, X31
+	006 Call CommandBuffer.SetKeyword, X0, X1, X2
+	007 Return 
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+
+Method: System.Void UnityEngine.Rendering.IBaseCommandBuffer.SetKeyword(UnityEngine.Material material, in UnityEngine.Rendering.LocalKeyword keyword, System.Boolean value)
+
+Disassembly:
+	0x018E2D88 LDR X0, [X19 + 0x18]
+	0x018E2D8C STP X31, X31, [X31 + 0x20]
+	0x018E2D90 STR X31, [X31 + 0x30]
+	0x018E2D94 CBZ X0, 0x18E2F24
+	0x018E2D98 ADRP X8, 0x577000
+	0x018E2D9C ADRP X23, 0x577000
+	0x018E2DA0 ADRP X24, 0x577000
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {8}
+	004 And W3, W3, 1
+	005 Move X4, X31
+	006 Call CommandBuffer.SetKeyword, X0, X1, X2, X3
+	007 Return 
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+
+Method: System.Void UnityEngine.Rendering.IBaseCommandBuffer.SetKeyword(UnityEngine.ComputeShader computeShader, in UnityEngine.Rendering.LocalKeyword keyword, System.Boolean value)
+
+Disassembly:
+	0x018E2DA4 LDR X8, [X8 + 0xE80]
+	0x018E2DA8 ADRP X21, 0x577000
+	0x018E2DAC ADRP X22, 0x577000
+	0x018E2DB0 LDR X23, [X23 + 0xE68]
+	0x018E2DB4 LDR X24, [X24 + 0xE70]
+	0x018E2DB8 LDR X21, [X21 + 0xE78]
+	0x018E2DBC LDR X22, [X22 + 0xE60]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {8}
+	004 And W3, W3, 1
+	005 Move X4, X31
+	006 Call CommandBuffer.SetKeyword, X0, X1, X2, X3
+	007 Return 
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+

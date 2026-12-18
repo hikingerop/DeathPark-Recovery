@@ -1,0 +1,829 @@
+Type: UnityEngine.Rendering.RenderGraphModule.RenderGraphDefaultResources
+
+Method: UnityEngine.Rendering.RenderGraphModule.TextureHandle get_blackTexture()
+
+Disassembly:
+	0x019713B4 LDRH W28, [X31 + 0x20]
+	0x019713B8 LDR W8, [X0 + 0xE4]
+	0x019713BC CBNZ W8, 0x19713C4
+
+ISIL:
+	001 Move X8, [X0+40]
+	002 Move X1, [X0+48]
+	003 Move X0, X8
+	004 Return X0
+
+Method: System.Void set_blackTexture(UnityEngine.Rendering.RenderGraphModule.TextureHandle value)
+
+Disassembly:
+	0x019713C0 BL 0xD1D6E8
+	0x019713C4 LDR W8, [X19]
+
+ISIL:
+	001 Move [X0+40], X1
+	002 Move [X0+48], X2
+	003 Return 
+
+Method: UnityEngine.Rendering.RenderGraphModule.TextureHandle get_whiteTexture()
+
+Disassembly:
+	0x019713C8 EOR W8, W8, W28, 0x0
+	0x019713CC MUL W8, W8, W24
+	0x019713D0 EOR W8, W8, W22, 0x0
+
+ISIL:
+	001 Move X8, [X0+56]
+	002 Move X1, [X0+64]
+	003 Move X0, X8
+	004 Return X0
+
+Method: System.Void set_whiteTexture(UnityEngine.Rendering.RenderGraphModule.TextureHandle value)
+
+Disassembly:
+	0x019713D4 MUL W8, W8, W24
+	0x019713D8 EOR W8, W8, W27, 0x0
+
+ISIL:
+	001 Move [X0+56], X1
+	002 Move [X0+64], X2
+	003 Return 
+
+Method: UnityEngine.Rendering.RenderGraphModule.TextureHandle get_clearTextureXR()
+
+Disassembly:
+	0x019713DC MUL W8, W8, W24
+	0x019713E0 EOR W8, W8, W29, 0x0
+	0x019713E4 MUL W8, W8, W24
+
+ISIL:
+	001 Move X8, [X0+72]
+	002 Move X1, [X0+80]
+	003 Move X0, X8
+	004 Return X0
+
+Method: System.Void set_clearTextureXR(UnityEngine.Rendering.RenderGraphModule.TextureHandle value)
+
+Disassembly:
+	0x019713E8 STR W8, [X19]
+	0x019713EC LDR W8, [X20 + 0x60]
+
+ISIL:
+	001 Move [X0+72], X1
+	002 Move [X0+80], X2
+	003 Return 
+
+Method: UnityEngine.Rendering.RenderGraphModule.TextureHandle get_magentaTextureXR()
+
+Disassembly:
+	0x019713F0 ADD X26, X26, 0x1
+	0x019713F4 ADD X25, X25, 0x1C
+	0x019713F8 ADD W9, W8, 0x1
+
+ISIL:
+	001 Move X8, [X0+88]
+	002 Move X1, [X0+96]
+	003 Move X0, X8
+	004 Return X0
+
+Method: System.Void set_magentaTextureXR(UnityEngine.Rendering.RenderGraphModule.TextureHandle value)
+
+Disassembly:
+	0x019713FC CMP X26, W9, SXTW
+	0x01971400 B.LT 0x19712D0
+
+ISIL:
+	001 Move [X0+88], X1
+	002 Move [X0+96], X2
+	003 Return 
+
+Method: UnityEngine.Rendering.RenderGraphModule.TextureHandle get_blackTextureXR()
+
+Disassembly:
+	0x01971404 LDR W9, [X20 + 0x70]
+	0x01971408 ORR W10, W31, 0x7FFFFFFE
+	0x0197140C CMP W9, W10
+
+ISIL:
+	001 Move X8, [X0+104]
+	002 Move X1, [X0+112]
+	003 Move X0, X8
+	004 Return X0
+
+Method: System.Void set_blackTextureXR(UnityEngine.Rendering.RenderGraphModule.TextureHandle value)
+
+Disassembly:
+	0x01971410 B.HI 0x19714FC
+	0x01971414 MOV X22, X31
+
+ISIL:
+	001 Move [X0+104], X1
+	002 Move [X0+112], X2
+	003 Return 
+
+Method: UnityEngine.Rendering.RenderGraphModule.TextureHandle get_blackTextureArrayXR()
+
+Disassembly:
+	0x01971418 MOV X25, X31
+	0x0197141C MOVZ W26, 0x1
+	0x01971420 LDR X8, [X20 + 0x68]
+
+ISIL:
+	001 Move X8, [X0+120]
+	002 Move X1, [X0+128]
+	003 Move X0, X8
+	004 Return X0
+
+Method: System.Void set_blackTextureArrayXR(UnityEngine.Rendering.RenderGraphModule.TextureHandle value)
+
+Disassembly:
+	0x01971424 CBZ X8, 0x1971800
+	0x01971428 LDR W9, [X8 + 0x18]
+
+ISIL:
+	001 Move [X0+120], X1
+	002 Move [X0+128], X2
+	003 Return 
+
+Method: UnityEngine.Rendering.RenderGraphModule.TextureHandle get_blackUIntTextureXR()
+
+Disassembly:
+	0x0197142C CMP X25, X9
+	0x01971430 B.CS 0x1971844
+	0x01971434 LDR X0, [X21]
+
+ISIL:
+	001 Move X8, [X0+136]
+	002 Move X1, [X0+144]
+	003 Move X0, X8
+	004 Return X0
+
+Method: System.Void set_blackUIntTextureXR(UnityEngine.Rendering.RenderGraphModule.TextureHandle value)
+
+Disassembly:
+	0x01971438 ADD X8, X8, X22
+	0x0197143C LDR W28, [X8 + 0x20]
+
+ISIL:
+	001 Move [X0+136], X1
+	002 Move [X0+144], X2
+	003 Return 
+
+Method: UnityEngine.Rendering.RenderGraphModule.TextureHandle get_blackTexture3DXR()
+
+Disassembly:
+	0x01971440 LDR X27, [X8 + 0x28]
+	0x01971444 LDR W9, [X0 + 0xE4]
+	0x01971448 CBNZ W9, 0x1971450
+
+ISIL:
+	001 Move X8, [X0+152]
+	002 Move X1, [X0+160]
+	003 Move X0, X8
+	004 Return X0
+
+Method: System.Void set_blackTexture3DXR(UnityEngine.Rendering.RenderGraphModule.TextureHandle value)
+
+Disassembly:
+	0x0197144C BL 0xD1D6E8
+	0x01971450 LDRB W8, [X23 + 0x37A]
+
+ISIL:
+	001 Move [X0+152], X1
+	002 Move [X0+160], X2
+	003 Return 
+
+Method: UnityEngine.Rendering.RenderGraphModule.TextureHandle get_whiteTextureXR()
+
+Disassembly:
+	0x01971454 CBNZ W8, 0x1971464
+	0x01971458 MOV X0, X21
+	0x0197145C BL 0xD1D5B4
+
+ISIL:
+	001 Move X8, [X0+168]
+	002 Move X1, [X0+176]
+	003 Move X0, X8
+	004 Return X0
+
+Method: System.Void set_whiteTextureXR(UnityEngine.Rendering.RenderGraphModule.TextureHandle value)
+
+Disassembly:
+	0x01971460 STRB W26, [X23 + 0x37A]
+	0x01971464 ANDS W29, W28, 0xFFFF0000
+
+ISIL:
+	001 Move [X0+168], X1
+	002 Move [X0+176], X2
+	003 Return 
+
+Method: UnityEngine.Rendering.RenderGraphModule.TextureHandle get_defaultShadowTexture()
+
+Disassembly:
+	0x01971468 B.EQ 0x19714E0
+	0x0197146C LDR X0, [X21]
+	0x01971470 LDR W8, [X0 + 0xE4]
+
+ISIL:
+	001 Move X8, [X0+184]
+	002 Move X1, [X0+192]
+	003 Move X0, X8
+	004 Return X0
+
+Method: System.Void set_defaultShadowTexture(UnityEngine.Rendering.RenderGraphModule.TextureHandle value)
+
+Disassembly:
+	0x01971474 CBNZ W8, 0x1971480
+	0x01971478 BL 0xD1D6E8
+
+ISIL:
+	001 Move [X0+184], X1
+	002 Move [X0+192], X2
+	003 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0197147C LDR X0, [X21]
+	0x01971480 LDR X8, [X0 + 0xB8]
+	0x01971484 LDR W9, [X8]
+	0x01971488 CMP W29, W9
+	0x0197148C B.EQ 0x19714B0
+	0x01971490 LDR W9, [X0 + 0xE4]
+	0x01971494 CBNZ W9, 0x19714A4
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X1, X31
+	004 Move X19, X0
+	005 Call Object..ctor, X0
+	006 Move X0, X19
+	007 Move X30, [X31+16]
+	008 Move X19, [X31+24]
+
+Method: System.Void InitDefaultResourcesIfNeeded()
+
+Disassembly:
+	0x01971498 BL 0xD1D6E8
+	0x0197149C LDR X0, [X21]
+	0x019714A0 LDR X8, [X0 + 0xB8]
+	0x019714A4 LDR W8, [X8 + 0x4]
+	0x019714A8 CMP W29, W8
+	0x019714AC B.NE 0x19714E0
+	0x019714B0 LDR W8, [X0 + 0xE4]
+	0x019714B4 CBNZ W8, 0x19714BC
+	0x019714B8 BL 0xD1D6E8
+	0x019714BC LDR W8, [X19]
+	0x019714C0 AND W9, W28, 0xFFFF
+	0x019714C4 ANDS X31, X27, 0xFFFFFFFFFF
+	0x019714C8 EOR W8, W8, W9, 0x0
+	0x019714CC CSET W9, NE
+	0x019714D0 MUL W8, W8, W24
+	0x019714D4 EOR W8, W8, W9, 0x0
+	0x019714D8 MUL W8, W8, W24
+	0x019714DC STR W8, [X19]
+	0x019714E0 LDR W9, [X20 + 0x70]
+	0x019714E4 ADD X25, X25, 0x1
+	0x019714E8 ADD X22, X22, 0x10
+	0x019714EC ADD W8, W9, 0x1
+	0x019714F0 CMP X25, W8, SXTW
+	0x019714F4 B.LT 0x1971420
+	0x019714F8 LDR W8, [X20 + 0x60]
+	0x019714FC LDR W10, [X19]
+	0x01971500 ADRP X25, 0x4E8000
+	0x01971504 ADRP X26, 0x4EC000
+	0x01971508 ADRP X27, 0x4EC000
+	0x0197150C MOV X28, X31
+	0x01971510 EOR W9, W10, W9, 0x0
+	0x01971514 MUL W9, W9, W24
+	0x01971518 EOR W8, W8, W9, 0x0
+	0x0197151C LDRB W9, [X20 + 0x74]
+	0x01971520 MUL W8, W8, W24
+	0x01971524 EOR W8, W8, W9, 0x0
+	0x01971528 LDRB W9, [X20 + 0x75]
+	0x0197152C LDR X25, [X25 + 0xD88]
+	0x01971530 MUL W8, W8, W24
+	0x01971534 LDR X26, [X26 + 0xDD0]
+	0x01971538 LDR X27, [X27 + 0xDC8]
+	0x0197153C EOR W8, W8, W9, 0x0
+	0x01971540 MUL W8, W8, W24
+	0x01971544 STR W8, [X19]
+	0x01971548 LDR X9, [X20 + 0x78]
+	0x0197154C CBZ X9, 0x1971800
+	0x01971550 LDR W10, [X9 + 0x18]
+	0x01971554 CMP X28, X10
+	0x01971558 B.CS 0x1971844
+	0x0197155C ADD X9, X9, X28, 0x3, LSL
+	0x01971560 LDR X22, [X9 + 0x20]
+	0x01971564 CBZ X22, 0x1971800
+	0x01971568 LDR W9, [X22 + 0x18]
+	0x0197156C CMP W9, 0x1
+	0x01971570 B.LT 0x19715C4
+	0x01971574 MOV W23, W31
+	0x01971578 LDR X3, [X25]
+	0x0197157C ADD X2, X31, 0x8
+	0x01971580 MOV X0, X22
+	0x01971584 MOV W1, W23
+	0x01971588 BL 0x10121CC
+	0x0197158C LDR X0, [X21]
+	0x01971590 LDR W29, [X31 + 0x8]
+	0x01971594 LDR W8, [X0 + 0xE4]
+	0x01971598 CBNZ W8, 0x19715A0
+	0x0197159C BL 0xD1D6E8
+	0x019715A0 LDR W8, [X19]
+	0x019715A4 AND W9, W29, 0xFFFF
+	0x019715A8 ADD W23, W23, 0x1
+	0x019715AC EOR W8, W8, W9, 0x0
+	0x019715B0 MUL W8, W8, W24
+	0x019715B4 STR W8, [X19]
+	0x019715B8 LDR W9, [X22 + 0x18]
+	0x019715BC CMP W23, W9
+	0x019715C0 B.LT 0x1971578
+	0x019715C4 LDR X9, [X20 + 0x80]
+	0x019715C8 CBZ X9, 0x1971800
+	0x019715CC LDR W10, [X9 + 0x18]
+	0x019715D0 CMP X28, X10
+	0x019715D4 B.CS 0x1971844
+	0x019715D8 ADD X9, X9, X28, 0x3, LSL
+	0x019715DC LDR X22, [X9 + 0x20]
+	0x019715E0 CBZ X22, 0x1971800
+	0x019715E4 LDR W9, [X22 + 0x18]
+	0x019715E8 CMP W9, 0x1
+	0x019715EC B.LT 0x1971640
+	0x019715F0 MOV W23, W31
+	0x019715F4 LDR X3, [X25]
+	0x019715F8 ADD X2, X31, 0x8
+	0x019715FC MOV X0, X22
+	0x01971600 MOV W1, W23
+	0x01971604 BL 0x10121CC
+	0x01971608 LDR X0, [X21]
+	0x0197160C LDR W29, [X31 + 0x8]
+	0x01971610 LDR W8, [X0 + 0xE4]
+	0x01971614 CBNZ W8, 0x197161C
+	0x01971618 BL 0xD1D6E8
+	0x0197161C LDR W8, [X19]
+	0x01971620 AND W9, W29, 0xFFFF
+	0x01971624 ADD W23, W23, 0x1
+	0x01971628 EOR W8, W8, W9, 0x0
+	0x0197162C MUL W8, W8, W24
+	0x01971630 STR W8, [X19]
+	0x01971634 LDR W9, [X22 + 0x18]
+	0x01971638 CMP W23, W9
+	0x0197163C B.LT 0x19715F4
+	0x01971640 LDR X9, [X20 + 0x88]
+	0x01971644 CBZ X9, 0x1971800
+	0x01971648 LDR W10, [X9 + 0x18]
+	0x0197164C CMP X28, X10
+	0x01971650 B.CS 0x1971844
+	0x01971654 ADD X9, X9, X28, 0x3, LSL
+	0x01971658 LDR X22, [X9 + 0x20]
+	0x0197165C CBZ X22, 0x1971800
+
+ISIL:
+	001 Subtract X31, X31, 128
+	002 Move [X31+96], X30
+	003 Move [X31+112], X20
+	004 Move [X31+120], X19
+	005 Move X19, X0
+	006 Move W8, [0x6EE80B]
+	007 Move TEMP, X8
+	008 And TEMP, TEMP, 1
+	009 Compare TEMP, 1
+	010 JumpIfEqual {19}
+	011 Move X0, [0x4B81D8]
+	012 Call 0xD215B4
+	013 Move X0, [0x4EF420]
+	014 Call 0xD215B4
+	015 Move X0, [0x4F0C20]
+	016 Call 0xD215B4
+	017 Move W8, 1
+	018 Move [X20+2059], W8
+	019 Move X8, [X19+16]
+	020 Compare X8, 0
+	021 JumpIfNotEqual {36}
+	022 Move X0, X31
+	023 Call Texture2D.get_blackTexture
+	024 Move X20, X0
+	025 Move X8, [0x4EF420]
+	026 Move X8, [X8]
+	027 Move W9, [X8+228]
+	028 Compare W9, 0
+	029 JumpIfNotEqual {32}
+	030 Move X0, X8
+	031 Call 0xD216E8
+	032 Move X0, X20
+	033 Move X1, X31
+	034 Call RTHandles.Alloc, X0
+	035 Move [X19+16], X0
+	036 Move X8, [X19+24]
+	037 Compare X8, 0
+	038 JumpIfNotEqual {53}
+	039 Move X0, X31
+	040 Call Texture2D.get_whiteTexture
+	041 Move X20, X0
+	042 Move X8, [0x4EF420]
+	043 Move X8, [X8]
+	044 Move W9, [X8+228]
+	045 Compare W9, 0
+	046 JumpIfNotEqual {49}
+	047 Move X0, X8
+	048 Call 0xD216E8
+	049 Move X0, X20
+	050 Move X1, X31
+	051 Call RTHandles.Alloc, X0
+	052 Move [X19+24], X0
+	053 Move X8, [X19+32]
+	054 Compare X8, 0
+	055 JumpIfNotEqual {113}
+	056 Move X8, [0x4B81D8]
+	057 Move X0, [X8]
+	058 Move W8, [X0+228]
+	059 Compare W8, 0
+	060 Invalid "Jump target not found in method."
+	061 Call 0xD216E8
+	062 Move W8, [0x6EE8FC]
+	063 Compare W8, 0
+	064 Invalid "Jump target not found in method."
+	065 Move X0, [0x4B8110]
+	066 Call 0xD215B4
+	067 Move W8, 1
+	068 Move [X20+2300], W8
+	069 Move X8, [0x4B8110]
+	070 Move X0, [X8]
+	071 Move W8, [X0+228]
+	072 Compare W8, 0
+	073 JumpIfNotEqual {75}
+	074 Call 0xD216E8
+	075 Move W0, 24
+	076 Move W1, W31
+	077 Move X2, X31
+	078 Call GraphicsFormatUtility.GetDepthStencilFormat, X0, X1
+	079 Move W20, W0
+	080 Move X8, [0x4EF420]
+	081 Move X8, [X8]
+	082 Move W9, [X8+228]
+	083 Compare W9, 0
+	084 Invalid "Jump target not found in method."
+	085 Move X0, X8
+	086 Call 0xD216E8
+	087 NotImplemented "Instruction MOVI not yet implemented."
+	088 Move W4, W31
+	089 Move X8, [0x4F0C20]
+	090 Move W5, W31
+	091 Move W7, W31
+	092 Move W0, 1
+	093 Move W1, 1
+	094 Move W2, W20
+	095 Move X8, [X8]
+	096 Move W3, 1
+	097 Move W6, 2
+	098 Move [X31+72], W31
+	099 Move [X31+80], X8
+	100 Move [X31+88], X31
+	101 Move W8, 1
+	102 Move [X31+64], W31
+	103 Move [X31+56], W31
+	104 Move [X31+48], W31
+	105 Move [X31+40], W31
+	106 Move [X31+32], W8
+	107 Move [X31+24], W8
+	108 Move [X31+16], W8
+	109 Move [X31+8], W8
+	110 Move [X31], W31
+	111 Call RTHandles.Alloc, X0, X1, X2, X3, X4, X5, X6, X7, X8, X9, X10, X11, V0, X12, X13, X14, X15, X16, X17, X18
+	112 Move [X19+32], X0
+	113 Move X20, [X31+112]
+	114 Move X19, [X31+120]
+	115 Move X30, [X31+96]
+	116 Add X31, X31, 128
+	117 Return 
+
+Method: System.Void Cleanup()
+
+Disassembly:
+	0x01971660 LDR W9, [X22 + 0x18]
+	0x01971664 CMP W9, 0x1
+	0x01971668 B.LT 0x19716BC
+	0x0197166C MOV W23, W31
+	0x01971670 LDR X3, [X25]
+	0x01971674 ADD X2, X31, 0x8
+	0x01971678 MOV X0, X22
+	0x0197167C MOV W1, W23
+	0x01971680 BL 0x10121CC
+	0x01971684 LDR X0, [X21]
+	0x01971688 LDR W29, [X31 + 0x8]
+	0x0197168C LDR W8, [X0 + 0xE4]
+	0x01971690 CBNZ W8, 0x1971698
+	0x01971694 BL 0xD1D6E8
+	0x01971698 LDR W8, [X19]
+	0x0197169C AND W9, W29, 0xFFFF
+	0x019716A0 ADD W23, W23, 0x1
+	0x019716A4 EOR W8, W8, W9, 0x0
+	0x019716A8 MUL W8, W8, W24
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X0
+	004 Move X0, [X0+16]
+	005 Compare X0, 0
+	006 JumpIfEqual {9}
+	007 Move X1, X31
+	008 Call RTHandle.Release, X0
+	009 Move X0, [X19+24]
+	010 Move [X19+16], X31
+	011 Compare X0, 0
+	012 JumpIfEqual {15}
+	013 Move X1, X31
+	014 Call RTHandle.Release, X0
+	015 Move X0, [X19+32]
+	016 Move [X19+24], X31
+	017 Compare X0, 0
+	018 JumpIfEqual {21}
+	019 Move X1, X31
+	020 Call RTHandle.Release, X0
+	021 Move [X19+32], X31
+	022 Move X30, [X31+16]
+	023 Move X19, [X31+24]
+	024 Return 
+
+Method: System.Void InitializeForRendering(UnityEngine.Rendering.RenderGraphModule.RenderGraph renderGraph)
+
+Disassembly:
+	0x019716AC STR W8, [X19]
+	0x019716B0 LDR W9, [X22 + 0x18]
+	0x019716B4 CMP W23, W9
+	0x019716B8 B.LT 0x1971670
+	0x019716BC ADD X28, X28, 0x1
+	0x019716C0 CMP X28, 0x3
+	0x019716C4 B.NE 0x1971548
+	0x019716C8 LDR X0, [X20 + 0x90]
+	0x019716CC CBZ X0, 0x1971800
+	0x019716D0 LDR W9, [X0 + 0x18]
+	0x019716D4 CMP W9, 0x1
+	0x019716D8 B.LT 0x197171C
+	0x019716DC MOV W22, W31
+	0x019716E0 LDR X3, [X27]
+	0x019716E4 ADD X2, X31, 0x8
+	0x019716E8 MOV W1, W22
+	0x019716EC BL 0x10121CC
+	0x019716F0 LDR W8, [X31 + 0x10]
+	0x019716F4 LDR W9, [X19]
+	0x019716F8 EOR W8, W9, W8, 0x0
+	0x019716FC MUL W8, W8, W24
+	0x01971700 STR W8, [X19]
+	0x01971704 LDR X0, [X20 + 0x90]
+	0x01971708 CBZ X0, 0x1971800
+	0x0197170C LDR W9, [X0 + 0x18]
+	0x01971710 ADD W22, W22, 0x1
+	0x01971714 CMP W22, W9
+	0x01971718 B.LT 0x19716E0
+	0x0197171C LDR X0, [X20 + 0x98]
+	0x01971720 CBZ X0, 0x1971800
+	0x01971724 LDR W9, [X0 + 0x18]
+	0x01971728 CMP W9, 0x1
+	0x0197172C B.LT 0x197178C
+	0x01971730 MOV W22, W31
+	0x01971734 LDR X3, [X26]
+	0x01971738 ADD X2, X31, 0x8
+	0x0197173C MOV W1, W22
+	0x01971740 BL 0x10121CC
+	0x01971744 LDR X0, [X21]
+	0x01971748 LDRH W27, [X31 + 0x8]
+	0x0197174C LDR W23, [X31 + 0x18]
+	0x01971750 LDR W8, [X0 + 0xE4]
+	0x01971754 CBNZ W8, 0x197175C
+	0x01971758 BL 0xD1D6E8
+	0x0197175C LDR W8, [X19]
+	0x01971760 EOR W8, W8, W27, 0x0
+	0x01971764 MUL W8, W8, W24
+	0x01971768 EOR W8, W8, W23, 0x0
+	0x0197176C MUL W8, W8, W24
+	0x01971770 STR W8, [X19]
+	0x01971774 LDR X0, [X20 + 0x98]
+	0x01971778 CBZ X0, 0x1971800
+	0x0197177C LDR W9, [X0 + 0x18]
+	0x01971780 ADD W22, W22, 0x1
+	0x01971784 CMP W22, W9
+	0x01971788 B.LT 0x1971734
+	0x0197178C LDRB W9, [X20 + 0xA0]
+	0x01971790 CMP W9, 0x0
+	0x01971794 CSET W9, NE
+	0x01971798 EOR W8, W8, W9, 0x0
+	0x0197179C MUL W8, W8, W24
+	0x019717A0 STR W8, [X19]
+	0x019717A4 LDR X0, [X20 + 0xA8]
+	0x019717A8 CBZ X0, 0x1971800
+	0x019717AC MOV W22, W31
+	0x019717B0 LDR W8, [X0 + 0x18]
+	0x019717B4 CMP W22, W8
+	0x019717B8 B.GE 0x1971804
+	0x019717BC LDR X3, [X25]
+	0x019717C0 ADD X2, X31, 0x8
+	0x019717C4 MOV W1, W22
+	0x019717C8 BL 0x10121CC
+	0x019717CC LDR X0, [X21]
+	0x019717D0 LDR W23, [X31 + 0x8]
+	0x019717D4 LDR W8, [X0 + 0xE4]
+	0x019717D8 CBNZ W8, 0x19717E0
+	0x019717DC BL 0xD1D6E8
+	0x019717E0 LDR W8, [X19]
+	0x019717E4 AND W9, W23, 0xFFFF
+	0x019717E8 ADD W22, W22, 0x1
+	0x019717EC EOR W8, W8, W9, 0x0
+	0x019717F0 MUL W8, W8, W24
+	0x019717F4 STR W8, [X19]
+	0x019717F8 LDR X0, [X20 + 0xA8]
+	0x019717FC CBNZ X0, 0x19717B0
+	0x01971800 BL 0xD1D814
+	0x01971804 LDR X8, [X20]
+	0x01971808 MOV X0, X20
+	0x0197180C LDP X9, X1, [X8 + 0x1A8]
+	0x01971810 BLR X9
+	0x01971814 LDR W8, [X19]
+	0x01971818 LDP X22, X21, [X31 + 0x90]
+	0x0197181C LDP X26, X25, [X31 + 0x70]
+	0x01971820 EOR W8, W8, W0, 0x0
+	0x01971824 LDP X28, X27, [X31 + 0x60]
+	0x01971828 MUL W8, W8, W24
+	0x0197182C LDP X24, X23, [X31 + 0x80]
+	0x01971830 LDP X29, X30, [X31 + 0x50]
+	0x01971834 STR W8, [X19]
+	0x01971838 LDP X20, X19, [X31 + 0xA0]
+	0x0197183C ADD X31, X31, 0xB0
+	0x01971840 RET
+	0x01971844 BL 0xD1D81C
+	0x01971848 STP X30, X23, [X31 - 0x30]!
+	0x0197184C STP X22, X21, [X31 + 0x10]
+	0x01971850 STP X20, X19, [X31 + 0x20]
+	0x01971854 ADRP X23, 0x6EA000
+	0x01971858 ADRP X22, 0x4E8000
+	0x0197185C MOV X19, X2
+	0x01971860 LDRB W8, [X23 + 0x82D]
+	0x01971864 LDR X22, [X22 + 0xD50]
+	0x01971868 MOV X21, X1
+	0x0197186C MOV X20, X0
+	0x01971870 TBNZ X8, 0x0, 0x1971888
+	0x01971874 ADRP X0, 0x4E8000
+	0x01971878 LDR X0, [X0 + 0xD50]
+	0x0197187C BL 0xD1D5B4
+	0x01971880 MOVZ W8, 0x1
+	0x01971884 STRB W8, [X23 + 0x82D]
+	0x01971888 LDR X0, [X22]
+	0x0197188C LDRH W21, [X21]
+	0x01971890 LDR W8, [X0 + 0xE4]
+	0x01971894 CBNZ W8, 0x197189C
+	0x01971898 BL 0xD1D6E8
+	0x0197189C LDR W8, [X20]
+	0x019718A0 MOVZ W9, 0x193
+	0x019718A4 LDR W10, [X19 + 0x18]
+	0x019718A8 MOVK W9, 0x1000000
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31-40], X23
+	003 Move [X31+16], X22
+	004 Move [X31+24], X21
+	005 Move [X31+32], X20
+	006 Move [X31+40], X19
+	007 Move X20, X1
+	008 Move X19, X0
+	009 Move W8, [0x6EE80C]
+	010 Move TEMP, X8
+	011 And TEMP, TEMP, 1
+	012 Compare TEMP, 1
+	013 JumpIfEqual {18}
+	014 Move X0, [0x4ECB98]
+	015 Call 0xD215B4
+	016 Move W8, 1
+	017 Move [X21+2060], W8
+	018 Move X0, X19
+	019 Call RenderGraphDefaultResources.InitDefaultResourcesIfNeeded, X0
+	020 Compare X20, 0
+	021 JumpIfEqual {146}
+	022 Move X0, X20
+	023 Move W2, 1
+	024 Move X21, [0x4ECB98]
+	025 Move X1, [X19+16]
+	026 Move X3, X31
+	027 Call RenderGraph.ImportTexture, X0, X1, X2
+	028 Move X8, [X19+24]
+	029 Move [X19+40], X0
+	030 Move [X19+48], X1
+	031 Move X0, X20
+	032 Move W2, 1
+	033 Move X3, X31
+	034 Move X1, X8
+	035 Call RenderGraph.ImportTexture, X0, X1, X2
+	036 Move X8, [X19+32]
+	037 Move [X19+56], X0
+	038 Move [X19+64], X1
+	039 Move X0, X20
+	040 Move W2, 1
+	041 Move X3, X31
+	042 Move X1, X8
+	043 Call RenderGraph.ImportTexture, X0, X1, X2
+	044 Move X8, X0
+	045 Move X0, [X21]
+	046 Move [X19+184], X8
+	047 Move [X19+192], X1
+	048 Move W8, [X0+228]
+	049 Compare W8, 0
+	050 JumpIfNotEqual {52}
+	051 Call 0xD216E8
+	052 Move X0, X31
+	053 Call TextureXR.GetClearTexture
+	054 Move X1, X0
+	055 Move X0, X20
+	056 Move W2, 1
+	057 Move X3, X31
+	058 Move W22, 1
+	059 Call RenderGraph.ImportTexture, X0, X1, X2
+	060 Move [X19+72], X0
+	061 Move [X19+80], X1
+	062 Move X0, X31
+	063 Call TextureXR.GetMagentaTexture
+	064 Move X1, X0
+	065 Move X0, X20
+	066 Move W2, 1
+	067 Move X3, X31
+	068 Call RenderGraph.ImportTexture, X0, X1, X2
+	069 Move [X19+88], X0
+	070 Move [X19+96], X1
+	071 Move X0, X31
+	072 Call TextureXR.GetBlackTexture
+	073 Move X1, X0
+	074 Move X0, X20
+	075 Move W2, 1
+	076 Move X3, X31
+	077 Call RenderGraph.ImportTexture, X0, X1, X2
+	078 Move [X19+104], X0
+	079 Move [X19+112], X1
+	080 Move W8, [0x6EE8FD]
+	081 Compare W8, 0
+	082 JumpIfNotEqual {86}
+	083 Move X0, [0x4ECB98]
+	084 Call 0xD215B4
+	085 Move [X23+2301], W22
+	086 Move X0, [X21]
+	087 Move W8, [X0+228]
+	088 Compare W8, 0
+	089 JumpIfNotEqual {92}
+	090 Call 0xD216E8
+	091 Move X0, [X21]
+	092 Move X8, [X0+184]
+	093 Move X0, X20
+	094 Move W2, 1
+	095 Move X3, X31
+	096 Move W22, 1
+	097 Move X1, [X8+128]
+	098 Call RenderGraph.ImportTexture, X0, X1, X2
+	099 Move [X19+120], X0
+	100 Move [X19+128], X1
+	101 Move X0, X31
+	102 Call TextureXR.GetBlackUIntTexture
+	103 Move X1, X0
+	104 Move X0, X20
+	105 Move W2, 1
+	106 Move X3, X31
+	107 Call RenderGraph.ImportTexture, X0, X1, X2
+	108 Move [X19+136], X0
+	109 Move [X19+144], X1
+	110 Move W8, [0x6EE8FE]
+	111 Compare W8, 0
+	112 JumpIfNotEqual {116}
+	113 Move X0, [0x4ECB98]
+	114 Call 0xD215B4
+	115 Move [X23+2302], W22
+	116 Move X0, [X21]
+	117 Move W8, [X0+228]
+	118 Compare W8, 0
+	119 JumpIfNotEqual {122}
+	120 Call 0xD216E8
+	121 Move X0, [X21]
+	122 Move X8, [X0+184]
+	123 Move X0, X20
+	124 Move W2, 1
+	125 Move X3, X31
+	126 Move X1, [X8+144]
+	127 Call RenderGraph.ImportTexture, X0, X1, X2
+	128 Move [X19+152], X0
+	129 Move [X19+160], X1
+	130 Move X0, X31
+	131 Call TextureXR.GetWhiteTexture
+	132 Move X1, X0
+	133 Move X0, X20
+	134 Move W2, 1
+	135 Move X3, X31
+	136 Call RenderGraph.ImportTexture, X0, X1, X2
+	137 Move [X19+168], X0
+	138 Move [X19+176], X1
+	139 Move X20, [X31+32]
+	140 Move X19, [X31+40]
+	141 Move X22, [X31+16]
+	142 Move X21, [X31+24]
+	143 Move X30, [X31+48]
+	144 Move X23, [X31+56]
+	145 Return 
+	146 Call 0xD21814
+

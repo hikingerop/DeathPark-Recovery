@@ -1,0 +1,114 @@
+Type: UnityEngine.UIElements.Scroller+ScrollerSlider
+
+Method: System.Void .ctor(System.Single start, System.Single end, UnityEngine.UIElements.SliderDirection direction, System.Single pageSize)
+
+Disassembly:
+	0x01C5FA9C LDP X24, X23, [X31 + 0x50]
+	0x01C5FAA0 LDP X26, X25, [X31 + 0x40]
+	0x01C5FAA4 LDP X28, X27, [X31 + 0x30]
+	0x01C5FAA8 ADD X31, X31, 0x80
+	0x01C5FAAC RET
+	0x01C5FAB0 BL 0xD1D814
+	0x01C5FAB4 STP X30, X21, [X31 - 0x20]!
+	0x01C5FAB8 STP X20, X19, [X31 + 0x10]
+	0x01C5FABC ADRP X21, 0x402000
+	0x01C5FAC0 MOV X19, X1
+	0x01C5FAC4 MOV X20, X0
+	0x01C5FAC8 LDRB W8, [X21 + 0x5A3]
+	0x01C5FACC TBNZ X8, 0x0, 0x1C5FAE4
+	0x01C5FAD0 ADRP X0, 0x1C6000
+	0x01C5FAD4 LDR X0, [X0 + 0x80]
+	0x01C5FAD8 BL 0xD1D5B4
+	0x01C5FADC MOVZ W8, 0x1
+	0x01C5FAE0 STRB W8, [X21 + 0x5A3]
+	0x01C5FAE4 CBZ X19, 0x1C5FB9C
+	0x01C5FAE8 LDR X8, [X19]
+	0x01C5FAEC MOV X0, X19
+	0x01C5FAF0 LDP X9, X1, [X8 + 0x1E8]
+	0x01C5FAF4 BLR X9
+	0x01C5FAF8 CBZ X0, 0x1C5FB4C
+	0x01C5FAFC ADRP X8, 0x1C6000
+	0x01C5FB00 MOV X21, X0
+	0x01C5FB04 LDR X8, [X8 + 0x80]
+	0x01C5FB08 LDR X9, [X0]
+	0x01C5FB0C LDR X8, [X8]
+	0x01C5FB10 LDRB W11, [X9 + 0x130]
+	0x01C5FB14 LDRB W10, [X8 + 0x130]
+	0x01C5FB18 CMP W11, W10
+	0x01C5FB1C B.CC 0x1C5FB4C
+	0x01C5FB20 LDR X9, [X9 + 0xC8]
+	0x01C5FB24 ADD X9, X9, X10, 0x3, LSL
+	0x01C5FB28 LDUR X9, [X9 - 0x8]
+
+ISIL:
+	001 Move [X31-64], D10
+	002 Move [X31+8], D9
+	003 Move [X31+16], D8
+	004 Move [X31+24], X30
+	005 Move [X31+32], X22
+	006 Move [X31+40], X21
+	007 Move [X31+48], X20
+	008 Move [X31+56], X19
+	009 Move S8, S2
+	010 Move S9, S1
+	011 Move S10, S0
+	012 Move W8, [0x406581]
+	013 Move X22, [0x2170B0]
+	014 Move W19, W1
+	015 Move X20, X0
+	016 Move TEMP, X8
+	017 And TEMP, TEMP, 1
+	018 Compare TEMP, 1
+	019 JumpIfEqual {24}
+	020 Move X0, [0x2170B0]
+	021 Call 0xD215B4
+	022 Move W8, 1
+	023 Move [X21+1409], W8
+	024 Move X0, [X22]
+	025 Move W8, [X0+228]
+	026 Compare W8, 0
+	027 JumpIfNotEqual {29}
+	028 Call 0xD216E8
+	029 Move X0, X20
+	030 Move S1, S9
+	031 Move W2, W19
+	032 Move S2, S8
+	033 Move X20, [X31+48]
+	034 Move X19, [X31+56]
+	035 Move X22, [X31+32]
+	036 Move X21, [X31+40]
+	037 Move X30, [X31+24]
+	038 Move D9, [X31+8]
+	039 Move D8, [X31+16]
+	040 Move X1, X31
+	041 Move S0, S10
+	042 Move V10, [X31+64]
+	043 Call Slider..ctor, X0, X1, V0, V1, X2, V2
+	044 Return 
+
+Method: System.Single SliderNormalizeValue(System.Single currentValue, System.Single lowerValue, System.Single higherValue)
+
+Disassembly:
+	0x01C60094 MOV X2, X31
+	0x01C60098 LDR X9, [X8 + 0xB8]
+	0x01C6009C LDR X8, [X9 + 0x1C8]
+	0x01C600A0 LDR X10, [X10 + 0x240]
+	0x01C600A4 STR X0, [X9 + 0x200]
+	0x01C600A8 LDR X1, [X10]
+	0x01C600AC MOV X0, X8
+	0x01C600B0 BL 0x113A614
+	0x01C600B4 LDR X8, [X19]
+	0x01C600B8 ADRP X10, 0x212000
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Call Slider.SliderNormalizeValue, X0, V0, V1, V2
+	003 Move S1, 1
+	004 NotImplemented "Instruction MOVI not yet implemented."
+	005 NotImplemented "Instruction FCMP not yet implemented."
+	006 NotImplemented "Instruction FCSEL not yet implemented."
+	007 NotImplemented "Instruction FCMP not yet implemented."
+	008 NotImplemented "Instruction FCSEL not yet implemented."
+	009 Move X30, [X31+16]
+	010 Return V0
+

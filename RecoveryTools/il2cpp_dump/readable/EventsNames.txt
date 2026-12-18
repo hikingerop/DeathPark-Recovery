@@ -1,0 +1,44 @@
+// Stage37.1 game code recovery: decompiled pseudo-code of EventsNames
+// Source: libil2cpp.so (arm64-v8a) from the APK + global-metadata.dat v31. Decompiler: Ghidra 11.4.2 headless,
+// names/signatures: Il2CppDumper 6.7.46 script.json. VA = virtual address in libil2cpp.so (Il2CppDumper "RVA");
+// Cpp2IL prints the file offset (VA - 0x4000) as its "RVA". STR("...") = string literal; TypeInfo~X = TypeInfo slot
+// whose value is scrambled in the APK file and whose type was inferred from the code (see TOOLCHAIN.txt).
+//
+// Methods:
+//   EventsNames$$.cctor  VA 0xE15C68  file offset 0xE11C68
+
+// Ghidra 11.4.2 decompilation of IL2CPP class EventsNames from libil2cpp.so (arm64), names/signatures from Il2CppDumper script.json
+
+// ===== EventsNames$$.cctor  @ VA 0xE15C68 (file offset 0xE11C68)
+// il2cpp signature: void EventsNames___cctor (const MethodInfo* method);
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void EventsNames___cctor(MethodInfo *method)
+
+{
+  undefined8 uVar1;
+  undefined1 auVar2 [16];
+  
+  if ((bRam0000000002059ff8 & 1) == 0) {
+    il2cpp_codegen_initialize_runtime_metadata(&TypeInfo~EventsNames);
+    il2cpp_codegen_initialize_runtime_metadata(&TypeInfo~GameEventsNames);
+    il2cpp_codegen_initialize_runtime_metadata(&TypeInfo~PlayerEventsNames);
+    il2cpp_codegen_initialize_runtime_metadata(&UIEventsNames_TypeInfo);
+    bRam0000000002059ff8 = 1;
+  }
+  auVar2 = il2cpp_codegen_object_new(_TypeInfo~PlayerEventsNames);
+  PlayerEventsNames___ctor(auVar2._0_8_,auVar2._8_8_);
+  **(undefined8 **)(_TypeInfo~EventsNames + 0xb8) = auVar2._0_8_;
+  auVar2 = il2cpp_codegen_object_new(_UIEventsNames_TypeInfo);
+  UIEventsNames___ctor(auVar2._0_8_,auVar2._8_8_);
+  uVar1 = _TypeInfo~GameEventsNames;
+  *(UIEventsNames_o **)(*(long *)(_TypeInfo~EventsNames + 0xb8) + 8) = auVar2._0_8_;
+  auVar2 = il2cpp_codegen_object_new(uVar1);
+  GameEventsNames___ctor(auVar2._0_8_,auVar2._8_8_);
+  *(GameEventsNames_o **)(*(long *)(_TypeInfo~EventsNames + 0xb8) + 0x10) = auVar2._0_8_;
+  return;
+}
+
+

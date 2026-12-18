@@ -1,0 +1,157 @@
+Type: System.Xml.Schema.XmlSchemaSimpleType
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x015C8E8C MOV X0, X19
+
+ISIL:
+No ISIL was generated
+Method: System.Xml.Schema.XmlSchemaSimpleTypeContent get_Content()
+
+Disassembly:
+	0x015C8F04 LDR X0, [X19 + 0x58]
+	0x015C8F08 CBZ X0, 0x15C95E8
+
+ISIL:
+	001 Move X0, [X0+152]
+	002 Return X0
+
+Method: System.Void set_Content(System.Xml.Schema.XmlSchemaSimpleTypeContent value)
+
+Disassembly:
+	0x015C8F0C LDR X8, [X0]
+	0x015C8F10 MOV X1, X22
+
+ISIL:
+	001 Move [X0+152], X1
+	002 Return 
+
+Method: System.Xml.Schema.XmlSchemaObject Clone()
+
+Disassembly:
+	0x015C8F14 LDR X9, [X8 + 0x2F8]
+	0x015C8F18 LDR X2, [X8 + 0x300]
+	0x015C8F1C BLR X9
+	0x015C8F20 CBZ X0, 0x15C8F88
+	0x015C8F24 CBZ X22, 0x15C95E8
+	0x015C8F28 LDR X8, [X22]
+	0x015C8F2C MOV X0, X22
+	0x015C8F30 LDP X9, X1, [X8 + 0x168]
+	0x015C8F34 BLR X9
+	0x015C8F38 ADRP X8, 0x87D000
+	0x015C8F3C MOV X2, X0
+	0x015C8F40 MOV X0, X19
+	0x015C8F44 LDR X8, [X8 + 0x58]
+	0x015C8F48 LDR X1, [X8]
+	0x015C8F4C BL 0x15C9658
+	0x015C8F50 CBZ X20, 0x15C8F60
+	0x015C8F54 MOV X0, X20
+	0x015C8F58 MOV X1, X31
+	0x015C8F5C BL 0x15BAE34
+	0x015C8F60 MOV X26, X31
+	0x015C8F64 MOV X0, X26
+	0x015C8F68 LDP X20, X19, [X31 + 0x60]
+	0x015C8F6C LDP X22, X21, [X31 + 0x50]
+	0x015C8F70 LDP X24, X23, [X31 + 0x40]
+	0x015C8F74 LDP X26, X25, [X31 + 0x30]
+	0x015C8F78 LDP X28, X27, [X31 + 0x20]
+	0x015C8F7C LDP X29, X30, [X31 + 0x10]
+	0x015C8F80 ADD X31, X31, 0x70
+	0x015C8F84 RET
+	0x015C8F88 LDR X1, [X19 + 0x88]
+	0x015C8F8C MOV X0, X21
+	0x015C8F90 MOV X2, X31
+	0x015C8F94 BL 0x163E46C
+	0x015C8F98 TBZ X0, 0x0, 0x15C9050
+	0x015C8F9C LDR X0, [X19 + 0xC0]
+	0x015C8FA0 CBZ X0, 0x15C95E8
+	0x015C8FA4 LDR X8, [X0]
+	0x015C8FA8 MOV X1, X23
+	0x015C8FAC LDP X9, X2, [X8 + 0x198]
+	0x015C8FB0 BLR X9
+	0x015C8FB4 LDR X1, [X19 + 0x100]
+	0x015C8FB8 MOV X2, X31
+	0x015C8FBC MOV X23, X0
+	0x015C8FC0 BL 0x163E46C
+	0x015C8FC4 TBNZ X0, 0x0, 0x15C9004
+	0x015C8FC8 LDR X1, [X19 + 0x108]
+	0x015C8FCC MOV X0, X23
+	0x015C8FD0 MOV X2, X31
+	0x015C8FD4 BL 0x163E46C
+	0x015C8FD8 TBNZ X0, 0x0, 0x15C9004
+	0x015C8FDC LDR X1, [X19 + 0x110]
+	0x015C8FE0 MOV X0, X23
+	0x015C8FE4 MOV X2, X31
+	0x015C8FE8 BL 0x163E46C
+	0x015C8FEC TBNZ X0, 0x0, 0x15C9004
+	0x015C8FF0 LDR X1, [X19 + 0x118]
+	0x015C8FF4 MOV X0, X23
+	0x015C8FF8 MOV X2, X31
+	0x015C8FFC BL 0x163E46C
+	0x015C9000 TBZ X0, 0x0, 0x15C9314
+	0x015C9004 ADRP X24, 0x87A000
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X20, X0
+	005 Move W8, [0xA95B75]
+	006 Move TEMP, X8
+	007 And TEMP, TEMP, 1
+	008 Compare TEMP, 1
+	009 JumpIfEqual {16}
+	010 Move X0, [0x880F30]
+	011 Call 0xD215B4
+	012 Move X0, [0x87D3B8]
+	013 Call 0xD215B4
+	014 Move W8, 1
+	015 Move [X19+2933], W8
+	016 Move X0, X20
+	017 Move X1, X31
+	018 Call Object.MemberwiseClone, X0
+	019 Move X19, X0
+	020 Compare X0, 0
+	021 JumpIfEqual {32}
+	022 Move X8, [0x87D3B8]
+	023 Move X1, [X8]
+	024 Move X8, [X19]
+	025 Move W10, [X8+304]
+	026 Move W9, [X1+304]
+	027 NotImplemented "Instruction CMP not yet implemented."
+	028 Move X8, [X8+200]
+	029 Add X8, X8, X9
+	030 NotImplemented "Instruction LDUR not yet implemented."
+	031 NotImplemented "Instruction CMP not yet implemented."
+	032 Move X0, [X20+152]
+	033 Compare X0, 0
+	034 JumpIfEqual {54}
+	035 Move X8, [X0]
+	036 Move X9, [X8+520]
+	037 Move X1, [X8+528]
+	038 NotImplemented "Instruction BLR not yet implemented."
+	039 Compare X19, 0
+	040 JumpIfEqual {61}
+	041 Compare X0, 0
+	042 JumpIfEqual {53}
+	043 Move X8, [0x880F30]
+	044 Move X1, [X8]
+	045 Move X8, [X0]
+	046 Move W10, [X8+304]
+	047 Move W9, [X1+304]
+	048 NotImplemented "Instruction CMP not yet implemented."
+	049 Move X8, [X8+200]
+	050 Add X8, X8, X9
+	051 NotImplemented "Instruction LDUR not yet implemented."
+	052 NotImplemented "Instruction CMP not yet implemented."
+	053 Move [X19+152], X0
+	054 Move X0, X19
+	055 Move X20, [X31+16]
+	056 Move X19, [X31+24]
+	057 Move X30, [X31+32]
+	058 Return X0
+	059 Move X0, X19
+	060 Call 0xD21B94
+	061 Call 0xD21814
+

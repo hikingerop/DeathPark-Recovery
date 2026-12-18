@@ -1,0 +1,96 @@
+Type: System.ComponentModel.TypeDescriptor+AttributeFilterCacheItem
+
+Method: System.Void .ctor(System.Attribute[] filter, System.Collections.ICollection filteredMembers)
+
+Disassembly:
+	0x01741D50 LDR X8, [X20]
+	0x01741D54 LDR X9, [X8 + 0x318]
+	0x01741D58 LDR X2, [X8 + 0x320]
+	0x01741D5C MOV X0, X20
+	0x01741D60 BLR X9
+	0x01741D64 B 0x1741C68
+	0x01741D68 MOV X21, X31
+	0x01741D6C MOVZ W23, 0x9
+	0x01741D70 ADD X8, X31, 0x28
+	0x01741D74 ADD X24, X31, 0x18
+	0x01741D78 ADRP X25, 0x6DE000
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X20, X1
+	006 Move X1, X31
+	007 Move X19, X2
+	008 Move X21, X0
+	009 Call Object..ctor, X0
+	010 Move [X21+16], X20
+	011 Move [X21+24], X19
+	012 Move X20, [X31+16]
+	013 Move X19, [X31+24]
+	014 Move X30, [X31+32]
+	015 Move X21, [X31+40]
+	016 Return 
+
+Method: System.Boolean IsValid(System.Attribute[] filter)
+
+Disassembly:
+	0x01741CDC LDRH W9, [X8 + 0x12E]
+	0x01741CE0 CBZ X9, 0x1741D04
+	0x01741CE4 LDR X10, [X8 + 0xB0]
+	0x01741CE8 ADD X10, X10, 0x8
+	0x01741CEC LDUR X11, [X10 - 0x8]
+	0x01741CF0 CMP X11, X1
+	0x01741CF4 B.EQ 0x1741D14
+	0x01741CF8 SUBS X9, X9, 0x1
+	0x01741CFC ADD X10, X10, 0x10
+	0x01741D00 B.NE 0x1741CEC
+	0x01741D04 MOV X0, X21
+	0x01741D08 MOVZ W2, 0x1
+	0x01741D0C BL 0xD54F0C
+	0x01741D10 B 0x1741D24
+	0x01741D14 LDR W9, [X10]
+	0x01741D18 ADD W9, W9, 0x1
+	0x01741D1C ADD X8, X8, W9, 0x4, SXTW
+	0x01741D20 ADD X0, X8, 0x138
+	0x01741D24 LDP X8, X1, [X0]
+	0x01741D28 MOV X0, X21
+	0x01741D2C BLR X8
+	0x01741D30 CBZ X0, 0x1741ED8
+	0x01741D34 LDR X1, [X23]
+	0x01741D38 LDR X8, [X0]
+	0x01741D3C CMP X8, X1
+	0x01741D40 B.NE 0x1741ED4
+	0x01741D44 BL 0x17418E8
+	0x01741D48 MOV X1, X0
+	0x01741D4C CBZ X20, 0x1741ECC
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X9, [X0+16]
+	003 Compare X9, 0
+	004 JumpIfEqual {26}
+	005 Compare X1, 0
+	006 JumpIfEqual {26}
+	007 Move W8, [X9+24]
+	008 Move W10, [X1+24]
+	009 NotImplemented "Instruction CMP not yet implemented."
+	010 NotImplemented "Instruction CMP not yet implemented."
+	011 Add X9, X9, 32
+	012 Add X10, X1, 32
+	013 Compare W8, 0
+	014 JumpIfEqual {25}
+	015 Move X11, [X9+8]
+	016 Move X12, [X10+8]
+	017 NotImplemented "Instruction CMP not yet implemented."
+	018 NotImplemented "Instruction CSET not yet implemented."
+	019 NotImplemented "Instruction CMP not yet implemented."
+	020 Subtract W8, W8, 1
+	021 Move W0, W31
+	022 Move W0, 1
+	023 Move X30, [X31+16]
+	024 Return X0
+	025 Call 0xD2181C
+	026 Call 0xD21814
+

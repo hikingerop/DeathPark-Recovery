@@ -1,0 +1,56 @@
+Type: System.Resources.ResourceLocator
+
+Method: System.Void .ctor(System.Int32 dataPos, System.Object value)
+
+Disassembly:
+	0x011E27FC LDR X0, [X0 + 0x738]
+	0x011E2800 BL 0xD1D5C8
+	0x011E2804 MOVZ W1, 0x2
+
+ISIL:
+	001 Move [X0+8], W1
+	002 Move [X0], X2
+	003 Return 
+
+Method: System.Int32 get_DataPosition()
+
+Disassembly:
+	0x011E3BC4 LDR X2, [X8 + 0x270]
+	0x011E3BC8 BLR X9
+
+ISIL:
+	001 Move W0, [X0+8]
+	002 Return X0
+
+Method: System.Object get_Value()
+
+Disassembly:
+	0x011E3BCC CBZ X0, 0x11E3C98
+	0x011E3BD0 LDR X8, [X0]
+
+ISIL:
+	001 Move X0, [X0]
+	002 Return X0
+
+Method: System.Void set_Value(System.Object value)
+
+Disassembly:
+	0x011E3BD4 ADRP X19, 0xC4B000
+	0x011E3BD8 LDR X19, [X19 + 0xD38]
+
+ISIL:
+	001 Move [X0], X1
+	002 Return 
+
+Method: System.Boolean CanCache(System.Resources.ResourceTypeCode value)
+
+Disassembly:
+	0x011E27F0 BL 0x12D8820
+	0x011E27F4 B 0x11E289C
+	0x011E27F8 ADRP X0, 0xC3E000
+
+ISIL:
+	001 NotImplemented "Instruction CMP not yet implemented."
+	002 NotImplemented "Instruction CSET not yet implemented."
+	003 Return X0
+

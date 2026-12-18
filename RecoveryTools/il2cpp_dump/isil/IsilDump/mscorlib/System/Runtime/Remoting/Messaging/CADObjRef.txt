@@ -1,0 +1,49 @@
+Type: System.Runtime.Remoting.Messaging.CADObjRef
+
+Method: System.Void .ctor(System.Runtime.Remoting.ObjRef o, System.Int32 sourceDomain)
+
+Disassembly:
+	0x011AF8F8 LDR X2, [X20 + 0x28]
+	0x011AF8FC LDR X1, [X23]
+	0x011AF900 MOV X0, X19
+	0x011AF904 BL 0x11AA5B4
+	0x011AF908 LDR X2, [X20 + 0x40]
+	0x011AF90C LDR X1, [X24]
+	0x011AF910 MOV X0, X19
+	0x011AF914 BL 0x11AA5B4
+	0x011AF918 LDR X2, [X20 + 0x10]
+	0x011AF91C LDR X1, [X25]
+	0x011AF920 MOV X0, X19
+	0x011AF924 BL 0x11AA5B4
+	0x011AF928 LDR X2, [X20 + 0x50]
+	0x011AF92C LDR X1, [X26]
+	0x011AF930 MOV X0, X19
+	0x011AF934 BL 0x11AA5B4
+	0x011AF938 LDR X20, [X20 + 0x60]
+	0x011AF93C CBZ X20, 0x11AFB64
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X21, X1
+	006 Move X1, X31
+	007 Move W19, W2
+	008 Move X20, X0
+	009 Call Object..ctor, X0
+	010 Move [X20+16], X21
+	011 Compare X21, 0
+	012 JumpIfEqual {23}
+	013 Move X0, X21
+	014 Move X1, X31
+	015 Call ObjRef.SerializeType, X0
+	016 Move [X20+24], W19
+	017 Move [X20+32], X0
+	018 Move X20, [X31+16]
+	019 Move X19, [X31+24]
+	020 Move X30, [X31+32]
+	021 Move X21, [X31+40]
+	022 Return 
+	023 Call 0xD21814
+

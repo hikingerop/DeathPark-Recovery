@@ -1,0 +1,161 @@
+Type: System.Threading.ExecutionContext+Reader
+
+Method: System.Void .ctor(System.Threading.ExecutionContext ec)
+
+Disassembly:
+	0x013037A0 LDR W8, [X0 + 0xE4]
+	0x013037A4 CBNZ W8, 0x13037AC
+
+ISIL:
+	001 Move [X0], X1
+	002 Return 
+
+Method: System.Threading.ExecutionContext DangerousGetRawExecutionContext()
+
+Disassembly:
+	0x013037A8 BL 0xD1D6E8
+	0x013037AC ADD X0, X31, 0xC
+
+ISIL:
+	001 Move X0, [X0]
+	002 Return X0
+
+Method: System.Boolean get_IsNull()
+
+Disassembly:
+	0x01302DBC STR W21, [X31 + 0x30]
+	0x01302DC0 B 0x1302E28
+	0x01302DC4 MOVZ W0, 0x8
+	0x01302DC8 BL 0x1D18640
+
+ISIL:
+	001 Move X8, [X0]
+	002 NotImplemented "Instruction CMP not yet implemented."
+	003 NotImplemented "Instruction CSET not yet implemented."
+	004 Return X0
+
+Method: System.Boolean IsDefaultFTContext(System.Boolean ignoreSyncCtx)
+
+Disassembly:
+	0x01302DCC LDR X8, [X19]
+	0x01302DD0 STR X8, [X0]
+	0x01302DD4 ADRP X1, 0xA1C000
+	0x01302DD8 ADD X1, X1, 0xA48
+	0x01302DDC MOV X2, X31
+	0x01302DE0 BL 0x1D18650
+
+ISIL:
+	001 Move X0, [X0]
+	002 Compare X0, 0
+	003 JumpIfEqual {5}
+	004 And W1, W1, 1
+	005 Move [X31-16], X30
+	006 Call 0xD21814
+
+Method: System.Boolean get_IsFlowSuppressed()
+
+Disassembly:
+	0x013037B0 MOV X1, X31
+	0x013037B4 BL 0x12F9094
+	0x013037B8 LDR X8, [X20 + 0x10]
+	0x013037BC CBNZ X8, 0x130377C
+	0x013037C0 BL 0xD1D814
+	0x013037C4 LDR X8, [X20 + 0x10]
+	0x013037C8 CBZ X8, 0x13037C0
+
+ISIL:
+	001 Move X8, [X0]
+	002 Compare X8, 0
+	003 JumpIfEqual {9}
+	004 Move W8, [X8+48]
+	005 Move W0, W8
+	006 ShiftRight W0, 1
+	007 And W0, W0, 1
+	008 Return X0
+	009 Move W0, W31
+	010 Return X0
+
+Method: System.Threading.SynchronizationContext get_SynchronizationContext()
+
+Disassembly:
+	0x0130309C STR X31, [X21]
+	0x013030A0 STR W28, [X8 + 0x1C]
+	0x013030A4 MOVZ W28, 0x8
+	0x013030A8 ADD X8, X31, 0x24
+	0x013030AC STRB W27, [X19]
+	0x013030B0 B 0x13030C0
+
+ISIL:
+	001 Move X8, [X0]
+	002 Compare X8, 0
+	003 JumpIfEqual {6}
+	004 Move X0, [X8+16]
+	005 Return X0
+	006 Move X0, X31
+	007 Return X0
+
+Method: System.Threading.SynchronizationContext get_SynchronizationContextNoFlow()
+
+Disassembly:
+	0x013030B4 MOV X22, X31
+	0x013030B8 MOVZ W28, 0x2
+	0x013030BC ADD X8, X31, 0x24
+	0x013030C0 LDRB W8, [X8]
+	0x013030C4 CBZ W8, 0x13030EC
+	0x013030C8 LDR X0, [X24]
+
+ISIL:
+	001 Move X8, [X0]
+	002 Compare X8, 0
+	003 JumpIfEqual {6}
+	004 Move X0, [X8+24]
+	005 Return X0
+	006 Move X0, X31
+	007 Return X0
+
+Method: System.Runtime.Remoting.Messaging.LogicalCallContext+Reader get_LogicalCallContext()
+
+Disassembly:
+	0x01303504 STR W9, [X19]
+	0x01303508 LDP X20, X19, [X31 + 0x10]
+	0x0130350C LDP X30, X21, [X31], #0x20
+	0x01303510 RET
+	0x01303514 STP X30, X23, [X31 - 0x30]!
+	0x01303518 STP X22, X21, [X31 + 0x10]
+
+ISIL:
+	001 Move X0, [X0]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move [X31-16], X30
+	005 Call ExecutionContext.get_LogicalCallContext, X0
+	006 Move X30, [X31+16]
+	007 Return X0
+
+Method: System.Boolean HasSameLocalValues(System.Threading.ExecutionContext other)
+
+Disassembly:
+	0x01302E34 LDR X8, [X31 + 0x20]
+	0x01302E38 LDR X0, [X8]
+	0x01302E3C CBZ X0, 0x1302E6C
+	0x01302E40 BL 0x1301AA0
+	0x01302E44 LDR X0, [X31 + 0x10]
+	0x01302E48 CBNZ X0, 0x1302E70
+	0x01302E4C ORR W0, W20, W19, 0x0
+	0x01302E50 LDP X20, X19, [X31 + 0x90]
+	0x01302E54 LDP X22, X21, [X31 + 0x80]
+	0x01302E58 LDR X30, [X31 + 0x50]
+
+ISIL:
+	001 Move X8, [X0]
+	002 Compare X8, 0
+	003 JumpIfEqual {5}
+	004 Move X8, [X8+56]
+	005 Compare X1, 0
+	006 JumpIfEqual {8}
+	007 Move X9, [X1+56]
+	008 Move X9, X31
+	009 NotImplemented "Instruction CMP not yet implemented."
+	010 NotImplemented "Instruction CSET not yet implemented."
+	011 Return X0
+

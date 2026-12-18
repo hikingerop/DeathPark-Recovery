@@ -1,0 +1,51 @@
+Type: UnityEngine.Timeline.AnimationPlayableAsset+AnimationPlayableAssetUpgrade
+
+Method: System.Void ConvertRotationToEuler(UnityEngine.Timeline.AnimationPlayableAsset asset)
+
+Disassembly:
+	0x019AA558 LDR X21, [X20 + 0x100]
+	0x019AA55C LDR W8, [X0 + 0xE4]
+	0x019AA560 CBNZ W8, 0x19AA568
+	0x019AA564 BL 0xD1D6E8
+	0x019AA568 MOV X0, X21
+	0x019AA56C MOV X1, X31
+	0x019AA570 MOV X2, X31
+	0x019AA574 BL 0x1A31904
+	0x019AA578 TBZ X0, 0x0, 0x19AA590
+	0x019AA57C CBZ X19, 0x19AA7F0
+	0x019AA580 LDR X1, [X20 + 0x100]
+	0x019AA584 LDR X2, [X25]
+	0x019AA588 MOV X0, X19
+	0x019AA58C BL 0xE231F8
+	0x019AA590 MOV X0, X20
+	0x019AA594 BL 0x19B1BF0
+	0x019AA598 LDR X20, [X20 + 0x78]
+	0x019AA59C CBZ X20, 0x19AA7F0
+	0x019AA5A0 ADRP X10, 0x4B5000
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Compare X0, 0
+	004 JumpIfEqual {24}
+	005 Move S0, [X0+80]
+	006 Move S1, [X0+84]
+	007 Move X19, X0
+	008 Move S2, [X0+88]
+	009 Move S3, [X0+92]
+	010 Move X0, X31
+	011 Call Quaternion.Internal_ToEulerRad, X0
+	012 Move X0, X31
+	013 Move S3, [20438644]
+	014 Multiply S0, S0, S3
+	015 Multiply S1, S1, S3
+	016 Multiply S2, S2, S3
+	017 Call Quaternion.Internal_MakePositive, X0
+	018 Move [X19+44], S0
+	019 Move [X19+52], S1
+	020 Move [X19+52], S2
+	021 Move X30, [X31+16]
+	022 Move X19, [X31+24]
+	023 Return 
+	024 Call 0xD21814
+

@@ -1,0 +1,37 @@
+Type: UnityEngine.UIElements.BaseListView+<>c__DisplayClass82_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x01C1E1BC RET
+	0x01C1E1C0 MOV X20, X31
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Void <OnAddClicked>b__0()
+
+Disassembly:
+	0x01C1E1C4 STRB W25, [X31 + 0x88]
+	0x01C1E1C8 MOVZ W21, 0xB
+	0x01C1E1CC ADD X0, X31, 0x50
+	0x01C1E1D0 ADRP X25, 0x207000
+	0x01C1E1D4 LDR X25, [X25 + 0x850]
+	0x01C1E1D8 LDR X1, [X25]
+	0x01C1E1DC BL 0xFD90C8
+	0x01C1E1E0 CBNZ X20, 0x1C1E3A4
+
+ISIL:
+	001 Move X8, X0
+	002 Move X0, [X0+16]
+	003 Compare X0, 0
+	004 JumpIfEqual {9}
+	005 Move W1, [X8+24]
+	006 Move X2, X31
+	007 Call BaseListView.OnAfterAddClicked, X0, X1
+	008 Return 
+	009 Move [X31-16], X30
+	010 Call 0xD21814
+

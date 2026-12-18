@@ -1,0 +1,137 @@
+Type: System.Xml.XmlSqlBinaryReader+AttrInfo
+
+Method: System.Void Set(System.Xml.XmlSqlBinaryReader+QName n, System.String v)
+
+Disassembly:
+	0x01540528 MOV X0, X20
+	0x0154052C MOV X1, X19
+	0x01540530 LDP X20, X19, [X31 + 0x10]
+	0x01540534 LDR X30, [X31], #0x20
+	0x01540538 B 0x15403A0
+	0x0154053C RET
+	0x01540540 RET
+
+ISIL:
+	001 Move V0, [X1]
+	002 Move X8, [X1+16]
+	003 Move [X0+32], X31
+	004 Move [X0+40], W31
+	005 Move [X0], V0
+	006 Move [X0+16], X8
+	007 Move [X0+24], X2
+	008 Return 
+
+Method: System.Void Set(System.Xml.XmlSqlBinaryReader+QName n, System.Int32 pos)
+
+Disassembly:
+	0x015409E8 LDR X8, [X0]
+	0x015409EC ADRP X20, 0x903000
+	0x015409F0 LDR X20, [X20 + 0x318]
+	0x015409F4 LDP X9, X1, [X8 + 0x1C8]
+	0x015409F8 BLR X9
+	0x015409FC MOV X1, X0
+	0x01540A00 MOV X0, X19
+
+ISIL:
+	001 Move V0, [X1]
+	002 Move X8, [X1+16]
+	003 Move [X0+36], W31
+	004 Move [X0+40], W31
+	005 Move [X0+32], W2
+	006 Move [X0], V0
+	007 Move [X0+16], X8
+	008 Move [X0+24], X31
+	009 Return 
+
+Method: System.Void GetLocalnameAndNamespaceUri(out System.String localname, out System.String namespaceUri)
+
+Disassembly:
+	0x01541018 STP X20, X19, [X31 + 0x10]
+	0x0154101C LDRB W8, [X0 + 0x88]
+	0x01541020 MOV X19, X0
+	0x01541024 MOV X20, X1
+	0x01541028 CBZ W8, 0x1541044
+
+ISIL:
+	001 Move X8, [X0+8]
+	002 Move [X1], X8
+	003 Move X8, [X0+16]
+	004 Move [X2], X8
+	005 Return 
+
+Method: System.Int32 GetLocalnameAndNamespaceUriAndHash(System.Xml.SecureStringHasher hasher, out System.String localname, out System.String namespaceUri)
+
+Disassembly:
+	0x015410A0 LDRB W8, [X0 + 0xE8]
+	0x015410A4 CBZ W8, 0x15410C4
+	0x015410A8 B 0x15415D0
+	0x015410AC LDRB W8, [X0 + 0xC8]
+	0x015410B0 TBNZ X8, 0x7, 0x15410BC
+	0x015410B4 B 0x15415D0
+	0x015410B8 RET
+	0x015410BC MOV X3, X31
+	0x015410C0 B 0x160C4E8
+	0x015410C4 B 0x1541278
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X8, [X0+8]
+	004 Move X19, X0
+	005 Move [X2], X8
+	006 Move X8, [X0+16]
+	007 Move [X3], X8
+	008 Call QName.GetNSHashCode, X0, X1
+	009 Move [X19+36], W0
+	010 Move X30, [X31+16]
+	011 Move X19, [X31+24]
+	012 Return X0
+
+Method: System.Boolean MatchNS(System.String localname, System.String namespaceUri)
+
+Disassembly:
+	0x0154102C LDRB W8, [X19 + 0x89]
+
+ISIL:
+	001 Call QName.MatchNs, X0, X1, X2
+	002 Return X0
+
+Method: System.Boolean MatchHashNS(System.Int32 hash, System.String localname, System.String namespaceUri)
+
+Disassembly:
+	0x015410C8 LDRB W8, [X0 + 0xC8]
+	0x015410CC TBNZ X8, 0x4, 0x15410D8
+	0x015410D0 MOV X3, X31
+	0x015410D4 B 0x160C7E4
+	0x015410D8 MOV X3, X31
+	0x015410DC B 0x160D67C
+	0x015410E0 STR X30, [X31 - 0x20]!
+	0x015410E4 STP X20, X19, [X31 + 0x10]
+
+ISIL:
+	001 Move W8, [X0+36]
+	002 NotImplemented "Instruction CMP not yet implemented."
+	003 Move X1, X2
+	004 Move X2, X3
+	005 Call QName.MatchNs, X0, X1, X2
+	006 Return X0
+	007 Move W0, W31
+	008 Return X0
+
+Method: System.Void AdjustPosition(System.Int32 adj)
+
+Disassembly:
+	0x0153F7D8 ADD X0, X31, 0x20
+	0x0153F7DC STR V0, [X31 + 0x2]
+	0x0153F7E0 STR X8, [X31 + 0x30]
+	0x0153F7E4 STR V1, [X31]
+	0x0153F7E8 STR X9, [X31 + 0x10]
+
+ISIL:
+	001 Move W8, [X0+32]
+	002 Compare W8, 0
+	003 JumpIfEqual {6}
+	004 Add W8, W8, W1
+	005 Move [X0+32], W8
+	006 Return 
+

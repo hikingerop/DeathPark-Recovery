@@ -1,0 +1,42 @@
+Type: UnityEngine.Purchasing.FetchProductsUseCase+<>c__DisplayClass9_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x01885110 LDR X0, [X0 + 0xE30]
+	0x01885114 BL 0xD1D5B4
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <GetMatchingDefinition>b__0(UnityEngine.Purchasing.ProductDefinition definition)
+
+Disassembly:
+	0x018853E4 ADD W9, W9, 0x2
+	0x018853E8 ADD X8, X8, W9, 0x4, SXTW
+	0x018853EC ADD X0, X8, 0x138
+	0x018853F0 LDP X8, X1, [X0]
+	0x018853F4 MOV X0, X23
+	0x018853F8 BLR X8
+	0x018853FC ADRP X8, 0x5D1000
+	0x01885400 MOV X23, X0
+	0x01885404 LDR X8, [X8 + 0xE38]
+	0x01885408 STR X24, [X31 + 0x28]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X1, 0
+	003 JumpIfEqual {13}
+	004 Move X8, [X0+16]
+	005 Compare X8, 0
+	006 JumpIfEqual {13}
+	007 Move X0, [X1+24]
+	008 Move X1, [X8+16]
+	009 Move X2, X31
+	010 Move X30, [X31+16]
+	011 Call String.op_Equality, X0, X1
+	012 Return X0
+	013 Call 0xD21814
+

@@ -1,0 +1,35 @@
+Type: UnityEngine.AssetFileNameExtensionAttribute
+
+Method: System.Void .ctor(System.String preferredExtension, System.String[] otherExtensions)
+
+Disassembly:
+	0x01AC7A34 STP X31, X31, [X31 + 0x30]
+	0x01AC7A38 STP X31, X31, [X31 + 0x20]
+	0x01AC7A3C STP X31, X31, [X31 + 0x10]
+	0x01AC7A40 STP X31, X31, [X31]
+	0x01AC7A44 CBZ X21, 0x1AC7AB0
+	0x01AC7A48 LDR W8, [X21 + 0x10]
+	0x01AC7A4C CBZ W8, 0x1AC7B20
+	0x01AC7A50 ADRP X22, 0x590000
+	0x01AC7A54 LDRB W8, [X22 + 0x4CF]
+	0x01AC7A58 CBNZ W8, 0x1AC7A70
+	0x01AC7A5C ADRP X0, 0x35F000
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X20, X1
+	006 Move X1, X31
+	007 Move X19, X2
+	008 Move X21, X0
+	009 Call Attribute..ctor, X0
+	010 Move [X21+16], X20
+	011 Move [X21+24], X19
+	012 Move X20, [X31+16]
+	013 Move X19, [X31+24]
+	014 Move X30, [X31+32]
+	015 Move X21, [X31+40]
+	016 Return 
+

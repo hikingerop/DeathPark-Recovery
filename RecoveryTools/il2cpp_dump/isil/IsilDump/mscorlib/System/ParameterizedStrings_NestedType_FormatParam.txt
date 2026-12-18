@@ -1,0 +1,106 @@
+Type: System.ParameterizedStrings+FormatParam
+
+Method: System.Void .ctor(System.Int32 value)
+
+Disassembly:
+	0x012F0B10 TBNZ X8, 0x0, 0x12F0B28
+	0x012F0B14 ADRP X0, 0xB46000
+	0x012F0B18 LDR X0, [X0 + 0x3B0]
+
+ISIL:
+	001 Move [X0], W1
+	002 Move [X0+8], X31
+	003 Return 
+
+Method: System.Void .ctor(System.Int32 intValue, System.String stringValue)
+
+Disassembly:
+	0x012F0B1C BL 0xD1D5B4
+	0x012F0B20 MOVZ W8, 0x1
+	0x012F0B24 STRB W8, [X20 + 0x3CF]
+
+ISIL:
+	001 Move [X0], W1
+	002 Move [X0+8], X2
+	003 Return 
+
+Method: System.ParameterizedStrings+FormatParam op_Implicit(System.Int32 value)
+
+Disassembly:
+	0x012ED7B4 TBZ X20, 0x0, 0x12ED7E8
+	0x012ED7B8 LDR X8, [X19 + 0x18]
+	0x012ED7BC CBZ X8, 0x12ED7E8
+
+ISIL:
+	001 Move W0, W0
+	002 Move X1, X31
+	003 Return X0
+
+Method: System.Int32 get_Int32()
+
+Disassembly:
+	0x012F0B28 LDR X0, [X21]
+	0x012F0B2C LDR W8, [X0 + 0xE4]
+
+ISIL:
+	001 Move W0, [X0]
+	002 Return X0
+
+Method: System.String get_String()
+
+Disassembly:
+	0x012F0454 MOV W21, W2
+	0x012F0458 MOV X20, X1
+	0x012F045C MOV X19, X0
+	0x012F0460 STR X8, [X31 + 0x28]
+	0x012F0464 LDRB W8, [X22 + 0x415]
+	0x012F0468 LDR X23, [X23 + 0x3B0]
+	0x012F046C TBNZ X8, 0x0, 0x12F0484
+	0x012F0470 ADRP X0, 0xB46000
+	0x012F0474 LDR X0, [X0 + 0x3B0]
+
+ISIL:
+	001 Move X0, [X0+8]
+	002 Compare X0, 0
+	003 Invalid "Jump target not found in method."
+	004 Return X0
+	005 Move X8, [0xB32370]
+	006 Move X8, [X8+144]
+	007 Move X8, [X8+184]
+	008 Move X0, [X8]
+	009 Return X0
+
+Method: System.Object get_Object()
+
+Disassembly:
+	0x012F0478 BL 0xD1D5B4
+	0x012F047C MOVZ W8, 0x1
+	0x012F0480 STRB W8, [X22 + 0x415]
+	0x012F0484 LDR X0, [X23]
+	0x012F0488 STP X31, X31, [X31 + 0x10]
+	0x012F048C STR X31, [X31 + 0x20]
+	0x012F0490 LDR W8, [X0 + 0xE4]
+	0x012F0494 CBNZ W8, 0x12F049C
+	0x012F0498 BL 0xD1D6E8
+	0x012F049C LDP W24, W26, [X19]
+	0x012F04A0 LDR W8, [X20]
+	0x012F04A4 LDR X25, [X19 + 0x8]
+	0x012F04A8 EOR W9, W8, W24, 0x0
+	0x012F04AC CMP W9, 0x0
+
+ISIL:
+	001 Move X8, [X0+8]
+	002 Compare X8, 0
+	003 JumpIfNotEqual {13}
+	004 Move [X31-16], X30
+	005 Add X1, X31, 12
+	006 Move X8, [0xB32370]
+	007 Move W9, [X0]
+	008 Move X0, [X8+72]
+	009 Move [X31+12], W9
+	010 Call 0xD216F0
+	011 Move X8, X0
+	012 Move X30, [X31+16]
+	013 Move X0, X8
+	014 Return X0
+

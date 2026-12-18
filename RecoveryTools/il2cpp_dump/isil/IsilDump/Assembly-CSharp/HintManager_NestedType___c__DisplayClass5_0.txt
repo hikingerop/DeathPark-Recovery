@@ -1,0 +1,37 @@
+Type: HintManager+<>c__DisplayClass5_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x00E64664 BL 0xD1D6E8
+	0x00E64668 ADRP X0, 0xFBC000
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <Init>b__0(HintInfo x)
+
+Disassembly:
+	0x00E6552C LDR X0, [X21]
+	0x00E65530 ADRP X20, 0xFB8000
+	0x00E65534 LDR W8, [X0 + 0xE4]
+	0x00E65538 LDR X20, [X20 + 0xA70]
+	0x00E6553C CBNZ W8, 0xE65548
+	0x00E65540 BL 0xD1D6E8
+	0x00E65544 LDR X0, [X21]
+	0x00E65548 LDR X8, [X20]
+
+ISIL:
+	001 Compare X1, 0
+	002 JumpIfEqual {9}
+	003 Move X8, [X1+24]
+	004 Move X1, [X0+16]
+	005 Move X2, X31
+	006 Move X0, X8
+	007 Call String.op_Equality, X0, X1
+	008 Return X0
+	009 Move [X31-16], X30
+	010 Call 0xD21814
+

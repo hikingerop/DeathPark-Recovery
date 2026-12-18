@@ -1,0 +1,416 @@
+Type: UnityEngine.UIElements.StyleFontDefinition
+
+Method: UnityEngine.UIElements.FontDefinition get_value()
+
+Disassembly:
+	0x01B86910 LDR X19, [X22]
+	0x01B86914 LDR X0, [X19 + 0x20]
+	0x01B86918 ADD X8, X0, 0x135
+	0x01B8691C LDRH W9, [X8]
+	0x01B86920 TBNZ X9, 0x0, 0x1B8693C
+	0x01B86924 BL 0xD54BD8
+	0x01B86928 MOV X8, X0
+
+ISIL:
+	001 Move W8, [X0]
+	002 Compare W8, 0
+	003 JumpIfEqual {7}
+	004 Move X1, X31
+	005 Move X0, X31
+	006 Return X0
+	007 Move X0, [X0+8]
+	008 Move X1, [X0+16]
+	009 Return X0
+
+Method: System.Void set_value(UnityEngine.UIElements.FontDefinition value)
+
+Disassembly:
+	0x01B8692C LDR X0, [X19 + 0x20]
+	0x01B86930 ADD X9, X0, 0x135
+	0x01B86934 LDRH W9, [X9]
+
+ISIL:
+	001 Move [X0+8], X1
+	002 Move [X0+16], X2
+	003 Move [X0], W31
+	004 Return 
+
+Method: UnityEngine.UIElements.StyleKeyword get_keyword()
+
+Disassembly:
+	0x01B86938 B 0x1B86940
+	0x01B8693C MOV X8, X0
+
+ISIL:
+	001 Move W0, [X0]
+	002 Return X0
+
+Method: System.Void set_keyword(UnityEngine.UIElements.StyleKeyword value)
+
+Disassembly:
+	0x01B86940 LDR X8, [X8 + 0xC0]
+	0x01B86944 LDR X8, [X8 + 0x10]
+
+ISIL:
+	001 Move [X0], W1
+	002 Return 
+
+Method: System.Void .ctor(UnityEngine.UIElements.FontDefinition f)
+
+Disassembly:
+	0x01B86948 LDR W19, [X8 + 0xFC]
+	0x01B8694C TBNZ X9, 0x0, 0x1B86954
+	0x01B86950 BL 0xD54BD8
+
+ISIL:
+	001 Move [X0], W31
+	002 Move [X0+8], X1
+	003 Move [X0+16], X2
+	004 Return 
+
+Method: System.Void .ctor(UnityEngine.TextCore.Text.FontAsset f)
+
+Disassembly:
+	0x01B86960 ADD X0, X31, 0x18
+	0x01B86964 ADD X1, X8, 0x60
+	0x01B86968 BL 0xD1D5D8
+	0x01B8696C MOV X1, X0
+	0x01B86970 ADD X0, X31, 0x38
+	0x01B86974 MOV X2, X19
+	0x01B86978 BL 0x1D185E0
+	0x01B8697C LDR X0, [X31 + 0x38]
+	0x01B86980 CBZ X0, 0x1B869B4
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X0
+	004 Move X0, X1
+	005 Move X1, X31
+	006 Call FontDefinition.FromSDFFont, X0
+	007 Move [X19], W31
+	008 Move [X19+8], X0
+	009 Move [X19+16], X1
+	010 Move X30, [X31+16]
+	011 Move X19, [X31+24]
+	012 Return 
+
+Method: System.Void .ctor(UnityEngine.Font f)
+
+Disassembly:
+	0x01B869B4 BL 0xD1D814
+	0x01B869B8 BL 0xD1D814
+	0x01B869BC B 0x1B869C8
+	0x01B869C0 B 0x1B869C8
+	0x01B869C4 B 0x1B869C8
+	0x01B869C8 CMP W1, 0x1
+	0x01B869CC B.NE 0x1B869F8
+	0x01B869D0 BL 0x1D18610
+	0x01B869D4 LDR X19, [X0]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X0
+	004 Move X0, X1
+	005 Move X1, X31
+	006 Call FontDefinition.FromFont, X0
+	007 Move [X19], W31
+	008 Move [X19+8], X0
+	009 Move [X19+16], X1
+	010 Move X30, [X31+16]
+	011 Move X19, [X31+24]
+	012 Return 
+
+Method: System.Void .ctor(UnityEngine.UIElements.StyleKeyword keyword)
+
+Disassembly:
+	0x01B86A08 BL 0xE09EDC
+	0x01B86A0C BL 0xC44470
+	0x01B86A10 SUB X31, X31, 0x80
+
+ISIL:
+	001 Move [X0], W1
+	002 Move [X0+8], X31
+	003 Move [X0+16], X31
+	004 Return 
+
+Method: System.Void .ctor(System.Object obj, UnityEngine.UIElements.StyleKeyword keyword)
+
+Disassembly:
+	0x01B84484 MOVZ W8, 0x1
+	0x01B84488 STRB W8, [X20 + 0xC30]
+	0x01B8448C CMP W19, 0x3
+	0x01B84490 B.NE 0x1B844A4
+	0x01B84494 BL 0x1B81270
+	0x01B84498 AND X8, X1, 0xFFFFFFFFFFFFFFFF
+	0x01B8449C ORR X1, X8, 0x1FFFFFFFF
+	0x01B844A0 B 0x1B84528
+	0x01B844A4 ADRP X8, 0x2A1000
+	0x01B844A8 ADRP X20, 0x2E7000
+	0x01B844AC ADRP X21, 0x2A0000
+	0x01B844B0 LDR X8, [X8 + 0xB60]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X20, X0
+	005 Move X0, X1
+	006 Move X1, X31
+	007 Move W19, W2
+	008 Call FontDefinition.FromObject, X0
+	009 Move [X20], W19
+	010 Move [X20+8], X0
+	011 Move [X20+16], X1
+	012 Move X20, [X31+16]
+	013 Move X19, [X31+24]
+	014 Move X30, [X31+32]
+	015 Return 
+
+Method: System.Void .ctor(UnityEngine.TextCore.Text.FontAsset f, UnityEngine.UIElements.StyleKeyword keyword)
+
+Disassembly:
+	0x01B86984 LDR X8, [X0]
+	0x01B86988 LDP X9, X1, [X8 + 0x178]
+	0x01B8698C BLR X9
+	0x01B86990 B 0x1B86900
+	0x01B86994 LDR X1, [X20]
+	0x01B86998 ADD X0, X31, 0x18
+	0x01B8699C BL 0xFD90C8
+	0x01B869A0 LDP X20, X19, [X31 + 0x50]
+	0x01B869A4 LDR X30, [X31 + 0x30]
+	0x01B869A8 LDP X22, X21, [X31 + 0x40]
+	0x01B869AC ADD X31, X31, 0x60
+	0x01B869B0 RET
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X20, X0
+	005 Move X0, X1
+	006 Move X1, X31
+	007 Move W19, W2
+	008 Call FontDefinition.FromSDFFont, X0
+	009 Move [X20], W19
+	010 Move [X20+8], X0
+	011 Move [X20+16], X1
+	012 Move X20, [X31+16]
+	013 Move X19, [X31+24]
+	014 Move X30, [X31+32]
+	015 Return 
+
+Method: System.Void .ctor(UnityEngine.Font f, UnityEngine.UIElements.StyleKeyword keyword)
+
+Disassembly:
+	0x01B869D8 STR X19, [X31 + 0x8]
+	0x01B869DC BL 0x1D18620
+	0x01B869E0 LDR X0, [X31 + 0x10]
+	0x01B869E4 LDR X1, [X20]
+	0x01B869E8 BL 0xFD90C8
+	0x01B869EC CBZ X19, 0x1B869A0
+	0x01B869F0 MOV X0, X19
+	0x01B869F4 BL 0xD1D80C
+	0x01B869F8 MOV X19, X0
+	0x01B869FC ADD X0, X31, 0x8
+	0x01B86A00 BL 0xD0F7B0
+	0x01B86A04 MOV X0, X19
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X20, X0
+	005 Move X0, X1
+	006 Move X1, X31
+	007 Move W19, W2
+	008 Call FontDefinition.FromFont, X0
+	009 Move [X20], W19
+	010 Move [X20+8], X0
+	011 Move [X20+16], X1
+	012 Move X20, [X31+16]
+	013 Move X19, [X31+24]
+	014 Move X30, [X31+32]
+	015 Return 
+
+Method: System.Void .ctor(UnityEngine.UIElements.FontDefinition f, UnityEngine.UIElements.StyleKeyword keyword)
+
+Disassembly:
+	0x01B86954 LDR X8, [X0 + 0xC0]
+	0x01B86958 LDR X8, [X8 + 0x8]
+	0x01B8695C LDR X8, [X8 + 0x80]
+
+ISIL:
+	001 Move [X0], W3
+	002 Move [X0+8], X1
+	003 Move [X0+16], X2
+	004 Return 
+
+Method: UnityEngine.UIElements.StyleFontDefinition op_Implicit(UnityEngine.UIElements.StyleKeyword keyword)
+
+Disassembly:
+	0x01B844B4 LDR X20, [X20 + 0x178]
+	0x01B844B8 ADRP X22, 0x299000
+	0x01B844BC MOVN X9, 0x0
+	0x01B844C0 ADD X0, X31, 0x8
+	0x01B844C4 MOV X1, X31
+
+ISIL:
+	001 Move [X8], W0
+	002 Move [X8+12], X31
+	003 Move [X8+4], X31
+	004 Move [X8+20], W31
+	005 Return X0
+
+Method: UnityEngine.UIElements.StyleFontDefinition op_Implicit(UnityEngine.UIElements.FontDefinition f)
+
+Disassembly:
+	0x01B86A14 STP X30, X25, [X31 + 0x40]
+	0x01B86A18 STP X24, X23, [X31 + 0x50]
+	0x01B86A1C STP X22, X21, [X31 + 0x60]
+
+ISIL:
+	001 Move [X8], X31
+	002 Move [X8+8], X0
+	003 Move [X8+16], X1
+	004 Return X0
+
+Method: System.Boolean Equals(UnityEngine.UIElements.StyleFontDefinition other)
+
+Disassembly:
+	0x01B86A20 STP X20, X19, [X31 + 0x70]
+	0x01B86A24 ADRP X21, 0x4DA000
+	0x01B86A28 MOV X19, X1
+	0x01B86A2C MOV X20, X0
+	0x01B86A30 LDRB W8, [X21 + 0xC55]
+	0x01B86A34 TBNZ X8, 0x0, 0x1B86A88
+	0x01B86A38 ADRP X0, 0x29E000
+	0x01B86A3C LDR X0, [X0 + 0xFA8]
+	0x01B86A40 BL 0xD1D5B4
+	0x01B86A44 ADRP X0, 0x2E5000
+	0x01B86A48 LDR X0, [X0 + 0x380]
+
+ISIL:
+	001 Move W8, [X0]
+	002 Move W9, [X1]
+	003 NotImplemented "Instruction CMP not yet implemented."
+	004 Move X8, [X1+8]
+	005 Move X2, [X1+16]
+	006 Add X0, X0, 8
+	007 Move X3, X31
+	008 Move X1, X8
+	009 Call FontDefinition.Equals, X0, X1
+	010 Return X0
+	011 Move W0, W31
+	012 Return X0
+
+Method: System.Boolean Equals(System.Object obj)
+
+Disassembly:
+	0x01B86A4C BL 0xD1D5B4
+	0x01B86A50 ADRP X0, 0x2E5000
+	0x01B86A54 LDR X0, [X0 + 0x388]
+	0x01B86A58 BL 0xD1D5B4
+	0x01B86A5C ADRP X0, 0x2E5000
+	0x01B86A60 LDR X0, [X0 + 0x390]
+	0x01B86A64 BL 0xD1D5B4
+	0x01B86A68 ADRP X0, 0x2A1000
+	0x01B86A6C LDR X0, [X0 + 0x938]
+	0x01B86A70 BL 0xD1D5B4
+	0x01B86A74 ADRP X0, 0x2E5000
+	0x01B86A78 LDR X0, [X0 + 0x398]
+	0x01B86A7C BL 0xD1D5B4
+	0x01B86A80 MOVZ W8, 0x1
+	0x01B86A84 STRB W8, [X21 + 0xC55]
+	0x01B86A88 LDR X0, [X20 + 0x98]
+	0x01B86A8C STP X31, X31, [X31 + 0x20]
+	0x01B86A90 STR X31, [X31 + 0x30]
+	0x01B86A94 CBZ X0, 0x1B86CC8
+	0x01B86A98 ADRP X8, 0x2E5000
+	0x01B86A9C ADRP X24, 0x2E5000
+	0x01B86AA0 ADRP X25, 0x2E5000
+	0x01B86AA4 LDR X8, [X8 + 0x398]
+	0x01B86AA8 ADRP X21, 0x2A1000
+	0x01B86AAC ADRP X22, 0x29E000
+	0x01B86AB0 ADRP X23, 0x2E5000
+	0x01B86AB4 LDR X24, [X24 + 0x388]
+	0x01B86AB8 LDR X25, [X25 + 0x390]
+	0x01B86ABC LDR X21, [X21 + 0x938]
+	0x01B86AC0 LDR X22, [X22 + 0xFA8]
+	0x01B86AC4 LDR X23, [X23 + 0x380]
+	0x01B86AC8 LDR X2, [X8]
+	0x01B86ACC ADD X1, X31, 0x8
+	0x01B86AD0 BL 0x1013A40
+	0x01B86AD4 LDR X8, [X31 + 0x18]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X20, X1
+	006 Move X19, X0
+	007 Move W8, [0x4DEC1E]
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x2E90D0]
+	013 Call 0xD215B4
+	014 Move W8, 1
+	015 Move [X21+3102], W8
+	016 Compare X20, 0
+	017 JumpIfEqual {37}
+	018 Move X8, [0x2E90D0]
+	019 Move X9, [X20]
+	020 Move X8, [X8]
+	021 NotImplemented "Instruction CMP not yet implemented."
+	022 Move X0, X20
+	023 Call 0xD216F4
+	024 Move W8, [X19]
+	025 Move W9, [X0]
+	026 NotImplemented "Instruction CMP not yet implemented."
+	027 Move X1, [X0+8]
+	028 Move X2, [X0+16]
+	029 Add X0, X19, 8
+	030 Move X20, [X31+16]
+	031 Move X19, [X31+24]
+	032 Move X3, X31
+	033 Move X30, [X31+32]
+	034 Move X21, [X31+40]
+	035 Call FontDefinition.Equals, X0, X1
+	036 Return X0
+	037 Move X20, [X31+16]
+	038 Move X19, [X31+24]
+	039 Move W0, W31
+	040 Move X30, [X31+32]
+	041 Move X21, [X31+40]
+	042 Return X0
+
+Method: System.Int32 GetHashCode()
+
+Disassembly:
+	0x01B86AD8 LDUR V0, [X31 + 0x8]
+	0x01B86ADC STR X8, [X31 + 0x30]
+	0x01B86AE0 ADD X8, X31, 0x20
+	0x01B86AE4 STR V0, [X31 + 0x2]
+	0x01B86AE8 STP X31, X8, [X31 + 0x8]
+	0x01B86AEC LDR X1, [X24]
+	0x01B86AF0 ADD X0, X31, 0x20
+	0x01B86AF4 BL 0xFD90CC
+	0x01B86AF8 TBZ X0, 0x0, 0x1B86B84
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move W19, [X0+8]
+	004 Move X1, X31
+	005 Call FontDefinition.GetHashCode, X0
+	006 Move W8, 397
+	007 Multiply W8, W19, W8
+	008 Xor W0, W8, W0
+	009 Move X30, [X31+16]
+	010 Move X19, [X31+24]
+	011 Return X0
+

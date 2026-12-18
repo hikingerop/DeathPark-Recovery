@@ -1,0 +1,110 @@
+Type: System.ObsoleteAttribute
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x012AAD60 ADRP X21, 0xDAE000
+	0x012AAD64 ADRP X20, 0xB76000
+	0x012AAD68 MOV X19, X0
+	0x012AAD6C LDRB W8, [X21 + 0x143]
+	0x012AAD70 LDR X20, [X20 + 0xCA8]
+	0x012AAD74 TBNZ X8, 0x0, 0x12AAD8C
+	0x012AAD78 ADRP X0, 0xB76000
+	0x012AAD7C LDR X0, [X0 + 0xCA8]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X1, X31
+	004 Move X19, X0
+	005 Call Attribute..ctor, X0
+	006 Move [X19+16], X31
+	007 Move [X19+24], W31
+	008 Move X30, [X31+16]
+	009 Move X19, [X31+24]
+	010 Return 
+
+Method: System.Void .ctor(System.String message)
+
+Disassembly:
+	0x012AAD80 BL 0xD1D5B4
+	0x012AAD84 MOVZ W8, 0x1
+	0x012AAD88 STRB W8, [X21 + 0x143]
+	0x012AAD8C LDR X0, [X20]
+	0x012AAD90 LDR S8, [X19]
+	0x012AAD94 LDR W8, [X0 + 0xE4]
+	0x012AAD98 CBNZ W8, 0x12AADA0
+	0x012AAD9C BL 0xD1D6E8
+	0x012AADA0 LDP X20, X19, [X31 + 0x20]
+	0x012AADA4 FMOV S0, S8
+	0x012AADA8 LDP X30, X21, [X31 + 0x10]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Attribute..ctor, X0
+	008 Move [X20+16], X19
+	009 Move [X20+24], W31
+	010 Move X20, [X31+16]
+	011 Move X19, [X31+24]
+	012 Move X30, [X31+32]
+	013 Return 
+
+Method: System.Void .ctor(System.String message, System.Boolean error)
+
+Disassembly:
+	0x012AADAC MOV X0, X31
+	0x012AADB0 LDR V8, [X31], #0x30
+	0x012AADB4 B 0x122D8CC
+	0x012AADB8 STR X30, [X31 - 0x20]!
+	0x012AADBC STP X20, X19, [X31 + 0x10]
+	0x012AADC0 ADRP X0, 0xB86000
+	0x012AADC4 LDR X0, [X0 + 0xF20]
+	0x012AADC8 BL 0xD1D5C8
+	0x012AADCC MOV X19, X0
+	0x012AADD0 ADRP X0, 0xB84000
+	0x012AADD4 LDR X0, [X0 + 0x180]
+	0x012AADD8 BL 0xD1D5C8
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X20, X1
+	006 Move X1, X31
+	007 Move W19, W2
+	008 Move X21, X0
+	009 Call Attribute..ctor, X0
+	010 Move [X21+16], X20
+	011 Move [X21+24], W19
+	012 Move X20, [X31+16]
+	013 Move X19, [X31+24]
+	014 Move X30, [X31+32]
+	015 Move X21, [X31+40]
+	016 Return 
+
+Method: System.String get_Message()
+
+Disassembly:
+	0x012AADDC MOV X20, X0
+	0x012AADE0 ADRP X0, 0xB84000
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Boolean get_IsError()
+
+Disassembly:
+	0x012AADE4 LDR X0, [X0 + 0x178]
+	0x012AADE8 BL 0xD1D5C8
+
+ISIL:
+	001 Move W0, [X0+24]
+	002 Return X0
+

@@ -1,0 +1,40 @@
+Type: UnityEngine.DefaultExecutionOrder
+
+Method: System.Void .ctor(System.Int32 order)
+
+Disassembly:
+	0x01A30964 LDR X2, [X8]
+	0x01A30968 BL 0xF1649C
+	0x01A3096C LDR X0, [X31 + 0x8]
+	0x01A30970 CBZ X0, 0x1A309A8
+	0x01A30974 ADRP X8, 0x42A000
+	0x01A30978 LDR X8, [X8 + 0xD70]
+	0x01A3097C LDR X1, [X8]
+	0x01A30980 LDR X8, [X0]
+	0x01A30984 CMP X8, X1
+	0x01A30988 B.NE 0x1A309AC
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W19, W1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Attribute..ctor, X0
+	008 Move [X20+16], W19
+	009 Move X20, [X31+16]
+	010 Move X19, [X31+24]
+	011 Move X30, [X31+32]
+	012 Return 
+
+Method: System.Int32 get_order()
+
+Disassembly:
+	0x01A3067C MOV X2, X31
+	0x01A30680 BL 0x12B069C
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+

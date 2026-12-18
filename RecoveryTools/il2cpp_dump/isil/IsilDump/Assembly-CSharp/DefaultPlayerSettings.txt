@@ -1,0 +1,60 @@
+Type: DefaultPlayerSettings
+
+Method: System.Void .ctor(LocationType settingsType)
+
+Disassembly:
+	0x00E889F4 LDR X8, [X8 + 0xB8]
+	0x00E889F8 FCSEL S0, S0, S1, GT
+	0x00E889FC FMOV S1, 8
+	0x00E88A00 LDR S2, [X8]
+	0x00E88A04 FMUL S1, S2, S1
+	0x00E88A08 FMUL S0, S0, S3
+	0x00E88A0C FCMP S0, S1
+	0x00E88A10 FCSEL S0, S0, S1, GT
+	0x00E88A14 FABD S1, S8, S8
+	0x00E88A18 FCMP S1, S0
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W19, W1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Object..ctor, X0
+	008 Move [X20+16], W19
+	009 Move X20, [X31+16]
+	010 Move X19, [X31+24]
+	011 Move X30, [X31+32]
+	012 Return 
+
+Method: System.Single get_LookDistance()
+
+Disassembly:
+	0x00E88A64 ADRP X8, 0xFFFFFFFFFF7A0000
+	0x00E88A68 LDP S6, S7, [X0 + 0x70]
+
+ISIL:
+	001 Move S0, 30
+	002 Return V0
+
+Method: System.Single get_StepsDistance()
+
+Disassembly:
+	0x00E88A6C FSUB S4, S4, S0
+	0x00E88A70 FSUB S5, S5, S1
+
+ISIL:
+	001 Move S0, 10
+	002 Return V0
+
+Method: System.Single get_HearbeatDistance()
+
+Disassembly:
+	0x00E88A74 FSUB S6, S6, S2
+	0x00E88A78 FSUB S7, S7, S3
+
+ISIL:
+	001 NotImplemented "Instruction MOVI not yet implemented."
+	002 Return V0
+

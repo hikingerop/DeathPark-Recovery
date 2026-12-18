@@ -1,0 +1,165 @@
+Type: System.Data.IndexField
+
+Method: System.Void .ctor(System.Data.DataColumn column, System.Boolean isDescending)
+
+Disassembly:
+	0x014A21F0 CBZ X19, 0x14A223C
+	0x014A21F4 MOV X0, X19
+	0x014A21F8 MOVZ W1, 0x3A
+
+ISIL:
+	001 Move [X0], X1
+	002 Move [X0+8], W2
+	003 Return 
+
+Method: System.Boolean op_Equality(System.Data.IndexField if1, System.Data.IndexField if2)
+
+Disassembly:
+	0x014A21FC MOV X2, X31
+	0x014A2200 BL 0x1148FD4
+	0x014A2204 ADDS W31, W0, 0x1
+	0x014A2208 B.EQ 0x14A221C
+	0x014A220C MOV X0, X19
+
+ISIL:
+	001 Xor W8, W3, W1
+	002 And X31, X8, 1
+	003 NotImplemented "Instruction CCMP not yet implemented."
+	004 NotImplemented "Instruction CSET not yet implemented."
+	005 Return X0
+
+Method: System.Boolean Equals(System.Object obj)
+
+Disassembly:
+	0x014A2210 LDP X20, X19, [X31 + 0x10]
+	0x014A2214 LDR X30, [X31], #0x20
+	0x014A2218 RET
+	0x014A221C ADRP X8, 0x99F000
+	0x014A2220 MOV X1, X19
+	0x014A2224 MOV X2, X31
+	0x014A2228 LDR X8, [X8 + 0x3E0]
+	0x014A222C LDP X20, X19, [X31 + 0x10]
+	0x014A2230 LDR X0, [X8]
+	0x014A2234 LDR X30, [X31], #0x20
+	0x014A2238 B 0x113A614
+	0x014A223C BL 0xD1D814
+	0x014A2240 STR X30, [X31 - 0x60]!
+	0x014A2244 STP X28, X27, [X31 + 0x10]
+	0x014A2248 STP X26, X25, [X31 + 0x20]
+	0x014A224C STP X24, X23, [X31 + 0x30]
+	0x014A2250 STP X22, X21, [X31 + 0x40]
+	0x014A2254 STP X20, X19, [X31 + 0x50]
+	0x014A2258 ADRP X21, 0xBB7000
+	0x014A225C MOV W24, W3
+	0x014A2260 MOV X23, X2
+	0x014A2264 LDRB W8, [X21 + 0x358]
+	0x014A2268 MOV X20, X1
+	0x014A226C MOV X19, X0
+	0x014A2270 TBNZ X8, 0x0, 0x14A2318
+	0x014A2274 ADRP X0, 0x97E000
+	0x014A2278 LDR X0, [X0 + 0xE80]
+	0x014A227C BL 0xD1D5B4
+	0x014A2280 ADRP X0, 0x99F000
+	0x014A2284 LDR X0, [X0 + 0x3C0]
+	0x014A2288 BL 0xD1D5B4
+	0x014A228C ADRP X0, 0x99F000
+	0x014A2290 LDR X0, [X0 + 0x3E8]
+	0x014A2294 BL 0xD1D5B4
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X19, X1
+	006 Move X20, X0
+	007 Move W8, [0xBBB32E]
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x9A3198]
+	013 Call 0xD215B4
+	014 Move W8, 1
+	015 Move [X21+814], W8
+	016 Compare X19, 0
+	017 JumpIfEqual {22}
+	018 Move X8, [0x9A3198]
+	019 Move X9, [X19]
+	020 Move X8, [X8]
+	021 NotImplemented "Instruction CMP not yet implemented."
+	022 Move W0, W31
+	023 Move W21, [X20+8]
+	024 Move X20, [X20]
+	025 Move X0, X19
+	026 Call 0xD216F4
+	027 Move W8, [X0+8]
+	028 Move X9, [X0]
+	029 Xor W8, W8, W21
+	030 And X31, X8, 1
+	031 NotImplemented "Instruction CCMP not yet implemented."
+	032 NotImplemented "Instruction CSET not yet implemented."
+	033 Move X20, [X31+16]
+	034 Move X19, [X31+24]
+	035 Move X30, [X31+32]
+	036 Move X21, [X31+40]
+	037 Return X0
+
+Method: System.Int32 GetHashCode()
+
+Disassembly:
+	0x014A2298 ADRP X0, 0x99D000
+	0x014A229C LDR X0, [X0 + 0x4C8]
+	0x014A22A0 BL 0xD1D5B4
+	0x014A22A4 ADRP X0, 0x97F000
+	0x014A22A8 LDR X0, [X0 + 0x10]
+	0x014A22AC BL 0xD1D5B4
+	0x014A22B0 ADRP X0, 0x97F000
+	0x014A22B4 LDR X0, [X0 + 0x3A0]
+	0x014A22B8 BL 0xD1D5B4
+	0x014A22BC ADRP X0, 0x99F000
+	0x014A22C0 LDR X0, [X0 + 0x3F0]
+	0x014A22C4 BL 0xD1D5B4
+	0x014A22C8 ADRP X0, 0x99F000
+	0x014A22CC LDR X0, [X0 + 0x3F8]
+	0x014A22D0 BL 0xD1D5B4
+	0x014A22D4 ADRP X0, 0x97C000
+	0x014A22D8 LDR X0, [X0 + 0x958]
+	0x014A22DC BL 0xD1D5B4
+	0x014A22E0 ADRP X0, 0x985000
+	0x014A22E4 LDR X0, [X0 + 0x300]
+	0x014A22E8 BL 0xD1D5B4
+	0x014A22EC ADRP X0, 0x99F000
+	0x014A22F0 LDR X0, [X0 + 0x400]
+	0x014A22F4 BL 0xD1D5B4
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X0
+	005 Move X0, [X0]
+	006 Compare X0, 0
+	007 JumpIfEqual {28}
+	008 Move X8, [X0]
+	009 Move X9, [X8+344]
+	010 Move X1, [X8+352]
+	011 NotImplemented "Instruction BLR not yet implemented."
+	012 Move W20, W0
+	013 Move X8, [0x980370]
+	014 Move X8, [X8+40]
+	015 Move W9, [X8+228]
+	016 Compare W9, 0
+	017 JumpIfNotEqual {20}
+	018 Move X0, X8
+	019 Call 0xD216E8
+	020 Add X0, X19, 8
+	021 Move X1, X31
+	022 Call Boolean.GetHashCode, X0
+	023 Xor W0, W0, W20
+	024 Move X20, [X31+16]
+	025 Move X19, [X31+24]
+	026 Move X30, [X31+32]
+	027 Return X0
+	028 Call 0xD21814
+

@@ -1,0 +1,76 @@
+Type: UnityEngine.Rendering.LensFlareDataSRP
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x01932C10 ADD X0, X31, 0xE0
+	0x01932C14 LDR X8, [X8 + 0x7C0]
+	0x01932C18 LDR X1, [X8]
+	0x01932C1C MOVZ W8, 0x2
+	0x01932C20 STR W8, [X31 + 0xE0]
+	0x01932C24 BL 0xF4944C
+	0x01932C28 ADRP X8, 0x52A000
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X1, X31
+	004 Move X19, X0
+	005 Call ScriptableObject..ctor, X0
+	006 Move [X19+24], X31
+	007 Move X30, [X31+16]
+	008 Move X19, [X31+24]
+	009 Return 
+
+Method: System.Boolean HasAModulateByLightColorElement()
+
+Disassembly:
+	0x01932C2C ADRP X9, 0x52A000
+	0x01932C30 MOV X3, X0
+	0x01932C34 LDR X8, [X8 + 0x838]
+	0x01932C38 LDR X9, [X9 + 0x7E0]
+	0x01932C3C ADD X2, X31, 0x1D0
+	0x01932C40 MOV X0, X20
+	0x01932C44 MOVZ W5, 0x4FB
+	0x01932C48 LDR X1, [X8]
+	0x01932C4C ADRP X8, 0x52A000
+	0x01932C50 LDR X8, [X8 + 0x840]
+	0x01932C54 LDR X6, [X9]
+	0x01932C58 LDR X4, [X8]
+	0x01932C5C BL 0xF4D8C4
+	0x01932C60 ADD X8, X31, 0x1D8
+	0x01932C64 STR X0, [X31 + 0x1D8]
+	0x01932C68 STP X31, X8, [X31 + 0xE0]
+	0x01932C6C LDR X8, [X31 + 0x58]
+	0x01932C70 CBZ X8, 0x1933300
+	0x01932C74 LDR X8, [X31 + 0x1D0]
+	0x01932C78 CBZ X8, 0x193330C
+	0x01932C7C LDR X9, [X31 + 0x58]
+	0x01932C80 LDR X0, [X9 + 0x20]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X8, [X0+24]
+	003 Compare X8, 0
+	004 JumpIfEqual {21}
+	005 Move W9, [X8+24]
+	006 Subtract W9, W9, 1
+	007 Add X8, X8, 32
+	008 Move X11, [X8]
+	009 Compare X11, 0
+	010 JumpIfEqual {24}
+	011 Move W10, W9
+	012 Move W9, [X11+164]
+	013 NotImplemented "Instruction CMP not yet implemented."
+	014 NotImplemented "Instruction CSET not yet implemented."
+	015 Compare W9, 0
+	016 JumpIfNotEqual {22}
+	017 Subtract W9, W10, 1
+	018 Add X8, X8, 8
+	019 Compare W10, 0
+	020 JumpIfNotEqual {8}
+	021 Move W0, W31
+	022 Move X30, [X31+16]
+	023 Return X0
+	024 Call 0xD21814
+

@@ -1,0 +1,64 @@
+Type: LoadingEventParams
+
+Method: System.Void .ctor(System.Boolean isActive, LevelInfo level)
+
+Disassembly:
+	0x00E16938 LDR X8, [X21]
+	0x00E1693C LDR X8, [X8 + 0xB8]
+	0x00E16940 LDR X8, [X8 + 0x10]
+	0x00E16944 CBZ X8, 0xE1699C
+	0x00E16948 ADRP X9, 0x1007000
+	0x00E1694C LDR X9, [X9 + 0xB68]
+	0x00E16950 LDR X21, [X8 + 0x78]
+	0x00E16954 LDR X0, [X9]
+	0x00E16958 BL 0xD1D804
+	0x00E1695C ADRP X8, 0x1008000
+	0x00E16960 MOV X1, X19
+	0x00E16964 MOV X3, X31
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W20, W1
+	006 Move X1, X31
+	007 Move W19, W2
+	008 Move X21, X0
+	009 Call Object..ctor, X0
+	010 Move [X21+16], W20
+	011 Move [X21+20], W19
+	012 Move X20, [X31+16]
+	013 Move X19, [X31+24]
+	014 Move X30, [X31+32]
+	015 Move X21, [X31+40]
+	016 Return 
+
+Method: System.Void .ctor(System.Boolean isActive)
+
+Disassembly:
+	0x00E16968 LDR X8, [X8 + 0x130]
+	0x00E1696C MOV X22, X0
+	0x00E16970 LDR X2, [X8]
+	0x00E16974 BL 0x1224448
+	0x00E16978 CBZ X20, 0xE1699C
+	0x00E1697C MOV X0, X20
+	0x00E16980 MOV X1, X21
+	0x00E16984 MOV X2, X22
+	0x00E16988 LDP X20, X19, [X31 + 0x20]
+	0x00E1698C MOV X3, X31
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W19, W1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Object..ctor, X0
+	008 Move [X20+16], W19
+	009 Move X20, [X31+16]
+	010 Move X19, [X31+24]
+	011 Move X30, [X31+32]
+	012 Return 
+

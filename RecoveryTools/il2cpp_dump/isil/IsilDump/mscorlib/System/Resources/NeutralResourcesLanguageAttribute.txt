@@ -1,0 +1,88 @@
+Type: System.Resources.NeutralResourcesLanguageAttribute
+
+Method: System.Void .ctor(System.String cultureName)
+
+Disassembly:
+	0x011E11C8 BL 0xD1D814
+	0x011E11CC BL 0xD1D814
+	0x011E11D0 BL 0xD1D81C
+	0x011E11D4 BL 0xD1D838
+	0x011E11D8 MOV X1, X31
+	0x011E11DC BL 0xD1D6D8
+	0x011E11E0 B 0x11E11FC
+	0x011E11E4 B 0x11E11FC
+	0x011E11E8 B 0x11E11FC
+	0x011E11EC B 0x11E11FC
+	0x011E11F0 B 0x11E11FC
+	0x011E11F4 B 0x11E11FC
+	0x011E11F8 B 0x11E11FC
+	0x011E11FC MOV X20, X0
+	0x011E1200 CMP W1, 0x1
+	0x011E1204 B.NE 0x11E122C
+	0x011E1208 MOV X0, X20
+	0x011E120C BL 0x1D18610
+	0x011E1210 LDR X21, [X0]
+	0x011E1214 STR X21, [X31]
+	0x011E1218 BL 0x1D18620
+	0x011E121C LDR X8, [X31 + 0x8]
+	0x011E1220 MOV W20, W31
+	0x011E1224 B 0x11E10D4
+	0x011E1228 MOV X20, X0
+	0x011E122C ADD X0, X31, 0x0
+	0x011E1230 BL 0xCD285C
+	0x011E1234 MOV X0, X20
+	0x011E1238 BL 0xE09EDC
+	0x011E123C BL 0xC44470
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X20, X1
+	005 Move X1, X31
+	006 Move X19, X0
+	007 Call Attribute..ctor, X0
+	008 Compare X20, 0
+	009 Invalid "Jump target not found in method."
+	010 Move [X19+16], X20
+	011 Move [X19+24], W31
+	012 Move X20, [X31+16]
+	013 Move X19, [X31+24]
+	014 Move X30, [X31+32]
+	015 Return 
+	016 Move X0, [0xC46B50]
+	017 Call 0xD215C8
+	018 Call 0xD21804
+	019 Move X19, X0
+	020 Move X0, [0xC51AB0]
+	021 Call 0xD215C8
+	022 Move X1, X0
+	023 Move X0, X19
+	024 Move X2, X31
+	025 Call ArgumentNullException..ctor, X0, X1
+	026 Move X0, [0xC51AB8]
+	027 Call 0xD215C8
+	028 Move X1, X0
+	029 Move X0, X19
+	030 Call 0xD216D8
+
+Method: System.String get_CultureName()
+
+Disassembly:
+	0x011E1240 STR X30, [X31 - 0x10]!
+	0x011E1244 LDR W8, [X0 + 0x78]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Resources.UltimateResourceFallbackLocation get_Location()
+
+Disassembly:
+	0x011E1248 STR W31, [X31 + 0xC]
+	0x011E124C CMP W8, 0x1
+
+ISIL:
+	001 Move W0, [X0+24]
+	002 Return X0
+

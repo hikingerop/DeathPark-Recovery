@@ -1,0 +1,84 @@
+Type: UnityEngine.Purchasing.GoogleCachedQueryProductDetailsService+<>c
+
+Method: System.Void .cctor()
+
+Disassembly:
+	0x018A9854 ADRP X8, 0x5AF000
+	0x018A9858 LDR X8, [X8 + 0x1C8]
+	0x018A985C LDR X0, [X8]
+	0x018A9860 BL 0xD1D804
+	0x018A9864 ADRP X8, 0x5AF000
+	0x018A9868 MOV X22, X0
+	0x018A986C LDR X8, [X8 + 0x228]
+	0x018A9870 B 0x18A9904
+	0x018A9874 LDR X22, [X21 + 0x18]
+	0x018A9878 CBZ X22, 0x18A9944
+	0x018A987C LDR X8, [X22]
+	0x018A9880 LDR X1, [X23]
+	0x018A9884 LDRH W9, [X8 + 0x12E]
+	0x018A9888 CBZ X9, 0x18A98AC
+	0x018A988C LDR X10, [X8 + 0xB0]
+	0x018A9890 ADD X10, X10, 0x8
+	0x018A9894 LDUR X11, [X10 - 0x8]
+	0x018A9898 CMP X11, X1
+	0x018A989C B.EQ 0x18A98BC
+	0x018A98A0 SUBS X9, X9, 0x1
+	0x018A98A4 ADD X10, X10, 0x10
+	0x018A98A8 B.NE 0x18A9894
+	0x018A98AC MOV X0, X22
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W8, [0x7B60E5]
+	005 Move X20, [0x5B2FF0]
+	006 Move TEMP, X8
+	007 And TEMP, TEMP, 1
+	008 Compare TEMP, 1
+	009 JumpIfEqual {14}
+	010 Move X0, [0x5B2FF0]
+	011 Call 0xD215B4
+	012 Move W8, 1
+	013 Move [X19+229], W8
+	014 Move X0, [X20]
+	015 Call 0xD21804
+	016 Move X1, X31
+	017 Move X19, X0
+	018 Call Object..ctor, X0
+	019 Move X8, [X20]
+	020 Move X8, [X8+184]
+	021 Move [X8], X19
+	022 Move X20, [X31+16]
+	023 Move X19, [X31+24]
+	024 Move X30, [X31+32]
+	025 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x018A98B0 MOV W2, W31
+	0x018A98B4 BL 0xD54F0C
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.String <GetCachedQueriedProductDetails>b__5_0(UnityEngine.Purchasing.ProductDefinition product)
+
+Disassembly:
+	0x018A98B8 B 0x18A98C8
+	0x018A98BC LDRSW X9, [X10]
+	0x018A98C0 ADD X8, X8, X9, 0x4, LSL
+	0x018A98C4 ADD X0, X8, 0x138
+	0x018A98C8 LDP X8, X1, [X0]
+
+ISIL:
+	001 Compare X1, 0
+	002 JumpIfEqual {5}
+	003 Move X0, [X1+24]
+	004 Return X0
+	005 Move [X31-16], X30
+	006 Call 0xD21814
+

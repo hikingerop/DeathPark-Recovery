@@ -1,0 +1,124 @@
+Type: Unity.Hierarchy.HierarchyNodeChildren+Enumerator
+
+Method: System.Void .ctor(in Unity.Hierarchy.HierarchyNodeChildren enumerable)
+
+Disassembly:
+	0x01A778B0 MOV W0, W31
+	0x01A778B4 B 0x1A778D0
+	0x01A778B8 MOV X0, X20
+	0x01A778BC BL 0xD1D6F4
+	0x01A778C0 LDR W8, [X19]
+	0x01A778C4 LDR W9, [X0]
+	0x01A778C8 CMP W8, W9
+
+ISIL:
+	001 Move X9, [X1+16]
+	002 Move V0, [X1]
+	003 Move TEMP, 0
+	004 Not TEMP
+	005 Move W8, TEMP
+	006 Move [X0+24], W8
+	007 Move [X0+16], X9
+	008 Move [X0], V0
+	009 Return 
+
+Method: Unity.Hierarchy.HierarchyNode get_Current()
+
+Disassembly:
+	0x01A77948 LDR X30, [X31], #0x20
+	0x01A7794C RET
+	0x01A77950 LDR W0, [X0]
+	0x01A77954 RET
+	0x01A77958 STR W31, [X0]
+	0x01A7795C RET
+	0x01A77960 LDR W8, [X0]
+	0x01A77964 LDR W9, [X1]
+	0x01A77968 CMP W8, W9
+	0x01A7796C CSET W0, EQ
+	0x01A77970 RET
+	0x01A77974 LDR W8, [X0]
+	0x01A77978 CMP W8, W1
+	0x01A7797C CSET W0, EQ
+	0x01A77980 RET
+	0x01A77984 SUB X31, X31, 0x40
+	0x01A77988 STP X30, X23, [X31 + 0x10]
+	0x01A7798C STP X22, X21, [X31 + 0x20]
+	0x01A77990 STP X20, X19, [X31 + 0x30]
+	0x01A77994 ADRP X20, 0x5E8000
+	0x01A77998 MOV X19, X0
+	0x01A7799C LDRB W8, [X20 + 0x53C]
+	0x01A779A0 TBNZ X8, 0x0, 0x1A779D0
+	0x01A779A4 ADRP X0, 0x3D6000
+	0x01A779A8 LDR X0, [X0 + 0xB28]
+	0x01A779AC BL 0xD1D5B4
+	0x01A779B0 ADRP X0, 0x3EC000
+	0x01A779B4 LDR X0, [X0 + 0x6E0]
+	0x01A779B8 BL 0xD1D5B4
+	0x01A779BC ADRP X0, 0x3C8000
+	0x01A779C0 LDR X0, [X0 + 0x708]
+	0x01A779C4 BL 0xD1D5B4
+	0x01A779C8 MOVZ W8, 0x1
+	0x01A779CC STRB W8, [X20 + 0x53C]
+	0x01A779D0 ADRP X20, 0x3EC000
+	0x01A779D4 ADRP X22, 0x5E8000
+	0x01A779D8 ADRP X21, 0x3D6000
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X8, [X0]
+	005 Compare X8, 0
+	006 JumpIfEqual {21}
+	007 Move X19, X0
+	008 Move W20, [X0+16]
+	009 Move X0, [X8+32]
+	010 Move X1, X31
+	011 Call IntPtr.op_Explicit, X0
+	012 Move W8, [X0]
+	013 NotImplemented "Instruction CMP not yet implemented."
+	014 Move X8, [X19+8]
+	015 NotImplemented "Instruction LDRSW not yet implemented."
+	016 Move X20, [X31+16]
+	017 Move X19, [X31+24]
+	018 Add X0, X8, X9
+	019 Move X30, [X31+32]
+	020 Return X0
+	021 Call 0xD21814
+	022 Move X0, [0x3B10E0]
+	023 Call 0xD215C8
+	024 Call 0xD21804
+	025 Move X19, X0
+	026 Move X0, [0x3F05D0]
+	027 Call 0xD215C8
+	028 Move X1, X0
+	029 Move X0, X19
+	030 Move X2, X31
+	031 Call InvalidOperationException..ctor, X0, X1
+	032 Move X0, [0x3F05D8]
+	033 Call 0xD215C8
+	034 Move X1, X0
+	035 Move X0, X19
+	036 Call 0xD216D8
+
+Method: System.Boolean MoveNext()
+
+Disassembly:
+	0x01A779DC ADRP X23, 0x3EC000
+	0x01A779E0 LDR X20, [X20 + 0x6E0]
+	0x01A779E4 LDR X21, [X21 + 0xB28]
+	0x01A779E8 LDRB W8, [X22 + 0x53B]
+	0x01A779EC LDR X23, [X23 + 0x6D8]
+	0x01A779F0 TBNZ X8, 0x0, 0x1A77A08
+	0x01A779F4 ADRP X0, 0x3EC000
+
+ISIL:
+	001 Move W10, [X0+20]
+	002 Move W9, [X0+24]
+	003 Move X8, X0
+	004 Add W9, W9, 1
+	005 NotImplemented "Instruction CMP not yet implemented."
+	006 Move [X8+24], W9
+	007 NotImplemented "Instruction CSET not yet implemented."
+	008 Return X0
+

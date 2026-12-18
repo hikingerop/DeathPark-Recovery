@@ -1,0 +1,77 @@
+Type: WalkJoystick
+
+Method: UnityEngine.Vector2 GetDeltaMovement()
+
+Disassembly:
+	0x00E56C88 BL 0xD1D5B4
+	0x00E56C8C ADRP X0, 0xFC8000
+	0x00E56C90 LDR X0, [X0 + 0xB8]
+	0x00E56C94 BL 0xD1D5B4
+	0x00E56C98 ADRP X0, 0xFC7000
+	0x00E56C9C LDR X0, [X0 + 0xA30]
+	0x00E56CA0 BL 0xD1D5B4
+	0x00E56CA4 ADRP X0, 0xFC7000
+	0x00E56CA8 LDR X0, [X0 + 0xBA0]
+	0x00E56CAC BL 0xD1D5B4
+	0x00E56CB0 ADRP X0, 0xFC9000
+	0x00E56CB4 LDR X0, [X0 + 0xEE0]
+	0x00E56CB8 BL 0xD1D5B4
+	0x00E56CBC MOVZ W8, 0x1
+	0x00E56CC0 STRB W8, [X20 + 0x30E]
+	0x00E56CC4 LDR W8, [X19 + 0x10]
+	0x00E56CC8 LDR X20, [X19 + 0x20]
+	0x00E56CCC MOV W21, W31
+	0x00E56CD0 CMP W8, 0x2
+	0x00E56CD4 B.LE 0xE56E20
+	0x00E56CD8 CMP W8, 0x4
+	0x00E56CDC B.GT 0xE56F20
+	0x00E56CE0 CMP W8, 0x3
+	0x00E56CE4 B.EQ 0xE56FC8
+	0x00E56CE8 CMP W8, 0x4
+	0x00E56CEC B.NE 0xE570FC
+
+ISIL:
+	001 Move [X31-32], D8
+	002 Move [X31+16], X30
+	003 Move [X31+24], X19
+	004 Move X19, X0
+	005 Move X0, [X0+32]
+	006 Compare X0, 0
+	007 JumpIfEqual {32}
+	008 Move W8, [X0+44]
+	009 Move S8, [X0+88]
+	010 Compare W8, 0
+	011 JumpIfEqual {19}
+	012 Move S0, S8
+	013 Move W1, 1
+	014 Call JoystickWalk.SnapFloat, X0, V0, X1
+	015 Move X0, [X19+32]
+	016 Compare X0, 0
+	017 JumpIfEqual {32}
+	018 Move S8, S0
+	019 Move W8, [X0+45]
+	020 Move S1, [X0+92]
+	021 Compare W8, 0
+	022 JumpIfEqual {27}
+	023 Move S0, S1
+	024 Move W1, 2
+	025 Call JoystickWalk.SnapFloat, X0, V0, X1
+	026 Move S1, S0
+	027 Move X30, [X31+16]
+	028 Move X19, [X31+24]
+	029 Move S0, S8
+	030 Move V8, [X31+32]
+	031 Return X0
+	032 Call 0xD21814
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x00E56D20 CBZ X0, 0xE57118
+	0x00E56D24 LDR X0, [X0 + 0x80]
+
+ISIL:
+	001 Move X1, X31
+	002 Call MonoBehaviour..ctor, X0
+	003 Return 
+

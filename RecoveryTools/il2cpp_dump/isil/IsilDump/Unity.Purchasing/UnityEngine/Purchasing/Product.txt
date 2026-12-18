@@ -1,0 +1,773 @@
+Type: UnityEngine.Purchasing.Product
+
+Method: System.Void .ctor(UnityEngine.Purchasing.ProductDefinition definition, UnityEngine.Purchasing.ProductMetadata metadata)
+
+Disassembly:
+	0x01885118 ADRP X0, 0x5D1000
+	0x0188511C LDR X0, [X0 + 0xE38]
+	0x01885120 BL 0xD1D5B4
+	0x01885124 ADRP X0, 0x5D1000
+	0x01885128 LDR X0, [X0 + 0xE40]
+	0x0188512C BL 0xD1D5B4
+	0x01885130 ADRP X0, 0x5D1000
+	0x01885134 LDR X0, [X0 + 0xE48]
+	0x01885138 BL 0xD1D5B4
+	0x0188513C MOVZ W8, 0x1
+	0x01885140 STRB W8, [X22 + 0xF70]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X20, X1
+	006 Move X1, X31
+	007 Move X19, X2
+	008 Move X21, X0
+	009 Call Object..ctor, X0
+	010 Move [X21+16], X20
+	011 Move [X21+24], X19
+	012 Move X20, [X31+16]
+	013 Move X19, [X31+24]
+	014 Move X30, [X31+32]
+	015 Move X21, [X31+40]
+	016 Return 
+
+Method: UnityEngine.Purchasing.Product CreateUnknownProduct(System.String productId)
+
+Disassembly:
+	0x0188D44C LDR X1, [X8]
+	0x0188D450 BL 0x1012BA8
+	0x0188D454 LDR X1, [X21]
+	0x0188D458 MOV X21, X0
+	0x0188D45C MOV X0, X20
+	0x0188D460 BL 0xF18EC0
+	0x0188D464 LDR X1, [X22]
+	0x0188D468 BL 0xF1BEE8
+	0x0188D46C CBZ X0, 0x188D520
+	0x0188D470 ADRP X8, 0x5CA000
+	0x0188D474 ADRP X22, 0x5CA000
+	0x0188D478 ADRP X23, 0x5CA000
+	0x0188D47C LDR X8, [X8 + 0x100]
+	0x0188D480 LDR X22, [X22 + 0x78]
+	0x0188D484 LDR X23, [X23 + 0x80]
+	0x0188D488 LDR X1, [X8]
+	0x0188D48C BL 0x1012BA8
+	0x0188D490 LDR X1, [X22]
+	0x0188D494 MOV X22, X0
+	0x0188D498 MOV X0, X20
+	0x0188D49C BL 0xF18EC0
+	0x0188D4A0 LDR X1, [X23]
+	0x0188D4A4 BL 0xF1BEE8
+	0x0188D4A8 CBZ X0, 0x188D520
+	0x0188D4AC ADRP X8, 0x5CA000
+	0x0188D4B0 ADRP X20, 0x5CA000
+	0x0188D4B4 LDR X8, [X8 + 0xC0]
+	0x0188D4B8 LDR X20, [X20 + 0x318]
+	0x0188D4BC LDR X1, [X8]
+	0x0188D4C0 BL 0x1012BA8
+	0x0188D4C4 LDR X8, [X20]
+	0x0188D4C8 MOV X23, X0
+	0x0188D4CC MOV X0, X8
+	0x0188D4D0 BL 0xD1D804
+	0x0188D4D4 MOV X1, X31
+	0x0188D4D8 MOV X20, X0
+	0x0188D4DC BL 0x12D8828
+	0x0188D4E0 LDR X8, [X19 + 0x18]
+	0x0188D4E4 STP X21, X22, [X20 + 0x10]
+	0x0188D4E8 STR X23, [X20 + 0x20]
+	0x0188D4EC CBZ X8, 0x188D510
+	0x0188D4F0 MOV X1, X20
+	0x0188D4F4 LDP X20, X19, [X31 + 0x20]
+	0x0188D4F8 LDP X22, X21, [X31 + 0x10]
+	0x0188D4FC LDR X0, [X8 + 0x40]
+	0x0188D500 LDR X2, [X8 + 0x28]
+	0x0188D504 LDR X3, [X8 + 0x18]
+	0x0188D508 LDP X30, X23, [X31], #0x30
+	0x0188D50C BR X3
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31-40], X23
+	003 Move [X31+16], X22
+	004 Move [X31+24], X21
+	005 Move [X31+32], X20
+	006 Move [X31+40], X19
+	007 Move X23, [0x5977A0]
+	008 Move W8, [0x7D2050]
+	009 Move X22, [0x5CD790]
+	010 Move X21, [0x5CDB28]
+	011 Move X19, X0
+	012 Move TEMP, X8
+	013 And TEMP, TEMP, 1
+	014 Compare TEMP, 1
+	015 JumpIfEqual {24}
+	016 Move X0, [0x5977A0]
+	017 Call 0xD215B4
+	018 Move X0, [0x5CD790]
+	019 Call 0xD215B4
+	020 Move X0, [0x5CDB28]
+	021 Call 0xD215B4
+	022 Move W8, 1
+	023 Move [X20+80], W8
+	024 Move X0, [X23]
+	025 Call 0xD21804
+	026 Move X1, X19
+	027 Move X2, X19
+	028 Move W3, 3
+	029 Move W4, 1
+	030 Move X5, X31
+	031 Move X20, X0
+	032 Call ProductDefinition..ctor, X0, X1, X2, X3, X4, X5
+	033 Move X0, [X22]
+	034 Call 0xD21804
+	035 Move X1, X31
+	036 Move X19, X0
+	037 Call Object..ctor, X0
+	038 Move X0, [X21]
+	039 Call 0xD21804
+	040 Move X1, X31
+	041 Move X21, X0
+	042 Call Object..ctor, X0
+	043 Move [X21+16], X20
+	044 Move [X21+24], X19
+	045 Move X0, X21
+	046 Move X20, [X31+32]
+	047 Move X19, [X31+40]
+	048 Move X22, [X31+16]
+	049 Move X21, [X31+24]
+	050 Move X30, [X31+48]
+	051 Move X23, [X31+56]
+	052 Return X0
+
+Method: UnityEngine.Purchasing.ProductDefinition get_definition()
+
+Disassembly:
+	0x01899938 MOV X6, X31
+	0x0189993C BL 0x12F020C
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Void set_definition(UnityEngine.Purchasing.ProductDefinition value)
+
+Disassembly:
+	0x01899940 STR W29, [X31 + 0x48]
+	0x01899944 ADRP X21, 0x587000
+
+ISIL:
+	001 Move [X0+16], X1
+	002 Return 
+
+Method: UnityEngine.Purchasing.ProductMetadata get_metadata()
+
+Disassembly:
+	0x01899948 LDR X21, [X21 + 0xCA8]
+	0x0189994C B 0x18997B0
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Void set_metadata(UnityEngine.Purchasing.ProductMetadata value)
+
+Disassembly:
+	0x01899950 LDR X20, [X31 + 0x28]
+	0x01899954 ADRP X8, 0x5BD000
+
+ISIL:
+	001 Move [X0+24], X1
+	002 Return 
+
+Method: System.Boolean get_availableToPurchase()
+
+Disassembly:
+	0x01899958 LDR X8, [X8 + 0x748]
+	0x0189995C LDR X0, [X31 + 0x30]
+
+ISIL:
+	001 Move W0, [X0+32]
+	002 Return X0
+
+Method: System.Void set_availableToPurchase(System.Boolean value)
+
+Disassembly:
+	0x01899960 LDR X1, [X8]
+	0x01899964 BL 0xFD90C8
+
+ISIL:
+	001 Move [X0+32], W1
+	002 Return 
+
+Method: System.String get_transactionID()
+
+Disassembly:
+	0x01899968 CBNZ X20, 0x18999E0
+	0x0189996C LDR X8, [X24 + 0x28]
+
+ISIL:
+	001 Move X0, [X0+40]
+	002 Return X0
+
+Method: System.Void set_transactionID(System.String value)
+
+Disassembly:
+	0x01899970 LDR X9, [X31 + 0x98]
+	0x01899974 CMP X8, X9
+
+ISIL:
+	001 Move [X0+40], X1
+	002 Return 
+
+Method: System.Void set_appleOriginalTransactionID(System.String value)
+
+Disassembly:
+	0x01899978 B.NE 0x1899AE4
+	0x0189997C MOV X0, X25
+
+ISIL:
+	001 Move [X0+48], X1
+	002 Return 
+
+Method: System.Void set_appleProductIsRestored(System.Boolean value)
+
+Disassembly:
+	0x01899980 LDP X20, X19, [X31 + 0xF0]
+	0x01899984 LDP X22, X21, [X31 + 0xE0]
+
+ISIL:
+	001 Move [X0+56], W1
+	002 Return 
+
+Method: System.Boolean get_hasReceipt()
+
+Disassembly:
+	0x01899988 LDP X24, X23, [X31 + 0xD0]
+	0x0189998C LDP X26, X25, [X31 + 0xC0]
+	0x01899990 LDP X28, X27, [X31 + 0xB0]
+	0x01899994 LDP X29, X30, [X31 + 0xA0]
+	0x01899998 ADD X31, X31, 0x100
+	0x0189999C RET
+	0x018999A0 LDR X8, [X31 + 0x10]
+	0x018999A4 LDR X8, [X8 + 0x28]
+	0x018999A8 LDR X9, [X31 + 0x98]
+	0x018999AC CMP X8, X9
+	0x018999B0 B.NE 0x1899AE4
+	0x018999B4 BL 0xD1D814
+	0x018999B8 LDR X8, [X24 + 0x28]
+	0x018999BC LDR X9, [X31 + 0x98]
+	0x018999C0 CMP X8, X9
+	0x018999C4 B.NE 0x1899AE4
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X0
+	004 Move X0, [X0+40]
+	005 Move X1, X31
+	006 Call String.IsNullOrEmpty, X0
+	007 Move TEMP, X0
+	008 And TEMP, TEMP, 1
+	009 Compare TEMP, 1
+	010 JumpIfNotEqual {12}
+	011 Move W8, W31
+	012 Move X0, X19
+	013 Call Product.GetReceipt, X0
+	014 Move X1, X31
+	015 Call String.IsNullOrEmpty, X0
+	016 Xor W8, W0, 1
+	017 And W0, W8, 1
+	018 Move X30, [X31+16]
+	019 Move X19, [X31+24]
+	020 Return X0
+
+Method: System.String get_receipt()
+
+Disassembly:
+	0x0188BB30 TBNZ X8, 0x0, 0x188BB48
+
+ISIL:
+	001 Call Product.GetReceipt, X0
+	002 Return X0
+
+Method: System.Void set_receipt(System.String value)
+
+Disassembly:
+	0x01899B74 MOVZ W0, 0x2
+
+ISIL:
+No ISIL was generated
+Method: System.String GetReceipt()
+
+Disassembly:
+	0x018999C8 BL 0xD1D814
+	0x018999CC LDR X8, [X24 + 0x28]
+	0x018999D0 LDR X9, [X31 + 0x98]
+	0x018999D4 CMP X8, X9
+	0x018999D8 B.NE 0x1899AE4
+	0x018999DC BL 0xD1D814
+	0x018999E0 LDR X8, [X24 + 0x28]
+	0x018999E4 LDR X9, [X31 + 0x98]
+	0x018999E8 CMP X8, X9
+	0x018999EC B.NE 0x1899AE4
+	0x018999F0 MOV X0, X20
+	0x018999F4 BL 0xD1D80C
+	0x018999F8 MOVZ W0, 0x8
+	0x018999FC BL 0x1D18640
+	0x01899A00 LDR X8, [X28]
+	0x01899A04 STR X8, [X0]
+	0x01899A08 LDR X8, [X31 + 0x10]
+	0x01899A0C LDR X8, [X8 + 0x28]
+	0x01899A10 LDR X9, [X31 + 0x98]
+	0x01899A14 CMP X8, X9
+	0x01899A18 B.NE 0x1899AE4
+	0x01899A1C ADRP X1, 0x485000
+	0x01899A20 ADD X1, X1, 0xA48
+	0x01899A24 MOV X2, X31
+	0x01899A28 BL 0x1D18650
+	0x01899A2C B 0x1899A38
+	0x01899A30 B 0x1899A8C
+	0x01899A34 B 0x1899A8C
+	0x01899A38 MOV X29, X1
+	0x01899A3C MOV X28, X0
+	0x01899A40 BL 0x1D18620
+	0x01899A44 B 0x1899A94
+	0x01899A48 B 0x1899A8C
+	0x01899A4C B 0x1899A8C
+	0x01899A50 B 0x1899A8C
+	0x01899A54 B 0x1899A8C
+	0x01899A58 B 0x1899A8C
+	0x01899A5C B 0x1899A8C
+	0x01899A60 B 0x1899A8C
+	0x01899A64 B 0x1899A8C
+	0x01899A68 B 0x1899A8C
+	0x01899A6C B 0x1899A8C
+	0x01899A70 B 0x1899A8C
+	0x01899A74 B 0x1899A8C
+	0x01899A78 B 0x1899A8C
+	0x01899A7C B 0x1899A8C
+	0x01899A80 B 0x1899A8C
+	0x01899A84 B 0x1899A8C
+	0x01899A88 B 0x1899A8C
+	0x01899A8C MOV X29, X1
+	0x01899A90 MOV X28, X0
+	0x01899A94 CMP W29, 0x1
+	0x01899A98 B.NE 0x1899AC0
+	0x01899A9C MOV X0, X28
+	0x01899AA0 BL 0x1D18610
+	0x01899AA4 LDR X20, [X0]
+	0x01899AA8 STR X20, [X31 + 0x28]
+	0x01899AAC LDR X24, [X31 + 0x10]
+	0x01899AB0 BL 0x1D18620
+	0x01899AB4 LDR X25, [X31 + 0x18]
+	0x01899AB8 B 0x1899954
+	0x01899ABC MOV X28, X0
+	0x01899AC0 ADD X0, X31, 0x28
+	0x01899AC4 BL 0xCF0300
+	0x01899AC8 LDR X8, [X31 + 0x10]
+	0x01899ACC LDR X8, [X8 + 0x28]
+	0x01899AD0 LDR X9, [X31 + 0x98]
+	0x01899AD4 CMP X8, X9
+	0x01899AD8 B.NE 0x1899AE4
+	0x01899ADC MOV X0, X28
+	0x01899AE0 BL 0xE09EDC
+	0x01899AE4 BL 0x1D18670
+	0x01899AE8 BL 0xC44470
+	0x01899AEC STP X30, X21, [X31 - 0x20]!
+	0x01899AF0 STP X20, X19, [X31 + 0x10]
+	0x01899AF4 ADRP X20, 0x7C2000
+	0x01899AF8 ADRP X21, 0x5BE000
+	0x01899AFC MOV X19, X0
+	0x01899B00 LDRB W8, [X20 + 0x83]
+	0x01899B04 LDR X21, [X21 + 0x9E0]
+	0x01899B08 TBNZ X8, 0x0, 0x1899B44
+	0x01899B0C ADRP X0, 0x5BE000
+	0x01899B10 LDR X0, [X0 + 0x9E8]
+	0x01899B14 BL 0xD1D5B4
+	0x01899B18 ADRP X0, 0x5BE000
+	0x01899B1C LDR X0, [X0 + 0x9F0]
+	0x01899B20 BL 0xD1D5B4
+	0x01899B24 ADRP X0, 0x5BE000
+	0x01899B28 LDR X0, [X0 + 0x9E0]
+	0x01899B2C BL 0xD1D5B4
+	0x01899B30 ADRP X0, 0x5BE000
+	0x01899B34 LDR X0, [X0 + 0x9F8]
+	0x01899B38 BL 0xD1D5B4
+	0x01899B3C MOVZ W8, 0x1
+	0x01899B40 STRB W8, [X20 + 0x83]
+	0x01899B44 LDR X1, [X21]
+	0x01899B48 MOV X0, X19
+	0x01899B4C MOV X2, X31
+	0x01899B50 BL 0x1142EA4
+	0x01899B54 TBNZ X0, 0x0, 0x1899B74
+	0x01899B58 ADRP X8, 0x5BE000
+	0x01899B5C MOV X0, X19
+	0x01899B60 MOV X2, X31
+	0x01899B64 LDR X8, [X8 + 0x9F8]
+	0x01899B68 LDR X1, [X8]
+	0x01899B6C BL 0x1142EA4
+	0x01899B70 TBZ X0, 0x0, 0x1899B84
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X19, X0
+	006 Move W8, [0x7C6051]
+	007 Move X21, [0x5C1A58]
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {24}
+	012 Move X0, [0x5C1A58]
+	013 Call 0xD215B4
+	014 Move X0, [0x5C2040]
+	015 Call 0xD215B4
+	016 Move X0, [0x5C24B0]
+	017 Call 0xD215B4
+	018 Move X0, [0x5C1BD8]
+	019 Call 0xD215B4
+	020 Move X0, [0x5C1BE0]
+	021 Call 0xD215B4
+	022 Move W8, 1
+	023 Move [X20+81], W8
+	024 Move X0, [X21]
+	025 Move W8, [X0+228]
+	026 Compare W8, 0
+	027 JumpIfNotEqual {29}
+	028 Call 0xD216E8
+	029 Call DefaultStoreHelper.GetDefaultBuiltInAppStore
+	030 And W8, W0, 0xFFFFFFFE
+	031 NotImplemented "Instruction CMP not yet implemented."
+	032 Move X8, [X19+40]
+	033 Compare X8, 0
+	034 JumpIfEqual {56}
+	035 Move W20, W0
+	036 Call PurchaseServiceProvider.GetDefaultPurchaseService
+	037 Compare X0, 0
+	038 JumpIfEqual {106}
+	039 Move X8, [X0]
+	040 Move X21, X0
+	041 Move X10, [0x5C24B0]
+	042 NotImplemented "Instruction LDRH not yet implemented."
+	043 Move X1, [X10]
+	044 Compare X9, 0
+	045 JumpIfEqual {52}
+	046 Move X10, [X8+176]
+	047 Add X10, X10, 8
+	048 NotImplemented "Instruction LDUR not yet implemented."
+	049 NotImplemented "Instruction CMP not yet implemented."
+	050 Subtract X9, X9, 1
+	051 Add X10, X10, 16
+	052 Move X0, X21
+	053 Move W2, W31
+	054 Call 0xD58F0C
+	055 Move X0, [X19+64]
+	056 Move X0, X31
+	057 Move X20, [X31+16]
+	058 Move X19, [X31+24]
+	059 Move X30, [X31+32]
+	060 Move X21, [X31+40]
+	061 Return X0
+	062 NotImplemented "Instruction LDRSW not yet implemented."
+	063 Add X8, X8, X9
+	064 Add X0, X8, 312
+	065 Move X8, [X0]
+	066 Move X1, [X0+8]
+	067 Move X0, X21
+	068 NotImplemented "Instruction BLR not yet implemented."
+	069 Compare X0, 0
+	070 Invalid "Jump target not found in method."
+	071 Move X8, [X0]
+	072 Move X21, X0
+	073 Move X10, [0x5C2040]
+	074 NotImplemented "Instruction LDRH not yet implemented."
+	075 Move X1, [X10]
+	076 Compare X9, 0
+	077 JumpIfEqual {84}
+	078 Move X10, [X8+176]
+	079 Add X10, X10, 8
+	080 NotImplemented "Instruction LDUR not yet implemented."
+	081 NotImplemented "Instruction CMP not yet implemented."
+	082 Subtract X9, X9, 1
+	083 Add X10, X10, 16
+	084 Move X0, X21
+	085 Move W2, W31
+	086 Call 0xD58F0C
+	087 NotImplemented "Instruction LDRSW not yet implemented."
+	088 Add X8, X8, X9
+	089 Add X0, X8, 312
+	090 Move X8, [X0]
+	091 Move X1, [X0+8]
+	092 Move X0, X21
+	093 NotImplemented "Instruction BLR not yet implemented."
+	094 NotImplemented "Instruction CMP not yet implemented."
+	095 Move X8, [0x5C1BD8]
+	096 Move X9, [0x5C1BE0]
+	097 Move X1, [X19+40]
+	098 Move X20, [X31+16]
+	099 Move X19, [X31+24]
+	100 NotImplemented "Instruction CSEL not yet implemented."
+	101 Move X2, [X8]
+	102 Move X30, [X31+32]
+	103 Move X21, [X31+40]
+	104 Call UnifiedReceiptFormatter.FormatUnifiedReceipt, X0, X1, X2
+	105 Return X0
+	106 Call 0xD21814
+
+Method: System.String CreateUnifiedReceipt(System.String rawReceipt, System.String transactionId, System.String storeName)
+
+Disassembly:
+	0x01899CA8 ADRP X0, 0x5BD000
+
+ISIL:
+	001 Call UnifiedReceiptFormatter.FormatUnifiedReceipt, X0, X1, X2
+	002 Return X0
+
+Method: System.Void SetReceipt(System.String curReceipt)
+
+Disassembly:
+	0x01899B78 LDP X20, X19, [X31 + 0x10]
+	0x01899B7C LDP X30, X21, [X31], #0x20
+	0x01899B80 RET
+	0x01899B84 ADRP X8, 0x5BE000
+	0x01899B88 MOV X0, X19
+	0x01899B8C MOV X2, X31
+	0x01899B90 LDR X8, [X8 + 0x9E8]
+	0x01899B94 LDR X1, [X8]
+	0x01899B98 BL 0x1142EA4
+	0x01899B9C TBZ X0, 0x0, 0x1899BA8
+	0x01899BA0 MOVZ W0, 0x1
+	0x01899BA4 B 0x1899B78
+	0x01899BA8 ADRP X8, 0x5BE000
+	0x01899BAC MOV X0, X19
+	0x01899BB0 MOV X2, X31
+	0x01899BB4 LDR X8, [X8 + 0x9F0]
+	0x01899BB8 LDR X1, [X8]
+	0x01899BBC BL 0x1142EA4
+	0x01899BC0 TBZ X0, 0x0, 0x1899BCC
+	0x01899BC4 MOV W0, W31
+	0x01899BC8 B 0x1899B78
+	0x01899BCC ADRP X0, 0x5BE000
+	0x01899BD0 LDR X0, [X0 + 0xA00]
+	0x01899BD4 BL 0xD1D5C8
+	0x01899BD8 MOV X1, X19
+	0x01899BDC MOV X2, X31
+	0x01899BE0 BL 0x113A614
+	0x01899BE4 MOV X19, X0
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move X19, X1
+	007 Move W8, [0x7C6052]
+	008 Move X22, [0x5C1A58]
+	009 Move X20, X0
+	010 Move TEMP, X8
+	011 And TEMP, TEMP, 1
+	012 Compare TEMP, 1
+	013 JumpIfEqual {18}
+	014 Move X0, [0x5C1A58]
+	015 Call 0xD215B4
+	016 Move W8, 1
+	017 Move [X21+82], W8
+	018 Move X0, [X22]
+	019 Move W8, [X0+228]
+	020 Compare W8, 0
+	021 JumpIfNotEqual {23}
+	022 Call 0xD216E8
+	023 Call DefaultStoreHelper.GetDefaultBuiltInAppStore
+	024 And W8, W0, 0xFFFFFFFE
+	025 NotImplemented "Instruction CMP not yet implemented."
+	026 Move [X20+64], X19
+	027 Move X20, [X31+32]
+	028 Move X19, [X31+40]
+	029 Move X22, [X31+16]
+	030 Move X21, [X31+24]
+	031 Move X30, [X31+48]
+	032 Return 
+
+Method: System.Boolean Equals(System.Object obj)
+
+Disassembly:
+	0x01899CAC LDR X0, [X0 + 0x888]
+	0x01899CB0 BL 0xD1D5B4
+	0x01899CB4 MOVZ W8, 0x1
+	0x01899CB8 STRB W8, [X22 + 0x7D]
+	0x01899CBC MOVI V0.2D, 0x0
+	0x01899CC0 LDR X0, [X21]
+	0x01899CC4 STR X31, [X31 + 0xA0]
+	0x01899CC8 STP X31, X31, [X31 + 0x70]
+	0x01899CCC STP X31, X31, [X31 + 0x60]
+	0x01899CD0 STR W31, [X31 + 0x58]
+	0x01899CD4 STP V0, V0, [X31 + 0x80]
+	0x01899CD8 BL 0xD1D804
+	0x01899CDC LDR X1, [X19]
+	0x01899CE0 MOV X19, X0
+	0x01899CE4 BL 0xFC3118
+	0x01899CE8 MOV X0, X20
+	0x01899CEC MOV X1, X31
+	0x01899CF0 BL 0x18D2E88
+	0x01899CF4 CBZ X0, 0x1899E64
+	0x01899CF8 LDR X1, [X21]
+	0x01899CFC LDR X8, [X0]
+	0x01899D00 LDRB W10, [X8 + 0x130]
+	0x01899D04 LDRB W9, [X1 + 0x130]
+	0x01899D08 CMP W10, W9
+	0x01899D0C B.CC 0x1899E60
+	0x01899D10 LDR X8, [X8 + 0xC8]
+	0x01899D14 ADD X8, X8, X9, 0x3, LSL
+	0x01899D18 LDUR X8, [X8 - 0x8]
+	0x01899D1C CMP X8, X1
+	0x01899D20 B.NE 0x1899E60
+	0x01899D24 ADRP X8, 0x5A1000
+	0x01899D28 LDR X8, [X8 + 0x570]
+	0x01899D2C LDR X2, [X8]
+	0x01899D30 ADD X1, X31, 0x20
+	0x01899D34 BL 0xFC53D0
+	0x01899D38 ADRP X22, 0x5A1000
+	0x01899D3C ADRP X23, 0x5A1000
+	0x01899D40 ADRP X24, 0x5BD000
+	0x01899D44 LDR X22, [X22 + 0x588]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X19, X1
+	006 Move X20, X0
+	007 Move W8, [0x7C6053]
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x5C1B28]
+	013 Call 0xD215B4
+	014 Move W8, 1
+	015 Move [X21+83], W8
+	016 Compare X19, 0
+	017 JumpIfEqual {28}
+	018 Move X8, [0x5C1B28]
+	019 Move X9, [X19]
+	020 Move X8, [X8]
+	021 Move W11, [X9+304]
+	022 Move W10, [X8+304]
+	023 NotImplemented "Instruction CMP not yet implemented."
+	024 Move X9, [X9+200]
+	025 Add X9, X9, X10
+	026 NotImplemented "Instruction LDUR not yet implemented."
+	027 NotImplemented "Instruction CMP not yet implemented."
+	028 Move X20, [X31+16]
+	029 Move X19, [X31+24]
+	030 Move W0, W31
+	031 Move X30, [X31+32]
+	032 Move X21, [X31+40]
+	033 Return X0
+	034 Move X0, [X20+16]
+	035 Compare X0, 0
+	036 JumpIfEqual {46}
+	037 Move X8, [X0]
+	038 Move X1, [X19+16]
+	039 Move X20, [X31+16]
+	040 Move X19, [X31+24]
+	041 Move X3, [X8+312]
+	042 Move X2, [X8+320]
+	043 Move X30, [X31+32]
+	044 Move X21, [X31+40]
+	045 CallNoReturn X3
+	046 Call 0xD21814
+
+Method: System.Int32 GetHashCode()
+
+Disassembly:
+	0x01899D48 LDR X23, [X23 + 0x590]
+	0x01899D4C ADRP X25, 0x59C000
+	0x01899D50 LDP V0, V1, [X31 + 0x20]
+	0x01899D54 LDR X24, [X24 + 0x888]
+	0x01899D58 LDR X8, [X31 + 0x40]
+	0x01899D5C ADRP X21, 0x5A1000
+	0x01899D60 STR V0, [X31 + 0x8]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {8}
+	004 Move X8, [X0]
+	005 Move X2, [X8+344]
+	006 Move X1, [X8+352]
+	007 CallNoReturn X2
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+
+Method: System.String ToString()
+
+Disassembly:
+	0x01899D64 LDR X25, [X25 + 0xB68]
+	0x01899D68 STR V1, [X31 + 0x9]
+	0x01899D6C LDR X21, [X21 + 0x580]
+	0x01899D70 STR X8, [X31 + 0xA0]
+	0x01899D74 ADD X8, X31, 0x80
+	0x01899D78 STP X31, X8, [X31 + 0x10]
+	0x01899D7C LDR X1, [X22]
+	0x01899D80 ADD X0, X31, 0x80
+	0x01899D84 BL 0xFDE1E0
+	0x01899D88 TBZ X0, 0x0, 0x1899E2C
+	0x01899D8C LDR X20, [X23]
+	0x01899D90 LDR X0, [X20 + 0x20]
+	0x01899D94 ADD X8, X0, 0x135
+	0x01899D98 LDRH W9, [X8]
+	0x01899D9C TBNZ X9, 0x0, 0x1899DB8
+	0x01899DA0 BL 0xD54BD8
+	0x01899DA4 MOV X8, X0
+	0x01899DA8 LDR X0, [X20 + 0x20]
+	0x01899DAC ADD X9, X0, 0x135
+	0x01899DB0 LDRH W9, [X9]
+	0x01899DB4 B 0x1899DBC
+	0x01899DB8 MOV X8, X0
+	0x01899DBC LDR X8, [X8 + 0xC0]
+	0x01899DC0 LDR X8, [X8 + 0x10]
+	0x01899DC4 LDR W20, [X8 + 0xFC]
+	0x01899DC8 TBNZ X9, 0x0, 0x1899DD0
+	0x01899DCC BL 0xD54BD8
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move X19, X0
+	007 Move W8, [0x7C6054]
+	008 Move X22, [0x5C2798]
+	009 Move TEMP, X8
+	010 And TEMP, TEMP, 1
+	011 Compare TEMP, 1
+	012 JumpIfEqual {17}
+	013 Move X0, [0x5C2798]
+	014 Call 0xD215B4
+	015 Move W8, 1
+	016 Move [X20+84], W8
+	017 Move X20, [X19+16]
+	018 Move X21, [X19+24]
+	019 Move X0, X19
+	020 Call Product.GetReceipt, X0
+	021 Move X8, [X22]
+	022 Move X1, X20
+	023 Move X2, X21
+	024 Move X20, [X31+32]
+	025 Move X19, [X31+40]
+	026 Move X3, X0
+	027 Move X22, [X31+16]
+	028 Move X21, [X31+24]
+	029 Move X0, X8
+	030 Move X4, X31
+	031 Move X30, [X31+48]
+	032 Call String.Format, X0, X1, X2, X3
+	033 Return X0
+

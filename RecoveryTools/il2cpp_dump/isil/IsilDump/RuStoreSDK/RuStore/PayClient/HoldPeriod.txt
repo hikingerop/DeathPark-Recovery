@@ -1,0 +1,40 @@
+Type: RuStore.PayClient.HoldPeriod
+
+Method: System.String get_duration()
+
+Disassembly:
+	0x013A4AC4 CBNZ X20, 0x13A4AE4
+	0x013A4AC8 MOV X0, X19
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Void .ctor(System.String duration)
+
+Disassembly:
+	0x013A4ACC LDP X20, X19, [X31 + 0x40]
+	0x013A4AD0 LDP X22, X21, [X31 + 0x30]
+	0x013A4AD4 LDP X30, X23, [X31 + 0x20]
+	0x013A4AD8 ADD X31, X31, 0x50
+	0x013A4ADC RET
+	0x013A4AE0 BL 0xD1D814
+	0x013A4AE4 MOV X0, X20
+	0x013A4AE8 BL 0xD1D80C
+	0x013A4AEC BL 0xD1D814
+	0x013A4AF0 BL 0xD1D814
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Object..ctor, X0
+	008 Move [X20+16], X19
+	009 Move X20, [X31+16]
+	010 Move X19, [X31+24]
+	011 Move X30, [X31+32]
+	012 Return 
+

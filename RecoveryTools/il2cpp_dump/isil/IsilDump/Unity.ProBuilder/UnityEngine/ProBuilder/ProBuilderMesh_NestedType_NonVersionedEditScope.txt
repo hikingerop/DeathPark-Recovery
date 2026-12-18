@@ -1,0 +1,46 @@
+Type: UnityEngine.ProBuilder.ProBuilderMesh+NonVersionedEditScope
+
+Method: System.Void .ctor(UnityEngine.ProBuilder.ProBuilderMesh mesh)
+
+Disassembly:
+	0x01815C14 BL 0x180F020
+	0x01815C18 CBZ X22, 0x1815FCC
+	0x01815C1C ADRP X10, 0x63E000
+	0x01815C20 LDR X8, [X22]
+	0x01815C24 MOV X21, X0
+	0x01815C28 LDR X10, [X10 + 0xD70]
+	0x01815C2C LDRH W9, [X8 + 0x12E]
+
+ISIL:
+	001 Move [X0], X1
+	002 Compare X1, 0
+	003 JumpIfEqual {7}
+	004 NotImplemented "Instruction LDRH not yet implemented."
+	005 NotImplemented "Instruction STRH not yet implemented."
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void Dispose()
+
+Disassembly:
+	0x0181B5A8 LDR X0, [X22]
+	0x0181B5AC STR X31, [X31 + 0x20]
+	0x0181B5B0 LDR W8, [X0 + 0xE4]
+	0x0181B5B4 CBNZ W8, 0x181B5BC
+	0x0181B5B8 BL 0xD1D6E8
+	0x0181B5BC ANDS X31, X19, 0xFF
+	0x0181B5C0 B.EQ 0x181B684
+	0x0181B5C4 CBZ X20, 0x181BA3C
+
+ISIL:
+	001 Move X8, [X0]
+	002 Compare X8, 0
+	003 JumpIfEqual {8}
+	004 NotImplemented "Instruction LDRH not yet implemented."
+	005 NotImplemented "Instruction STRH not yet implemented."
+	006 NotImplemented "Instruction STRH not yet implemented."
+	007 Return 
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+

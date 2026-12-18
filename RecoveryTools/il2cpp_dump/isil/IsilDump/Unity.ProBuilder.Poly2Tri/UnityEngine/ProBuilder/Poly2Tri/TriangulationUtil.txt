@@ -1,0 +1,366 @@
+Type: UnityEngine.ProBuilder.Poly2Tri.TriangulationUtil
+
+Method: System.Boolean SmartIncircle(UnityEngine.ProBuilder.Poly2Tri.TriangulationPoint pa, UnityEngine.ProBuilder.Poly2Tri.TriangulationPoint pb, UnityEngine.ProBuilder.Poly2Tri.TriangulationPoint pc, UnityEngine.ProBuilder.Poly2Tri.TriangulationPoint pd)
+
+Disassembly:
+	0x017F2CB4 STP D15, D14, [X31 - 0x60]!
+	0x017F2CB8 STP D13, D12, [X31 + 0x10]
+	0x017F2CBC STP D11, D10, [X31 + 0x20]
+	0x017F2CC0 STP D9, D8, [X31 + 0x30]
+	0x017F2CC4 STR X30, [X31 + 0x40]
+	0x017F2CC8 STP X20, X19, [X31 + 0x50]
+	0x017F2CCC FMOV S10, S0
+	0x017F2CD0 LDP S4, S0, [X0 + 0x20]
+	0x017F2CD4 FMOV S8, S3
+	0x017F2CD8 LDR S3, [X0 + 0x10]
+	0x017F2CDC FMOV S9, S2
+	0x017F2CE0 FMOV S11, S1
+	0x017F2CE4 FADD S2, S3, S4
+	0x017F2CE8 FSUB S3, S3, S4
+	0x017F2CEC FCMP S10, S2
+	0x017F2CF0 FCCMP S10, S3, 0x8, LE
+	0x017F2CF4 B.MI 0x17F2D10
+	0x017F2CF8 LDR S1, [X0 + 0x14]
+	0x017F2CFC FADD S4, S0, S1
+	0x017F2D00 FSUB S1, S1, S0
+	0x017F2D04 FCMP S11, S4
+	0x017F2D08 FCCMP S11, S1, 0x8, LE
+	0x017F2D0C B.PL 0x17F2DDC
+	0x017F2D10 FCMP S9, S2
+	0x017F2D14 FCCMP S9, S3, 0x8, LE
+	0x017F2D18 B.MI 0x17F2D34
+	0x017F2D1C LDR S1, [X0 + 0x14]
+	0x017F2D20 FADD S2, S0, S1
+	0x017F2D24 FSUB S0, S1, S0
+	0x017F2D28 FCMP S8, S2
+	0x017F2D2C FCCMP S8, S0, 0x8, LE
+	0x017F2D30 B.PL 0x17F2DDC
+	0x017F2D34 BL 0x17F1EA8
+	0x017F2D38 CBZ X0, 0x17F2E38
+	0x017F2D3C LDR W20, [X0 + 0x18]
+	0x017F2D40 MOV X19, X0
+	0x017F2D44 CMP W20, 0x1
+	0x017F2D48 B.EQ 0x17F2E34
+	0x017F2D4C CBZ W20, 0x17F2E34
+	0x017F2D50 LDP S14, S15, [X19 + 0x28]
+	0x017F2D54 FMOV S4, S10
+	0x017F2D58 FMOV S5, S11
+	0x017F2D5C FMOV S6, S9
+	0x017F2D60 FMOV S7, S8
+	0x017F2D64 LDP S0, S1, [X19 + 0x20]
+	0x017F2D68 FMOV S2, S14
+	0x017F2D6C FMOV S3, S15
+	0x017F2D70 STP S0, S1, [X31 + 0x48]
+	0x017F2D74 BL 0x17F2E3C
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X3, 0
+	003 JumpIfEqual {54}
+	004 Compare X0, 0
+	005 JumpIfEqual {54}
+	006 Compare X1, 0
+	007 JumpIfEqual {54}
+	008 Move D3, [X3+24]
+	009 Move D4, [X3+32]
+	010 Move D0, [X0+24]
+	011 Move D2, [X0+32]
+	012 Move D5, [X1+24]
+	013 Move D6, [X1+32]
+	014 Subtract D1, D0, D3
+	015 Subtract D2, D2, D4
+	016 Subtract D5, D5, D3
+	017 Subtract D6, D6, D4
+	018 Multiply D0, D2, D5
+	019 Multiply D7, D1, D6
+	020 Subtract D0, D7, D0
+	021 NotImplemented "Instruction FCMP not yet implemented."
+	022 Compare X2, 0
+	023 JumpIfEqual {54}
+	024 Move D7, [X2+24]
+	025 Move D16, [X2+32]
+	026 Subtract D7, D7, D3
+	027 Subtract D4, D16, D4
+	028 Multiply D3, D1, D4
+	029 Multiply D16, D2, D7
+	030 Subtract D3, D16, D3
+	031 NotImplemented "Instruction FCMP not yet implemented."
+	032 Multiply D16, D5, D4
+	033 Multiply D17, D6, D7
+	034 Multiply D5, D5, D5
+	035 Multiply D6, D6, D6
+	036 Multiply D1, D1, D1
+	037 Multiply D2, D2, D2
+	038 Multiply D7, D7, D7
+	039 Multiply D4, D4, D4
+	040 Add D5, D5, D6
+	041 Add D1, D1, D2
+	042 Subtract D2, D16, D17
+	043 Add D4, D7, D4
+	044 Multiply D1, D1, D2
+	045 Multiply D2, D5, D3
+	046 Multiply D0, D0, D4
+	047 Add D1, D1, D2
+	048 Add D0, D0, D1
+	049 NotImplemented "Instruction FCMP not yet implemented."
+	050 NotImplemented "Instruction CSET not yet implemented."
+	051 Move W0, W31
+	052 Move X30, [X31+16]
+	053 Return X0
+	054 Call 0xD21814
+
+Method: System.Boolean InScanArea(UnityEngine.ProBuilder.Poly2Tri.TriangulationPoint pa, UnityEngine.ProBuilder.Poly2Tri.TriangulationPoint pb, UnityEngine.ProBuilder.Poly2Tri.TriangulationPoint pc, UnityEngine.ProBuilder.Poly2Tri.TriangulationPoint pd)
+
+Disassembly:
+	0x017F23C0 FADD S2, S11, S9
+	0x017F23C4 FSUB S3, S12, S8
+	0x017F23C8 FSUB S4, S11, S9
+	0x017F23CC LDP X22, X21, [X31 + 0x40]
+	0x017F23D0 FMOV S1, 0.5
+	0x017F23D4 LDP X30, X23, [X31 + 0x30]
+	0x017F23D8 LDP D9, D8, [X31 + 0x20]
+	0x017F23DC LDP D11, D10, [X31 + 0x10]
+	0x017F23E0 FMUL S0, S0, S1
+	0x017F23E4 FMUL S2, S2, S1
+	0x017F23E8 STP S3, S4, [X19 + 0x18]
+	0x017F23EC FMUL S5, S3, S1
+	0x017F23F0 FMUL S1, S4, S1
+	0x017F23F4 STP S0, S2, [X19 + 0x10]
+	0x017F23F8 STP S5, S1, [X19 + 0x20]
+	0x017F23FC LDP X20, X19, [X31 + 0x50]
+	0x017F2400 LDR V12, [X31], #0x60
+	0x017F2404 RET
+	0x017F2408 BL 0xD1D814
+	0x017F240C STR X30, [X31 - 0x30]!
+	0x017F2410 STP X22, X21, [X31 + 0x10]
+	0x017F2414 STP X20, X19, [X31 + 0x20]
+	0x017F2418 ADRP X22, 0x864000
+	0x017F241C MOV X19, X2
+	0x017F2420 MOV X20, X1
+	0x017F2424 LDRB W8, [X22 + 0x3D5]
+	0x017F2428 MOV X21, X0
+	0x017F242C CBNZ W8, 0x17F2444
+	0x017F2430 ADRP X0, 0x62D000
+	0x017F2434 LDR X0, [X0 + 0xDE8]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X3, 0
+	003 JumpIfEqual {36}
+	004 Compare X0, 0
+	005 JumpIfEqual {36}
+	006 Compare X1, 0
+	007 JumpIfEqual {36}
+	008 Move D0, [X3+24]
+	009 Move D1, [X3+32]
+	010 Move D2, [X0+24]
+	011 Move D3, [X0+32]
+	012 Move D4, [X1+24]
+	013 Move D5, [X1+32]
+	014 Subtract D2, D2, D0
+	015 Subtract D3, D3, D1
+	016 Subtract D4, D4, D0
+	017 Subtract D5, D5, D1
+	018 Multiply D4, D3, D4
+	019 Multiply D5, D2, D5
+	020 Subtract D4, D5, D4
+	021 NotImplemented "Instruction FCMP not yet implemented."
+	022 Compare X2, 0
+	023 JumpIfEqual {36}
+	024 Move D4, [X2+24]
+	025 Move D5, [X2+32]
+	026 Subtract D1, D5, D1
+	027 Subtract D0, D4, D0
+	028 Multiply D1, D2, D1
+	029 Multiply D0, D3, D0
+	030 Subtract D0, D0, D1
+	031 NotImplemented "Instruction FCMP not yet implemented."
+	032 NotImplemented "Instruction CSET not yet implemented."
+	033 Move W0, W31
+	034 Move X30, [X31+16]
+	035 Return X0
+	036 Call 0xD21814
+
+Method: UnityEngine.ProBuilder.Poly2Tri.Orientation Orient2d(UnityEngine.ProBuilder.Poly2Tri.TriangulationPoint pa, UnityEngine.ProBuilder.Poly2Tri.TriangulationPoint pb, UnityEngine.ProBuilder.Poly2Tri.TriangulationPoint pc)
+
+Disassembly:
+	0x017F0D3C B.LE 0x17F0E08
+	0x017F0D40 UNIMPLEMENTED
+	0x017F0D44 FDIV S11, S11, S0
+	0x00000000 INVALID
+	0x017F0D4C B 0x17F0E40
+	0x017F0D50 LDR D1, [X19]
+	0x017F0D54 LDR S0, [X19 + 0x8]
+	0x017F0D58 CBZ W1, 0x17F0DEC
+	0x017F0D5C LDR D2, [X19 + 0x18]
+	0x017F0D60 LDR S3, [X19 + 0x20]
+	0x017F0D64 FSUB V2.2S, V2.2S, V1.2S
+	0x017F0D68 FSUB S3, S3, S0
+	0x017F0D6C FSUB V1.2S, V1.2S, V2.2S
+	0x017F0D70 FSUB S0, S0, S3
+	0x017F0D74 B 0x17F0EAC
+	0x017F0D78 LDR D10, [X19 + 0x18]
+	0x017F0D7C LDR S11, [X19 + 0x20]
+	0x017F0D80 CBNZ W8, 0x17F0D98
+	0x017F0D84 ADRP X0, 0x62D000
+	0x017F0D88 LDR X0, [X0 + 0xB40]
+	0x017F0D8C BL 0xD1D5B4
+	0x017F0D90 MOVZ W8, 0x1
+	0x017F0D94 STRB W8, [X20 + 0x1E2]
+	0x017F0D98 ADRP X20, 0x62D000
+	0x017F0D9C FSUB V10.2S, V10.2S, V9.2S
+	0x017F0DA0 FSUB S11, S11, S8
+	0x017F0DA4 LDR X20, [X20 + 0xB40]
+	0x017F0DA8 LDR X0, [X20]
+	0x017F0DAC LDR W8, [X0 + 0xE4]
+	0x017F0DB0 CBNZ W8, 0x17F0DB8
+	0x017F0DB4 BL 0xD1D6E8
+	0x00000000 INVALID
+	0x017F0DBC FMUL S1, S11, S11
+	0x017F0DC0 ADRP X8, 0xFFFFFFFFFEE38000
+	0x017F0DC4 FADDP S0, V0.2S
+	0x017F0DC8 FADD S0, S1, S0
+	0x017F0DCC LDR S1, [X8 + 0x2E4]
+	0x017F0DD0 FSQRT S0, S0
+	0x017F0DD4 FCMP S0, S1
+	0x017F0DD8 B.LE 0x17F0EB8
+	0x017F0DDC UNIMPLEMENTED
+	0x017F0DE0 FDIV S11, S11, S0
+	0x00000000 INVALID
+	0x017F0DE8 B 0x17F0EF0
+	0x017F0DEC LDUR V2, [X19 + 0xC]
+	0x017F0DF0 LDR S3, [X19 + 0x14]
+	0x017F0DF4 FSUB V2.2S, V2.2S, V1.2S
+	0x017F0DF8 FSUB S3, S3, S0
+	0x017F0DFC FSUB V1.2S, V1.2S, V2.2S
+	0x017F0E00 FSUB S0, S0, S3
+	0x017F0E04 B 0x17F0F5C
+	0x017F0E08 ADRP X21, 0x866000
+	0x017F0E0C LDRB W8, [X21 + 0x1E6]
+	0x017F0E10 CBNZ W8, 0x17F0E28
+	0x017F0E14 ADRP X0, 0x62D000
+	0x017F0E18 LDR X0, [X0 + 0xA18]
+	0x017F0E1C BL 0xD1D5B4
+	0x017F0E20 MOVZ W8, 0x1
+
+ISIL:
+	001 Move [X31-48], D8
+	002 Move [X31+8], X30
+	003 Move [X31+16], X22
+	004 Move [X31+24], X21
+	005 Move [X31+32], X20
+	006 Move [X31+40], X19
+	007 Move X20, X2
+	008 Move X19, X1
+	009 Move W8, [0x86EC15]
+	010 Move X21, X0
+	011 Move TEMP, X8
+	012 And TEMP, TEMP, 1
+	013 Compare TEMP, 1
+	014 JumpIfEqual {19}
+	015 Move X0, [0x667960]
+	016 Call 0xD215B4
+	017 Move W8, 1
+	018 Move [X22+3093], W8
+	019 Compare X21, 0
+	020 JumpIfEqual {67}
+	021 Compare X20, 0
+	022 JumpIfEqual {67}
+	023 Compare X19, 0
+	024 JumpIfEqual {67}
+	025 Move D3, [X20+24]
+	026 Move D0, [X20+32]
+	027 Move D1, [X21+24]
+	028 Move D2, [X21+32]
+	029 Move D5, [X19+24]
+	030 Move D4, [X19+32]
+	031 Move X19, [0x667960]
+	032 Subtract D2, D2, D0
+	033 Subtract D1, D1, D3
+	034 Subtract D5, D5, D3
+	035 Subtract D0, D4, D0
+	036 Move X0, [X19]
+	037 Move W8, [X0+228]
+	038 Multiply D2, D2, D5
+	039 Multiply D0, D1, D0
+	040 Subtract D8, D0, D2
+	041 Compare W8, 0
+	042 JumpIfNotEqual {45}
+	043 Call 0xD216E8
+	044 Move X0, [X19]
+	045 Move X8, [X0+184]
+	046 Move D0, [X8]
+	047 NotImplemented "Instruction FNEG not yet implemented."
+	048 NotImplemented "Instruction FCMP not yet implemented."
+	049 Move W8, [X0+228]
+	050 Compare W8, 0
+	051 JumpIfNotEqual {56}
+	052 Call 0xD216E8
+	053 Move X8, [X19]
+	054 Move X8, [X8+184]
+	055 Move D0, [X8]
+	056 NotImplemented "Instruction FCMP not yet implemented."
+	057 Move W0, 2
+	058 NotImplemented "Instruction FCMP not yet implemented."
+	059 NotImplemented "Instruction CSET not yet implemented."
+	060 Move X20, [X31+32]
+	061 Move X19, [X31+40]
+	062 Move X30, [X31+8]
+	063 Move X22, [X31+16]
+	064 Move X21, [X31+24]
+	065 Move V8, [X31+48]
+	066 Return X0
+	067 Call 0xD21814
+
+Method: System.Void .cctor()
+
+Disassembly:
+	0x017F3FAC ADRP X8, 0x660000
+	0x017F3FB0 ADD X0, X31, 0x8
+	0x017F3FB4 MOV X1, X31
+	0x017F3FB8 LDR X8, [X8 + 0xBA0]
+	0x017F3FBC MOV X2, X31
+	0x017F3FC0 MOV X3, X31
+	0x017F3FC4 LDR X8, [X8]
+	0x017F3FC8 STR X8, [X20 + 0x20]
+	0x017F3FCC LDR X8, [X19 + 0x10]
+	0x017F3FD0 STR X8, [X31 + 0x8]
+	0x017F3FD4 BL 0x1807CB8
+	0x017F3FD8 LDR W8, [X20 + 0x18]
+	0x017F3FDC CMP W8, 0x1
+	0x017F3FE0 B.LS 0x17F4060
+	0x017F3FE4 CMP W8, 0x2
+	0x017F3FE8 STR X0, [X20 + 0x28]
+	0x017F3FEC B.EQ 0x17F4060
+	0x017F3FF0 ADRP X8, 0x660000
+	0x017F3FF4 ADD X0, X31, 0x8
+	0x017F3FF8 MOV X1, X31
+	0x017F3FFC LDR X8, [X8 + 0xBA8]
+	0x017F4000 MOV X2, X31
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W8, [0x86BC16]
+	005 Move X20, [0x664960]
+	006 Move TEMP, X8
+	007 And TEMP, TEMP, 1
+	008 Compare TEMP, 1
+	009 JumpIfEqual {14}
+	010 Move X0, [0x664960]
+	011 Call 0xD215B4
+	012 Move W8, 1
+	013 Move [X19+3094], W8
+	014 Move X8, [X20]
+	015 Move X9, 0xEA11
+	016 NotImplemented "Instruction MOVK not yet implemented."
+	017 Move X20, [X31+16]
+	018 Move X19, [X31+24]
+	019 Move X8, [X8+184]
+	020 NotImplemented "Instruction MOVK not yet implemented."
+	021 NotImplemented "Instruction MOVK not yet implemented."
+	022 Move [X8], X9
+	023 Move X30, [X31+32]
+	024 Return 
+

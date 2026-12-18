@@ -1,0 +1,40 @@
+Type: RuStore.PayClient.SubscriptionInfo
+
+Method: System.Collections.Generic.List`1<RuStore.PayClient.SubscriptionPeriod> get_periods()
+
+Disassembly:
+	0x013A4968 ADD X8, X0, 0x135
+	0x013A496C LDRH W8, [X8]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Void .ctor(System.Collections.Generic.List`1<RuStore.PayClient.SubscriptionPeriod> periods)
+
+Disassembly:
+	0x013A4970 TBNZ X8, 0x0, 0x13A4978
+	0x013A4974 BL 0xD54BD8
+	0x013A4978 LDR W8, [X0 + 0xE4]
+	0x013A497C CBNZ W8, 0x13A4984
+	0x013A4980 BL 0xD1D6E8
+	0x013A4984 LDR X8, [X22 + 0x38]
+	0x013A4988 LDR X0, [X8 + 0x10]
+	0x013A498C ADD X8, X0, 0x135
+	0x013A4990 LDRH W8, [X8]
+	0x013A4994 TBNZ X8, 0x0, 0x13A499C
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Object..ctor, X0
+	008 Move [X20+16], X19
+	009 Move X20, [X31+16]
+	010 Move X19, [X31+24]
+	011 Move X30, [X31+32]
+	012 Return 
+

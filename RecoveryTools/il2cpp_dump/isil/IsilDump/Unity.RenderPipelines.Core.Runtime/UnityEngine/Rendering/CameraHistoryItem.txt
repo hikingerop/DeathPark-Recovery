@@ -1,0 +1,166 @@
+Type: UnityEngine.Rendering.CameraHistoryItem
+
+Method: System.Void OnCreate(UnityEngine.Rendering.BufferedRTHandleSystem owner, System.UInt32 typeId)
+
+Disassembly:
+	0x018DFA9C B 0x1A5FD1C
+	0x018DFAA0 STR X30, [X31 - 0x10]!
+	0x018DFAA4 BL 0xD1D814
+
+ISIL:
+	001 Move [X0+16], X1
+	002 Move [X0+24], W2
+	003 Return 
+
+Method: UnityEngine.Rendering.BufferedRTHandleSystem get_storage()
+
+Disassembly:
+	0x018DFAA8 LDR X0, [X0 + 0x10]
+	0x018DFAAC CBZ X0, 0x18DFAB8
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Int32 MakeId(System.UInt32 index)
+
+Disassembly:
+	0x018DFAB0 MOV X3, X31
+	0x018DFAB4 B 0x1A5FD50
+	0x018DFAB8 STR X30, [X31 - 0x10]!
+	0x018DFABC BL 0xD1D814
+
+ISIL:
+	001 Move W8, [X0+24]
+	002 Move W0, W1
+	003 NotImplemented "Instruction BFM not yet implemented."
+	004 Return X0
+
+Method: UnityEngine.Rendering.RTHandle AllocHistoryFrameRT(System.Int32 id, System.Int32 count, ref UnityEngine.RenderTextureDescriptor desc, System.String name = )
+
+Disassembly:
+	0x018DFAC0 LDR X0, [X0 + 0x10]
+	0x018DFAC4 CBZ X0, 0x18DFAD0
+	0x018DFAC8 MOV X3, X31
+	0x018DFACC B 0x1A5FE2C
+	0x018DFAD0 STR X30, [X31 - 0x10]!
+	0x018DFAD4 BL 0xD1D814
+	0x018DFAD8 LDR X0, [X0 + 0x10]
+	0x018DFADC CBZ X0, 0x18DFAE8
+	0x018DFAE0 MOV X3, X31
+	0x018DFAE4 B 0x1A5FE60
+	0x018DFAE8 STR X30, [X31 - 0x10]!
+	0x018DFAEC BL 0xD1D814
+	0x018DFAF0 LDR X0, [X0 + 0x10]
+	0x018DFAF4 CBZ X0, 0x18DFB00
+	0x018DFAF8 MOV X3, X31
+	0x018DFAFC B 0x1A5FE94
+	0x018DFB00 STR X30, [X31 - 0x10]!
+	0x018DFB04 BL 0xD1D814
+	0x018DFB08 LDR X0, [X0 + 0x10]
+
+ISIL:
+	001 Subtract X31, X31, 32
+	002 Move [X31+16], X30
+	003 Move [X31+24], X19
+	004 Move X19, X0
+	005 Move X0, [X0+16]
+	006 Compare X0, 0
+	007 JumpIfEqual {22}
+	008 NotImplemented "Instruction MOVI not yet implemented."
+	009 Move X8, X4
+	010 Move W6, W31
+	011 Move W7, W31
+	012 Move W4, 1
+	013 Move W5, 1
+	014 Move [X31], X8
+	015 Move [X31+8], X31
+	016 Call BufferedRTHandleSystem.AllocBuffer, X0, X1, X2, X3, X4, X5, X6, X7, V0, X8
+	017 Move X0, X19
+	018 Move X30, [X31+16]
+	019 Move X19, [X31+24]
+	020 Move W1, W31
+	021 Add X31, X31, 32
+	022 Call 0xD21814
+
+Method: System.Void ReleaseHistoryFrameRT(System.Int32 id)
+
+Disassembly:
+	0x018DFB28 STP X24, X23, [X31 + 0x60]
+	0x018DFB2C STP X22, X21, [X31 + 0x70]
+	0x018DFB30 STP X20, X19, [X31 + 0x80]
+	0x018DFB34 ADRP X24, 0x77C000
+	0x018DFB38 ADRP X23, 0x57A000
+	0x018DFB3C MOV X20, X3
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X2, X31
+	005 Call BufferedRTHandleSystem.ReleaseBuffer, X0, X1
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: UnityEngine.Rendering.RTHandle GetPreviousFrameRT(System.Int32 id)
+
+Disassembly:
+	0x018DFB40 LDRB W8, [X24 + 0x303]
+	0x018DFB44 LDR X23, [X23 + 0xD48]
+	0x018DFB48 MOV X21, X2
+	0x018DFB4C MOV X19, X1
+	0x018DFB50 MOV X22, X0
+	0x018DFB54 TBNZ X8, 0x0, 0x18DFB6C
+	0x018DFB58 ADRP X0, 0x57A000
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {8}
+	004 Move W2, 1
+	005 Move X3, X31
+	006 Call BufferedRTHandleSystem.GetFrameRT, X0, X1, X2
+	007 Return X0
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+
+Method: UnityEngine.Rendering.RTHandle GetCurrentFrameRT(System.Int32 id)
+
+Disassembly:
+	0x018DFB0C CBZ X0, 0x18DFB18
+	0x018DFB10 MOV X3, X31
+	0x018DFB14 B 0x1A5FF70
+	0x018DFB18 STR X30, [X31 - 0x10]!
+	0x018DFB1C BL 0xD1D814
+	0x018DFB20 SUB X31, X31, 0x90
+	0x018DFB24 STR X30, [X31 + 0x50]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Compare X0, 0
+	003 JumpIfEqual {8}
+	004 Move W2, W31
+	005 Move X3, X31
+	006 Call BufferedRTHandleSystem.GetFrameRT, X0, X1, X2
+	007 Return X0
+	008 Move [X31-16], X30
+	009 Call 0xD21814
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x018DFB5C LDR X0, [X0 + 0xD48]
+	0x018DFB60 BL 0xD1D5B4
+	0x018DFB64 MOVZ W8, 0x1
+	0x018DFB68 STRB W8, [X24 + 0x303]
+
+ISIL:
+	001 Move TEMP, 0
+	002 Not TEMP
+	003 Move W8, TEMP
+	004 Move X1, X31
+	005 Move [X0+24], W8
+	006 Call Object..ctor, X0
+	007 Return 
+

@@ -1,0 +1,70 @@
+Type: System.Threading.Tasks.StackGuard
+
+Method: System.Boolean TryBeginInliningScope()
+
+Disassembly:
+	0x013158BC CMP W0, 0x1
+	0x013158C0 B.LT 0x13158CC
+	0x013158C4 LDRB W8, [X19 + 0x31]
+	0x013158C8 CBNZ W8, 0x1315A58
+	0x013158CC STP X21, X26, [X22 + 0x10]
+	0x013158D0 STR X19, [X22 + 0x20]
+	0x013158D4 STRH W31, [X22 + 0x28]
+	0x013158D8 STRB W31, [X22 + 0x2A]
+	0x013158DC STR W31, [X22 + 0x2C]
+	0x013158E0 CBZ X25, 0x1315938
+	0x013158E4 LDR X8, [X25]
+	0x013158E8 LDP X9, X1, [X8 + 0x188]
+	0x013158EC MOV X0, X25
+	0x013158F0 BLR X9
+	0x013158F4 CMP W0, 0x1
+	0x013158F8 B.NE 0x1315920
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move W8, [X0+16]
+	004 Move X19, X0
+	005 NotImplemented "Instruction CMP not yet implemented."
+	006 Move X0, X31
+	007 Call RuntimeHelpers.TryEnsureSufficientExecutionStack
+	008 Move TEMP, X0
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfNotEqual {16}
+	012 Move W8, [X19+16]
+	013 Add W8, W8, 1
+	014 Move W0, 1
+	015 Move [X19+16], W8
+	016 Move W0, W31
+	017 Move X30, [X31+16]
+	018 Move X19, [X31+24]
+	019 Return X0
+
+Method: System.Void EndInliningScope()
+
+Disassembly:
+	0x013158FC CMP W24, 0x0
+	0x01315900 CINC W23, W23, NE
+	0x01315904 MOV W0, W23
+	0x01315908 LDP X20, X19, [X31 + 0x40]
+	0x0131590C LDP X22, X21, [X31 + 0x30]
+
+ISIL:
+	001 Move W8, [X0+16]
+	002 Subtract W8, W8, 1
+	003 NotImplemented "Instruction BIC not yet implemented."
+	004 Move [X0+16], W8
+	005 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0130F0A8 ADD X2, X31, 0x8
+	0x0130F0AC MOV W0, W19
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

@@ -1,0 +1,84 @@
+Type: UnityEngine.UIElements.UQuery+SingleQueryMatcher
+
+Method: UnityEngine.UIElements.VisualElement get_match()
+
+Disassembly:
+	0x01BAE7A0 STR X19, [X8]
+	0x01BAE7A4 LDP X20, X19, [X31 + 0x10]
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Void set_match(UnityEngine.UIElements.VisualElement value)
+
+Disassembly:
+	0x01BAE7A8 LDR X30, [X31], #0x20
+	0x01BAE7AC RET
+
+ISIL:
+	001 Move [X0+24], X1
+	002 Return 
+
+Method: System.Void Run(UnityEngine.UIElements.VisualElement root, System.Collections.Generic.List`1<UnityEngine.UIElements.RuleMatcher> matchers)
+
+Disassembly:
+	0x01BAE7B0 MOV X1, X31
+	0x01BAE7B4 B 0x12D8828
+	0x01BAE7B8 MOV X0, X1
+	0x01BAE7BC B 0x1BAE6B8
+	0x01BAE7C0 STR X30, [X31 - 0x40]!
+	0x01BAE7C4 STP X24, X23, [X31 + 0x10]
+	0x01BAE7C8 STP X22, X21, [X31 + 0x20]
+	0x01BAE7CC STP X20, X19, [X31 + 0x30]
+	0x01BAE7D0 ADRP X23, 0x2BE000
+	0x01BAE7D4 ADRP X24, 0x4B2000
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X8, [X0]
+	004 Move [X0+16], X2
+	005 Move [X0+24], X31
+	006 Move X19, X0
+	007 Move X9, [X8+376]
+	008 Move X8, [X8+384]
+	009 Move X2, X8
+	010 NotImplemented "Instruction BLR not yet implemented."
+	011 Move [X19+16], X31
+	012 Move X30, [X31+16]
+	013 Move X19, [X31+24]
+	014 Return 
+
+Method: System.Boolean IsInUse()
+
+Disassembly:
+	0x01BAE7D8 ADRP X21, 0x293000
+	0x01BAE7DC ADRP X22, 0x279000
+	0x01BAE7E0 ADRP X20, 0x2BE000
+	0x01BAE7E4 LDR X23, [X23 + 0xA90]
+
+ISIL:
+	001 Move X8, [X0+16]
+	002 NotImplemented "Instruction CMP not yet implemented."
+	003 NotImplemented "Instruction CSET not yet implemented."
+	004 Return X0
+
+Method: UnityEngine.UIElements.UQuery+SingleQueryMatcher CreateNew()
+
+Disassembly:
+	
+
+ISIL:
+No ISIL was generated
+Method: System.Void .ctor()
+
+Disassembly:
+	0x01BAE7E8 LDR X21, [X21 + 0x970]
+	0x01BAE7EC LDRB W8, [X24 + 0xDF3]
+
+ISIL:
+	001 Move X1, X31
+	002 Call HierarchyTraversal..ctor, X0
+	003 Return 
+

@@ -1,0 +1,89 @@
+Type: System.CannotUnloadAppDomainException
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x012BCE84 BL 0xD1D804
+	0x012BCE88 MOV X19, X0
+	0x012BCE8C ADRP X0, 0xB68000
+	0x012BCE90 LDR X0, [X0 + 0xF18]
+	0x012BCE94 BL 0xD1D5C8
+	0x012BCE98 MOV X1, X0
+	0x012BCE9C MOV X0, X19
+	0x012BCEA0 MOV X2, X31
+	0x012BCEA4 BL 0x1292AFC
+	0x012BCEA8 ADRP X0, 0xB79000
+	0x012BCEAC LDR X0, [X0 + 0x48]
+	0x012BCEB0 BL 0xD1D5C8
+	0x012BCEB4 MOV X1, X0
+	0x012BCEB8 MOV X0, X19
+	0x012BCEBC BL 0xD1D6D8
+	0x012BCEC0 B 0xD2B320
+	0x012BCEC4 B 0xD2B448
+	0x012BCEC8 B 0xD2B598
+	0x012BCECC B 0xD2B060
+	0x012BCED0 B 0xD2AD90
+	0x012BCED4 STP X30, X21, [X31 - 0x20]!
+	0x012BCED8 STP X20, X19, [X31 + 0x10]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X19, X0
+	006 Move W8, [0xDA0203]
+	007 Move X21, [0xB7CD60]
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0xB7CD60]
+	013 Call 0xD215B4
+	014 Move W8, 1
+	015 Move [X20+515], W8
+	016 Move X1, [X21]
+	017 Move X0, X19
+	018 Call SystemException..ctor, X0, X1
+	019 Move W8, 0x1015
+	020 NotImplemented "Instruction MOVK not yet implemented."
+	021 Move [X19+96], W8
+	022 Move X20, [X31+16]
+	023 Move X19, [X31+24]
+	024 Move X30, [X31+32]
+	025 Move X21, [X31+40]
+	026 Return 
+
+Method: System.Void .ctor(System.String message)
+
+Disassembly:
+	0x012BCEDC MOV W19, W1
+	0x012BCEE0 MOV X20, X0
+	0x012BCEE4 BL 0xD2B2E0
+	0x012BCEE8 MOV W21, W0
+	0x012BCEEC MOV X0, X20
+	0x012BCEF0 MOV W1, W19
+	0x012BCEF4 BL 0xD2B2A0
+	0x012BCEF8 LDP X20, X19, [X31 + 0x10]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X0
+	004 Call SystemException..ctor, X0, X1
+	005 Move W8, 0x1015
+	006 NotImplemented "Instruction MOVK not yet implemented."
+	007 Move [X19+96], W8
+	008 Move X30, [X31+16]
+	009 Move X19, [X31+24]
+	010 Return 
+
+Method: System.Void .ctor(System.Runtime.Serialization.SerializationInfo info, System.Runtime.Serialization.StreamingContext context)
+
+Disassembly:
+	0x012BCEFC ADD W8, W21, W0
+
+ISIL:
+	001 Call SystemException..ctor, X0, X1, X2
+	002 Return 
+

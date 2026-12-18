@@ -1,0 +1,36 @@
+Type: UnityEngine.Bindings.NativeThrowsAttribute
+
+Method: System.Void set_ThrowsException(System.Boolean value)
+
+Disassembly:
+	0x01AC825C LDR X8, [X28]
+	0x01AC8260 LDR X8, [X8 + 0xB8]
+
+ISIL:
+	001 Move [X0+16], W1
+	002 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x01AC8264 LDR W0, [X31 + 0x3C]
+	0x01AC8268 ADD X4, X31, 0xCC
+	0x01AC826C LDP W1, W2, [X31 + 0x28]
+	0x01AC8270 LDP X3, X5, [X8 + 0x20]
+	0x01AC8274 ADD X8, X31, 0x70
+	0x01AC8278 ADD X6, X31, 0xC8
+	0x01AC827C MOV W7, W25
+	0x01AC8280 STP X26, X8, [X31]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X1, X31
+	004 Move X19, X0
+	005 Call Attribute..ctor, X0
+	006 Move W8, 1
+	007 Move [X19+16], W8
+	008 Move X30, [X31+16]
+	009 Move X19, [X31+24]
+	010 Return 
+

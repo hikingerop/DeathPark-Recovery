@@ -1,0 +1,80 @@
+Type: System.Runtime.Serialization.Formatters.Binary.BinaryCrossAppDomainString
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x011C87E8 ADRP X26, 0xE8F000
+	0x011C87EC ADRP X27, 0xC66000
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Void Read(System.Runtime.Serialization.Formatters.Binary.__BinaryParser input)
+
+Disassembly:
+	0x011C87F0 MOV X20, X6
+	0x011C87F4 LDRB W8, [X26 + 0x913]
+	0x011C87F8 LDR X27, [X27 + 0x280]
+	0x011C87FC MOV X19, X5
+	0x011C8800 MOV X21, X4
+	0x011C8804 MOV X22, X3
+	0x011C8808 MOV X23, X2
+	0x011C880C MOV X25, X1
+	0x011C8810 MOV X24, X0
+	0x011C8814 TBNZ X8, 0x0, 0x11C882C
+	0x011C8818 ADRP X0, 0xC66000
+	0x011C881C LDR X0, [X0 + 0x280]
+	0x011C8820 BL 0xD1D5B4
+	0x011C8824 MOVZ W8, 0x1
+	0x011C8828 STRB W8, [X26 + 0x913]
+	0x011C882C LDR X0, [X27]
+	0x011C8830 BL 0xD1D804
+	0x011C8834 MOV X1, X31
+	0x011C8838 MOV X26, X0
+	0x011C883C BL 0x11D6158
+	0x011C8840 MOV X0, X24
+	0x011C8844 MOV X1, X31
+	0x011C8848 STR X26, [X24 + 0xB0]
+	0x011C884C BL 0x12D8828
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Compare X1, 0
+	005 JumpIfEqual {29}
+	006 Move X19, X0
+	007 Move X0, [X1+104]
+	008 Move X20, X1
+	009 Compare X0, 0
+	010 JumpIfEqual {29}
+	011 Move X8, [X0]
+	012 Move X9, [X8+552]
+	013 Move X1, [X8+560]
+	014 NotImplemented "Instruction BLR not yet implemented."
+	015 Move X8, [X20+104]
+	016 Move [X19+16], W0
+	017 Compare X8, 0
+	018 JumpIfEqual {29}
+	019 Move X9, [X8]
+	020 Move X0, X8
+	021 Move X10, [X9+552]
+	022 Move X1, [X9+560]
+	023 NotImplemented "Instruction BLR not yet implemented."
+	024 Move [X19+20], W0
+	025 Move X20, [X31+16]
+	026 Move X19, [X31+24]
+	027 Move X30, [X31+32]
+	028 Return 
+	029 Call 0xD21814
+
+Method: System.Void Dump()
+
+Disassembly:
+	0x011C8850 CBZ X25, 0x11C8878
+
+ISIL:
+	001 Return 
+

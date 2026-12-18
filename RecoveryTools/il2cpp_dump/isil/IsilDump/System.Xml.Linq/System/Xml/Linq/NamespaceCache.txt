@@ -1,0 +1,34 @@
+Type: System.Xml.Linq.NamespaceCache
+
+Method: System.Xml.Linq.XNamespace Get(System.String namespaceName)
+
+Disassembly:
+	0x0154B1CC MOV X0, X19
+	0x0154B1D0 BL 0xF60700
+	0x0154B1D4 CBZ X0, 0x154B1DC
+	0x0154B1D8 LDR W0, [X0 + 0x10]
+	0x0154B1DC LDP X20, X19, [X31 + 0x10]
+	0x0154B1E0 LDP X30, X21, [X31], #0x20
+	0x0154B1E4 RET
+	0x0154B1E8 STP X30, X21, [X31 - 0x20]!
+	0x0154B1EC STP X20, X19, [X31 + 0x10]
+	0x0154B1F0 ADRP X20, 0xB0E000
+	0x0154B1F4 ADRP X21, 0x8F8000
+	0x0154B1F8 MOV X19, X0
+	0x0154B1FC LDRB W8, [X20 + 0x8C9]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X8, [X0+8]
+	004 Move X19, X0
+	005 NotImplemented "Instruction CMP not yet implemented."
+	006 Move X0, X1
+	007 Move [X19+8], X1
+	008 Call XNamespace.Get, X0
+	009 Move [X19], X0
+	010 Move X0, [X19]
+	011 Move X30, [X31+16]
+	012 Move X19, [X31+24]
+	013 Return X0
+

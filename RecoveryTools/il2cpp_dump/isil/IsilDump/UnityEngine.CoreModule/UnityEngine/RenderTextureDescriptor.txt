@@ -1,0 +1,1387 @@
+Type: UnityEngine.RenderTextureDescriptor
+
+Method: System.Int32 get_width()
+
+Disassembly:
+	0x01A1F25C B 0x1A1F278
+	0x01A1F260 MOV X0, X20
+
+ISIL:
+	001 Move W0, [X0]
+	002 Return X0
+
+Method: System.Void set_width(System.Int32 value)
+
+Disassembly:
+	0x01A1F264 BL 0xD1D6F4
+	0x01A1F268 LDR W8, [X19]
+
+ISIL:
+	001 Move [X0], W1
+	002 Return 
+
+Method: System.Int32 get_height()
+
+Disassembly:
+	0x01A1F26C LDR W9, [X0]
+	0x01A1F270 CMP W8, W9
+
+ISIL:
+	001 Move W0, [X0+4]
+	002 Return X0
+
+Method: System.Void set_height(System.Int32 value)
+
+Disassembly:
+	0x01A1F274 CSET W0, EQ
+	0x01A1F278 LDP X20, X19, [X31 + 0x10]
+
+ISIL:
+	001 Move [X0+4], W1
+	002 Return 
+
+Method: System.Int32 get_msaaSamples()
+
+Disassembly:
+	0x01A1F27C LDP X30, X21, [X31], #0x20
+	0x01A1F280 RET
+
+ISIL:
+	001 Move W0, [X0+8]
+	002 Return X0
+
+Method: System.Void set_msaaSamples(System.Int32 value)
+
+Disassembly:
+	0x01A1F284 LDR W8, [X0]
+	0x01A1F288 CMP W8, W1
+
+ISIL:
+	001 Move [X0+8], W1
+	002 Return 
+
+Method: System.Int32 get_volumeDepth()
+
+Disassembly:
+	0x01A1F28C CSET W0, EQ
+	0x01A1F290 RET
+
+ISIL:
+	001 Move W0, [X0+12]
+	002 Return X0
+
+Method: System.Void set_volumeDepth(System.Int32 value)
+
+Disassembly:
+	0x01A1F294 MOV X1, X31
+	0x01A1F298 MOV X2, X31
+
+ISIL:
+	001 Move [X0+12], W1
+	002 Return 
+
+Method: System.Void set_mipCount(System.Int32 value)
+
+Disassembly:
+	0x01A1F29C MOV X3, X31
+	0x01A1F2A0 B 0x1A21D30
+
+ISIL:
+	001 Move [X0+16], W1
+	002 Return 
+
+Method: UnityEngine.Experimental.Rendering.GraphicsFormat get_graphicsFormat()
+
+Disassembly:
+	0x01A1EE8C FSUB S2, S2, S3
+	0x01A1EE90 MOVI D1, 0x0
+
+ISIL:
+	001 Move W0, [X0+20]
+	002 Return X0
+
+Method: System.Void set_graphicsFormat(UnityEngine.Experimental.Rendering.GraphicsFormat value)
+
+Disassembly:
+	0x01A1F2A4 STP X30, X23, [X31 - 0x30]!
+	0x01A1F2A8 STP X22, X21, [X31 + 0x10]
+	0x01A1F2AC STP X20, X19, [X31 + 0x20]
+	0x01A1F2B0 ADRP X22, 0x63E000
+	0x01A1F2B4 MOV X21, X2
+	0x01A1F2B8 MOV X19, X1
+	0x01A1F2BC LDRB W8, [X22 + 0xB93]
+	0x01A1F2C0 MOV X20, X0
+	0x01A1F2C4 TBNZ X8, 0x0, 0x1A1F2F4
+	0x01A1F2C8 ADRP X0, 0x401000
+	0x01A1F2CC LDR X0, [X0 + 0xE80]
+	0x01A1F2D0 BL 0xD1D5B4
+	0x01A1F2D4 ADRP X0, 0x401000
+	0x01A1F2D8 LDR X0, [X0 + 0x738]
+	0x01A1F2DC BL 0xD1D5B4
+	0x01A1F2E0 ADRP X0, 0x436000
+	0x01A1F2E4 LDR X0, [X0 + 0x2F0]
+	0x01A1F2E8 BL 0xD1D5B4
+	0x01A1F2EC MOVZ W8, 0x1
+	0x01A1F2F0 STRB W8, [X22 + 0xB93]
+	0x01A1F2F4 CBNZ X21, 0x1A1F330
+	0x01A1F2F8 ADRP X8, 0x401000
+	0x01A1F2FC LDR X8, [X8 + 0xE80]
+	0x01A1F300 LDR X0, [X8]
+	0x01A1F304 LDR W8, [X0 + 0xE4]
+	0x01A1F308 CBNZ W8, 0x1A1F310
+	0x01A1F30C BL 0xD1D6E8
+	0x01A1F310 MOV X0, X31
+	0x01A1F314 BL 0x123B8A0
+	0x01A1F318 CBZ X0, 0x1A1F47C
+	0x01A1F31C LDR X8, [X0]
+	0x01A1F320 LDR X9, [X8 + 0x218]
+	0x01A1F324 LDR X1, [X8 + 0x220]
+	0x01A1F328 BLR X9
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move W20, W1
+	007 Move W8, [0x642B18]
+	008 Move X21, [0x40A110]
+	009 Move X19, X0
+	010 Move TEMP, X8
+	011 And TEMP, TEMP, 1
+	012 Compare TEMP, 1
+	013 JumpIfEqual {18}
+	014 Move X0, [0x40A110]
+	015 Call 0xD215B4
+	016 Move W8, 1
+	017 Move [X22+2840], W8
+	018 Move X0, [X21]
+	019 Move [X19+20], W20
+	020 Move W8, [X0+228]
+	021 Compare W8, 0
+	022 JumpIfNotEqual {24}
+	023 Call 0xD216E8
+	024 Move W0, W20
+	025 Move X1, X31
+	026 Call GraphicsFormatUtility.IsSRGBFormat, X0
+	027 Move W8, [X19+44]
+	028 And W31, W0, 1
+	029 Move W9, 4
+	030 NotImplemented "Instruction CSEL not yet implemented."
+	031 Move X22, [X31+16]
+	032 Move X21, [X31+24]
+	033 And W8, W8, 0xFFFFFFFB
+	034 Or W8, W8, W9
+	035 Move [X19+44], W8
+	036 Move X20, [X31+32]
+	037 Move X19, [X31+40]
+	038 Move X30, [X31+48]
+	039 Return 
+
+Method: System.Void set_stencilFormat(UnityEngine.Experimental.Rendering.GraphicsFormat value)
+
+Disassembly:
+	0x01A1F348 MOV X0, X20
+	0x01A1F34C MOV X1, X19
+
+ISIL:
+	001 Move [X0+24], W1
+	002 Return 
+
+Method: UnityEngine.Experimental.Rendering.GraphicsFormat get_depthStencilFormat()
+
+Disassembly:
+	0x01A1F350 MOV X2, X21
+	0x01A1F354 MOV X3, X31
+
+ISIL:
+	001 Move W0, [X0+28]
+	002 Return X0
+
+Method: System.Void set_depthStencilFormat(UnityEngine.Experimental.Rendering.GraphicsFormat value)
+
+Disassembly:
+	0x01A1F358 BL 0x122988C
+	0x01A1F35C CBZ X22, 0x1A1F47C
+
+ISIL:
+	001 Move [X0+28], W1
+	002 Return 
+
+Method: UnityEngine.RenderTextureFormat get_colorFormat()
+
+Disassembly:
+	0x01A1EE94 FADD S0, S2, S0
+	0x01A1EE98 FMOV S2, 6
+	0x01A1EE9C STR S1, [X1]
+	0x01A1EEA0 FDIV S0, S0, S2
+	0x01A1EEA4 FCMP S0, 0x0
+	0x01A1EEA8 STR S0, [X0]
+	0x01A1EEAC B.PL 0x1A1EEBC
+	0x01A1EEB0 FMOV S1, 1
+	0x01A1EEB4 FADD S0, S0, S1
+	0x01A1EEB8 STR S0, [X0]
+	0x01A1EEBC RET
+	0x01A1EEC0 STR W31, [X0]
+	0x01A1EEC4 STRB W1, [X0]
+	0x01A1EEC8 STRB W2, [X0 + 0x1]
+	0x01A1EECC STRB W3, [X0 + 0x2]
+	0x01A1EED0 STRB W4, [X0 + 0x3]
+	0x01A1EED4 RET
+	0x01A1EED8 SUB X31, X31, 0x50
+	0x01A1EEDC STP D11, D10, [X31 + 0x20]
+	0x01A1EEE0 STP D9, D8, [X31 + 0x30]
+	0x01A1EEE4 STR X30, [X31 + 0x40]
+	0x01A1EEE8 FMOV S9, S2
+	0x01A1EEEC FMOV S2, 1
+	0x01A1EEF0 MOVZ W8, 0x437F0000
+	0x01A1EEF4 FMOV S8, S3
+	0x01A1EEF8 FMOV S3, W8
+	0x01A1EEFC ADD X0, X31, 0x48
+	0x01A1EF00 FMOV S10, S1
+	0x01A1EF04 FCMP S0, S2
+	0x01A1EF08 FCSEL S2, S2, S0, GT
+	0x01A1EF0C FCMP S0, 0x0
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X20, X0
+	005 Move W8, [0x643B19]
+	006 Move TEMP, X8
+	007 And TEMP, TEMP, 1
+	008 Compare TEMP, 1
+	009 JumpIfEqual {14}
+	010 Move X0, [0x40B110]
+	011 Call 0xD215B4
+	012 Move W8, 1
+	013 Move [X19+2841], W8
+	014 Move W19, [X20+20]
+	015 Compare W19, 0
+	016 JumpIfEqual {30}
+	017 Move X8, [0x40B110]
+	018 Move X0, [X8]
+	019 Move W8, [X0+228]
+	020 Compare W8, 0
+	021 JumpIfNotEqual {23}
+	022 Call 0xD216E8
+	023 Move W0, W19
+	024 Move X20, [X31+16]
+	025 Move X19, [X31+24]
+	026 Move X1, X31
+	027 Move X30, [X31+32]
+	028 Call GraphicsFormatUtility.GetRenderTextureFormat, X0
+	029 Return X0
+	030 Move W8, [X20+36]
+	031 Move X20, [X31+16]
+	032 Move X19, [X31+24]
+	033 NotImplemented "Instruction CMP not yet implemented."
+	034 Move W8, 3
+	035 NotImplemented "Instruction CSINC not yet implemented."
+	036 Move X30, [X31+32]
+	037 Return X0
+
+Method: System.Void set_colorFormat(UnityEngine.RenderTextureFormat value)
+
+Disassembly:
+	0x01A1F360 MOV X23, X0
+	0x01A1F364 CBZ X0, 0x1A1F37C
+	0x01A1F368 LDR X8, [X22]
+	0x01A1F36C MOV X0, X23
+	0x01A1F370 LDR X1, [X8 + 0x40]
+	0x01A1F374 BL 0xD1D6EC
+	0x01A1F378 CBZ X0, 0x1A1F470
+	0x01A1F37C LDR W8, [X22 + 0x18]
+	0x01A1F380 CBZ W8, 0x1A1F46C
+	0x01A1F384 ADD X0, X20, 0x1
+	0x01A1F388 MOV X1, X19
+	0x01A1F38C MOV X2, X21
+	0x01A1F390 MOV X3, X31
+	0x01A1F394 STR X23, [X22 + 0x20]
+	0x01A1F398 BL 0x122988C
+	0x01A1F39C MOV X23, X0
+	0x01A1F3A0 CBZ X0, 0x1A1F3B8
+	0x01A1F3A4 LDR X8, [X22]
+	0x01A1F3A8 MOV X0, X23
+	0x01A1F3AC LDR X1, [X8 + 0x40]
+	0x01A1F3B0 BL 0xD1D6EC
+	0x01A1F3B4 CBZ X0, 0x1A1F470
+	0x01A1F3B8 LDR W8, [X22 + 0x18]
+	0x01A1F3BC ANDS W31, W8, 0xFFFFFFFE
+	0x01A1F3C0 B.EQ 0x1A1F46C
+	0x01A1F3C4 ADD X0, X20, 0x2
+	0x01A1F3C8 MOV X1, X19
+	0x01A1F3CC MOV X2, X21
+	0x01A1F3D0 MOV X3, X31
+	0x01A1F3D4 STR X23, [X22 + 0x28]
+	0x01A1F3D8 BL 0x122988C
+	0x01A1F3DC MOV X23, X0
+	0x01A1F3E0 CBZ X0, 0x1A1F3F8
+	0x01A1F3E4 LDR X8, [X22]
+	0x01A1F3E8 MOV X0, X23
+	0x01A1F3EC LDR X1, [X8 + 0x40]
+	0x01A1F3F0 BL 0xD1D6EC
+	0x01A1F3F4 CBZ X0, 0x1A1F470
+	0x01A1F3F8 LDR W8, [X22 + 0x18]
+	0x01A1F3FC CMP W8, 0x2
+	0x01A1F400 B.LS 0x1A1F46C
+	0x01A1F404 ADD X0, X20, 0x3
+	0x01A1F408 MOV X1, X19
+	0x01A1F40C MOV X2, X21
+	0x01A1F410 MOV X3, X31
+	0x01A1F414 STR X23, [X22 + 0x30]
+	0x01A1F418 BL 0x122988C
+	0x01A1F41C MOV X19, X0
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move W20, W1
+	007 Move W8, [0x642B1A]
+	008 Move X21, [0x40A110]
+	009 Move X19, X0
+	010 Move TEMP, X8
+	011 And TEMP, TEMP, 1
+	012 Compare TEMP, 1
+	013 JumpIfEqual {18}
+	014 Move X0, [0x40A110]
+	015 Call 0xD215B4
+	016 Move W8, 1
+	017 Move [X22+2842], W8
+	018 NotImplemented "Instruction CMP not yet implemented."
+	019 Move X0, X19
+	020 NotImplemented "Instruction CSET not yet implemented."
+	021 Move W8, W8
+	022 ShiftRight W8, 31
+	023 And W8, W8, 0x3FFFFFFF
+	024 Move [X19+36], W8
+	025 Call RenderTextureDescriptor.get_sRGB, X0
+	026 Move X8, [X21]
+	027 Move W21, W0
+	028 Move W9, [X8+228]
+	029 Compare W9, 0
+	030 JumpIfNotEqual {33}
+	031 Move X0, X8
+	032 Call 0xD216E8
+	033 And W1, W21, 1
+	034 Move W0, W20
+	035 Move X2, X31
+	036 Call GraphicsFormatUtility.GetGraphicsFormat, X0, X1
+	037 Move W1, 16
+	038 Move X2, X31
+	039 Call SystemInfo.GetCompatibleFormat, X0, X1
+	040 Move W1, W0
+	041 Move X0, X19
+	042 Call RenderTextureDescriptor.set_graphicsFormat, X0, X1
+	043 Move X0, X19
+	044 Call RenderTextureDescriptor.get_depthBufferBits, X0
+	045 Move W8, [X19+36]
+	046 NotImplemented "Instruction CMP not yet implemented."
+	047 NotImplemented "Instruction CSET not yet implemented."
+	048 Call RenderTexture.GetDepthStencilFormatLegacy, X0, X1
+	049 Move [X19+28], W0
+	050 Move X20, [X31+32]
+	051 Move X19, [X31+40]
+	052 Move X22, [X31+16]
+	053 Move X21, [X31+24]
+	054 Move X30, [X31+48]
+	055 Return 
+
+Method: System.Boolean get_sRGB()
+
+Disassembly:
+	0x01A1F420 CBZ X0, 0x1A1F438
+	0x01A1F424 LDR X8, [X22]
+	0x01A1F428 MOV X0, X19
+	0x01A1F42C LDR X1, [X8 + 0x40]
+	0x01A1F430 BL 0xD1D6EC
+	0x01A1F434 CBZ X0, 0x1A1F470
+	0x01A1F438 LDR W8, [X22 + 0x18]
+	0x01A1F43C ANDS W31, W8, 0xFFFFFFFC
+	0x01A1F440 B.EQ 0x1A1F46C
+	0x01A1F444 ADRP X8, 0x436000
+	0x01A1F448 MOV X1, X22
+	0x01A1F44C MOV X2, X31
+	0x01A1F450 LDR X8, [X8 + 0x2F0]
+	0x01A1F454 STR X19, [X22 + 0x38]
+	0x01A1F458 LDP X20, X19, [X31 + 0x20]
+	0x01A1F45C LDP X22, X21, [X31 + 0x10]
+	0x01A1F460 LDR X0, [X8]
+	0x01A1F464 LDP X30, X23, [X31], #0x30
+	0x01A1F468 B 0x1AC3B2C
+	0x01A1F46C BL 0xD1D81C
+	0x01A1F470 BL 0xD1D838
+	0x01A1F474 MOV X1, X31
+	0x01A1F478 BL 0xD1D6D8
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X19, X0
+	006 Move W8, [0x642B1B]
+	007 Move X20, [0x40A110]
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x40A110]
+	013 Call 0xD215B4
+	014 Move W8, 1
+	015 Move [X21+2843], W8
+	016 Move X0, [X20]
+	017 Move W19, [X19+20]
+	018 Move W8, [X0+228]
+	019 Compare W8, 0
+	020 JumpIfNotEqual {22}
+	021 Call 0xD216E8
+	022 Move W0, W19
+	023 Move X20, [X31+16]
+	024 Move X19, [X31+24]
+	025 Move X1, X31
+	026 Move X30, [X31+32]
+	027 Move X21, [X31+40]
+	028 Call GraphicsFormatUtility.IsSRGBFormat, X0
+	029 Return X0
+
+Method: System.Void set_sRGB(System.Boolean value)
+
+Disassembly:
+	0x01A1F4D8 LDRB W8, [X21 + 0x4CF]
+	0x01A1F4DC CBNZ W8, 0x1A1F4F4
+	0x01A1F4E0 ADRP X0, 0x407000
+	0x01A1F4E4 LDR X0, [X0 + 0xB90]
+	0x01A1F4E8 BL 0xD1D5B4
+	0x01A1F4EC MOVZ W8, 0x1
+	0x01A1F4F0 STRB W8, [X21 + 0x4CF]
+	0x01A1F4F4 MOV X0, X20
+	0x01A1F4F8 MOV X1, X31
+	0x01A1F4FC BL 0x1141854
+	0x01A1F500 ADRP X8, 0x441000
+	0x01A1F504 LDR X8, [X8 + 0xAC8]
+	0x01A1F508 LDR W9, [X20 + 0x10]
+	0x01A1F50C LDR X1, [X8]
+	0x01A1F510 STP X0, X9, [X31 + 0x10]
+	0x01A1F514 ADD X0, X31, 0x10
+	0x01A1F518 BL 0x1043F20
+	0x01A1F51C MOV X1, X0
+	0x01A1F520 LDR W2, [X31 + 0x18]
+	0x01A1F524 ADD X0, X31, 0x0
+	0x01A1F528 MOV X3, X31
+	0x01A1F52C BL 0x1A3A8DC
+	0x01A1F530 B 0x1A1F570
+	0x01A1F534 STP X31, X31, [X31]
+	0x01A1F538 B 0x1A1F570
+	0x01A1F53C MOVZ W0, 0x1
+	0x01A1F540 MOV X1, X31
+	0x01A1F544 BL 0x12EE9FC
+	0x01A1F548 MOV X1, X31
+	0x01A1F54C BL 0x12EEA00
+	0x01A1F550 MOV X1, X0
+	0x01A1F554 STP X31, X31, [X31 + 0x20]
+	0x01A1F558 ADD X0, X31, 0x20
+	0x01A1F55C MOV W2, W31
+	0x01A1F560 MOV X3, X31
+	0x01A1F564 BL 0x1A3A8DC
+	0x01A1F568 LDR V0, [X31 + 0x2]
+	0x01A1F56C STR V0, [X31]
+	0x01A1F570 ADRP X20, 0x63E000
+	0x01A1F574 LDR X8, [X20 + 0xB98]
+	0x01A1F578 CBNZ X8, 0x1A1F590
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W20, W1
+	006 Move X19, X0
+	007 Move W8, [0x642B1C]
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 Invalid "Jump target not found in method."
+	012 Move X0, [0x40A110]
+	013 Call 0xD215B4
+	014 Move W8, 1
+	015 Move [X21+2844], W8
+	016 Move X21, [0x40A110]
+	017 Move TEMP, X20
+	018 And TEMP, TEMP, 1
+	019 Compare TEMP, 1
+	020 JumpIfNotEqual {33}
+	021 Move X0, X31
+	022 Call QualitySettings.get_activeColorSpace
+	023 NotImplemented "Instruction CMP not yet implemented."
+	024 Move X0, [X21]
+	025 Move W20, [X19+20]
+	026 Move W8, [X0+228]
+	027 Compare W8, 0
+	028 JumpIfNotEqual {30}
+	029 Call 0xD216E8
+	030 Move W0, W20
+	031 Move X1, X31
+	032 Call GraphicsFormatUtility.GetSRGBFormat, X0
+	033 Move X0, [X21]
+	034 Move W20, [X19+20]
+	035 Move W8, [X0+228]
+	036 Compare W8, 0
+	037 JumpIfNotEqual {39}
+	038 Call 0xD216E8
+	039 Move W0, W20
+	040 Move X1, X31
+	041 Call GraphicsFormatUtility.GetLinearFormat, X0
+	042 Move W1, W0
+	043 Move X0, X19
+	044 Move X20, [X31+16]
+	045 Move X19, [X31+24]
+	046 Move X30, [X31+32]
+	047 Move X21, [X31+40]
+	048 Call RenderTextureDescriptor.set_graphicsFormat, X0, X1
+	049 Return 
+
+Method: System.Int32 get_depthBufferBits()
+
+Disassembly:
+	0x01A1F47C BL 0xD1D814
+	0x01A1F480 SUB X31, X31, 0x50
+	0x01A1F484 STP X30, X21, [X31 + 0x30]
+	0x01A1F488 STP X20, X19, [X31 + 0x40]
+	0x01A1F48C ADRP X21, 0x63E000
+	0x01A1F490 MOV X19, X1
+	0x01A1F494 MOV X20, X0
+	0x01A1F498 LDRB W8, [X21 + 0xB94]
+	0x01A1F49C TBNZ X8, 0x0, 0x1A1F4C0
+	0x01A1F4A0 ADRP X0, 0x441000
+	0x01A1F4A4 LDR X0, [X0 + 0xAC8]
+	0x01A1F4A8 BL 0xD1D5B4
+	0x01A1F4AC ADRP X0, 0x40C000
+	0x01A1F4B0 LDR X0, [X0 + 0x90]
+	0x01A1F4B4 BL 0xD1D5B4
+	0x01A1F4B8 MOVZ W8, 0x1
+	0x01A1F4BC STRB W8, [X21 + 0xB94]
+	0x01A1F4C0 STP X31, X31, [X31 + 0x10]
+	0x01A1F4C4 STP X31, X31, [X31]
+	0x01A1F4C8 CBZ X20, 0x1A1F534
+	0x01A1F4CC LDR W8, [X20 + 0x10]
+	0x01A1F4D0 CBZ W8, 0x1A1F53C
+	0x01A1F4D4 ADRP X21, 0x638000
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X19, X0
+	006 Move W8, [0x642B1D]
+	007 Move X20, [0x40A110]
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x40A110]
+	013 Call 0xD215B4
+	014 Move W8, 1
+	015 Move [X21+2845], W8
+	016 Move X0, [X20]
+	017 Move W19, [X19+28]
+	018 Move W8, [X0+228]
+	019 Compare W8, 0
+	020 JumpIfNotEqual {22}
+	021 Call 0xD216E8
+	022 Move W0, W19
+	023 Move X20, [X31+16]
+	024 Move X19, [X31+24]
+	025 Move X1, X31
+	026 Move X30, [X31+32]
+	027 Move X21, [X31+40]
+	028 Call GraphicsFormatUtility.GetDepthBits, X0
+	029 Return X0
+
+Method: System.Void set_depthBufferBits(System.Int32 value)
+
+Disassembly:
+	0x01A1F57C ADRP X0, 0xFFFFFFFFFEC38000
+	0x01A1F580 ADD X0, X0, 0xB8C
+	0x01A1F584 BL 0xD1D578
+	0x01A1F588 MOV X8, X0
+	0x01A1F58C STR X0, [X20 + 0xB98]
+	0x01A1F590 ADD X0, X31, 0x0
+	0x01A1F594 MOV X1, X19
+	0x01A1F598 BLR X8
+	0x01A1F59C LDP X20, X19, [X31 + 0x40]
+	0x01A1F5A0 AND W0, W0, 0x1
+	0x01A1F5A4 LDP X30, X21, [X31 + 0x30]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move W9, [X0+36]
+	004 Move W8, W1
+	005 Move X19, X0
+	006 Move W0, W8
+	007 NotImplemented "Instruction CMP not yet implemented."
+	008 NotImplemented "Instruction CSET not yet implemented."
+	009 Call RenderTexture.GetDepthStencilFormatLegacy, X0, X1
+	010 Move [X19+28], W0
+	011 Move X30, [X31+16]
+	012 Move X19, [X31+24]
+	013 Return 
+
+Method: UnityEngine.Rendering.TextureDimension get_dimension()
+
+Disassembly:
+	0x01A1F5A8 ADD X31, X31, 0x50
+	0x01A1F5AC RET
+
+ISIL:
+	001 Move W0, [X0+32]
+	002 Return X0
+
+Method: System.Void set_dimension(UnityEngine.Rendering.TextureDimension value)
+
+Disassembly:
+	0x01A1F5B0 B 0x1A1F5C0
+	0x01A1F5B4 B 0x1A1F5C0
+
+ISIL:
+	001 Move [X0+32], W1
+	002 Return 
+
+Method: UnityEngine.Rendering.ShadowSamplingMode get_shadowSamplingMode()
+
+Disassembly:
+	0x01A1F5B8 B 0x1A1F5C0
+	0x01A1F5BC B 0x1A1F5C0
+
+ISIL:
+	001 Move W0, [X0+36]
+	002 Return X0
+
+Method: System.Void set_shadowSamplingMode(UnityEngine.Rendering.ShadowSamplingMode value)
+
+Disassembly:
+	0x01A1F5C0 CMP W1, 0x1
+	0x01A1F5C4 B.NE 0x1A1F5EC
+
+ISIL:
+	001 Move [X0+36], W1
+	002 Return 
+
+Method: UnityEngine.VRTextureUsage get_vrUsage()
+
+Disassembly:
+	0x01A1F5C8 BL 0x1D18610
+	0x01A1F5CC LDR X19, [X0]
+
+ISIL:
+	001 Move W0, [X0+40]
+	002 Return X0
+
+Method: System.Void set_vrUsage(UnityEngine.VRTextureUsage value)
+
+Disassembly:
+	0x01A1F5D0 BL 0x1D18620
+	0x01A1F5D4 CBNZ X19, 0x1A1F5E0
+
+ISIL:
+	001 Move [X0+40], W1
+	002 Return 
+
+Method: UnityEngine.RenderTextureMemoryless get_memoryless()
+
+Disassembly:
+	0x01A1F5D8 MOV W0, W31
+	0x01A1F5DC B 0x1A1F59C
+
+ISIL:
+	001 Move W0, [X0+48]
+	002 Return X0
+
+Method: System.Void set_memoryless(UnityEngine.RenderTextureMemoryless value)
+
+Disassembly:
+	0x01A1F5E0 MOV X0, X19
+	0x01A1F5E4 BL 0xD1D80C
+
+ISIL:
+	001 Move [X0+48], W1
+	002 Return 
+
+Method: System.Void .ctor(System.Int32 width, System.Int32 height)
+
+Disassembly:
+	0x01A1F5E8 CBNZ X19, 0x1A1F5F0
+	0x01A1F5EC BL 0xE09EDC
+	0x01A1F5F0 MOV X0, X19
+
+ISIL:
+	001 Move W3, 7
+	002 Move W4, W31
+	003 Call RenderTextureDescriptor..ctor, X0, X1, X2, X3, X4
+	004 Return 
+
+Method: System.Void .ctor(System.Int32 width, System.Int32 height, UnityEngine.RenderTextureFormat colorFormat)
+
+Disassembly:
+	0x01A1F5F4 BL 0xD1D80C
+	0x01A1F5F8 BL 0xC44470
+
+ISIL:
+	001 Move W4, W31
+
+Method: System.Void .ctor(System.Int32 width, System.Int32 height, UnityEngine.RenderTextureFormat colorFormat, System.Int32 depthBufferBits)
+
+Disassembly:
+	0x01A1F5FC STP X30, X21, [X31 - 0x20]!
+	0x01A1F600 STP X20, X19, [X31 + 0x10]
+	0x01A1F604 ADRP X21, 0x63E000
+	0x01A1F608 MOV X19, X1
+	0x01A1F60C MOV X20, X0
+	0x01A1F610 LDR X2, [X21 + 0xB98]
+	0x01A1F614 CBNZ X2, 0x1A1F62C
+	0x01A1F618 ADRP X0, 0xFFFFFFFFFEC38000
+	0x01A1F61C ADD X0, X0, 0xB8C
+	0x01A1F620 BL 0xD1D578
+	0x01A1F624 MOV X2, X0
+	0x01A1F628 STR X0, [X21 + 0xB98]
+	0x01A1F62C MOV X0, X20
+	0x01A1F630 MOV X1, X19
+	0x01A1F634 LDP X20, X19, [X31 + 0x10]
+	0x01A1F638 LDP X30, X21, [X31], #0x20
+	0x01A1F63C BR X2
+	0x01A1F640 SUB X31, X31, 0x20
+	0x01A1F644 STP X30, X19, [X31 + 0x10]
+	0x01A1F648 MOV X19, X1
+	0x01A1F64C ADD X1, X31, 0xC
+	0x01A1F650 STR W31, [X31 + 0xC]
+	0x01A1F654 BL 0x1A1F480
+	0x01A1F658 LDR W8, [X31 + 0xC]
+	0x01A1F65C ADRP X10, 0xFFFFFFFFFEC0A000
+	0x01A1F660 AND W0, W0, 0x1
+	0x01A1F664 LDR D1, [X10 + 0xA20]
+	0x01A1F668 UNIMPLEMENTED
+	0x01A1F66C FMOV S2, W8
+	0x01A1F670 UBFM W9, W8, 0x8, 0x1F
+	0x01A1F674 MOVZ W8, 0x437F0000
+	0x01A1F678 UNIMPLEMENTED
+	0x00000000 INVALID
+	0x01A1F680 UNIMPLEMENTED
+	0x01A1F684 MOV V2.D[1], V0.D[0]
+	0x01A1F688 UNIMPLEMENTED
+	0x01A1F68C BIC V0.4H, 0xFF, 0x8
+
+ISIL:
+	001 Move [X31-64], X30
+	002 Move [X31-56], X25
+	003 Move [X31+16], X24
+	004 Move [X31+24], X23
+	005 Move [X31+32], X22
+	006 Move [X31+40], X21
+	007 Move [X31+48], X20
+	008 Move [X31+56], X19
+	009 Move W19, W4
+	010 Move W8, [0x642B1E]
+	011 Move X24, [0x446B58]
+	012 Move W20, W3
+	013 Move W21, W2
+	014 Move W22, W1
+	015 Move X23, X0
+	016 Move TEMP, X8
+	017 And TEMP, TEMP, 1
+	018 Compare TEMP, 1
+	019 JumpIfEqual {24}
+	020 Move X0, [0x446B58]
+	021 Call 0xD215B4
+	022 Move W8, 1
+	023 Move [X25+2846], W8
+	024 Move X0, [X24]
+	025 Move W8, [X0+228]
+	026 Compare W8, 0
+	027 JumpIfNotEqual {30}
+	028 Call 0xD216E8
+	029 Move X0, [X24]
+	030 Move X8, [X0+184]
+	031 Move X0, X23
+	032 Move W1, W22
+	033 Move W2, W21
+	034 Move W3, W20
+	035 Move W4, W19
+	036 Move X20, [X31+48]
+	037 Move X19, [X31+56]
+	038 Move W5, [X8]
+	039 Move X22, [X31+32]
+	040 Move X21, [X31+40]
+	041 Move W6, 1
+	042 Move X24, [X31+16]
+	043 Move X23, [X31+24]
+	044 Move X30, [X31+64]
+	045 Move X25, [X31+72]
+	046 Call RenderTextureDescriptor..ctor, X0, X1, X2, X3, X4, X5, X6
+	047 Return 
+
+Method: System.Void .ctor(System.Int32 width, System.Int32 height, UnityEngine.RenderTextureFormat colorFormat, System.Int32 depthBufferBits, System.Int32 mipCount)
+
+Disassembly:
+	0x01A1F690 UNIMPLEMENTED
+	0x01A1F694 UNIMPLEMENTED
+
+ISIL:
+	001 Move W6, 1
+
+Method: System.Void .ctor(System.Int32 width, System.Int32 height, UnityEngine.RenderTextureFormat colorFormat, System.Int32 depthBufferBits, System.Int32 mipCount, UnityEngine.RenderTextureReadWrite readWrite)
+
+Disassembly:
+	0x00000000 INVALID
+	0x01A1F69C STR V0, [X19]
+	0x01A1F6A0 LDP X30, X19, [X31 + 0x10]
+	0x01A1F6A4 ADD X31, X31, 0x20
+	0x01A1F6A8 RET
+	0x01A1F6AC STP S0, S1, [X0]
+	0x01A1F6B0 STP S2, S3, [X0 + 0x8]
+	0x01A1F6B4 STR S4, [X0 + 0x10]
+	0x01A1F6B8 RET
+	0x01A1F6BC STP S0, S1, [X0]
+	0x01A1F6C0 RET
+	0x01A1F6C4 STP X30, X19, [X31 - 0x10]!
+	0x01A1F6C8 ADRP X19, 0x63E000
+	0x01A1F6CC LDR X0, [X19 + 0xBA0]
+	0x01A1F6D0 CBNZ X0, 0x1A1F6E4
+	0x01A1F6D4 ADRP X0, 0xFFFFFFFFFEC14000
+	0x01A1F6D8 ADD X0, X0, 0x380
+	0x01A1F6DC BL 0xD1D578
+	0x01A1F6E0 STR X0, [X19 + 0xBA0]
+	0x01A1F6E4 LDP X30, X19, [X31], #0x10
+	0x01A1F6E8 BR X0
+	0x01A1F6EC STR X30, [X31 - 0x20]!
+	0x01A1F6F0 STP X20, X19, [X31 + 0x10]
+	0x01A1F6F4 CBZ X0, 0x1A1F738
+	0x01A1F6F8 LDR X19, [X0 + 0x10]
+	0x01A1F6FC CBNZ X19, 0x1A1F708
+	0x01A1F700 MOV X1, X31
+	0x01A1F704 BL 0x1A3A2E4
+	0x01A1F708 ADRP X20, 0x63E000
+	0x01A1F70C LDR X1, [X20 + 0xBB0]
+	0x01A1F710 CBNZ X1, 0x1A1F728
+	0x01A1F714 ADRP X0, 0xFFFFFFFFFEC19000
+	0x01A1F718 ADD X0, X0, 0x115
+	0x01A1F71C BL 0xD1D578
+	0x01A1F720 MOV X1, X0
+	0x01A1F724 STR X0, [X20 + 0xBB0]
+	0x01A1F728 MOV X0, X19
+	0x01A1F72C LDP X20, X19, [X31 + 0x10]
+	0x01A1F730 LDR X30, [X31], #0x20
+	0x01A1F734 BR X1
+	0x01A1F738 BL 0xD1D814
+	0x01A1F73C STR X30, [X31 - 0x20]!
+	0x01A1F740 STP X20, X19, [X31 + 0x10]
+	0x01A1F744 ADRP X20, 0x63E000
+	0x01A1F748 MOV X19, X0
+	0x01A1F74C LDR X1, [X20 + 0xBB0]
+	0x01A1F750 CBNZ X1, 0x1A1F768
+	0x01A1F754 ADRP X0, 0xFFFFFFFFFEC19000
+	0x01A1F758 ADD X0, X0, 0x115
+	0x01A1F75C BL 0xD1D578
+	0x01A1F760 MOV X1, X0
+	0x01A1F764 STR X0, [X20 + 0xBB0]
+	0x01A1F768 MOV X0, X19
+
+ISIL:
+	001 Subtract X31, X31, 144
+	002 Move [X31+64], X30
+	003 Move [X31+80], X26
+	004 Move [X31+88], X25
+	005 Move [X31+96], X24
+	006 Move [X31+104], X23
+	007 Move [X31+112], X22
+	008 Move [X31+120], X21
+	009 Move [X31+128], X20
+	010 Move [X31+136], X19
+	011 Move W23, W1
+	012 Move X24, X0
+	013 NotImplemented "Instruction CMP not yet implemented."
+	014 Move W0, W3
+	015 Move W1, W6
+	016 Move W19, W5
+	017 Move W20, W4
+	018 Move W21, W3
+	019 Move W22, W2
+	020 NotImplemented "Instruction CSET not yet implemented."
+	021 Call RenderTexture.GetCompatibleFormat, X0, X1
+	022 Move W25, W0
+	023 Move W0, W20
+	024 Move W1, W21
+	025 Move W2, W31
+	026 Call RenderTexture.GetDepthStencilFormatLegacy, X0, X1, X2
+	027 NotImplemented "Instruction MOVI not yet implemented."
+	028 Move W20, W0
+	029 Move W8, 130
+	030 Add X0, X31, 0
+	031 Move W1, W25
+	032 Move [X31+16], V0
+	033 Move [X31+24], V0
+	034 Move [X31], V0
+	035 NotImplemented "Instruction MOVI not yet implemented."
+	036 Move [X31+44], W8
+	037 Move [X31+48], W31
+	038 Move [X31], W23
+	039 Move [X31+4], W22
+	040 Move [X31+8], D0
+	041 Call RenderTextureDescriptor.set_graphicsFormat, X0, X1
+	042 NotImplemented "Instruction MOVI not yet implemented."
+	043 Move [X31+28], W20
+	044 Move W8, W26
+	045 ShiftRight W8, 31
+	046 And W8, W8, 0x3FFFFFFF
+	047 Move [X31+16], W19
+	048 Move X20, [X31+128]
+	049 Move X19, [X31+136]
+	050 Move [X31+40], W31
+	051 Move V1, [X31]
+	052 Move V2, [X31+16]
+	053 Move [X24+48], W31
+	054 Move X30, [X31+64]
+	055 Move [X31+32], D0
+	056 Move X22, [X31+112]
+	057 Move X21, [X31+120]
+	058 Move V0, [X31+2]
+	059 Move [X24], V1
+	060 Move [X24+8], V2
+	061 Move X26, [X31+80]
+	062 Move X25, [X31+88]
+	063 Move [X24+2], V0
+	064 Move [X24+36], W8
+	065 Move X24, [X31+96]
+	066 Move X23, [X31+104]
+	067 Add X31, X31, 144
+	068 Return 
+
+Method: System.Void .ctor(System.Int32 width, System.Int32 height, UnityEngine.Experimental.Rendering.GraphicsFormat colorFormat, UnityEngine.Experimental.Rendering.GraphicsFormat depthStencilFormat)
+
+Disassembly:
+	0x01A1F024 STR V0, [X31 + 0x1]
+	0x01A1F028 FMOV S0, 1
+	0x01A1F02C MOVZ W8, 0x437F0000
+	0x01A1F030 FMOV S1, W8
+	0x01A1F034 ADD X0, X31, 0x48
+	0x01A1F038 FCMP S9, S0
+	0x01A1F03C FCSEL S0, S0, S9, GT
+	0x01A1F040 FCMP S9, 0x0
+	0x01A1F044 FMUL S0, S0, S1
+	0x01A1F048 MOVI D1, 0x0
+	0x01A1F04C FCSEL S9, S1, S0, MI
+	0x01A1F050 FCVT S0, S9
+	0x01A1F054 BL 0x1D185F0
+	0x01A1F058 FCMP S9, 0x0
+	0x01A1F05C B.GE 0x1A1F078
+	0x01A1F060 FMOV D1, -0.5
+	0x01A1F064 FCMP D0, D1
+	0x01A1F068 B.NE 0x1A1F0A4
+	0x01A1F06C LDR D0, [X31 + 0x48]
+	0x01A1F070 FMOV S2, -1
+	0x01A1F074 B 0x1A1F08C
+	0x01A1F078 FMOV D1, 0.5
+	0x01A1F07C FCMP D0, D1
+	0x01A1F080 B.NE 0x1A1F0B4
+	0x01A1F084 LDR D0, [X31 + 0x48]
+	0x01A1F088 FMOV S2, 1
+	0x00000000 INVALID
+	0x01A1F090 FCVTZS X8, D0
+	0x01A1F094 FADD S0, S1, S2
+	0x01A1F098 ANDS X31, X8, 0x1
+	0x01A1F09C FCSEL S0, S1, S0, EQ
+	0x01A1F0A0 B 0x1A1F0C0
+	0x01A1F0A4 FMOV S0, -0.5
+	0x01A1F0A8 FADD S0, S9, S0
+	0x01A1F0AC FRINTP S0, S0
+	0x01A1F0B0 B 0x1A1F0C0
+	0x01A1F0B4 FMOV S0, 0.5
+	0x01A1F0B8 FADD S0, S9, S0
+	0x01A1F0BC FRINTM S0, S0
+	0x01A1F0C0 STR V0, [X31]
+	0x01A1F0C4 FMOV S0, 1
+	0x01A1F0C8 MOVZ W8, 0x437F0000
+	0x01A1F0CC FMOV S1, W8
+	0x01A1F0D0 ADD X0, X31, 0x48
+	0x01A1F0D4 FCMP S8, S0
+	0x01A1F0D8 FCSEL S0, S0, S8, GT
+	0x01A1F0DC FCMP S8, 0x0
+	0x01A1F0E0 FMUL S0, S0, S1
+
+ISIL:
+	001 Move [X31-64], X30
+	002 Move [X31-56], X25
+	003 Move [X31+16], X24
+	004 Move [X31+24], X23
+	005 Move [X31+32], X22
+	006 Move [X31+40], X21
+	007 Move [X31+48], X20
+	008 Move [X31+56], X19
+	009 Move W19, W4
+	010 Move W8, [0x642B1F]
+	011 Move X24, [0x446B58]
+	012 Move W21, W3
+	013 Move W22, W2
+	014 Move W23, W1
+	015 Move X20, X0
+	016 Move TEMP, X8
+	017 And TEMP, TEMP, 1
+	018 Compare TEMP, 1
+	019 JumpIfEqual {24}
+	020 Move X0, [0x446B58]
+	021 Call 0xD215B4
+	022 Move W8, 1
+	023 Move [X25+2847], W8
+	024 Move X0, [X24]
+	025 Move W8, [X0+228]
+	026 Compare W8, 0
+	027 JumpIfNotEqual {30}
+	028 Call 0xD216E8
+	029 Move X0, [X24]
+	030 NotImplemented "Instruction MOVI not yet implemented."
+	031 Move X8, [X0+184]
+	032 Move X0, X20
+	033 Move W1, W21
+	034 Move W24, [X8]
+	035 Move W8, 130
+	036 Move [X20+16], V0
+	037 Move [X20+24], V0
+	038 Move [X20], V0
+	039 NotImplemented "Instruction MOVI not yet implemented."
+	040 Move [X20+44], W8
+	041 Move [X20+48], W31
+	042 Move [X20], W23
+	043 Move [X20+4], W22
+	044 Move [X20+8], D0
+	045 Call RenderTextureDescriptor.set_graphicsFormat, X0, X1
+	046 NotImplemented "Instruction MOVI not yet implemented."
+	047 Move [X20+28], W19
+	048 Move [X20+16], W24
+	049 Move X22, [X31+32]
+	050 Move X21, [X31+40]
+	051 Move [X20+40], W31
+	052 Move X24, [X31+16]
+	053 Move X23, [X31+24]
+	054 Move [X20+48], W31
+	055 Move [X20+32], D0
+	056 Move X20, [X31+48]
+	057 Move X19, [X31+56]
+	058 Move X30, [X31+64]
+	059 Move X25, [X31+72]
+	060 Return 
+
+Method: System.Void .ctor(System.Int32 width, System.Int32 height, UnityEngine.Experimental.Rendering.GraphicsFormat colorFormat, UnityEngine.Experimental.Rendering.GraphicsFormat depthStencilFormat, System.Int32 mipCount)
+
+Disassembly:
+	0x01A1F76C LDP X20, X19, [X31 + 0x10]
+	0x01A1F770 LDR X30, [X31], #0x20
+	0x01A1F774 BR X1
+	0x01A1F778 STP X30, X21, [X31 - 0x20]!
+	0x01A1F77C STP X20, X19, [X31 + 0x10]
+	0x01A1F780 CBZ X0, 0x1A1F7CC
+	0x01A1F784 LDR X20, [X0 + 0x10]
+	0x01A1F788 MOV X19, X1
+	0x01A1F78C CBNZ X20, 0x1A1F798
+	0x01A1F790 MOV X1, X31
+	0x01A1F794 BL 0x1A3A2E4
+	0x01A1F798 ADRP X21, 0x63E000
+	0x01A1F79C LDR X2, [X21 + 0xBB8]
+	0x01A1F7A0 CBNZ X2, 0x1A1F7B8
+	0x01A1F7A4 ADRP X0, 0xFFFFFFFFFEC1A000
+	0x01A1F7A8 ADD X0, X0, 0x96D
+	0x01A1F7AC BL 0xD1D578
+	0x01A1F7B0 MOV X2, X0
+	0x01A1F7B4 STR X0, [X21 + 0xBB8]
+	0x01A1F7B8 MOV X0, X20
+	0x01A1F7BC MOV X1, X19
+	0x01A1F7C0 LDP X20, X19, [X31 + 0x10]
+	0x01A1F7C4 LDP X30, X21, [X31], #0x20
+	0x01A1F7C8 BR X2
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 NotImplemented "Instruction MOVI not yet implemented."
+	006 Move W8, 130
+	007 Move W19, W5
+	008 Move W20, W4
+	009 Move X21, X0
+	010 Move [X0+16], V0
+	011 Move [X0+24], V0
+	012 Move [X0], V0
+	013 NotImplemented "Instruction MOVI not yet implemented."
+	014 Move [X0], W1
+	015 Move [X0+4], W2
+	016 Move W1, W3
+	017 Move [X0+44], W8
+	018 Move [X0+48], W31
+	019 Move [X0+8], D0
+	020 Call RenderTextureDescriptor.set_graphicsFormat, X0, X1
+	021 NotImplemented "Instruction MOVI not yet implemented."
+	022 Move [X21+28], W20
+	023 Move [X21+16], W19
+	024 Move X20, [X31+16]
+	025 Move X19, [X31+24]
+	026 Move [X21+40], W31
+	027 Move [X21+48], W31
+	028 Move [X21+32], D0
+	029 Move X30, [X31+32]
+	030 Move X21, [X31+40]
+	031 Return 
+
+Method: System.Void SetOrClearRenderTextureCreationFlag(System.Boolean value, UnityEngine.RenderTextureCreationFlags flag)
+
+Disassembly:
+	0x01A1F32C MOV X21, X0
+	0x01A1F330 ADRP X8, 0x401000
+	0x01A1F334 MOVZ W1, 0x4
+	0x01A1F338 LDR X8, [X8 + 0x738]
+	0x01A1F33C LDR X0, [X8]
+	0x01A1F340 BL 0xD1D658
+	0x01A1F344 MOV X22, X0
+
+ISIL:
+	001 Move W8, [X0+44]
+	002 And W31, W1, 1
+	003 NotImplemented "Instruction BIC not yet implemented."
+	004 Or W8, W8, W2
+	005 NotImplemented "Instruction CSEL not yet implemented."
+	006 Move [X0+44], W8
+	007 Return 
+
+Method: System.Boolean get_useMipMap()
+
+Disassembly:
+	0x01A1F7CC BL 0xD1D814
+	0x01A1F7D0 STP X30, X21, [X31 - 0x20]!
+	0x01A1F7D4 STP X20, X19, [X31 + 0x10]
+
+ISIL:
+	001 Move W8, [X0+44]
+	002 And W0, W8, 1
+	003 Return X0
+
+Method: System.Void set_useMipMap(System.Boolean value)
+
+Disassembly:
+	0x01A1F7D8 ADRP X21, 0x63E000
+	0x01A1F7DC MOV X19, X1
+	0x01A1F7E0 MOV X20, X0
+	0x01A1F7E4 LDR X2, [X21 + 0xBB8]
+
+ISIL:
+	001 Move W8, [X0+44]
+	002 NotImplemented "Instruction BFM not yet implemented."
+	003 Move [X0+44], W8
+	004 Return 
+
+Method: System.Boolean get_autoGenerateMips()
+
+Disassembly:
+	0x01A1F7E8 CBNZ X2, 0x1A1F800
+	0x01A1F7EC ADRP X0, 0xFFFFFFFFFEC1A000
+	0x01A1F7F0 ADD X0, X0, 0x96D
+
+ISIL:
+	001 Move W8, [X0+44]
+	002 Move W0, W8
+	003 ShiftRight W0, 1
+	004 And W0, W0, 1
+	005 Return X0
+
+Method: System.Void set_autoGenerateMips(System.Boolean value)
+
+Disassembly:
+	0x01A1F7F4 BL 0xD1D578
+	0x01A1F7F8 MOV X2, X0
+	0x01A1F7FC STR X0, [X21 + 0xBB8]
+	0x01A1F800 MOV X0, X20
+	0x01A1F804 MOV X1, X19
+	0x01A1F808 LDP X20, X19, [X31 + 0x10]
+	0x01A1F80C LDP X30, X21, [X31], #0x20
+	0x01A1F810 BR X2
+
+ISIL:
+	001 Move W9, [X0+44]
+	002 Move W8, 2
+	003 And W31, W1, 1
+	004 NotImplemented "Instruction CSEL not yet implemented."
+	005 And W9, W9, 0xFFFFFFFD
+	006 Or W8, W9, W8
+	007 Move [X0+44], W8
+	008 Return 
+
+Method: System.Boolean get_enableRandomWrite()
+
+Disassembly:
+	0x01A1F814 STR X30, [X31 - 0x20]!
+	0x01A1F818 STP X20, X19, [X31 + 0x10]
+	0x01A1F81C MOV X1, X31
+
+ISIL:
+	001 Move W8, [X0+44]
+	002 Move W0, W8
+	003 ShiftRight W0, 4
+	004 And W0, W0, 15
+	005 Return X0
+
+Method: System.Void set_enableRandomWrite(System.Boolean value)
+
+Disassembly:
+	0x01A1F820 MOV X19, X0
+	0x01A1F824 BL 0x12D8828
+	0x01A1F828 ADRP X20, 0x63E000
+	0x01A1F82C LDR X0, [X20 + 0xBA0]
+	0x01A1F830 CBNZ X0, 0x1A1F844
+	0x01A1F834 ADRP X0, 0xFFFFFFFFFEC14000
+	0x01A1F838 ADD X0, X0, 0x380
+	0x01A1F83C BL 0xD1D578
+
+ISIL:
+	001 Move W9, [X0+44]
+	002 Move W8, 16
+	003 And W31, W1, 1
+	004 NotImplemented "Instruction CSEL not yet implemented."
+	005 And W9, W9, 0xFFFFFFEF
+	006 Or W8, W9, W8
+	007 Move [X0+44], W8
+	008 Return 
+
+Method: System.Boolean get_bindMS()
+
+Disassembly:
+	0x01A1F840 STR X0, [X20 + 0xBA0]
+	0x01A1F844 BLR X0
+	0x01A1F848 MOVZ W8, 0x1
+
+ISIL:
+	001 Move W8, [X0+45]
+	002 Move W0, W8
+	003 ShiftRight W0, 3
+	004 And W0, W0, 7
+	005 Return X0
+
+Method: System.Void set_bindMS(System.Boolean value)
+
+Disassembly:
+	0x01A1F84C STR X0, [X19 + 0x10]
+	0x01A1F850 STRB W8, [X19 + 0x18]
+	0x01A1F854 LDP X20, X19, [X31 + 0x10]
+	0x01A1F858 LDR X30, [X31], #0x20
+	0x01A1F85C RET
+	0x01A1F860 STR X30, [X31 - 0x20]!
+	0x01A1F864 STP X20, X19, [X31 + 0x10]
+	0x01A1F868 MOV X19, X1
+
+ISIL:
+	001 Move W9, [X0+44]
+	002 Move W8, 2048
+	003 And W31, W1, 1
+	004 NotImplemented "Instruction CSEL not yet implemented."
+	005 And W9, W9, 0xFFFFF7FF
+	006 Or W8, W9, W8
+	007 Move [X0+44], W8
+	008 Return 
+
+Method: System.Void set_createdFromScript(System.Boolean value)
+
+Disassembly:
+	0x01A1EF54 FMOV S2, 1
+	0x00000000 INVALID
+	0x01A1EF5C FCVTZS X8, D0
+	0x01A1EF60 FADD S0, S1, S2
+	0x01A1EF64 ANDS X31, X8, 0x1
+	0x01A1EF68 FCSEL S11, S1, S0, EQ
+	0x01A1EF6C B 0x1A1EF8C
+	0x01A1EF70 FMOV S0, -0.5
+
+ISIL:
+	001 Move W9, [X0+44]
+	002 Move W8, 32
+	003 And W31, W1, 1
+	004 NotImplemented "Instruction CSEL not yet implemented."
+	005 And W9, W9, 0xFFFFFFDF
+	006 Or W8, W9, W8
+	007 Move [X0+44], W8
+	008 Return 
+
+Method: System.Boolean get_useDynamicScale()
+
+Disassembly:
+	0x01A1F86C MOV X1, X31
+	0x01A1F870 MOV X20, X0
+	0x01A1F874 BL 0x12D8828
+
+ISIL:
+	001 Move W8, [X0+45]
+	002 Move W0, W8
+	003 ShiftRight W0, 2
+	004 And W0, W0, 3
+	005 Return X0
+
+Method: System.Void set_useDynamicScale(System.Boolean value)
+
+Disassembly:
+	0x01A1F0E4 MOVI D1, 0x0
+	0x01A1F0E8 FCSEL S8, S1, S0, MI
+	0x01A1F0EC FCVT S0, S8
+	0x01A1F0F0 BL 0x1D185F0
+	0x01A1F0F4 FCMP S8, 0x0
+	0x01A1F0F8 B.GE 0x1A1F114
+	0x01A1F0FC FMOV D1, -0.5
+	0x01A1F100 FCMP D0, D1
+
+ISIL:
+	001 Move W9, [X0+44]
+	002 Move W8, 1024
+	003 And W31, W1, 1
+	004 NotImplemented "Instruction CSEL not yet implemented."
+	005 And W9, W9, 0xFFFFFBFF
+	006 Or W8, W9, W8
+	007 Move [X0+44], W8
+	008 Return 
+
+Method: System.Boolean get_useDynamicScaleExplicit()
+
+Disassembly:
+	0x01A1F878 STR X19, [X20 + 0x10]
+	0x01A1F87C STRB W31, [X20 + 0x18]
+	0x01A1F880 LDP X20, X19, [X31 + 0x10]
+
+ISIL:
+	001 Move W8, [X0+46]
+	002 Move W0, W8
+	003 ShiftRight W0, 1
+	004 And W0, W0, 1
+	005 Return X0
+
+Method: System.Void set_useDynamicScaleExplicit(System.Boolean value)
+
+Disassembly:
+	0x01A1F884 LDR X30, [X31], #0x20
+	0x01A1F888 RET
+	0x01A1F88C SUB X31, X31, 0x30
+	0x01A1F890 STP X30, X19, [X31 + 0x20]
+	0x01A1F894 ADD X8, X31, 0x18
+	0x01A1F898 STR X0, [X31 + 0x18]
+	0x01A1F89C STP X31, X8, [X31 + 0x8]
+	0x01A1F8A0 LDRB W8, [X0 + 0x18]
+
+ISIL:
+	001 Move W9, [X0+44]
+	002 Move W8, 0x20000
+	003 And W31, W1, 1
+	004 NotImplemented "Instruction CSEL not yet implemented."
+	005 And W9, W9, 0xFFFDFFFF
+	006 Or W8, W9, W8
+	007 Move [X0+44], W8
+	008 Return 
+

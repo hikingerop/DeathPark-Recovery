@@ -1,0 +1,91 @@
+Type: RuStore.PayClient.RuStorePaymentException+ProductPurchaseCancelled
+
+Method: System.Nullable`1<RuStore.PayClient.ProductType> get_productType()
+
+Disassembly:
+	0x013A4628 LDR X8, [X8 + 0xBD0]
+	0x013A462C LDR X9, [X9 + 0x6D0]
+
+ISIL:
+	001 Move X0, [X0+40]
+	002 Return X0
+
+Method: RuStore.PayClient.PurchaseId get_purchaseId()
+
+Disassembly:
+	0x013A4630 MOV X0, X19
+	0x013A4634 STRB W31, [X21 + 0x10]
+
+ISIL:
+	001 Move X0, [X0+48]
+	002 Return X0
+
+Method: System.Nullable`1<RuStore.PayClient.PurchaseType> get_purchaseType()
+
+Disassembly:
+	0x013A4638 LDR X1, [X8]
+	0x013A463C LDR X3, [X9]
+
+ISIL:
+	001 Move X0, [X0+56]
+	002 Return X0
+
+Method: System.Void .ctor(System.String name, System.String description, RuStore.RuStoreError cause, System.Nullable`1<RuStore.PayClient.ProductType> productType, RuStore.PayClient.PurchaseId purchaseId, System.Nullable`1<RuStore.PayClient.PurchaseType> purchaseType)
+
+Disassembly:
+	0x013A4640 BL 0xEF2BD8
+	0x013A4644 LDR X0, [X31 + 0x8]
+	0x013A4648 ADD X8, X31, 0x18
+	0x013A464C STR X31, [X31 + 0x8]
+	0x013A4650 STP X8, X0, [X31 + 0x10]
+	0x013A4654 BL 0x13A480C
+	0x013A4658 MOV X19, X31
+	0x013A465C MOV W22, W31
+	0x013A4660 STR X0, [X21 + 0x18]
+	0x013A4664 ADD X8, X31, 0x18
+	0x013A4668 LDR X20, [X8]
+	0x013A466C CBZ X20, 0x13A4730
+	0x013A4670 LDR X8, [X20]
+	0x013A4674 LDR X1, [X23]
+	0x013A4678 LDRH W9, [X8 + 0x12E]
+	0x013A467C CBZ X9, 0x13A46A0
+	0x013A4680 LDR X10, [X8 + 0xB0]
+	0x013A4684 ADD X10, X10, 0x8
+	0x013A4688 LDUR X11, [X10 - 0x8]
+	0x013A468C CMP X11, X1
+	0x013A4690 B.EQ 0x13A4718
+
+ISIL:
+	001 Move [X31-64], X30
+	002 Move [X31-56], X25
+	003 Move [X31+16], X24
+	004 Move [X31+24], X23
+	005 Move [X31+32], X22
+	006 Move [X31+40], X21
+	007 Move [X31+48], X20
+	008 Move [X31+56], X19
+	009 Move X24, X1
+	010 Move X1, X31
+	011 Move X19, X6
+	012 Move X20, X5
+	013 Move X21, X4
+	014 Move X22, X3
+	015 Move X23, X2
+	016 Move X25, X0
+	017 Call Object..ctor, X0
+	018 Move [X25+16], X24
+	019 Move [X25+24], X23
+	020 Move X24, [X31+16]
+	021 Move X23, [X31+24]
+	022 Move [X25+32], X22
+	023 Move [X25+40], X21
+	024 Move X22, [X31+32]
+	025 Move X21, [X31+40]
+	026 Move [X25+48], X20
+	027 Move [X25+56], X19
+	028 Move X20, [X31+48]
+	029 Move X19, [X31+56]
+	030 Move X30, [X31+64]
+	031 Move X25, [X31+72]
+	032 Return 
+

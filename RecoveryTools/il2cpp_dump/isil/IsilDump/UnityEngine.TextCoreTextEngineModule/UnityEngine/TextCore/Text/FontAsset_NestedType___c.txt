@@ -1,0 +1,107 @@
+Type: UnityEngine.TextCore.Text.FontAsset+<>c
+
+Method: System.Void .cctor()
+
+Disassembly:
+	0x01AE34A4 LDR S13, [X31 + 0x12C]
+	0x01AE34A8 LDR S15, [X31 + 0xCC]
+	0x01AE34AC CMP W23, W8
+	0x01AE34B0 B.CS 0x1AE53B8
+	0x01AE34B4 FMUL S0, S13, S0
+	0x01AE34B8 SMADDL X8, X23, X27, X20
+	0x01AE34BC FADD S0, S9, S0
+	0x01AE34C0 STR S0, [X8 + 0x13C]
+	0x01AE34C4 LDR X20, [X19 + 0x30]
+	0x01AE34C8 CBZ X20, 0x1AE5374
+	0x01AE34CC ADD X0, X31, 0x1000
+	0x01AE34D0 LDRSW X23, [X22 + 0x32C]
+	0x01AE34D4 LDR S9, [X22 + 0x2E0]
+	0x01AE34D8 LDR S11, [X22 + 0x180]
+	0x01AE34DC ADD X0, X0, 0x8C0
+	0x01AE34E0 MOV X1, X31
+	0x01AE34E4 BL 0x1ACAAB4
+	0x01AE34E8 LDR W8, [X20 + 0x18]
+	0x01AE34EC CMP W23, W8
+	0x01AE34F0 B.CS 0x1AE53B8
+	0x01AE34F4 LDR S1, [X31 + 0x120]
+	0x01AE34F8 FMUL S0, S13, S0
+	0x01AE34FC SMADDL X8, X23, X27, X20
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W8, [0x581330]
+	005 Move X20, [0x3875F8]
+	006 Move TEMP, X8
+	007 And TEMP, TEMP, 1
+	008 Compare TEMP, 1
+	009 JumpIfEqual {14}
+	010 Move X0, [0x3875F8]
+	011 Call 0xD215B4
+	012 Move W8, 1
+	013 Move [X19+816], W8
+	014 Move X0, [X20]
+	015 Call 0xD21804
+	016 Move X1, X31
+	017 Move X19, X0
+	018 Call Object..ctor, X0
+	019 Move X8, [X20]
+	020 Move X8, [X8+184]
+	021 Move [X8], X19
+	022 Move X20, [X31+16]
+	023 Move X19, [X31+24]
+	024 Move X30, [X31+32]
+	025 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x01AE3500 FSUB S1, S1, S9
+	0x01AE3504 FADD S1, S1, S11
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.UInt32 <SortCharacterTable>b__189_0(UnityEngine.TextCore.Text.Character c)
+
+Disassembly:
+	0x01AE3508 FADD S0, S1, S0
+	0x01AE350C STR S0, [X8 + 0x144]
+	0x01AE3510 LDR X8, [X19 + 0x30]
+	0x01AE3514 CBZ X8, 0x1AE5374
+	0x01AE3518 LDRSW X24, [X26]
+	0x01AE351C LDR W9, [X8 + 0x18]
+
+ISIL:
+	001 Compare X1, 0
+	002 JumpIfEqual {7}
+	003 Move X0, X1
+	004 Move X1, X31
+	005 Call TextElement.get_unicode, X0
+	006 Return X0
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.UInt32 <SortGlyphTable>b__190_0(UnityEngine.TextCore.Glyph c)
+
+Disassembly:
+	0x01AE3520 LDR W23, [X31 + 0x124]
+	0x01AE3524 LDR S11, [X31 + 0xE4]
+	0x01AE3528 CMP W24, W9
+	0x01AE352C B.CS 0x1AE53B8
+	0x01AE3530 FSUB S0, S8, S12
+	0x01AE3534 FSUB V1.2S, V14.2S, V10.2S
+
+ISIL:
+	001 Compare X1, 0
+	002 JumpIfEqual {7}
+	003 Move X0, X1
+	004 Move X1, X31
+	005 Call Glyph.get_index, X0
+	006 Return X0
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+

@@ -1,0 +1,33 @@
+Type: System.Xml.Schema.XmlSchemaSimpleContent
+
+Method: System.Xml.Schema.XmlSchemaContent get_Content()
+
+Disassembly:
+	0x015C8B94 LDRB W8, [X19 + 0x18]
+	0x015C8B98 TBZ X8, 0x3, 0x15C8BB4
+
+ISIL:
+	001 Move X0, [X0+80]
+	002 Return X0
+
+Method: System.Void set_Content(System.Xml.Schema.XmlSchemaContent value)
+
+Disassembly:
+	0x015C8B9C LDR W8, [X19 + 0x1C]
+	0x015C8BA0 ADDS W31, W8, 0x1
+
+ISIL:
+	001 Move [X0+80], X1
+	002 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x015C8BA4 B.EQ 0x15C8BB4
+	0x015C8BA8 MOV X0, X19
+
+ISIL:
+	001 Move X1, X31
+	002 Call XmlSchemaContentModel..ctor, X0
+	003 Return 
+

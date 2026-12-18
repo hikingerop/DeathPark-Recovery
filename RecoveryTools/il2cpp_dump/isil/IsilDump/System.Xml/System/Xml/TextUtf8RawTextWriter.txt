@@ -1,0 +1,250 @@
+Type: System.Xml.TextUtf8RawTextWriter
+
+Method: System.Void .ctor(System.IO.Stream stream, System.Xml.XmlWriterSettings settings)
+
+Disassembly:
+	0x0160AFF0 CBZ X20, 0x160B048
+	0x0160AFF4 ADD W10, W9, 0x1
+
+ISIL:
+	001 Move X3, X31
+	002 Call XmlUtf8RawTextWriter..ctor, X0, X1, X2
+	003 Return 
+
+Method: System.Void WriteXmlDeclaration(System.Xml.XmlStandalone standalone)
+
+Disassembly:
+	0x0160AFF8 CMP W9, W11
+
+ISIL:
+	001 Return 
+
+Method: System.Void WriteXmlDeclaration(System.String xmldecl)
+
+Disassembly:
+	0x0160AFFC STR W10, [X19 + 0x50]
+
+ISIL:
+	001 Return 
+
+Method: System.Void WriteDocType(System.String name, System.String pubid, System.String sysid, System.String subset)
+
+Disassembly:
+	0x0160B000 B.CS 0x160B0A4
+
+ISIL:
+	001 Return 
+
+Method: System.Void WriteStartElement(System.String prefix, System.String localName, System.String ns)
+
+Disassembly:
+	0x0160B004 ADD X8, X8, W9, 0x1, SXTW
+
+ISIL:
+	001 Return 
+
+Method: System.Void WriteEndElement(System.String prefix, System.String localName, System.String ns)
+
+Disassembly:
+	0x0160B008 MOVZ W9, 0x5B
+
+ISIL:
+	001 Return 
+
+Method: System.Void WriteFullEndElement(System.String prefix, System.String localName, System.String ns)
+
+Disassembly:
+	0x0160B00C MOV X0, X19
+
+ISIL:
+	001 Return 
+
+Method: System.Void StartElementContent()
+
+Disassembly:
+	0x0160B010 MOV X1, X20
+
+ISIL:
+	001 Return 
+
+Method: System.Void WriteStartAttribute(System.String prefix, System.String localName, System.String ns)
+
+Disassembly:
+	0x0160B014 STRH W9, [X8 + 0x20]
+	0x0160B018 BL 0x160AE08
+	0x0160B01C LDRSW X10, [X19 + 0x50]
+
+ISIL:
+	001 Move W8, 1
+	002 Move [X0+106], W8
+	003 Return 
+
+Method: System.Void WriteEndAttribute()
+
+Disassembly:
+	0x0160B020 LDR X8, [X19 + 0x70]
+	0x0160B024 ADD W9, W10, 0x1
+
+ISIL:
+	001 Move [X0+106], W31
+	002 Return 
+
+Method: System.Void WriteNamespaceDeclaration(System.String prefix, System.String ns)
+
+Disassembly:
+	0x0160B028 STR W9, [X19 + 0x50]
+
+ISIL:
+	001 Return 
+
+Method: System.Boolean get_SupportsNamespaceDeclarationInChunks()
+
+Disassembly:
+	0x0160B02C CBZ X8, 0x160B0A8
+	0x0160B030 LDR W11, [X8 + 0x18]
+
+ISIL:
+	001 Move W0, W31
+	002 Return X0
+
+Method: System.Void WriteCData(System.String text)
+
+Disassembly:
+	0x0160B034 CMP W10, W11
+	0x0160B038 B.CS 0x160B0A4
+
+ISIL:
+	001 Move X2, X31
+	002 Call XmlUtf8RawTextWriter.WriteRaw, X0, X1
+	003 Return 
+
+Method: System.Void WriteComment(System.String text)
+
+Disassembly:
+	0x0160B03C ADD X10, X8, X10, 0x1, LSL
+
+ISIL:
+	001 Return 
+
+Method: System.Void WriteProcessingInstruction(System.String name, System.String text)
+
+Disassembly:
+	0x0160B040 MOVZ W11, 0x5D
+
+ISIL:
+	001 Return 
+
+Method: System.Void WriteEntityRef(System.String name)
+
+Disassembly:
+	0x0160B044 STRH W11, [X10 + 0x20]
+
+ISIL:
+	001 Return 
+
+Method: System.Void WriteCharEntity(System.Char ch)
+
+Disassembly:
+	0x0160B048 LDR W10, [X8 + 0x18]
+
+ISIL:
+	001 Return 
+
+Method: System.Void WriteSurrogateCharEntity(System.Char lowChar, System.Char highChar)
+
+Disassembly:
+	0x0160B04C ADD W11, W9, 0x1
+
+ISIL:
+	001 Return 
+
+Method: System.Void WriteWhitespace(System.String ws)
+
+Disassembly:
+	0x0160B050 STR W11, [X19 + 0x50]
+	0x0160B054 CMP W9, W10
+	0x0160B058 B.CS 0x160B0A4
+	0x0160B05C ADD X8, X8, W9, 0x1, SXTW
+	0x0160B060 LDP X20, X19, [X31 + 0x30]
+
+ISIL:
+	001 Move W8, [X0+106]
+	002 Compare W8, 0
+	003 JumpIfEqual {5}
+	004 Return 
+	005 Move X2, X31
+	006 Call XmlUtf8RawTextWriter.WriteRaw, X0, X1
+	007 Return 
+
+Method: System.Void WriteString(System.String textBlock)
+
+Disassembly:
+	0x0160B064 LDP X22, X21, [X31 + 0x20]
+	0x0160B068 MOVZ W9, 0x3E
+	0x0160B06C LDP X24, X23, [X31 + 0x10]
+	0x0160B070 STRH W9, [X8 + 0x20]
+	0x0160B074 LDR X30, [X31], #0x40
+
+ISIL:
+	001 Move W8, [X0+106]
+	002 Compare W8, 0
+	003 JumpIfEqual {5}
+	004 Return 
+	005 Move X2, X31
+	006 Call XmlUtf8RawTextWriter.WriteRaw, X0, X1
+	007 Return 
+
+Method: System.Void WriteChars(System.Char[] buffer, System.Int32 index, System.Int32 count)
+
+Disassembly:
+	0x0160B078 RET
+	0x0160B07C LDR W10, [X19 + 0x50]
+	0x0160B080 LDR X8, [X19 + 0x70]
+	0x0160B084 ADD W9, W10, 0x1
+	0x0160B088 STR W9, [X19 + 0x50]
+
+ISIL:
+	001 Move W8, [X0+106]
+	002 Compare W8, 0
+	003 JumpIfEqual {5}
+	004 Return 
+	005 Move X4, X31
+	006 Call XmlUtf8RawTextWriter.WriteRaw, X0, X1, X2, X3
+	007 Return 
+
+Method: System.Void WriteRaw(System.Char[] buffer, System.Int32 index, System.Int32 count)
+
+Disassembly:
+	0x0160B08C CBZ X8, 0x160B0A8
+	0x0160B090 LDR X11, [X8 + 0x18]
+	0x0160B094 CMP W10, W11
+	0x0160B098 B.CS 0x160B0A4
+	0x0160B09C MOVZ W12, 0x20
+
+ISIL:
+	001 Move W8, [X0+106]
+	002 Compare W8, 0
+	003 JumpIfEqual {5}
+	004 Return 
+	005 Move X4, X31
+	006 Call XmlUtf8RawTextWriter.WriteRaw, X0, X1, X2, X3
+	007 Return 
+
+Method: System.Void WriteRaw(System.String data)
+
+Disassembly:
+	0x0160B0A0 B 0x160AFE8
+	0x0160B0A4 BL 0xD1D81C
+	0x0160B0A8 BL 0xD1D814
+	0x0160B0AC STP X30, X21, [X31 - 0x20]!
+	0x0160B0B0 STP X20, X19, [X31 + 0x10]
+
+ISIL:
+	001 Move W8, [X0+106]
+	002 Compare W8, 0
+	003 JumpIfEqual {5}
+	004 Return 
+	005 Move X2, X31
+	006 Call XmlUtf8RawTextWriter.WriteRaw, X0, X1
+	007 Return 
+

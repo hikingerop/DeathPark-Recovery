@@ -1,0 +1,89 @@
+Type: Newtonsoft.Json.Converters.XmlDeclarationWrapper
+
+Method: System.Void .ctor(System.Xml.XmlDeclaration declaration)
+
+Disassembly:
+	0x01395384 MOV X20, X31
+	0x01395388 MOVZ W21, 0x6
+	0x0139538C ADD X0, X31, 0x30
+	0x01395390 LDR X1, [X22]
+	0x01395394 BL 0xFD90C8
+	0x01395398 CBNZ X20, 0x1395444
+	0x0139539C CMP W21, 0x6
+	0x013953A0 B.EQ 0x1395038
+	0x013953A4 CBZ W21, 0x1395038
+	0x013953A8 B 0x1395404
+	0x013953AC BL 0xD1D814
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Object..ctor, X0
+	008 Move [X20+16], X19
+	009 Move [X20+40], X19
+	010 Move X20, [X31+16]
+	011 Move X19, [X31+24]
+	012 Move X30, [X31+32]
+	013 Return 
+
+Method: System.String get_Version()
+
+Disassembly:
+	0x01395984 LDR X1, [X24]
+	0x01395988 LDRH W9, [X8 + 0x12E]
+	0x0139598C CBZ X9, 0x13959B0
+	0x01395990 LDR X10, [X8 + 0xB0]
+	0x01395994 ADD X10, X10, 0x8
+	0x01395998 LDUR X11, [X10 - 0x8]
+
+ISIL:
+	001 Move X8, [X0+40]
+	002 Compare X8, 0
+	003 JumpIfEqual {6}
+	004 Move X0, [X8+32]
+	005 Return X0
+	006 Move [X31-16], X30
+	007 Call 0xD21814
+
+Method: System.String get_Encoding()
+
+Disassembly:
+	0x0139599C CMP X11, X1
+	0x013959A0 B.EQ 0x1395C20
+	0x013959A4 SUBS X9, X9, 0x1
+	0x013959A8 ADD X10, X10, 0x10
+	0x013959AC B.NE 0x1395998
+	0x013959B0 MOV X0, X22
+
+ISIL:
+	001 Move X8, [X0+40]
+	002 Compare X8, 0
+	003 JumpIfEqual {6}
+	004 Move X0, [X8+40]
+	005 Return X0
+	006 Move [X31-16], X30
+	007 Call 0xD21814
+
+Method: System.String get_Standalone()
+
+Disassembly:
+	0x013959B4 MOV W2, W31
+	0x013959B8 BL 0xD54F0C
+	0x013959BC B 0x1395C2C
+	0x013959C0 LDR W9, [X10]
+	0x013959C4 ADD W9, W9, 0x5
+	0x013959C8 ADD X8, X8, W9, 0x4, SXTW
+
+ISIL:
+	001 Move X8, [X0+40]
+	002 Compare X8, 0
+	003 JumpIfEqual {6}
+	004 Move X0, [X8+48]
+	005 Return X0
+	006 Move [X31-16], X30
+	007 Call 0xD21814
+

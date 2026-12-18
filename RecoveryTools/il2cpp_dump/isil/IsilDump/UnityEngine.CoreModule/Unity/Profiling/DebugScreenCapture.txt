@@ -1,0 +1,43 @@
+Type: Unity.Profiling.DebugScreenCapture
+
+Method: System.Void set_RawImageDataReference(Unity.Collections.NativeArray`1<System.Byte> value)
+
+Disassembly:
+	0x019F2C5C LDR X0, [X0 + 0x458]
+	0x019F2C60 BL 0xD1D5B4
+
+ISIL:
+	001 Move [X0], X1
+	002 Move [X0+8], X2
+	003 Return 
+
+Method: System.Void set_ImageFormat(UnityEngine.TextureFormat value)
+
+Disassembly:
+	0x019F2C64 ADRP X0, 0x46F000
+	0x019F2C68 LDR X0, [X0 + 0x468]
+
+ISIL:
+	001 Move [X0+16], W1
+	002 Return 
+
+Method: System.Void set_Width(System.Int32 value)
+
+Disassembly:
+	0x019F2C6C BL 0xD1D5B4
+	0x019F2C70 MOVZ W8, 0x1
+
+ISIL:
+	001 Move [X0+20], W1
+	002 Return 
+
+Method: System.Void set_Height(System.Int32 value)
+
+Disassembly:
+	0x019F2C74 STRB W8, [X19 + 0xAF1]
+	0x019F2C78 STP X31, X31, [X31 + 0x10]
+
+ISIL:
+	001 Move [X0+24], W1
+	002 Return 
+

@@ -1,0 +1,95 @@
+Type: UnityEngine.Rendering.DebugUI+HistoryEnumField
+
+Method: System.Func`1<System.Int32>[] get_historyIndexGetter()
+
+Disassembly:
+	0x018FB20C STR W22, [X31 + 0xC]
+	0x018FB210 LDR X0, [X24 + 0x48]
+
+ISIL:
+	001 Move X0, [X0+144]
+	002 Return X0
+
+Method: System.Void set_historyIndexGetter(System.Func`1<System.Int32>[] value)
+
+Disassembly:
+	0x018FB214 BL 0xD1D6F0
+	0x018FB218 MOV X22, X0
+
+ISIL:
+	001 Move [X0+144], X1
+	002 Return 
+
+Method: System.Int32 get_historyDepth()
+
+Disassembly:
+	0x018FB21C CBZ X0, 0x18FB234
+	0x018FB220 LDR X8, [X21]
+	0x018FB224 MOV X0, X22
+	0x018FB228 LDR X1, [X8 + 0x40]
+	0x018FB22C BL 0xD1D6EC
+	0x018FB230 CBZ X0, 0x18FB374
+
+ISIL:
+	001 Move X8, [X0+144]
+	002 Compare X8, 0
+	003 JumpIfEqual {6}
+	004 Move W0, [X8+24]
+	005 Return X0
+	006 Move W0, W31
+	007 Return X0
+
+Method: System.Int32 GetHistoryValue(System.Int32 historyIndex)
+
+Disassembly:
+	0x018FB234 LDR W8, [X21 + 0x18]
+	0x018FB238 ANDS W31, W8, 0xFFFFFFFE
+	0x018FB23C B.EQ 0x18FB370
+	0x018FB240 MOV X0, X19
+	0x018FB244 MOV X1, X31
+	0x018FB248 STR X22, [X21 + 0x28]
+	0x018FB24C BL 0x1A2EEA4
+	0x018FB250 CBZ X0, 0x18FB36C
+	0x018FB254 MOV X1, X31
+	0x018FB258 BL 0x1A37038
+	0x018FB25C MOV X22, X0
+	0x018FB260 CBZ X0, 0x18FB278
+	0x018FB264 LDR X8, [X21]
+	0x018FB268 MOV X0, X22
+	0x018FB26C LDR X1, [X8 + 0x40]
+	0x018FB270 BL 0xD1D6EC
+	0x018FB274 CBZ X0, 0x18FB374
+	0x018FB278 LDR W8, [X21 + 0x18]
+	0x018FB27C CMP W8, 0x2
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X8, [X0+144]
+	003 Compare X8, 0
+	004 JumpIfEqual {19}
+	005 Move W9, [X8+24]
+	006 NotImplemented "Instruction CMP not yet implemented."
+	007 Add X8, X8, W1
+	008 Move X8, [X8+32]
+	009 Compare X8, 0
+	010 JumpIfEqual {19}
+	011 Move X9, [X8+24]
+	012 Move X0, [X8+64]
+	013 Add X1, X31, 12
+	014 Move X2, [X8+40]
+	015 NotImplemented "Instruction BLR not yet implemented."
+	016 Move W0, [X31+12]
+	017 Move X30, [X31+16]
+	018 Return X0
+	019 Call 0xD21814
+	020 Call 0xD2181C
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x018FB280 B.LS 0x18FB370
+
+ISIL:
+	001 Call EnumField..ctor, X0
+	002 Return 
+

@@ -1,0 +1,19 @@
+Type: UnityEngine.Analytics.CustomEventData+BindingsMarshaller
+
+Method: System.IntPtr ConvertToNative(UnityEngine.Analytics.CustomEventData customEventData)
+
+Disassembly:
+	0x01D17144 STP X21, X20, [X19 + 0x18]
+	0x01D17148 ADRP X8, 0x15F000
+	0x01D1714C MOV X0, X21
+	0x01D17150 MOV X1, X20
+	0x01D17154 LDR X8, [X8 + 0x198]
+
+ISIL:
+	001 Compare X0, 0
+	002 JumpIfEqual {5}
+	003 Move X0, [X0+16]
+	004 Return X0
+	005 Move [X31-16], X30
+	006 Call 0xD21814
+

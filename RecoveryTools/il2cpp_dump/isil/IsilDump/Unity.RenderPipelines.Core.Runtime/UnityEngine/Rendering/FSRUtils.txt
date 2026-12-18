@@ -1,0 +1,395 @@
+Type: UnityEngine.Rendering.FSRUtils
+
+Method: System.Void SetEasuConstants(UnityEngine.Rendering.CommandBuffer cmd, UnityEngine.Vector2 inputViewportSizeInPixels, UnityEngine.Vector2 inputImageSizeInPixels, UnityEngine.Vector2 outputImageSizeInPixels)
+
+Disassembly:
+	0x01953220 FMOV S8, S0
+	0x01953224 ADRP X19, 0x707000
+	0x01953228 LDRB W8, [X19 + 0xB0E]
+	0x0195322C CBNZ W8, 0x1953244
+	0x01953230 ADRP X0, 0x4CA000
+	0x01953234 LDR X0, [X0 + 0xB40]
+	0x01953238 BL 0xD1D5B4
+	0x0195323C MOVZ W8, 0x1
+	0x01953240 STRB W8, [X19 + 0xB0E]
+	0x01953244 ADRP X8, 0x4CA000
+	0x01953248 LDR X8, [X8 + 0xB40]
+	0x0195324C LDR X0, [X8]
+	0x01953250 LDR W8, [X0 + 0xE4]
+	0x01953254 CBNZ W8, 0x195325C
+	0x01953258 BL 0xD1D6E8
+	0x0195325C FCVT S0, S8
+	0x01953260 FMOV D1, 2
+	0x01953264 MOV X0, X31
+	0x01953268 BL 0x1298678
+	0x00000000 INVALID
+	0x01953270 BL 0x1952DA4
+	0x01953274 LDP X30, X19, [X31 + 0x10]
+	0x01953278 FADD S0, S0, S8
+	0x0195327C LDR V8, [X31], #0x20
+	0x01953280 RET
+	0x01953284 STR D8, [X31 - 0x10]!
+	0x01953288 STR X30, [X31 + 0x8]
+	0x0195328C FMOV S8, S0
+	0x01953290 BL 0x1952DA4
+	0x01953294 LDR X30, [X31 + 0x8]
+	0x01953298 FSUB S0, S8, S0
+	0x0195329C LDR V8, [X31], #0x10
+	0x019532A0 B 0x1D18940
+	0x019532A4 B 0x1953218
+	0x019532A8 SUB X31, X31, 0xB0
+	0x019532AC STP D11, D10, [X31 + 0x50]
+	0x019532B0 STP D9, D8, [X31 + 0x60]
+	0x019532B4 STR X30, [X31 + 0x70]
+	0x019532B8 STP X24, X23, [X31 + 0x80]
+	0x019532BC STP X22, X21, [X31 + 0x90]
+	0x019532C0 STP X20, X19, [X31 + 0xA0]
+	0x019532C4 MOV W19, W2
+	0x019532C8 CMP W2, 0x7
+	0x019532CC B.HI 0x19533D8
+	0x019532D0 FMOV S9, S3
+	0x019532D4 FMOV S11, S2
+	0x019532D8 MOVZ W8, 0x1
+	0x019532DC FMOV S10, S1
+	0x019532E0 FMOV S8, S0
+	0x019532E4 LSLV W9, W8, W19
+	0x019532E8 MOVZ W10, 0x25
+	0x019532EC LSLV W8, W8, W0
+	0x019532F0 ANDS W31, W9, W10, 0x0
+	0x019532F4 B.NE 0x1953314
+	0x019532F8 MOVZ W9, 0x1
+	0x019532FC MOVZ W10, 0x98
+	0x01953300 LSLV W9, W9, W19
+	0x01953304 ANDS W31, W9, W10, 0x0
+	0x01953308 B.EQ 0x1953324
+	0x0195330C MOVZ W9, 0x19
+	0x01953310 B 0x1953318
+	0x01953314 MOVZ W9, 0x17
+	0x01953318 ANDS W31, W8, W9, 0x0
+	0x0195331C B.NE 0x1953328
+	0x01953320 B 0x19533D8
+	0x01953324 TBZ X8, 0x2, 0x19533D8
+	0x01953328 CMP W19, 0x7
+	0x0195332C B.HI 0x19533D8
+	0x01953330 MOVZ W8, 0x1
+	0x01953334 MOVZ W10, 0x25
+	0x01953338 LSLV W9, W8, W19
+	0x0195333C LSLV W8, W8, W1
+	0x01953340 ANDS W31, W9, W10, 0x0
+	0x01953344 B.NE 0x1953364
+	0x01953348 MOVZ W9, 0x1
+	0x0195334C MOVZ W10, 0x98
+	0x01953350 LSLV W9, W9, W19
+	0x01953354 ANDS W31, W9, W10, 0x0
+	0x01953358 B.EQ 0x19533D4
+	0x0195335C MOVZ W9, 0x19
+	0x01953360 B 0x1953368
+	0x01953364 MOVZ W9, 0x17
+	0x01953368 ANDS W31, W8, W9, 0x0
+	0x0195336C B.EQ 0x19533D8
+	0x01953370 CMP W0, W1
+	0x01953374 B.NE 0x195339C
+	0x01953378 FMOV S0, S8
+	0x0195337C LDP X20, X19, [X31 + 0xA0]
+	0x01953380 LDP X22, X21, [X31 + 0x90]
+	0x01953384 LDR X30, [X31 + 0x70]
+	0x01953388 LDP X24, X23, [X31 + 0x80]
+	0x0195338C LDP D9, D8, [X31 + 0x60]
+	0x01953390 LDP D11, D10, [X31 + 0x50]
+	0x01953394 ADD X31, X31, 0xB0
+	0x01953398 RET
+	0x0195339C CMP W0, 0x1
+
+ISIL:
+	001 Subtract X31, X31, 112
+	002 Move [X31+16], D15
+	003 Move [X31+24], D14
+	004 Move [X31+32], D13
+	005 Move [X31+40], D12
+	006 Move [X31+48], D11
+	007 Move [X31+56], D10
+	008 Move [X31+64], D9
+	009 Move [X31+72], D8
+	010 Move [X31+80], X30
+	011 Move [X31+88], X21
+	012 Move [X31+96], X20
+	013 Move [X31+104], X19
+	014 Move S11, S5
+	015 Move S10, S4
+	016 Move S15, S3
+	017 Move S14, S2
+	018 Move S13, S1
+	019 Move S12, S0
+	020 Move W8, [0x70C6DB]
+	021 Move X20, [0x50DF48]
+	022 Move X19, X0
+	023 Move TEMP, X8
+	024 And TEMP, TEMP, 1
+	025 Compare TEMP, 1
+	026 JumpIfEqual {31}
+	027 Move X0, [0x50DF48]
+	028 Call 0xD215B4
+	029 Move W8, 1
+	030 Move [X21+1755], W8
+	031 Move X0, [X20]
+	032 Move W8, [X0+228]
+	033 Compare W8, 0
+	034 JumpIfNotEqual {36}
+	035 Call 0xD216E8
+	036 Compare X19, 0
+	037 JumpIfEqual {113}
+	038 Move S0, 4
+	039 Move S5, -0.5
+	040 Move X8, [X20]
+	041 Move X0, X19
+	042 Move X2, X31
+	043 Move X8, [X8+184]
+	044 NotImplemented "Instruction FDIV not yet implemented."
+	045 NotImplemented "Instruction MOVI not yet implemented."
+	046 Move W1, [X8]
+	047 NotImplemented "Instruction FDIV not yet implemented."
+	048 Move [X31+8], S0
+	049 Move [X31+16], S1
+	050 Move S0, 2
+	051 NotImplemented "Instruction FDIV not yet implemented."
+	052 Move S0, -1
+	053 NotImplemented "Instruction FDIV not yet implemented."
+	054 NotImplemented "Instruction FDIV not yet implemented."
+	055 Move S0, 1
+	056 Move [X31+4], S1
+	057 NotImplemented "Instruction FDIV not yet implemented."
+	058 NotImplemented "Instruction FDIV not yet implemented."
+	059 Move S0, 0.5
+	060 Multiply S1, S13, S0
+	061 Multiply S0, S12, S0
+	062 NotImplemented "Instruction FDIV not yet implemented."
+	063 NotImplemented "Instruction FDIV not yet implemented."
+	064 Add S3, S2, S5
+	065 NotImplemented "Instruction FDIV not yet implemented."
+	066 Add S2, S4, S5
+	067 NotImplemented "Instruction FDIV not yet implemented."
+	068 Call CommandBuffer.SetGlobalVector, X0, X1, X2
+	069 Move X8, [X20]
+	070 Move S0, S14
+	071 Move S1, S15
+	072 Move S2, S14
+	073 Move S3, S9
+	074 Move X0, X19
+	075 Move X8, [X8+184]
+	076 Move X2, X31
+	077 Move W1, [X8+4]
+	078 Call CommandBuffer.SetGlobalVector, X0, X1, X2
+	079 Move X8, [X20]
+	080 Move S1, S8
+	081 Move S2, S14
+	082 Move S3, S8
+	083 Move S0, [X31+4]
+	084 Move X0, X19
+	085 Move X8, [X8+184]
+	086 Move X2, X31
+	087 Move W1, [X8+8]
+	088 Call CommandBuffer.SetGlobalVector, X0, X1, X2
+	089 Move X8, [X20]
+	090 Move X0, X19
+	091 NotImplemented "Instruction MOVI not yet implemented."
+	092 Move S0, [X31+8]
+	093 Move S1, [X31+12]
+	094 NotImplemented "Instruction MOVI not yet implemented."
+	095 Move X8, [X8+184]
+	096 Move X20, [X31+96]
+	097 Move X19, [X31+104]
+	098 Move X30, [X31+80]
+	099 Move X21, [X31+88]
+	100 Move X2, X31
+	101 Move D9, [X31+64]
+	102 Move D8, [X31+72]
+	103 Move W1, [X8+12]
+	104 Move D11, [X31+48]
+	105 Move D10, [X31+56]
+	106 Move D13, [X31+32]
+	107 Move D12, [X31+40]
+	108 Move D15, [X31+16]
+	109 Move D14, [X31+24]
+	110 Add X31, X31, 112
+	111 Call CommandBuffer.SetGlobalVector, X0, X1, X2
+	112 Return 
+	113 Call 0xD21814
+
+Method: System.Void SetEasuConstants(UnityEngine.Rendering.BaseCommandBuffer cmd, UnityEngine.Vector2 inputViewportSizeInPixels, UnityEngine.Vector2 inputImageSizeInPixels, UnityEngine.Vector2 outputImageSizeInPixels)
+
+Disassembly:
+	0x019533A0 B.LE 0x1953530
+	0x019533A4 CMP W0, 0x2
+	0x019533A8 B.EQ 0x1953558
+	0x019533AC CMP W0, 0x3
+	0x019533B0 B.EQ 0x1953578
+
+ISIL:
+	001 Compare X0, 0
+	002 JumpIfEqual {6}
+	003 Move X0, [X0+16]
+	004 Call FSRUtils.SetEasuConstants, X0, X1, X2, X3
+	005 Return 
+	006 Move [X31-16], X30
+	007 Call 0xD21814
+
+Method: System.Void SetRcasConstants(UnityEngine.Rendering.CommandBuffer cmd, System.Single sharpnessStops = 0.2)
+
+Disassembly:
+	0x019533B4 CMP W0, 0x4
+	0x019533B8 B.NE 0x1953718
+	0x019533BC CMP W1, 0x1
+	0x019533C0 B.GT 0x19535F8
+	0x019533C4 CBZ W1, 0x1953680
+	0x019533C8 CMP W1, 0x1
+	0x019533CC B.EQ 0x1953608
+	0x019533D0 B 0x19536DC
+	0x019533D4 TBNZ X8, 0x2, 0x1953370
+	0x019533D8 ADRP X8, 0x4CC000
+	0x019533DC MOV W24, W0
+	0x019533E0 MOV W23, W1
+	0x019533E4 LDR X8, [X8 + 0xDC8]
+	0x019533E8 MOV X0, X8
+	0x019533EC BL 0xD1D5C8
+	0x019533F0 MOVZ W1, 0x6
+	0x019533F4 BL 0xD1D658
+	0x019533F8 MOV X20, X0
+	0x019533FC BL 0xC44BE4
+	0x01953400 ADRP X0, 0x50A000
+	0x01953404 LDR X0, [X0 + 0x200]
+	0x01953408 BL 0xD1D5C8
+	0x0195340C MOV X2, X0
+	0x01953410 MOV X0, X20
+	0x01953414 MOV X1, X31
+	0x01953418 BL 0xC4762C
+	0x0195341C ADRP X21, 0x50A000
+	0x01953420 LDR X21, [X21 + 0x208]
+	0x01953424 MOV X0, X21
+	0x01953428 BL 0xD1D5C8
+	0x0195342C MOVN X22, 0x0
+	0x01953430 MOV X1, X31
+	0x01953434 STR W24, [X31 + 0x48]
+	0x01953438 STP X0, X22, [X31 + 0x38]
+	0x0195343C ADD X0, X31, 0x38
+	0x01953440 BL 0x12CCEB0
+	0x01953444 MOV X2, X0
+	0x01953448 MOV X0, X20
+	0x0195344C MOVZ W1, 0x1
+	0x01953450 BL 0xC4762C
+	0x01953454 ADRP X0, 0x4D2000
+	0x01953458 LDR X0, [X0 + 0x2A8]
+
+ISIL:
+	001 Move [X31-48], D8
+	002 Move [X31+16], X30
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move S8, S0
+	007 Move W8, [0x70C6DC]
+	008 Move X21, [0x50DF48]
+	009 Move X19, X0
+	010 Move TEMP, X8
+	011 And TEMP, TEMP, 1
+	012 Compare TEMP, 1
+	013 JumpIfEqual {18}
+	014 Move X0, [0x50DF48]
+	015 Call 0xD215B4
+	016 Move W8, 1
+	017 Move [X20+1756], W8
+	018 NotImplemented "Instruction FNEG not yet implemented."
+	019 Call 0x1D1C940
+	020 Move X0, X31
+	021 Move S8, S0
+	022 Call Mathf.FloatToHalf, V0
+	023 Move X8, [X21]
+	024 Move W20, W0
+	025 Move W9, [X8+228]
+	026 Compare W9, 0
+	027 JumpIfNotEqual {30}
+	028 Move X0, X8
+	029 Call 0xD216E8
+	030 Compare X19, 0
+	031 JumpIfEqual {49}
+	032 Move X8, [X21]
+	033 NotImplemented "Instruction BFM not yet implemented."
+	034 Move X0, X19
+	035 Move X30, [X31+16]
+	036 Move X21, [X31+24]
+	037 NotImplemented "Instruction MOVI not yet implemented."
+	038 Move X8, [X8+184]
+	039 Move S1, W20
+	040 NotImplemented "Instruction MOVI not yet implemented."
+	041 Move X20, [X31+32]
+	042 Move X19, [X31+40]
+	043 Move S0, S8
+	044 Move W1, [X8+16]
+	045 Move X2, X31
+	046 Move V8, [X31+48]
+	047 Call CommandBuffer.SetGlobalVector, X0, X1, X2
+	048 Return 
+	049 Call 0xD21814
+
+Method: System.Void SetRcasConstantsLinear(UnityEngine.Rendering.CommandBuffer cmd, System.Single sharpnessLinear = 0.92)
+
+Disassembly:
+	0x0195345C BL 0xD1D5C8
+	0x01953460 MOV X2, X0
+	0x01953464 MOV X0, X20
+	0x01953468 MOVZ W1, 0x2
+	0x0195346C BL 0xC4762C
+
+ISIL:
+	001 Move S1, 1
+	002 Subtract S0, S1, S0
+	003 Move S1, 2.5
+	004 Multiply S0, S0, S1
+	005 Call FSRUtils.SetRcasConstants, X0, V0
+	006 Return 
+
+Method: System.Void SetRcasConstantsLinear(UnityEngine.Rendering.RasterCommandBuffer cmd, System.Single sharpnessLinear = 0.92)
+
+Disassembly:
+	0x01953470 MOV X0, X21
+	0x01953474 BL 0xD1D5C8
+	0x01953478 STP X0, X22, [X31 + 0x20]
+	0x0195347C ADD X0, X31, 0x20
+	0x01953480 MOV X1, X31
+	0x01953484 STR W23, [X31 + 0x30]
+	0x01953488 BL 0x12CCEB0
+	0x0195348C MOV X2, X0
+	0x01953490 MOV X0, X20
+
+ISIL:
+	001 Compare X0, 0
+	002 JumpIfEqual {10}
+	003 Move S1, 1
+	004 Move X0, [X0+16]
+	005 Subtract S0, S1, S0
+	006 Move S1, 2.5
+	007 Multiply S0, S0, S1
+	008 Call FSRUtils.SetRcasConstants, X0, V0
+	009 Return 
+	010 Move [X31-16], X30
+	011 Call 0xD21814
+
+Method: System.Boolean IsSupported()
+
+Disassembly:
+	0x01953494 MOVZ W1, 0x3
+	0x01953498 BL 0xC4762C
+	0x0195349C ADRP X0, 0x50A000
+	0x019534A0 LDR X0, [X0 + 0x210]
+	0x019534A4 BL 0xD1D5C8
+	0x019534A8 MOV X2, X0
+	0x019534AC MOV X0, X20
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, X31
+	003 Call SystemInfo.get_graphicsShaderLevel
+	004 NotImplemented "Instruction CMP not yet implemented."
+	005 NotImplemented "Instruction CSET not yet implemented."
+	006 Move X30, [X31+16]
+	007 Return X0
+

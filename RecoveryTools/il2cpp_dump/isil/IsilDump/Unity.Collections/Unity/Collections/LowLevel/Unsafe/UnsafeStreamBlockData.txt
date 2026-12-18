@@ -1,0 +1,23 @@
+Type: Unity.Collections.LowLevel.Unsafe.UnsafeStreamBlockData
+
+Method: System.Void Free(Unity.Collections.LowLevel.Unsafe.UnsafeStreamBlock* oldBlock)
+
+Disassembly:
+	0x017AE15C LDR X9, [X9 + 0x48]
+	0x017AE160 CBZ X9, 0x17AE4DC
+	0x017AE164 ADRP X26, 0x6A2000
+	0x017AE168 MOV X0, X31
+	0x017AE16C LDR X26, [X26 + 0x1F8]
+	0x017AE170 LDR S8, [X8 + 0x14]
+	0x017AE174 LDR S9, [X10 + 0x14]
+
+ISIL:
+	001 Move W3, [X0]
+	002 Move X0, X1
+	003 Move W1, 4096
+	004 Move X2, X31
+	005 Move W4, 1
+	006 Move W5, 16
+	007 Call Array.Resize, X0, X1, X2, X3, X4, X5
+	008 Return 
+

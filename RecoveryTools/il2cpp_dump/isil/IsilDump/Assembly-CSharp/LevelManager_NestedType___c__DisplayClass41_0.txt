@@ -1,0 +1,47 @@
+Type: LevelManager+<>c__DisplayClass41_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x00E6B578 BL 0xD1D804
+	0x00E6B57C ADRP X8, 0xFB5000
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <OnSceneLoaded>b__0(SceneInfo x)
+
+Disassembly:
+	0x00E6BD78 MOV X2, X31
+	0x00E6BD7C BL 0xE4FD18
+	0x00E6BD80 ADRP X8, 0xFB2000
+	0x00E6BD84 LDR X8, [X8 + 0xA30]
+	0x00E6BD88 LDR X0, [X8]
+	0x00E6BD8C BL 0x104F344
+	0x00E6BD90 CBZ X0, 0xE6C094
+	0x00E6BD94 LDR X0, [X0 + 0x58]
+	0x00E6BD98 CBZ X0, 0xE6C094
+	0x00E6BD9C MOV X1, X31
+	0x00E6BDA0 BL 0xE67138
+	0x00E6BDA4 MOV X0, X19
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Compare X1, 0
+	004 JumpIfEqual {16}
+	005 Move X19, [X1+16]
+	006 Add X0, X0, 16
+	007 Move X1, X31
+	008 Call Scene.get_name, X0
+	009 Move X1, X0
+	010 Move X0, X19
+	011 Move X2, X31
+	012 Move X30, [X31+16]
+	013 Move X19, [X31+24]
+	014 Call String.op_Inequality, X0, X1
+	015 Return X0
+	016 Call 0xD21814
+

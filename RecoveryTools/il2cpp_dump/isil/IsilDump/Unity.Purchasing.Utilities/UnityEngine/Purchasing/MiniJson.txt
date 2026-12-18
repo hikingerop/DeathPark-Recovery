@@ -1,0 +1,46 @@
+Type: UnityEngine.Purchasing.MiniJson
+
+Method: System.String JsonEncode(System.Object json)
+
+Disassembly:
+	0x018D6E80 FCMP S0, S1
+
+ISIL:
+	001 Call Serializer.Serialize, X0
+	002 Return X0
+
+Method: System.Object JsonDecode(System.String json)
+
+Disassembly:
+	0x018D6E88 FCMP S0, 0x0
+	0x018D6E8C FCSEL S0, S2, S1, MI
+	0x018D6E90 STR S0, [X0 + 0x20]
+	0x018D6E94 RET
+	0x018D6E98 LDR W0, [X0 + 0x24]
+	0x018D6E9C RET
+	0x018D6EA0 STR W1, [X0 + 0x24]
+	0x018D6EA4 RET
+	0x018D6EA8 STR D10, [X31 - 0x40]!
+	0x018D6EAC STP D9, D8, [X31 + 0x10]
+	0x018D6EB0 STP X30, X21, [X31 + 0x20]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X1, X31
+	004 Move X19, X0
+	005 Call String.IsNullOrEmpty, X0
+	006 Move TEMP, X0
+	007 And TEMP, TEMP, 1
+	008 Compare TEMP, 1
+	009 JumpIfNotEqual {14}
+	010 Move X0, X31
+	011 Move X30, [X31+16]
+	012 Move X19, [X31+24]
+	013 Return X0
+	014 Move X0, X19
+	015 Move X30, [X31+16]
+	016 Move X19, [X31+24]
+	017 Call Parser.Parse, X0
+	018 Return X0
+

@@ -1,0 +1,19 @@
+Type: UnityEngine.TextCore.Text.TextLib+BindingsMarshaller
+
+Method: System.IntPtr ConvertToNative(UnityEngine.TextCore.Text.TextLib textLib)
+
+Disassembly:
+	0x01B05240 MOV X20, X0
+	0x01B05244 LDRB W8, [X21 + 0x4D8]
+	0x01B05248 TBNZ X8, 0x0, 0x1B0526C
+	0x01B0524C ADRP X0, 0x318000
+	0x01B05250 LDR X0, [X0 + 0xA20]
+
+ISIL:
+	001 Compare X0, 0
+	002 JumpIfEqual {5}
+	003 Move X0, [X0+16]
+	004 Return X0
+	005 Move [X31-16], X30
+	006 Call 0xD21814
+

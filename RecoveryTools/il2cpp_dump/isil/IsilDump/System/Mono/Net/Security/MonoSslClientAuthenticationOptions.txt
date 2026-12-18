@@ -1,0 +1,302 @@
+Type: Mono.Net.Security.MonoSslClientAuthenticationOptions
+
+Method: System.Net.Security.SslClientAuthenticationOptions get_Options()
+
+Disassembly:
+	0x01435374 MOV X0, X19
+	0x01435378 LDR X8, [X8 + 0xA88]
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Boolean get_ServerMode()
+
+Disassembly:
+	0x0143537C LDR X1, [X8]
+	0x01435380 ADRP X8, 0xA09000
+
+ISIL:
+	001 Move W0, W31
+	002 Return X0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x01432754 ADRP X0, 0xA0C000
+	0x01432758 LDR X0, [X0 + 0x640]
+	0x0143275C BL 0xD1D5B4
+	0x01432760 ADRP X0, 0xA0C000
+	0x01432764 LDR X0, [X0 + 0x648]
+	0x01432768 BL 0xD1D5B4
+	0x0143276C ADRP X0, 0xA0C000
+	0x01432770 LDR X0, [X0 + 0x630]
+	0x01432774 BL 0xD1D5B4
+	0x01432778 MOVZ W8, 0x1
+	0x0143277C STRB W8, [X23 + 0xFA6]
+	0x01432780 MOVI V0.2D, 0x0
+	0x01432784 ADRP X23, 0xA0C000
+	0x01432788 STP V0, V0, [X31 + 0x40]
+	0x0143278C LDR X23, [X23 + 0x638]
+	0x01432790 STR V0, [X31 + 0x6]
+	0x01432794 LDR X0, [X22]
+	0x01432798 STR V0, [X31 + 0x3]
+	0x0143279C ADRP X22, 0xA0C000
+	0x014327A0 LDR X22, [X22 + 0x640]
+	0x014327A4 STR V0, [X31 + 0x2]
+	0x014327A8 LDR W8, [X0 + 0xE4]
+	0x014327AC STR X21, [X31 + 0x40]
+	0x014327B0 ADRP X21, 0xA0C000
+	0x014327B4 LDR X21, [X21 + 0x648]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X19, X0
+	006 Move W8, [0xC2AF9B]
+	007 Move X20, [0xA10440]
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0xA10440]
+	013 Call 0xD215B4
+	014 Move W8, 1
+	015 Move [X21+3995], W8
+	016 Move X0, X19
+	017 Move X1, X31
+	018 Call Object..ctor, X0
+	019 Move X0, [X20]
+	020 Call 0xD21804
+	021 Move X1, X31
+	022 Move X20, X0
+	023 Call SslClientAuthenticationOptions..ctor, X0
+	024 Move [X19+24], X20
+	025 Move X20, [X31+16]
+	026 Move X19, [X31+24]
+	027 Move X30, [X31+32]
+	028 Move X21, [X31+40]
+	029 Return 
+
+Method: System.Void set_CertificateRevocationCheckMode(System.Security.Cryptography.X509Certificates.X509RevocationMode value)
+
+Disassembly:
+	0x01435384 LDR X8, [X8 + 0x810]
+	0x01435388 LDR X3, [X24]
+	0x0143538C LDR X2, [X8]
+	0x01435390 BL 0xFC4078
+	0x01435394 ADRP X8, 0xA09000
+	0x01435398 MOV X0, X19
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X2, X31
+	005 Call SslClientAuthenticationOptions.set_CertificateRevocationCheckMode, X0, X1
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Void set_EncryptionPolicy(System.Net.Security.EncryptionPolicy value)
+
+Disassembly:
+	0x0143539C LDR X8, [X8 + 0x8B8]
+	0x014353A0 LDR X1, [X8]
+	0x014353A4 ADRP X8, 0xA09000
+	0x014353A8 LDR X8, [X8 + 0x7F8]
+	0x014353AC LDR X3, [X24]
+	0x014353B0 LDR X2, [X8]
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X2, X31
+	005 Call SslClientAuthenticationOptions.set_EncryptionPolicy, X0, X1
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0xD21814
+
+Method: System.Security.Authentication.SslProtocols get_EnabledSslProtocols()
+
+Disassembly:
+	0x014353B4 BL 0xFC4078
+	0x014353B8 ADRP X8, 0xA09000
+	0x014353BC MOV X0, X19
+	0x014353C0 LDR X8, [X8 + 0x7D0]
+	0x014353C4 LDR X1, [X8]
+	0x014353C8 ADRP X8, 0xA09000
+
+ISIL:
+	001 Move X8, [X0+24]
+	002 Compare X8, 0
+	003 JumpIfEqual {6}
+	004 Move W0, [X8+24]
+	005 Return X0
+	006 Move [X31-16], X30
+	007 Call 0xD21814
+
+Method: System.Void set_EnabledSslProtocols(System.Security.Authentication.SslProtocols value)
+
+Disassembly:
+	0x014353CC LDR X8, [X8 + 0xCE8]
+	0x014353D0 LDR X3, [X24]
+	0x014353D4 LDR X2, [X8]
+	0x014353D8 BL 0xFC4078
+	0x014353DC ADRP X8, 0xA09000
+	0x014353E0 MOV X0, X19
+
+ISIL:
+	001 Move X8, [X0+24]
+	002 Compare X8, 0
+	003 JumpIfEqual {6}
+	004 Move [X8+24], W1
+	005 Return 
+	006 Move [X31-16], X30
+	007 Call 0xD21814
+
+Method: System.String get_TargetHost()
+
+Disassembly:
+	0x014353E4 LDR X8, [X8 + 0xC20]
+	0x014353E8 LDR X1, [X8]
+	0x014353EC ADRP X8, 0xA09000
+	0x014353F0 LDR X8, [X8 + 0x958]
+	0x014353F4 LDR X3, [X24]
+	0x014353F8 LDR X2, [X8]
+
+ISIL:
+	001 Move X8, [X0+24]
+	002 Compare X8, 0
+	003 JumpIfEqual {6}
+	004 Move X0, [X8+32]
+	005 Return X0
+	006 Move [X31-16], X30
+	007 Call 0xD21814
+
+Method: System.Void set_TargetHost(System.String value)
+
+Disassembly:
+	0x014353FC BL 0xFC4078
+	0x01435400 ADRP X8, 0xA09000
+	0x01435404 MOV X0, X19
+	0x01435408 LDR X8, [X8 + 0x9D8]
+	0x0143540C LDR X1, [X8]
+	0x01435410 ADRP X8, 0x9F7000
+
+ISIL:
+	001 Move X8, [X0+24]
+	002 Compare X8, 0
+	003 JumpIfEqual {6}
+	004 Move [X8+32], X1
+	005 Return 
+	006 Move [X31-16], X30
+	007 Call 0xD21814
+
+Method: System.Boolean get_ClientCertificateRequired()
+
+Disassembly:
+	0x01435414 LDR X8, [X8 + 0x8F0]
+	0x01435418 LDR X3, [X24]
+	0x0143541C LDR X2, [X8]
+	0x01435420 BL 0xFC4078
+	0x01435424 ADRP X8, 0xA09000
+	0x01435428 MOV X0, X19
+	0x0143542C LDR X8, [X8 + 0x8B0]
+	0x01435430 LDR X1, [X8]
+	0x01435434 ADRP X8, 0xA09000
+	0x01435438 LDR X8, [X8 + 0xC18]
+	0x0143543C LDR X3, [X24]
+	0x01435440 LDR X2, [X8]
+	0x01435444 BL 0xFC4078
+	0x01435448 ADRP X8, 0xA09000
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X0, [0x9EC9F0]
+	004 Call 0xD215C8
+	005 Call 0xD21804
+	006 Move X1, X31
+	007 Move X19, X0
+	008 Call NotSupportedException..ctor, X0
+	009 Move X0, [0xA0D528]
+	010 Call 0xD215C8
+	011 Move X1, X0
+	012 Move X0, X19
+	013 Call 0xD216D8
+
+Method: System.Security.Cryptography.X509Certificates.X509CertificateCollection get_ClientCertificates()
+
+Disassembly:
+	0x0143544C MOV X0, X19
+	0x01435450 LDR X8, [X8 + 0x7E8]
+	0x01435454 LDR X1, [X8]
+	0x01435458 ADRP X8, 0xA09000
+	0x0143545C LDR X8, [X8 + 0xB00]
+	0x01435460 LDR X3, [X24]
+
+ISIL:
+	001 Move X8, [X0+24]
+	002 Compare X8, 0
+	003 JumpIfEqual {6}
+	004 Move X0, [X8+40]
+	005 Return X0
+	006 Move [X31-16], X30
+	007 Call 0xD21814
+
+Method: System.Void set_ClientCertificates(System.Security.Cryptography.X509Certificates.X509CertificateCollection value)
+
+Disassembly:
+	0x01435464 LDR X2, [X8]
+	0x01435468 BL 0xFC4078
+	0x0143546C ADRP X8, 0xA09000
+	0x01435470 MOV X0, X19
+	0x01435474 LDR X8, [X8 + 0xC78]
+	0x01435478 LDR X1, [X8]
+
+ISIL:
+	001 Move X8, [X0+24]
+	002 Compare X8, 0
+	003 JumpIfEqual {6}
+	004 Move [X8+40], X1
+	005 Return 
+	006 Move [X31-16], X30
+	007 Call 0xD21814
+
+Method: System.Security.Cryptography.X509Certificates.X509Certificate get_ServerCertificate()
+
+Disassembly:
+	0x0143547C ADRP X8, 0xA09000
+	0x01435480 LDR X8, [X8 + 0x8E8]
+	0x01435484 LDR X3, [X24]
+	0x01435488 LDR X2, [X8]
+	0x0143548C BL 0xFC4078
+	0x01435490 ADRP X8, 0xA09000
+	0x01435494 MOV X0, X19
+	0x01435498 LDR X8, [X8 + 0xA48]
+	0x0143549C LDR X1, [X8]
+	0x014354A0 ADRP X8, 0xA09000
+	0x014354A4 LDR X8, [X8 + 0x988]
+	0x014354A8 LDR X3, [X24]
+	0x014354AC LDR X2, [X8]
+	0x014354B0 BL 0xFC4078
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X0, [0x9EC9F0]
+	004 Call 0xD215C8
+	005 Call 0xD21804
+	006 Move X1, X31
+	007 Move X19, X0
+	008 Call NotSupportedException..ctor, X0
+	009 Move X0, [0xA0D530]
+	010 Call 0xD215C8
+	011 Move X1, X0
+	012 Move X0, X19
+	013 Call 0xD216D8
+

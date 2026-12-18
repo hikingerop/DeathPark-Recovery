@@ -1,0 +1,111 @@
+Type: Unity.Hierarchy.HierarchyViewNodesEnumerable
+
+Method: System.Void .ctor(Unity.Hierarchy.HierarchyViewModel viewModel, Unity.Hierarchy.HierarchyNodeFlags flags, Unity.Hierarchy.HierarchyViewNodesEnumerable+Predicate predicate)
+
+Disassembly:
+	0x01A791F0 STP X20, X19, [X31 + 0x20]
+	0x01A791F4 CBZ X0, 0x1A7924C
+	0x01A791F8 LDR X21, [X0 + 0x10]
+	0x01A791FC MOV W19, W2
+	0x01A79200 MOV X20, X1
+	0x01A79204 CBNZ X21, 0x1A79210
+	0x01A79208 MOV X1, X31
+	0x01A7920C BL 0x1A3A2E4
+	0x01A79210 ADRP X22, 0x5E6000
+	0x01A79214 LDR X3, [X22 + 0x5B0]
+	0x01A79218 CBNZ X3, 0x1A79230
+	0x01A7921C ADRP X0, 0xFFFFFFFFFEBB5000
+	0x01A79220 ADD X0, X0, 0x6F
+	0x01A79224 BL 0xD1D578
+	0x01A79228 MOV X3, X0
+	0x01A7922C STR X0, [X22 + 0x5B0]
+	0x01A79230 MOV X0, X21
+	0x01A79234 MOV X1, X20
+	0x01A79238 MOV W2, W19
+	0x01A7923C LDP X20, X19, [X31 + 0x20]
+	0x01A79240 LDP X22, X21, [X31 + 0x10]
+	0x01A79244 LDR X30, [X31], #0x30
+	0x01A79248 BR X3
+	0x01A7924C BL 0xD1D814
+	0x01A79250 B 0x1A79254
+	0x01A79254 STP X30, X23, [X31 - 0x30]!
+	0x01A79258 STP X22, X21, [X31 + 0x10]
+	0x01A7925C STP X20, X19, [X31 + 0x20]
+	0x01A79260 CBZ X0, 0x1A792C0
+	0x01A79264 LDR X22, [X0 + 0x10]
+	0x01A79268 MOV W20, W3
+	0x01A7926C MOV W19, W2
+	0x01A79270 MOV X21, X1
+	0x01A79274 CBNZ X22, 0x1A79280
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Compare X1, 0
+	004 Invalid "Jump target not found in method."
+	005 Move [X0], X1
+	006 Compare X3, 0
+	007 Invalid "Jump target not found in method."
+	008 Move [X0+8], X3
+	009 Move [X0+16], W2
+	010 Move X30, [X31+16]
+	011 Move X19, [X31+24]
+	012 Return 
+	013 Move X0, [0x3AEB50]
+	014 Call 0xD215C8
+	015 Call 0xD21804
+	016 Move X19, X0
+	017 Move X0, [0x3EE680]
+	018 Move X0, [0x3AEB50]
+	019 Call 0xD215C8
+	020 Call 0xD21804
+	021 Move X19, X0
+	022 Move X0, [0x3B01C8]
+	023 Call 0xD215C8
+	024 Move X1, X0
+	025 Move X0, X19
+	026 Move X2, X31
+	027 Call ArgumentNullException..ctor, X0, X1
+	028 Move X0, [0x3EE688]
+	029 Call 0xD215C8
+	030 Move X1, X0
+	031 Move X0, X19
+	032 Call 0xD216D8
+
+Method: Unity.Hierarchy.HierarchyViewNodesEnumerable+Enumerator GetEnumerator()
+
+Disassembly:
+	0x01A79278 MOV X1, X31
+	0x01A7927C BL 0x1A3A2E4
+	0x01A79280 ADRP X23, 0x5E6000
+	0x01A79284 LDR X4, [X23 + 0x5B8]
+	0x01A79288 CBNZ X4, 0x1A792A0
+	0x01A7928C ADRP X0, 0xFFFFFFFFFEBC1000
+	0x01A79290 ADD X0, X0, 0x541
+	0x01A79294 BL 0xD1D578
+	0x01A79298 MOV X4, X0
+	0x01A7929C STR X0, [X23 + 0x5B8]
+	0x01A792A0 AND W3, W20, 0x1
+	0x01A792A4 MOV X0, X22
+	0x01A792A8 MOV X1, X21
+	0x01A792AC MOV W2, W19
+	0x01A792B0 LDP X20, X19, [X31 + 0x20]
+
+ISIL:
+	001 Subtract X31, X31, 48
+	002 Move [X31+32], X30
+	003 NotImplemented "Instruction MOVI not yet implemented."
+	004 Move V1, [X0]
+	005 Move X9, [X0+16]
+	006 Add X1, X31, 0
+	007 Move X0, X8
+	008 Move [X31], V1
+	009 Move [X31+16], X9
+	010 Move [X8], V0
+	011 Move [X8+8], V0
+	012 Move [X8+2], V0
+	013 Call Enumerator..ctor, X0, X1
+	014 Move X30, [X31+32]
+	015 Add X31, X31, 48
+	016 Return X0
+

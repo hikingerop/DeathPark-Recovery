@@ -1,0 +1,63 @@
+Type: System.Xml.Schema.XmlSchemaCollectionNode
+
+Method: System.Void set_NamespaceURI(System.String value)
+
+Disassembly:
+	0x015BB090 STR X1, [X0 + 0x18]
+	0x015BB094 RET
+
+ISIL:
+	001 Move [X0+16], X1
+	002 Return 
+
+Method: System.Xml.Schema.SchemaInfo get_SchemaInfo()
+
+Disassembly:
+	0x015BB098 LDR X0, [X0 + 0x28]
+	0x015BB09C RET
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Void set_SchemaInfo(System.Xml.Schema.SchemaInfo value)
+
+Disassembly:
+	0x015BB0A0 STR X1, [X0 + 0x28]
+	0x015BB0A4 RET
+
+ISIL:
+	001 Move [X0+24], X1
+	002 Return 
+
+Method: System.Xml.Schema.XmlSchema get_Schema()
+
+Disassembly:
+	0x015BB0A8 STR X1, [X0 + 0x20]
+	0x015BB0AC RET
+
+ISIL:
+	001 Move X0, [X0+32]
+	002 Return X0
+
+Method: System.Void set_Schema(System.Xml.Schema.XmlSchema value)
+
+Disassembly:
+	0x015BB0B0 RET
+	0x015BB0B4 RET
+
+ISIL:
+	001 Move [X0+32], X1
+	002 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x015BAF38 MOVZ W9, 0x28
+	0x015BAF3C CSEL X8, X9, X8, EQ
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

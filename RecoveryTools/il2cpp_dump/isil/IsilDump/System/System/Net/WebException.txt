@@ -1,0 +1,434 @@
+Type: System.Net.WebException
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x01763DE4 BL 0xD1D630
+	0x01763DE8 MOV X0, X19
+	0x01763DEC LDP X20, X19, [X31 + 0x30]
+	0x01763DF0 LDR X30, [X31 + 0x20]
+
+ISIL:
+	001 Move W8, 16
+	002 Move X1, X31
+	003 Move [X0+140], W8
+	004 Call InvalidOperationException..ctor, X0
+	005 Return 
+
+Method: System.Void .ctor(System.String message)
+
+Disassembly:
+	0x01755A30 STR W8, [X21 + 0x18]
+	0x01755A34 CBNZ X20, 0x1755AA4
+	0x01755A38 B 0x1755E20
+	0x01755A3C CBZ X0, 0x1755E20
+	0x01755A40 LDR X8, [X0 + 0x18]
+
+ISIL:
+	001 Move W8, 16
+	002 Move X2, X31
+	003 Move X3, X31
+	004 Move [X0+140], W8
+	005 Call InvalidOperationException..ctor, X0, X1, X2
+	006 Return 
+
+Method: System.Void .ctor(System.String message, System.Exception innerException)
+
+Disassembly:
+	0x017601FC STRB W8, [X20 + 0x82B]
+	0x01760200 LDR X0, [X21]
+	0x01760204 MOVZ W1, 0x15
+	0x01760208 BL 0xD1D658
+
+ISIL:
+	001 Move W8, 16
+	002 Move X3, X31
+	003 Move [X0+140], W8
+	004 Call InvalidOperationException..ctor, X0, X1, X2
+	005 Return 
+
+Method: System.Void .ctor(System.String message, System.Net.WebExceptionStatus status)
+
+Disassembly:
+	0x01756E70 MOVZ W1, 0x3
+	0x01756E74 MOV X2, X31
+	0x01756E78 BL 0x113EBCC
+	0x01756E7C AND W8, W0, 0xFFFF
+	0x01756E80 CMP W8, 0x20
+
+ISIL:
+	001 Move W4, W2
+	002 Move X2, X31
+	003 Move X3, X31
+	004 Move X5, X31
+	005 Call WebException..ctor, X0, X1, X2, X3, X4, X5
+	006 Return 
+
+Method: System.Void .ctor(System.String message, System.Net.WebExceptionStatus status, System.Net.WebExceptionInternalStatus internalStatus, System.Exception innerException)
+
+Disassembly:
+	0x01763DF4 ADD X31, X31, 0x40
+	0x01763DF8 RET
+	0x01763DFC MOV X0, X19
+	0x01763E00 BL 0xD1D80C
+	0x01763E04 B 0x1763E14
+	0x01763E08 B 0x1763E14
+	0x01763E0C B 0x1763E14
+
+ISIL:
+	001 Move W8, W2
+	002 Move W6, W3
+	003 Move X2, X31
+	004 Move X3, X4
+	005 Move W4, W8
+	006 Move X5, X31
+	007 Call WebException..ctor, X0, X1, X2, X3, X4, X5, X6
+	008 Return 
+
+Method: System.Void .ctor(System.String message, System.Exception innerException, System.Net.WebExceptionStatus status, System.Net.WebResponse response)
+
+Disassembly:
+	0x0175522C LDR X0, [X0 + 0xED0]
+	0x01755230 BL 0xD1D5B4
+	0x01755234 ADRP X0, 0x6F8000
+	0x01755238 LDR X0, [X0 + 0xED8]
+	0x0175523C BL 0xD1D5B4
+
+ISIL:
+	001 Move X5, X4
+	002 Move W4, W3
+	003 Move X3, X2
+	004 Move X2, X31
+	005 Call WebException..ctor, X0, X1, X2, X3, X4, X5
+	006 Return 
+
+Method: System.Void .ctor(System.String message, System.String data, System.Exception innerException, System.Net.WebExceptionStatus status, System.Net.WebResponse response)
+
+Disassembly:
+	0x01763E28 LDR X19, [X0]
+	0x01763E2C STR X19, [X31]
+	0x01763E30 BL 0x1D18620
+	0x01763E34 LDR X8, [X31 + 0x8]
+	0x01763E38 B 0x1763DAC
+	0x01763E3C MOV X19, X0
+	0x01763E40 ADD X0, X31, 0x0
+	0x01763E44 BL 0xC46000
+	0x01763E48 MOV X0, X19
+	0x01763E4C BL 0xE09EDC
+	0x01763E50 BL 0xC44470
+	0x01763E54 STR X30, [X31 - 0x20]!
+	0x01763E58 STP X20, X19, [X31 + 0x10]
+	0x01763E5C ADRP X20, 0x8F7000
+	0x01763E60 ADRP X19, 0x6EB000
+	0x01763E64 LDRB W8, [X20 + 0x850]
+	0x01763E68 LDR X19, [X19 + 0x178]
+	0x01763E6C TBNZ X8, 0x0, 0x1763E9C
+	0x01763E70 ADRP X0, 0x6EB000
+	0x01763E74 LDR X0, [X0 + 0x518]
+	0x01763E78 BL 0xD1D5B4
+	0x01763E7C ADRP X0, 0x6EB000
+	0x01763E80 LDR X0, [X0 + 0x178]
+	0x01763E84 BL 0xD1D5B4
+	0x01763E88 ADRP X0, 0x6BC000
+	0x01763E8C LDR X0, [X0 + 0x6B8]
+	0x01763E90 BL 0xD1D5B4
+	0x01763E94 MOVZ W8, 0x1
+	0x01763E98 STRB W8, [X20 + 0x850]
+	0x01763E9C LDR X0, [X19]
+	0x01763EA0 ADRP X20, 0x6BC000
+	0x01763EA4 ADRP X19, 0x6EB000
+	0x01763EA8 LDR X20, [X20 + 0x6B8]
+	0x01763EAC LDR W8, [X0 + 0xE4]
+	0x01763EB0 LDR X19, [X19 + 0x518]
+	0x01763EB4 CBNZ W8, 0x1763EBC
+	0x01763EB8 BL 0xD1D6E8
+	0x01763EBC MOVZ W0, 0x86A0
+	0x01763EC0 MOV X1, X31
+	0x01763EC4 MOVK W0, 0x10000
+	0x01763EC8 BL 0x1767494
+	0x01763ECC LDR X8, [X20]
+	0x01763ED0 LDR X9, [X8 + 0xB8]
+	0x01763ED4 LDR X8, [X19]
+	0x01763ED8 STR X0, [X9 + 0x10]
+	0x01763EDC MOV X0, X8
+	0x01763EE0 BL 0xD1D804
+	0x01763EE4 MOV X1, X31
+	0x01763EE8 MOV X19, X0
+	0x01763EEC BL 0x176427C
+	0x01763EF0 LDR X8, [X20]
+	0x01763EF4 LDR X8, [X8 + 0xB8]
+	0x01763EF8 STR X19, [X8 + 0x18]
+	0x01763EFC LDP X20, X19, [X31 + 0x10]
+	0x01763F00 LDR X30, [X31], #0x20
+	0x01763F04 RET
+
+ISIL:
+	001 Move [X31-64], X30
+	002 Move [X31-56], X25
+	003 Move [X31+16], X24
+	004 Move [X31+24], X23
+	005 Move [X31+32], X22
+	006 Move [X31+40], X21
+	007 Move [X31+48], X20
+	008 Move [X31+56], X19
+	009 Move X19, X5
+	010 Move W20, W4
+	011 Move W8, [0x8FB828]
+	012 Move X21, X3
+	013 Move X24, X2
+	014 Move X23, X1
+	015 Move X22, X0
+	016 Move TEMP, X8
+	017 And TEMP, TEMP, 1
+	018 Compare TEMP, 1
+	019 JumpIfEqual {28}
+	020 Move X0, [0x6C5E90]
+	021 Call 0xD215B4
+	022 Move X0, [0x6EF2A8]
+	023 Call 0xD215B4
+	024 Move X0, [0x6C06E8]
+	025 Call 0xD215B4
+	026 Move W8, 1
+	027 Move [X25+2088], W8
+	028 Move W8, 16
+	029 Move [X22+140], W8
+	030 Compare X24, 0
+	031 Invalid "Jump target not found in method."
+	032 Move X1, X24
+	033 Move X8, [0x6EF2A8]
+	034 Move X9, [0x6C5E90]
+	035 Move X3, X31
+	036 Move X0, [X8]
+	037 Move X2, [X9]
+	038 Call String.Concat, X0, X1, X2
+	039 Move X1, X0
+	040 Move X8, [0x6C06E8]
+	041 Move X1, [X8]
+	042 Move X0, X23
+	043 Move X2, X31
+	044 Call String.Concat, X0, X1
+	045 Move X1, X0
+	046 Move X0, X22
+	047 Move X2, X21
+	048 Move X3, X31
+	049 Call InvalidOperationException..ctor, X0, X1, X2
+	050 Move [X22+140], W20
+	051 Move X24, [X31+16]
+	052 Move X23, [X31+24]
+	053 Move [X22+144], X19
+	054 Move X20, [X31+48]
+	055 Move X19, [X31+56]
+	056 Move X22, [X31+32]
+	057 Move X21, [X31+40]
+	058 Move X30, [X31+64]
+	059 Move X25, [X31+72]
+	060 Return 
+
+Method: System.Void .ctor(System.String message, System.Exception innerException, System.Net.WebExceptionStatus status, System.Net.WebResponse response, System.Net.WebExceptionInternalStatus internalStatus)
+
+Disassembly:
+	0x01763E10 B 0x1763E14
+	0x01763E14 MOV X19, X0
+	0x01763E18 CMP W1, 0x1
+	0x01763E1C B.NE 0x1763E40
+	0x01763E20 MOV X0, X19
+	0x01763E24 BL 0x1D18610
+
+ISIL:
+	001 Move W6, W5
+	002 Move X5, X4
+	003 Move W4, W3
+	004 Move X3, X2
+	005 Move X2, X31
+	006 Call WebException..ctor, X0, X1, X2, X3, X4, X5, X6
+	007 Return 
+
+Method: System.Void .ctor(System.String message, System.String data, System.Exception innerException, System.Net.WebExceptionStatus status, System.Net.WebResponse response, System.Net.WebExceptionInternalStatus internalStatus)
+
+Disassembly:
+	0x01763F08 STR X30, [X31 - 0x30]!
+	0x01763F0C STP X22, X21, [X31 + 0x10]
+	0x01763F10 STP X20, X19, [X31 + 0x20]
+	0x01763F14 ADRP X21, 0x8F7000
+	0x01763F18 ADRP X22, 0x6E4000
+	0x01763F1C ADRP X20, 0x6E4000
+	0x01763F20 LDRB W8, [X21 + 0x851]
+	0x01763F24 LDR X22, [X22 + 0x290]
+	0x01763F28 LDR X20, [X20 + 0x278]
+	0x01763F2C MOV X19, X0
+	0x01763F30 TBNZ X8, 0x0, 0x1763F6C
+	0x01763F34 ADRP X0, 0x6E4000
+	0x01763F38 LDR X0, [X0 + 0x270]
+	0x01763F3C BL 0xD1D5B4
+	0x01763F40 ADRP X0, 0x6E4000
+	0x01763F44 LDR X0, [X0 + 0x278]
+	0x01763F48 BL 0xD1D5B4
+	0x01763F4C ADRP X0, 0x6E4000
+	0x01763F50 LDR X0, [X0 + 0x280]
+	0x01763F54 BL 0xD1D5B4
+	0x01763F58 ADRP X0, 0x6E4000
+	0x01763F5C LDR X0, [X0 + 0x290]
+	0x01763F60 BL 0xD1D5B4
+	0x01763F64 MOVZ W8, 0x1
+	0x01763F68 STRB W8, [X21 + 0x851]
+	0x01763F6C LDR X0, [X22]
+	0x01763F70 BL 0x1062AF4
+	0x01763F74 LDR X8, [X20]
+	0x01763F78 MOV X20, X0
+	0x01763F7C MOV X0, X8
+	0x01763F80 BL 0xD1D804
+	0x01763F84 CBZ X19, 0x1763FF8
+	0x01763F88 LDR X8, [X19]
+	0x01763F8C ADRP X22, 0x6E4000
+	0x01763F90 MOV X1, X19
+	0x01763F94 LDR X22, [X22 + 0x270]
+	0x01763F98 MOV X3, X31
+	0x01763F9C MOV X21, X0
+	0x01763FA0 LDR X2, [X8 + 0x2A0]
+	0x01763FA4 BL 0xFF0644
+	0x01763FA8 LDR X0, [X22]
+	0x01763FAC BL 0xD1D804
+	0x01763FB0 LDR X8, [X19]
+	0x01763FB4 MOV X1, X19
+	0x01763FB8 MOV X3, X31
+	0x01763FBC MOV X22, X0
+	0x01763FC0 LDR X2, [X8 + 0x2B0]
+	0x01763FC4 BL 0xFF052C
+	0x01763FC8 CBZ X20, 0x1763FF8
+	0x01763FCC ADRP X8, 0x6E4000
+	0x01763FD0 MOV X0, X20
+	0x01763FD4 MOV X1, X21
+	0x01763FD8 LDR X8, [X8 + 0x280]
+	0x01763FDC MOV X2, X22
+	0x01763FE0 MOV X3, X31
+	0x01763FE4 LDP X20, X19, [X31 + 0x20]
+	0x01763FE8 LDP X22, X21, [X31 + 0x10]
+	0x01763FEC LDR X4, [X8]
+	0x01763FF0 LDR X30, [X31], #0x30
+	0x01763FF4 B 0x1060FAC
+
+ISIL:
+	001 Move [X31-80], X30
+	002 Move [X31+16], X26
+	003 Move [X31+24], X25
+	004 Move [X31+32], X24
+	005 Move [X31+40], X23
+	006 Move [X31+48], X22
+	007 Move [X31+56], X21
+	008 Move [X31+64], X20
+	009 Move [X31+72], X19
+	010 Move W19, W6
+	011 Move X20, X5
+	012 Move W8, [0x8FB829]
+	013 Move W21, W4
+	014 Move X23, X3
+	015 Move X25, X2
+	016 Move X24, X1
+	017 Move X22, X0
+	018 Move TEMP, X8
+	019 And TEMP, TEMP, 1
+	020 Compare TEMP, 1
+	021 JumpIfEqual {30}
+	022 Move X0, [0x6C5E90]
+	023 Call 0xD215B4
+	024 Move X0, [0x6EF2A8]
+	025 Call 0xD215B4
+	026 Move X0, [0x6C06E8]
+	027 Call 0xD215B4
+	028 Move W8, 1
+	029 Move [X26+2089], W8
+	030 Move W8, 16
+	031 Move [X22+140], W8
+	032 Compare X25, 0
+	033 Invalid "Jump target not found in method."
+	034 Move X1, X25
+	035 Move X8, [0x6EF2A8]
+	036 Move X9, [0x6C5E90]
+	037 Move X3, X31
+	038 Move X0, [X8]
+	039 Move X2, [X9]
+	040 Call String.Concat, X0, X1, X2
+	041 Move X1, X0
+	042 Move X8, [0x6C06E8]
+	043 Move X1, [X8]
+	044 Move X0, X24
+	045 Move X2, X31
+	046 Call String.Concat, X0, X1
+	047 Move X1, X0
+	048 Move X0, X22
+	049 Move X2, X23
+	050 Move X3, X31
+	051 Call InvalidOperationException..ctor, X0, X1, X2
+	052 Move [X22+140], W21
+	053 Move X24, [X31+32]
+	054 Move X23, [X31+40]
+	055 Move [X22+144], X20
+	056 Move X26, [X31+16]
+	057 Move X25, [X31+24]
+	058 Move [X22+152], W19
+	059 Move X20, [X31+64]
+	060 Move X19, [X31+72]
+	061 Move X22, [X31+48]
+	062 Move X21, [X31+56]
+	063 Move X30, [X31+80]
+	064 Return 
+
+Method: System.Void .ctor(System.Runtime.Serialization.SerializationInfo serializationInfo, System.Runtime.Serialization.StreamingContext streamingContext)
+
+Disassembly:
+	0x01763FF8 BL 0xD1D814
+	0x01763FFC STR X30, [X31 - 0x30]!
+	0x01764000 STP X22, X21, [X31 + 0x10]
+	0x01764004 STP X20, X19, [X31 + 0x20]
+
+ISIL:
+	001 Move W8, 16
+	002 Move X4, X31
+	003 Move [X0+140], W8
+	004 Call InvalidOperationException..ctor, X0, X1, X2
+	005 Return 
+
+Method: System.Void System.Runtime.Serialization.ISerializable.GetObjectData(System.Runtime.Serialization.SerializationInfo serializationInfo, System.Runtime.Serialization.StreamingContext streamingContext)
+
+Disassembly:
+	0x01764008 LDR X8, [X2 + 0x38]
+	0x0176400C MOV X19, X2
+	0x01764010 MOV X20, X1
+
+ISIL:
+	001 Move X8, [X0]
+	002 Move X5, [X8+488]
+	003 Move X4, [X8+496]
+	004 CallNoReturn X5
+
+Method: System.Void GetObjectData(System.Runtime.Serialization.SerializationInfo serializationInfo, System.Runtime.Serialization.StreamingContext streamingContext)
+
+Disassembly:
+	0x01764014 MOV X21, X0
+	0x01764018 CBNZ X8, 0x176403C
+
+ISIL:
+	001 Move X4, X31
+	002 Call Exception.GetObjectData, X0, X1, X2
+	003 Return 
+
+Method: System.Net.WebExceptionStatus get_Status()
+
+Disassembly:
+	0x0176401C ADRP X0, 0x78C000
+	0x01764020 ADD X0, X0, 0x598
+
+ISIL:
+	001 Move W0, [X0+140]
+	002 Return X0
+
+Method: System.Net.WebResponse get_Response()
+
+Disassembly:
+	0x01764024 BL 0xD1D5B4
+	0x01764028 LDR X8, [X19 + 0x38]
+
+ISIL:
+	001 Move X0, [X0+144]
+	002 Return X0
+

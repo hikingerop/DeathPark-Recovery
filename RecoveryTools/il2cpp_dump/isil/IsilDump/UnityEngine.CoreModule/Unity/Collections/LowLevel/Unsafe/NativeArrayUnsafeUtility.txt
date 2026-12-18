@@ -1,0 +1,30 @@
+Type: Unity.Collections.LowLevel.Unsafe.NativeArrayUnsafeUtility
+
+Method: Unity.Collections.NativeArray`1<T> ConvertExistingDataToNativeArray(System.Void* dataPointer, System.Int32 length, Unity.Collections.Allocator allocator)
+
+Disassembly:
+	0x00F450AC ADD X29, X31, 0x0
+	0x00F450B0 SUB X31, X31, 0x30
+	0x00F450B4 MRS X22, 0xC000
+
+ISIL:
+	001 Move W8, W1
+	002 Or X1, X8, X2
+	003 Return X0
+
+Method: System.Void* GetUnsafePtr(Unity.Collections.NativeArray`1<T> nativeArray)
+
+Disassembly:
+	0x00F450B8 MOV X20, X1
+
+ISIL:
+	001 Return X0
+
+Method: System.Void* GetUnsafeReadOnlyPtr(Unity.Collections.NativeArray`1<T> nativeArray)
+
+Disassembly:
+	0x00F450BC MOV X19, X0
+
+ISIL:
+	001 Return X0
+

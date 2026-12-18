@@ -1,0 +1,289 @@
+Type: System.Linq.Expressions.LoopExpression
+
+Method: System.Void .ctor(System.Linq.Expressions.Expression body, System.Linq.Expressions.LabelTarget break, System.Linq.Expressions.LabelTarget continue)
+
+Disassembly:
+	0x013DA838 LDR X19, [X19 + 0x3E8]
+	0x013DA83C LDR X0, [X19]
+	0x013DA840 LDR W8, [X0 + 0xE4]
+	0x013DA844 CBNZ W8, 0x13DA850
+	0x013DA848 BL 0xD1D6E8
+	0x013DA84C LDR X0, [X19]
+	0x013DA850 LDR X8, [X0 + 0xB8]
+	0x013DA854 LDR X0, [X8 + 0xB0]
+	0x013DA858 B 0x13DA918
+	0x013DA85C ADRP X19, 0xA4C000
+	0x013DA860 LDR X19, [X19 + 0x3E8]
+	0x013DA864 LDR X0, [X19]
+	0x013DA868 LDR W8, [X0 + 0xE4]
+	0x013DA86C CBNZ W8, 0x13DA878
+	0x013DA870 BL 0xD1D6E8
+	0x013DA874 LDR X0, [X19]
+	0x013DA878 LDR X8, [X0 + 0xB8]
+	0x013DA87C LDR X0, [X8 + 0xB8]
+	0x013DA880 B 0x13DA918
+	0x013DA884 ADRP X19, 0xA4C000
+	0x013DA888 LDR X19, [X19 + 0x3E8]
+	0x013DA88C LDR X0, [X19]
+	0x013DA890 LDR W8, [X0 + 0xE4]
+	0x013DA894 CBNZ W8, 0x13DA8A0
+	0x013DA898 BL 0xD1D6E8
+	0x013DA89C LDR X0, [X19]
+	0x013DA8A0 LDR X8, [X0 + 0xB8]
+	0x013DA8A4 LDR X0, [X8 + 0xC0]
+	0x013DA8A8 B 0x13DA918
+	0x013DA8AC ADRP X19, 0xA4C000
+	0x013DA8B0 LDR X19, [X19 + 0x3E8]
+	0x013DA8B4 LDR X0, [X19]
+
+ISIL:
+	001 Move [X31-64], X30
+	002 Move [X31+16], X24
+	003 Move [X31+24], X23
+	004 Move [X31+32], X22
+	005 Move [X31+40], X21
+	006 Move [X31+48], X20
+	007 Move [X31+56], X19
+	008 Move X19, X3
+	009 Move W8, [0xC82C11]
+	010 Move X24, [0xA4F048]
+	011 Move X20, X2
+	012 Move X21, X1
+	013 Move X22, X0
+	014 Move TEMP, X8
+	015 And TEMP, TEMP, 1
+	016 Compare TEMP, 1
+	017 JumpIfEqual {22}
+	018 Move X0, [0xA4F048]
+	019 Call 0xD215B4
+	020 Move W8, 1
+	021 Move [X23+3089], W8
+	022 Move X0, [X24]
+	023 Move W8, [X0+228]
+	024 Compare W8, 0
+	025 JumpIfNotEqual {27}
+	026 Call 0xD216E8
+	027 Move X0, X22
+	028 Move X1, X31
+	029 Call Expression..ctor, X0
+	030 Move [X22+16], X21
+	031 Move [X22+24], X20
+	032 Move X24, [X31+16]
+	033 Move X23, [X31+24]
+	034 Move [X22+32], X19
+	035 Move X20, [X31+48]
+	036 Move X19, [X31+56]
+	037 Move X22, [X31+32]
+	038 Move X21, [X31+40]
+	039 Move X30, [X31+64]
+	040 Return 
+
+Method: System.Type get_Type()
+
+Disassembly:
+	0x013DA8B8 LDR W8, [X0 + 0xE4]
+	0x013DA8BC CBNZ W8, 0x13DA8C8
+	0x013DA8C0 BL 0xD1D6E8
+	0x013DA8C4 LDR X0, [X19]
+	0x013DA8C8 LDR X8, [X0 + 0xB8]
+	0x013DA8CC LDR X0, [X8 + 0xA8]
+	0x013DA8D0 B 0x13DA918
+	0x013DA8D4 ADRP X8, 0xA44000
+	0x013DA8D8 ADD X1, X31, 0xC
+	0x013DA8DC LDR X8, [X8 + 0x370]
+	0x013DA8E0 STR W19, [X31 + 0xC]
+	0x013DA8E4 LDR X0, [X8 + 0x48]
+	0x013DA8E8 BL 0xD1D6F0
+	0x013DA8EC ADRP X8, 0xA4B000
+	0x013DA8F0 MOV X19, X0
+	0x013DA8F4 LDR X8, [X8 + 0x48]
+
+ISIL:
+	001 Move X8, [X0+24]
+	002 Compare X8, 0
+	003 JumpIfEqual {6}
+	004 Move X0, [X8+24]
+	005 Return X0
+	006 Move [X31-16], X30
+	007 Move [X31-8], X19
+	008 Move X8, [0xA48370]
+	009 Move X0, [X8+224]
+	010 Move X19, [X8+32]
+	011 Move W9, [X0+228]
+	012 Compare W9, 0
+	013 JumpIfNotEqual {15}
+	014 Call 0xD216E8
+	015 Add X0, X19, 32
+	016 Move X1, X31
+	017 Move X30, [X31+16]
+	018 Move X19, [X31+24]
+	019 Call Type.GetTypeFromHandle, X0
+	020 Return X0
+
+Method: System.Linq.Expressions.ExpressionType get_NodeType()
+
+Disassembly:
+	0x013DA8F8 LDR X8, [X8]
+	0x013DA8FC LDR W9, [X8 + 0xE4]
+
+ISIL:
+	001 Move W0, 58
+	002 Return X0
+
+Method: System.Linq.Expressions.Expression get_Body()
+
+Disassembly:
+	0x013DA900 CBNZ W9, 0x13DA90C
+	0x013DA904 MOV X0, X8
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Linq.Expressions.LabelTarget get_BreakLabel()
+
+Disassembly:
+	0x013DA908 BL 0xD1D6E8
+	0x013DA90C MOV X0, X19
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Linq.Expressions.LabelTarget get_ContinueLabel()
+
+Disassembly:
+	0x013DA910 MOV X1, X31
+	0x013DA914 BL 0x13BE448
+
+ISIL:
+	001 Move X0, [X0+32]
+	002 Return X0
+
+Method: System.Linq.Expressions.Expression Accept(System.Linq.Expressions.ExpressionVisitor visitor)
+
+Disassembly:
+	0x013DA918 LDP X20, X19, [X31 + 0x10]
+	0x013DA91C LDR X30, [X31], #0x20
+	0x013DA920 RET
+	0x013DA924 SUB X31, X31, 0xD0
+	0x013DA928 STP X30, X25, [X31 + 0x90]
+	0x013DA92C STP X24, X23, [X31 + 0xA0]
+	0x013DA930 STP X22, X21, [X31 + 0xB0]
+	0x013DA934 STP X20, X19, [X31 + 0xC0]
+	0x013DA938 MRS X20, 0xC000
+	0x013DA93C ADRP X19, 0xC7E000
+
+ISIL:
+	001 Compare X1, 0
+	002 JumpIfEqual {10}
+	003 Move X9, [X1]
+	004 Move X8, X0
+	005 Move X0, X1
+	006 Move X1, X8
+	007 Move X2, [X9+576]
+	008 Move X3, [X9+568]
+	009 CallNoReturn X3
+	010 Move [X31-16], X30
+	011 Call 0xD21814
+
+Method: System.Linq.Expressions.LoopExpression Update(System.Linq.Expressions.LabelTarget breakLabel, System.Linq.Expressions.LabelTarget continueLabel, System.Linq.Expressions.Expression body)
+
+Disassembly:
+	0x013D8AC8 MOV X19, X1
+	0x013D8ACC LDRB W8, [X21 + 0xC34]
+	0x013D8AD0 LDR X22, [X22 + 0x48]
+	0x013D8AD4 MOV X20, X0
+	0x013D8AD8 TBNZ X8, 0x0, 0x13D8AF0
+	0x013D8ADC ADRP X0, 0xA4D000
+	0x013D8AE0 LDR X0, [X0 + 0x48]
+	0x013D8AE4 BL 0xD1D5B4
+	0x013D8AE8 MOVZ W8, 0x1
+	0x013D8AEC STRB W8, [X21 + 0xC34]
+	0x013D8AF0 LDR X0, [X22]
+	0x013D8AF4 LDR W8, [X0 + 0xE4]
+	0x013D8AF8 CBNZ W8, 0x13D8B00
+	0x013D8AFC BL 0xD1D6E8
+	0x013D8B00 MOV X0, X20
+	0x013D8B04 MOV X1, X31
+	0x013D8B08 BL 0x13B01E8
+	0x013D8B0C STR X19, [X20 + 0x10]
+	0x013D8B10 LDP X20, X19, [X31 + 0x20]
+	0x013D8B14 LDP X22, X21, [X31 + 0x10]
+	0x013D8B18 LDR X30, [X31], #0x30
+	0x013D8B1C RET
+	0x013D8B20 STR X30, [X31 - 0x30]!
+	0x013D8B24 STP X22, X21, [X31 + 0x10]
+	0x013D8B28 STP X20, X19, [X31 + 0x20]
+	0x013D8B2C ADRP X22, 0xC80000
+	0x013D8B30 MOV W21, W2
+	0x013D8B34 MOV X19, X1
+	0x013D8B38 LDRB W8, [X22 + 0xC35]
+	0x013D8B3C MOV X20, X0
+	0x013D8B40 TBNZ X8, 0x0, 0x13D8D2C
+	0x013D8B44 ADRP X0, 0xA63000
+	0x013D8B48 LDR X0, [X0 + 0xF38]
+	0x013D8B4C BL 0xD1D5B4
+	0x013D8B50 ADRP X0, 0xA5D000
+	0x013D8B54 LDR X0, [X0 + 0x528]
+	0x013D8B58 BL 0xD1D5B4
+	0x013D8B5C ADRP X0, 0xA4E000
+	0x013D8B60 LDR X0, [X0 + 0x3C0]
+	0x013D8B64 BL 0xD1D5B4
+	0x013D8B68 ADRP X0, 0xA63000
+	0x013D8B6C LDR X0, [X0 + 0xF40]
+	0x013D8B70 BL 0xD1D5B4
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31-40], X23
+	003 Move [X31+16], X22
+	004 Move [X31+24], X21
+	005 Move [X31+32], X20
+	006 Move [X31+40], X19
+	007 Move X20, X3
+	008 Move X19, X2
+	009 Move W8, [0xC84C12]
+	010 Move X21, X1
+	011 Move X22, X0
+	012 Move TEMP, X8
+	013 And TEMP, TEMP, 1
+	014 Compare TEMP, 1
+	015 JumpIfEqual {20}
+	016 Move X0, [0xA51048]
+	017 Call 0xD215B4
+	018 Move W8, 1
+	019 Move [X23+3090], W8
+	020 Move X8, [X22+24]
+	021 NotImplemented "Instruction CMP not yet implemented."
+	022 Move X8, [X22+32]
+	023 NotImplemented "Instruction CMP not yet implemented."
+	024 Move X8, [X22+16]
+	025 NotImplemented "Instruction CMP not yet implemented."
+	026 Move X8, [0xA51048]
+	027 Move X0, [X8]
+	028 Move W8, [X0+228]
+	029 Compare W8, 0
+	030 JumpIfNotEqual {32}
+	031 Call 0xD216E8
+	032 Move X0, X20
+	033 Move X1, X21
+	034 Move X2, X19
+	035 Move X20, [X31+32]
+	036 Move X19, [X31+40]
+	037 Move X3, X31
+	038 Move X22, [X31+16]
+	039 Move X21, [X31+24]
+	040 Move X30, [X31+48]
+	041 Move X23, [X31+56]
+	042 Call Expression.Loop, X0, X1, X2
+	043 Return X0
+	044 Move X0, X22
+	045 Move X20, [X31+32]
+	046 Move X19, [X31+40]
+	047 Move X22, [X31+16]
+	048 Move X21, [X31+24]
+	049 Move X30, [X31+48]
+	050 Move X23, [X31+56]
+	051 Return X0
+

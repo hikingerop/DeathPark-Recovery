@@ -1,0 +1,105 @@
+Type: Mono.Unity.UnityTls+unitytls_interface_struct+unitytls_tlsctx_write_t
+
+Method: System.Void .ctor(System.Object object, System.IntPtr method)
+
+Disassembly:
+	0x0142A940 MOVZ W8, 0x1
+	0x0142A944 STRB W8, [X20 + 0xF67]
+	0x0142A948 MOV X0, X19
+	0x0142A94C MOV X1, X31
+	0x0142A950 STP X31, X31, [X31]
+	0x0142A954 BL 0x170BDBC
+	0x0142A958 LDR X20, [X19 + 0x10]
+	0x0142A95C CBNZ X20, 0x142ABB0
+	0x0142A960 ADRP X25, 0xA14000
+	0x0142A964 LDR X25, [X25 + 0x210]
+	0x0142A968 LDR X0, [X25]
+	0x0142A96C BL 0xD1D804
+	0x0142A970 MOV X1, X31
+	0x0142A974 MOV X20, X0
+	0x0142A978 BL 0x170B64C
+	0x0142A97C STR X20, [X19 + 0x10]
+	0x0142A980 BL 0x1425060
+	0x0142A984 CBZ X0, 0x142AB30
+	0x0142A988 LDR X8, [X0 + 0x20]
+	0x0142A98C CBZ X8, 0x142AB30
+	0x0142A990 LDR X9, [X8 + 0x18]
+	0x0142A994 LDR X0, [X8 + 0x40]
+	0x0142A998 LDR X1, [X8 + 0x28]
+	0x0142A99C BLR X9
+	0x0142A9A0 STP X0, X1, [X31]
+	0x0142A9A4 BL 0x1425060
+	0x0142A9A8 CBZ X0, 0x142AB30
+	0x0142A9AC LDR X21, [X0 + 0x60]
+	0x0142A9B0 LDR X20, [X19 + 0x20]
+	0x0142A9B4 MOV W0, W31
+	0x0142A9B8 MOV X1, X31
+	0x0142A9BC BL 0x12E1258
+	0x0142A9C0 CBZ X21, 0x142AB30
+	0x0142A9C4 MOV X2, X0
+	0x0142A9C8 LDR X8, [X21 + 0x18]
+	0x0142A9CC LDR X0, [X21 + 0x40]
+	0x0142A9D0 LDR X4, [X21 + 0x28]
+	0x0142A9D4 ADD X3, X31, 0x0
+	0x0142A9D8 MOV X1, X20
+	0x0142A9DC BLR X8
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X8, [X2+8]
+	006 Move X19, X0
+	007 Move [X0+32], X1
+	008 Move [X0+40], X2
+	009 Move W21, [X2+82]
+	010 Move [X0+64], X0
+	011 Move X20, X1
+	012 Move [X0+16], X8
+	013 Move X0, X2
+	014 Call 0xD21670
+	015 Move TEMP, X0
+	016 And TEMP, TEMP, 1
+	017 Compare TEMP, 1
+	018 JumpIfNotEqual {21}
+	019 NotImplemented "Instruction CMP not yet implemented."
+	020 Add X8, X8, 1264
+	021 NotImplemented "Instruction CMP not yet implemented."
+	022 Add X8, X8, 1224
+	023 Move [X19+24], X8
+	024 Compare X20, 0
+	025 Invalid "Jump target not found in method."
+	026 Move X8, [X19+16]
+	027 Move X9, [X19+32]
+	028 Move [X19+24], X8
+	029 Move [X19+64], X9
+	030 Add X8, X8, 1104
+	031 Move [X19+56], X8
+	032 Move X20, [X31+16]
+	033 Move X19, [X31+24]
+	034 Move X30, [X31+32]
+	035 Move X21, [X31+40]
+	036 Return 
+	037 Add X1, X1, 2348
+	038 Move X0, X31
+	039 Call 0xD21830
+	040 Move X1, X31
+	041 Call 0xD216D8
+
+Method: System.IntPtr Invoke(Mono.Unity.UnityTls+unitytls_tlsctx* ctx, System.Byte* data, System.IntPtr bufferLen, Mono.Unity.UnityTls+unitytls_errorstate* errorState)
+
+Disassembly:
+	0x0142A9E0 MOV X21, X0
+	0x0142A9E4 BL 0x1425060
+	0x0142A9E8 CBZ X0, 0x142AB30
+	0x0142A9EC ADRP X26, 0x9F3000
+	0x0142A9F0 ADRP X27, 0xA14000
+
+ISIL:
+	001 Move X8, [X0+64]
+	002 Move X6, [X0+24]
+	003 Move X5, [X0+40]
+	004 Move X0, X8
+	005 CallNoReturn X6
+
